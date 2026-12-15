@@ -39,8 +39,14 @@ var searchData=
   ['pdm_5fshort_5fcircuit_5fenable_5ft',['pdm_short_circuit_enable_t',['../group___p_d_m.html#gaf30a2284491fafaec6a835746e4001a9',1,'r_pdm.h']]],
   ['pdm_5fsinc_5ffilter_5fmode_5ft',['pdm_sinc_filter_mode_t',['../group___p_d_m.html#ga10725534d91789f15654a46786339569',1,'r_pdm.h']]],
   ['pdm_5fstate_5ft',['pdm_state_t',['../group___p_d_m___a_p_i.html#ga09df76d543b0cc6b39c5fed3bf1f4485',1,'r_pdm_api.h']]],
+  ['poeg_5fcpu_5fbreak_5fstate_5ft',['poeg_cpu_break_state_t',['../group___p_o_e_g___a_p_i.html#gaadbf45303df95b1d3a2bbe7160ebe989',1,'r_poeg_api.h']]],
+  ['poeg_5felc_5fevent_5fstate_5ft',['poeg_elc_event_state_t',['../group___p_o_e_g___a_p_i.html#ga90231e6a6c29c8e70cdd0d4767180d89',1,'r_poeg_api.h']]],
   ['poeg_5fgtetrg_5fnoise_5ffilter_5ft',['poeg_gtetrg_noise_filter_t',['../group___p_o_e_g___a_p_i.html#gab482b24d14d1c94f6f4ba9f5e39f8d0b',1,'r_poeg_api.h']]],
   ['poeg_5fgtetrg_5fpolarity_5ft',['poeg_gtetrg_polarity_t',['../group___p_o_e_g___a_p_i.html#gaab60100277a3b044c01007e6142704b9',1,'r_poeg_api.h']]],
+  ['poeg_5fnon_5fflag_5fbased_5fstate_5ft',['poeg_non_flag_based_state_t',['../group___p_o_e_g___a_p_i.html#ga98f85b581443816f7d5e5baa96bf7820',1,'r_poeg_api.h']]],
+  ['poeg_5fpin_5finput_5fstate_5ft',['poeg_pin_input_state_t',['../group___p_o_e_g___a_p_i.html#ga71c7804f1c1d37875ad52f5a1929b131',1,'r_poeg_api.h']]],
+  ['poeg_5fsad_5fnotification_5fsignal_5fstate_5ft',['poeg_sad_notification_signal_state_t',['../group___p_o_e_g___a_p_i.html#ga0235f94f85607074f39afaf961b90850',1,'r_poeg_api.h']]],
+  ['poeg_5fsoftware_5fstop_5fdisable_5frequest_5fstate_5ft',['poeg_software_stop_disable_request_state_t',['../group___p_o_e_g___a_p_i.html#gae7a189a68efd1e7491dbbc2b3587f1a2',1,'r_poeg_api.h']]],
   ['poeg_5fstate_5ft',['poeg_state_t',['../group___p_o_e_g___a_p_i.html#ga6964e3b0b8b2d32d2428d86b32dfeef2',1,'r_poeg_api.h']]],
   ['poeg_5ftrigger_5ft',['poeg_trigger_t',['../group___p_o_e_g___a_p_i.html#gad3a55ae7d23b90cc2621a83116d2e7d9',1,'r_poeg_api.h']]]
 ];

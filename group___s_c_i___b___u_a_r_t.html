@@ -37,19 +37,19 @@
   <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
   <td style="padding-left: 0.5em;">
    <div id="projectname">RX Flexible Software Package Documentation
-   &#160;<span id="projectnumber">Release v1.0.0</span>
+   &#160;<span id="projectnumber">Release v1.1.0</span>
    </div>
   </td>
    <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
- 
+
     <form id="lunrSearchForm" name="lunrSearchForm">
       <span class="left" >
           <img id="MSearchSelect" src="search/mag_sel.png"
                alt=""/>
-         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text"> 
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
       </span>
       <span class="right">
-          &nbsp; 
+          &nbsp;
       </span>
         <!--<input type="submit" value="Search">-->
     </form>
@@ -81,13 +81,13 @@ $(document).ready(function(){initNavTree('group___s_c_i___b___u_a_r_t.html','');
 
 <script src="search/mark.min.js"></script>
 <script type="text/javascript">
-  $(document).ready(function() { 
+  $(document).ready(function() {
     var options = {         // allows highlighting across element boundaries.
       "acrossElements": true
     };
-    var bodyText = $("div.contents").text(); // try contents instead of body. 
+    var bodyText = $("div.contents").text(); // try contents instead of body.
     // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
-    // If using div.contents - works 
+    // If using div.contents - works
     var fullURL = $(location).attr('href');
     var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
     if (splitURL.length > 1) {          // If any content after "?"
@@ -105,18 +105,18 @@ $(document).ready(function(){initNavTree('group___s_c_i___b___u_a_r_t.html','');
             len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
             term = bodyText.substr(start,len);
             if (termArray.includes(term) == false) {     // List all unique terms
-                termArray.push(bodyText.substr(start,len)); 
+                termArray.push(bodyText.substr(start,len));
             }
-          } 
+          }
     //      console.log(termArray);
           var context = document.querySelector("div.contents");
           var instance = new Mark(context);
           for(i=0;i<termArray.length; i+=1) {
             instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
-            }    
+            }
           var firstMark = document.querySelector("mark");
           firstMark.scrollIntoView(true);
-          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element. 
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
         }
             }
     }
@@ -145,7 +145,7 @@ $(document).ready(function(){initNavTree('group___s_c_i___b___u_a_r_t.html','');
 <div id="lunrResultBox" style="
         position: fixed;
         border: 1px solid black;
-        background-color: WhiteSmoke;  
+        background-color: WhiteSmoke;
         padding: 10px;
         width: 500px;
         height: 500px;
@@ -211,7 +211,8 @@ Features</h2>
 <li>RS-485 Half Duplex driver support with external RS-485 transceiver<a class="anchor" id="um_sci_uart_rs485"></a></li>
 <li>Integration with the DTC transfer module</li>
 <li>Abort in-progress read/write operations<a class="anchor" id="um_sci_uart_abort"></a></li>
-<li>FIFO support on supported channels<a class="anchor" id="um_sci_uart_fifo_disabled"></a> </li>
+<li>FIFO support on supported channels<a class="anchor" id="um_sci_uart_fifo_disabled"></a></li>
+<li>Clock source selection between the peripheral clock (PCLK) and dedicated SCI clock (SCICLK)</li>
 </ul>
 <h1><a class="anchor" id="r-sci-b-uart-configuration"></a>
 Configuration</h1>
@@ -264,6 +265,8 @@ This module can be added to the Stacks tab via New Stack &gt; Connectivity &gt; 
 <td>General &gt; Name</td><td>Name must be a valid C symbol</td><td>g_uart0 </td><td>Module name. </td></tr>
 <tr>
 <td>General &gt; Channel</td><td>Value must be a non-negative integer</td><td>0 </td><td>Select the SCI channel. </td></tr>
+<tr>
+<td>General &gt; Clock Source</td><td>MCU Specific Options</td><td></td><td>Select the clock source for the SCI UART module. </td></tr>
 <tr>
 <td>General &gt; Data Bits</td><td><ul style="margin-top:0;margin-bottom:0;">
 <li>
@@ -388,7 +391,11 @@ Clock Configuration</h2>
 <td>RX74N</td><td>SCICLK</td></tr>
 </table>
 </p>
-<p>The clock source for the baud-rate clock generator can be selected from the internal clock, the external clock times 8 or the external clock times 16. The external clock is supplied to the SCK pin.<a class="anchor" id="um_sci_uart_clock_configuration"></a> </p>
+<p>The clock source for the baud-rate clock generator can be selected from the internal clock, the external clock times 8 or the external clock times 16. The external clock is supplied to the SCK pin.<a class="anchor" id="um_sci_uart_clock_configuration"></a> When using the internal clock, both PCLK and SCICLK are supported as the clock source:</p><ul>
+<li><b>PCLK</b>: Uses the peripheral module clock (<code>BSP_FEATURE_SCI_CLOCK</code>). When PCLK is selected, the synchronizer bypass function is enabled (<code>SCR3.SYNDIS = 1</code>), reducing synchronizer latency.</li>
+<li><b>SCICLK</b>: Uses the dedicated SCI clock (<code>SCICLK</code> or <code>SCISPICLK</code>). This provides an independent clock source for baud-rate generation, enabling high-speed or precise baud rates independent of the peripheral clock frequency.</li>
+</ul>
+<p>The clock source can be selected via the <code>clock_source</code> field in <a class="el" href="group___s_c_i___b___u_a_r_t.html#structsci__b__baud__setting__t">sci_b_baud_setting_t</a> (<code>SCI_B_UART_CLOCK_SOURCE_PCLK</code> or <code>SCI_B_UART_CLOCK_SOURCE_SCICLK</code>), and is evaluated when calculating baud settings with <a class="el" href="group___s_c_i___b___u_a_r_t.html#gaafe9521b01cb274f8c8e45a4f62b020f">R_SCI_B_UART_BaudCalculate</a> or configuring the driver.</p>
 <h2><a class="anchor" id="r-sci-b-uart-pin-configuration"></a>
 Pin Configuration</h2>
 <p>This module uses TXD and RXD to communicate to external devices. CTS or RTS can be controlled by the hardware. CTS or RTS or both (CTS and RTS) can be controlled by the hardware When the internal clock is the source for the baud-rate generator the SCK pin can be used to output a clock with the same frequency as the bit rate.<a class="anchor" id="um_sci_uart_baud_clock_output"></a> </p>
@@ -431,6 +438,8 @@ Data Structures</h2></td></tr>
 Enumerations</h2></td></tr>
 <tr class="memitem:ga6c7272b892e958ee32afb345eb1d1bd0"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i___b___u_a_r_t.html#ga6c7272b892e958ee32afb345eb1d1bd0">sci_b_clk_src_t</a> </td></tr>
 <tr class="separator:ga6c7272b892e958ee32afb345eb1d1bd0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2c20cd45aadc51946062050175291c04"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i___b___u_a_r_t.html#ga2c20cd45aadc51946062050175291c04">sci_b_uart_clock_source_t</a> </td></tr>
+<tr class="separator:ga2c20cd45aadc51946062050175291c04"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gac7f2f9b2d11f95e1f0c627b7523bfa89"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i___b___u_a_r_t.html#gac7f2f9b2d11f95e1f0c627b7523bfa89">sci_b_uart_flow_control_t</a> </td></tr>
 <tr class="separator:gac7f2f9b2d11f95e1f0c627b7523bfa89"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga43307f95dde50ba9e4cf9b25f0d31d84"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___s_c_i___b___u_a_r_t.html#ga43307f95dde50ba9e4cf9b25f0d31d84">sci_b_uart_rx_fifo_trigger_t</a> </td></tr>
@@ -472,7 +481,22 @@ Enumerations</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <div class="textblock"><p>Register settings to achieve a desired baud rate and modulation duty. </p>
-</div>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="af38d2fcdb1d5750287f069dcbe561fde"></a>union <a class="el" href="group___s_c_i___b___u_a_r_t.html#unionsci__b__baud__setting__t_8baudrate__bits__u">sci_b_baud_setting_t</a></td>
+<td class="fieldname">
+baudrate_bits_u</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a7a22aa67a3f301a9ea1525d060483729"></a><a class="el" href="group___s_c_i___b___u_a_r_t.html#ga2c20cd45aadc51946062050175291c04">sci_b_uart_clock_source_t</a></td>
+<td class="fieldname">
+clock_source</td>
+<td class="fielddoc">
+Clock source: SCICLK or PCLK. </td></tr>
+</table>
+
 </div>
 </div>
 <a name="structsci__b__uart__rs485__setting__t" id="structsci__b__uart__rs485__setting__t"></a>
@@ -604,6 +628,27 @@ RS-485 settings. </td></tr>
 <tr><td class="fieldname"><a id="gga6c7272b892e958ee32afb345eb1d1bd0acf92ad58648eb51823b24f83fe3831eb"></a>SCI_B_UART_CLOCK_EXT8X&#160;</td><td class="fielddoc"><p>Use external clock 8x baud rate. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="gga6c7272b892e958ee32afb345eb1d1bd0ae6341abde349fd5354d9fccfd3b82448"></a>SCI_B_UART_CLOCK_EXT16X&#160;</td><td class="fielddoc"><p>Use external clock 16x baud rate. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga2c20cd45aadc51946062050175291c04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2c20cd45aadc51946062050175291c04">&#9670;&nbsp;</a></span>sci_b_uart_clock_source_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___s_c_i___b___u_a_r_t.html#ga2c20cd45aadc51946062050175291c04">sci_b_uart_clock_source_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>SCI UART clock source </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga2c20cd45aadc51946062050175291c04abcd55dce9a8ca8fb425e64e3a64918c3"></a>SCI_B_UART_CLOCK_SOURCE_SCICLK&#160;</td><td class="fielddoc"><p>Dedicated SCI clock (SCICLK) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga2c20cd45aadc51946062050175291c04a231deecc825bec144e188c0183412324"></a>SCI_B_UART_CLOCK_SOURCE_PCLK&#160;</td><td class="fielddoc"><p>Peripheral module clock (PCLK) </p>
 </td></tr>
 </table>
 
@@ -1098,7 +1143,7 @@ RS-485 settings. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">baudrate</td><td>Baud rate [bps]. For example, 19200, 57600, 115200, etc. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">bitrate_modulation</td><td>Enable bitrate modulation </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">baud_rate_error_x_1000</td><td>Max baud rate error. At most &lt;baud_rate_percent_error&gt; x 1000 required for module to function. Absolute max baud_rate_error is 15000 (15%). </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">p_baud_setting</td><td>Baud setting information stored here if successful</td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">p_baud_setting</td><td>Baud setting information. clock_source specifies SCICLK or PCLK. Calculated register settings are stored here if successful.</td></tr>
   </table>
   </dd>
 </dl>
@@ -1260,7 +1305,7 @@ RS-485 settings. </td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-        <li class="footer">FSP Release v1.0.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
   </ul>
 </div>
 </body>

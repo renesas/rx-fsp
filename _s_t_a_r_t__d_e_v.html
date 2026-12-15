@@ -37,19 +37,19 @@
   <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
   <td style="padding-left: 0.5em;">
    <div id="projectname">RX Flexible Software Package Documentation
-   &#160;<span id="projectnumber">Release v1.0.0</span>
+   &#160;<span id="projectnumber">Release v1.1.0</span>
    </div>
   </td>
    <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
- 
+
     <form id="lunrSearchForm" name="lunrSearchForm">
       <span class="left" >
           <img id="MSearchSelect" src="search/mag_sel.png"
                alt=""/>
-         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text"> 
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
       </span>
       <span class="right">
-          &nbsp; 
+          &nbsp;
       </span>
         <!--<input type="submit" value="Search">-->
     </form>
@@ -81,13 +81,13 @@ $(document).ready(function(){initNavTree('_s_t_a_r_t__d_e_v.html','');});
 
 <script src="search/mark.min.js"></script>
 <script type="text/javascript">
-  $(document).ready(function() { 
+  $(document).ready(function() {
     var options = {         // allows highlighting across element boundaries.
       "acrossElements": true
     };
-    var bodyText = $("div.contents").text(); // try contents instead of body. 
+    var bodyText = $("div.contents").text(); // try contents instead of body.
     // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
-    // If using div.contents - works 
+    // If using div.contents - works
     var fullURL = $(location).attr('href');
     var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
     if (splitURL.length > 1) {          // If any content after "?"
@@ -105,18 +105,18 @@ $(document).ready(function(){initNavTree('_s_t_a_r_t__d_e_v.html','');});
             len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
             term = bodyText.substr(start,len);
             if (termArray.includes(term) == false) {     // List all unique terms
-                termArray.push(bodyText.substr(start,len)); 
+                termArray.push(bodyText.substr(start,len));
             }
-          } 
+          }
     //      console.log(termArray);
           var context = document.querySelector("div.contents");
           var instance = new Mark(context);
           for(i=0;i<termArray.length; i+=1) {
             instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
-            }    
+            }
           var firstMark = document.querySelector("mark");
           firstMark.scrollIntoView(true);
-          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element. 
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
         }
             }
     }
@@ -145,7 +145,7 @@ $(document).ready(function(){initNavTree('_s_t_a_r_t__d_e_v.html','');});
 <div id="lunrResultBox" style="
         position: fixed;
         border: 1px solid black;
-        background-color: WhiteSmoke;  
+        background-color: WhiteSmoke;
         padding: 10px;
         width: 500px;
         height: 500px;
@@ -274,7 +274,7 @@ Starting Development Introduction</h1>
 <p>The wealth of resources available to learn about and use e2 studio and FSP can be overwhelming on first inspection, so this section provides a Starting Development Guide with a list of the most important initial steps. Following these highly recommended first 11 steps will bring you up to speed on the development environment in record time. Even experienced developers can benefit from the use of this guide, to learn the terminology that might be unfamiliar or different from previous environments.</p>
 <ol type="1">
 <li>Read the section <a class="el" href="_s_t_a_r_t__d_e_v.html#what-is-e2studio">What is e2 studio?</a>, up to but not including <a class="el" href="_s_t_a_r_t__d_e_v.html#e2studio-prerequisites">e2 studio Prerequisites</a>. This will provide a description of the various windows and views to use e2 studio to create a project, add modules and threads, configure module properties, add code, and debug a project. It also describes how to use key coding 'accelerators' like Developer Assist (to drag and drop parameter populated API function calls right into your code), a context aware Autocomplete (to easily find and select from suggested enumerations, functions, types, and many other coding elements), and many other similar productivity enhancers.</li>
-<li>Read the <a class="el" href="_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html">FSP Architecture</a>, fsp-modules and fsp-stacks sections. These provide the basic background on how FSP modules and stacks are used to construct your application. Understanding their definitions and the theory behind how they combine will make it easier to develop with FSP.</li>
+<li>Read the <a class="el" href="_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html">FSP Architecture</a>, <a class="el" href="_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-modules">FSP Modules</a> and <a class="el" href="_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-stacks">FSP Stacks</a> sections. These provide the basic background on how FSP modules and stacks are used to construct your application. Understanding their definitions and the theory behind how they combine will make it easier to develop with FSP.</li>
 <li>Read a few <a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> sections to see how to use API function calls, structures, enumerations, types and callbacks. These module guides provide the information you will use to implement your project code.</li>
 <li>After you have a Kit and you have downloaded and installed e2 studio and FSP, you can build and debug a simple project to test your installation, tool flow, and the kit. (If you do not have a Kit or have not yet installed the development software, use the links included in the <a class="el" href="_s_t_a_r_t__d_e_v.html#e2studio-prerequisites">e2 studio Prerequisites</a> for more information.) The simple <a class="el" href="_s_t_a_r_t__d_e_v.html#tutorial-your-first-rx-mcu-project-blinky">Tutorial: Your First RX MCU Project - Blinky</a> will Blink an LED on and off. Follow the instructions for importing and running this project in section <a class="el" href="_s_t_a_r_t__d_e_v.html#create-a-new-project-for-blinky">Create a New Project for Blinky</a>. It will use some of the key steps for managing projects within e2 studio and is a good way to learn the basics.</li>
 <li>Once you have successfully run Blinky you have a good starting point for using FSP for more complex projects. The Using HAL Drivers Tutorial, available at <a class="el" href="_s_t_a_r_t__d_e_v.html#tutorial-using-hal-drivers-programming-the-wdt">Tutorial: Using HAL Drivers - Programming the WDT</a>, shows how to create a project from scratch, using FSP API functions. Do this next.</li>
@@ -284,6 +284,12 @@ Starting Development Introduction</h1>
 <li>Scan the <a class="el" href="_s_t_a_r_t__d_e_v.html#debugging-the-project">Debugging the Project</a> section to see the steps required to download and start a debug session.</li>
 <li>Explore the additional material available on the following web pages and bookmark the resources that look most valuable to you:<ol type="a">
 <li>RX Landing Page: <a href="https://www.renesas.com/rx">https://www.renesas.com/rx</a></li>
+<li>FSP Landing Page: <a href="https://www.renesas.com/rx-fsp">https://www.renesas.com/rx-fsp</a></li>
+<li>Example Projects on GitHub: <a href="https://github.com/renesas/rx-fsp-examples">https://github.com/renesas/rx-fsp-examples</a></li>
+<li>RX and FSP Knowledge Base (with articles of interest on RX and FSP): <a href="https://en-support.renesas.com/knowledgeBase/category/30942">https://en-support.renesas.com/knowledgeBase/category/30942</a></li>
+<li>RX and FSP Renesas Rulz site (Community posted and answered questions): <a href="https://community.renesas.com/mcu/rx">https://community.renesas.com/mcu/rx</a></li>
+<li>FSP Releases: <a href="https://github.com/renesas/rx-fsp/releases">https://github.com/renesas/rx-fsp/releases</a></li>
+<li>FSP Documentation: <a href="https://renesas.github.io/rx-fsp">https://renesas.github.io/rx-fsp</a></li>
 <li>Online Technical Support: <a href="https://www.renesas.com/us/en/support/contact.html">https://www.renesas.com/us/en/support/contact.html</a></li>
 </ol>
 </li>
@@ -1339,7 +1345,7 @@ Debug configuration</div></div>
 <img src="sd-extracting-ra-debug.png" alt="sd-extracting-ra-debug.png"/>
 </div>
 </li>
-<li>The code should run the <code><a class="el" href="group___b_s_p___m_c_u.html#gae7ee340978f5c25f52f0cad1457c6616">Reset_Handler()</a></code> function.</li>
+<li>The code should run the <code>Reset_Handler()</code> function.</li>
 <li>Resume execution via <b>Run &gt; Resume</b>. Execution will stop in <code>main()</code> at the call to <code>hal_entry()</code>.</li>
 <li>Resume execution again.</li>
 </ol>
@@ -1413,7 +1419,7 @@ Target device and IDE selection</div></div>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-        <li class="footer">FSP Release v1.0.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
   </ul>
 </div>
 </body>

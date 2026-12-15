@@ -1,7 +1,9 @@
 var group___s_c_i___b___u_a_r_t =
 [
     [ "sci_b_uart_instance_ctrl_t", "group___s_c_i___b___u_a_r_t.html#structsci__b__uart__instance__ctrl__t", null ],
-    [ "sci_b_baud_setting_t", "group___s_c_i___b___u_a_r_t.html#structsci__b__baud__setting__t", null ],
+    [ "sci_b_baud_setting_t", "group___s_c_i___b___u_a_r_t.html#structsci__b__baud__setting__t", [
+      [ "clock_source", "group___s_c_i___b___u_a_r_t.html#a7a22aa67a3f301a9ea1525d060483729", null ]
+    ] ],
     [ "sci_b_uart_rs485_setting_t", "group___s_c_i___b___u_a_r_t.html#structsci__b__uart__rs485__setting__t", [
       [ "enable", "group___s_c_i___b___u_a_r_t.html#a99de4af724a14ceba347cb317614cc91", null ],
       [ "polarity", "group___s_c_i___b___u_a_r_t.html#a10b4002e82c8ca1eee90e84e3cdff02d", null ],
@@ -23,6 +25,10 @@ var group___s_c_i___b___u_a_r_t =
       [ "SCI_B_UART_CLOCK_INT_WITH_BAUDRATE_OUTPUT", "group___s_c_i___b___u_a_r_t.html#gga6c7272b892e958ee32afb345eb1d1bd0a84f9bc793954950b01385a933f8b588f", null ],
       [ "SCI_B_UART_CLOCK_EXT8X", "group___s_c_i___b___u_a_r_t.html#gga6c7272b892e958ee32afb345eb1d1bd0acf92ad58648eb51823b24f83fe3831eb", null ],
       [ "SCI_B_UART_CLOCK_EXT16X", "group___s_c_i___b___u_a_r_t.html#gga6c7272b892e958ee32afb345eb1d1bd0ae6341abde349fd5354d9fccfd3b82448", null ]
+    ] ],
+    [ "sci_b_uart_clock_source_t", "group___s_c_i___b___u_a_r_t.html#ga2c20cd45aadc51946062050175291c04", [
+      [ "SCI_B_UART_CLOCK_SOURCE_SCICLK", "group___s_c_i___b___u_a_r_t.html#gga2c20cd45aadc51946062050175291c04abcd55dce9a8ca8fb425e64e3a64918c3", null ],
+      [ "SCI_B_UART_CLOCK_SOURCE_PCLK", "group___s_c_i___b___u_a_r_t.html#gga2c20cd45aadc51946062050175291c04a231deecc825bec144e188c0183412324", null ]
     ] ],
     [ "sci_b_uart_flow_control_t", "group___s_c_i___b___u_a_r_t.html#gac7f2f9b2d11f95e1f0c627b7523bfa89", [
       [ "SCI_B_UART_FLOW_CONTROL_RTS", "group___s_c_i___b___u_a_r_t.html#ggac7f2f9b2d11f95e1f0c627b7523bfa89a8578df672d3b0f890b958db33d0e25b2", null ],

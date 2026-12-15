@@ -37,19 +37,19 @@
   <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
   <td style="padding-left: 0.5em;">
    <div id="projectname">RX Flexible Software Package Documentation
-   &#160;<span id="projectnumber">Release v1.0.0</span>
+   &#160;<span id="projectnumber">Release v1.1.0</span>
    </div>
   </td>
    <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
- 
+
     <form id="lunrSearchForm" name="lunrSearchForm">
       <span class="left" >
           <img id="MSearchSelect" src="search/mag_sel.png"
                alt=""/>
-         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text"> 
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
       </span>
       <span class="right">
-          &nbsp; 
+          &nbsp;
       </span>
         <!--<input type="submit" value="Search">-->
     </form>
@@ -81,13 +81,13 @@ $(document).ready(function(){initNavTree('group___u_s_b.html','');});
 
 <script src="search/mark.min.js"></script>
 <script type="text/javascript">
-  $(document).ready(function() { 
+  $(document).ready(function() {
     var options = {         // allows highlighting across element boundaries.
       "acrossElements": true
     };
-    var bodyText = $("div.contents").text(); // try contents instead of body. 
+    var bodyText = $("div.contents").text(); // try contents instead of body.
     // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
-    // If using div.contents - works 
+    // If using div.contents - works
     var fullURL = $(location).attr('href');
     var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
     if (splitURL.length > 1) {          // If any content after "?"
@@ -105,18 +105,18 @@ $(document).ready(function(){initNavTree('group___u_s_b.html','');});
             len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
             term = bodyText.substr(start,len);
             if (termArray.includes(term) == false) {     // List all unique terms
-                termArray.push(bodyText.substr(start,len)); 
+                termArray.push(bodyText.substr(start,len));
             }
-          } 
+          }
     //      console.log(termArray);
           var context = document.querySelector("div.contents");
           var instance = new Mark(context);
           for(i=0;i<termArray.length; i+=1) {
             instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
-            }    
+            }
           var firstMark = document.querySelector("mark");
           firstMark.scrollIntoView(true);
-          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element. 
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
         }
             }
     }
@@ -145,7 +145,7 @@ $(document).ready(function(){initNavTree('group___u_s_b.html','');});
 <div id="lunrResultBox" style="
         position: fixed;
         border: 1px solid black;
-        background-color: WhiteSmoke;  
+        background-color: WhiteSmoke;
         padding: 10px;
         width: 500px;
         height: 500px;
@@ -256,10 +256,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:ga85963ff0d3179eb99e0c46f3791f02e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">This API gets the setup information.  <a href="#ga85963ff0d3179eb99e0c46f3791f02e7">More...</a><br /></td></tr>
 <tr class="separator:ga85963ff0d3179eb99e0c46f3791f02e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga550f1da0fe39670dcef61659cfaa41ff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_s_b.html#ga550f1da0fe39670dcef61659cfaa41ff">R_USB_OtgCallbackSet</a> (<a class="el" href="group___u_s_b___a_p_i.html#ga00a5a797b57dec247564f11056ac7230">usb_ctrl_t</a> *const p_ctrl, usb_otg_callback_t *p_callback)</td></tr>
-<tr class="memdesc:ga550f1da0fe39670dcef61659cfaa41ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set callback function to be called when the OTG role swap was completed on Azure RTOS.  <a href="#ga550f1da0fe39670dcef61659cfaa41ff">More...</a><br /></td></tr>
+<tr class="memdesc:ga550f1da0fe39670dcef61659cfaa41ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set callback function to be called when the OTG role swap was completed on Eclipse ThreadX.  <a href="#ga550f1da0fe39670dcef61659cfaa41ff">More...</a><br /></td></tr>
 <tr class="separator:ga550f1da0fe39670dcef61659cfaa41ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga12c320b3493cc1ca21e759fbd1f8b497"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_s_b.html#ga12c320b3493cc1ca21e759fbd1f8b497">R_USB_OtgSRP</a> (<a class="el" href="group___u_s_b___a_p_i.html#ga00a5a797b57dec247564f11056ac7230">usb_ctrl_t</a> *const p_ctrl)</td></tr>
-<tr class="memdesc:ga12c320b3493cc1ca21e759fbd1f8b497"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start the SRP processing for OTG on Azure RTOS.  <a href="#ga12c320b3493cc1ca21e759fbd1f8b497">More...</a><br /></td></tr>
+<tr class="memdesc:ga12c320b3493cc1ca21e759fbd1f8b497"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start the SRP processing for OTG on Eclipse ThreadX.  <a href="#ga12c320b3493cc1ca21e759fbd1f8b497">More...</a><br /></td></tr>
 <tr class="separator:ga12c320b3493cc1ca21e759fbd1f8b497"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga2f8b7813a97e21b412fc95a80c042fe3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___u_s_b.html#ga2f8b7813a97e21b412fc95a80c042fe3">R_USB_DriverActivate</a> (<a class="el" href="group___u_s_b___a_p_i.html#ga00a5a797b57dec247564f11056ac7230">usb_ctrl_t</a> *const p_api_ctrl)</td></tr>
 <tr class="memdesc:ga2f8b7813a97e21b412fc95a80c042fe3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activate USB Driver for USB Peripheral BareMetal.  <a href="#ga2f8b7813a97e21b412fc95a80c042fe3">More...</a><br /></td></tr>
@@ -1949,7 +1949,7 @@ In the FreeRTOS, please specify one of the following to the 1st argument of this
       </table>
 </div><div class="memdoc">
 
-<p>Set callback function to be called when the OTG role swap was completed on Azure RTOS. </p>
+<p>Set callback function to be called when the OTG role swap was completed on Eclipse ThreadX. </p>
 <dl class="retval"><dt>Return values</dt><dd>
   <table class="retval">
     <tr><td class="paramname">FSP_SUCCESS</td><td>Successful completion. </td></tr>
@@ -1977,7 +1977,7 @@ In the FreeRTOS, please specify one of the following to the 1st argument of this
       </table>
 </div><div class="memdoc">
 
-<p>Start the SRP processing for OTG on Azure RTOS. </p>
+<p>Start the SRP processing for OTG on Eclipse ThreadX. </p>
 <dl class="retval"><dt>Return values</dt><dd>
   <table class="retval">
     <tr><td class="paramname">FSP_SUCCESS</td><td>Successful completion. </td></tr>
@@ -2064,7 +2064,7 @@ In the FreeRTOS, please specify one of the following to the 1st argument of this
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-        <li class="footer">FSP Release v1.0.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
   </ul>
 </div>
 </body>

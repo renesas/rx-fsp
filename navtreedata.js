@@ -125,7 +125,47 @@ var NAVTREE =
         [ "C99 Use", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#c99-use", null ],
         [ "Doxygen", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#doxygen", null ],
         [ "Weak Symbols", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#weak-symbols", null ],
-        [ "Memory Allocation", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#memory-allocation", null ]
+        [ "Memory Allocation", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#memory-allocation", null ],
+        [ "FSP Terms", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-terms", null ]
+      ] ],
+      [ "FSP Modules", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-modules", [
+        [ "Module Sources", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#module-sources", null ],
+        [ "Module Distribution", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#module-distribution", null ],
+        [ "Module Versioning", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#module-versioning", null ]
+      ] ],
+      [ "FSP Stacks", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-stacks", null ],
+      [ "FSP Interfaces", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-interfaces", [
+        [ "FSP Interface Enumerations", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-interface-enumerations", null ],
+        [ "FSP Interface Callback Functions", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-interface-callback-functions", null ],
+        [ "FSP Interface Data Structures", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-internface-data-structures", [
+          [ "FSP Interface Configuration Structure", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-interface-configuration-structure", null ],
+          [ "FSP Interface API Structure", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-interface-api-structure", null ],
+          [ "FSP Interface Instance Structure", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-instance-structure", null ]
+        ] ]
+      ] ],
+      [ "FSP Instances", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-instances", [
+        [ "FSP Instance Control Structure", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#control-structure", null ],
+        [ "FSP Interface Extensions", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-interface-extensions", [
+          [ "FSP Extended Configuration Structure", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-extended-configuration-structure", null ]
+        ] ],
+        [ "FSP Instance API", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-instance-api", null ]
+      ] ],
+      [ "FSP API Standards", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-api-standards", [
+        [ "FSP Function Names", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-function-names", null ],
+        [ "Use of const in API parameters", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#use-of-const-in-api-parameters", null ],
+        [ "FSP Version Information", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-version-information", null ]
+      ] ],
+      [ "FSP Build Time Configurations", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-build-time-configurations", null ],
+      [ "FSP File Structure", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-file-structure", null ],
+      [ "FSP ProtectZone Support", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-protectzone-support", [
+        [ "FSP ProtectZone Projects", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-protectzone-projects", null ]
+      ] ],
+      [ "FSP Architecture in Practice", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-architecture-in-practice", [
+        [ "FSP Connecting Layers", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#fsp-connecting-layers", null ],
+        [ "Using FSP Modules in an Application", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#using-fsp-modules-in-an-application", [
+          [ "Create a Module Instance in the RX Configuration Editor", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#create-a-module-instance", null ],
+          [ "Use the Instance API in the Application", "_f_s_p__a_r_c_h_i_t_e_c_t_u_r_e.html#use-the-instance-api", null ]
+        ] ]
       ] ]
     ] ],
     [ "Reference Materials", "_r_e_f__m_a_t_e_r_i_a_l_s.html", "_r_e_f__m_a_t_e_r_i_a_l_s" ],
@@ -137,41 +177,42 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_c_o_p_y_r_i_g_h_t.html",
-"group___a_d_c___a_p_i.html#gaafc4060027875f8fe46242b0656d7814a42838efffa3e21e6b970eee65de86e40",
-"group___a_d_c___b.html#a327edbb6e3606009121a398d4721af87",
-"group___a_d_c___b.html#ggaa96aa050e8965b7052bc0d51eaa09431a33ebca87aea774108a5d47ece3b25ba0",
-"group___b_s_p___i_o.html#gga0adbfd4b7db319886d667acb4804d80aaa31fcd6fd3e6490620f105f2e9cda178",
-"group___b_s_p___m_c_u.html#gga0f8db6472715cfd8203eb499b26904e8a636dbd23ad445613e6e8379aa2a99c8d",
-"group___b_s_p___m_c_u.html#ggad71bdadb7f486bb5d3ca6ff508dc0b08ada378ad830e44cc0c25d4fe2413e11de",
-"group___c_a_n___a_p_i.html#aa8706fd62e652e6582d3c9eb155fb610",
-"group___c_g_c___a_p_i.html#a617d47cbafc921e9f3d02da103b83afc",
-"group___d_a_c___b.html#ga374ead3b07ba7ae431e15ebbf1f7ad6ea4cd7ff68aaaed7230257874c54cf5f76",
-"group___d_s_m_i_f.html#ggaf4ba6e2cd34edf3e6623d313c381628aad259c890b8887d2f816ba82e3973df26",
-"group___e_t_h_e_r___s_w_i_t_c_h___a_p_i.html#ga64fa5aecbe46856bea7ed1bf4ff56bed",
-"group___g_p_t.html#abc2a1fdb7655945b5ef571c60bf7b4b0",
-"group___i2_c___m_a_s_t_e_r___a_p_i.html#adbd429cb907c4f2484900e4b0845b8f8",
-"group___i3_c.html#gga593ed75f723650402086aaaa2b814828ace2706db7a9d79106d6a78ebba10bc2e",
-"group___i_o_p_o_r_t.html#gac617eebcb7c2c1e45fa8e04fc473e574a4b93b19150d018ab8ba5ef74e2852499",
-"group___i_o_p_o_r_t.html#gga3a0a7f66458384069f25931ecb83840ea4f18a89ef60f739ca6aa2236e419c331",
-"group___l_a_y_e_r3___s_w_i_t_c_h.html#a0b2875311f2e6593fbe909304b1e2a4d",
-"group___l_a_y_e_r3___s_w_i_t_c_h.html#gga6e36f8895c3397d72343e2df2de37a58a6da12aac07fab773f2ff28c2eb91251f",
-"group___l_p_m___a_p_i.html#gga9c49529c46118be3f3cda150e13f1a0faea32c92b8a9e99cc40181952a2f28e7e",
-"group___m_o_t_o_r___a_p_i.html#gga77fae675142bf911c9275a73e748a49fa4e89a9f0a169b2a378fd0c3fe203e85a",
-"group___m_o_t_o_r___i_n_e_r_t_i_a___e_s_t_i_m_a_t_e___a_p_i.html#ae4f5e00961205d91f34b65464c4a2bf7",
-"group___m_r_a_m.html#gad02b20844125b2423b761681e0ed17d3",
-"group___p_d_m.html#ga667e7ccab805f0976adc5015ecc35ecb",
-"group___r_e_n_e_s_a_s___c_o_m_m_o_n.html#gae557c5332b1c3c628d6cd2bd71b252d8",
-"group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ggadfb1288da0fcc7ae1dc88c58601374f8affc315c6031ade6b6642d2649281f2e0",
-"group___r_m___l_i_t_t_l_e_f_s___s_p_i___f_l_a_s_h.html",
-"group___r_s_i_p___p_r_o_t_e_c_t_e_d.html#gga385f2388cc3e87db6a1f385351b47235a54cd60ec829f9278f5e9a66aa43c6beb",
-"group___r_s_i_p___p_r_o_t_e_c_t_e_d___a_p_i.html#gga123baeaebf3b0eb3092b446a3aeed533a94dec72d2f6d3020bdab4785a9010d05",
-"group___s_c_i___b___i2_c.html#a2f29638add1a4e0525c842c79b2806f5",
-"group___s_p_i___a_p_i.html#ga28c820896d3da6e8173ed07f7ca89cb0",
-"group___s_s_i.html#ga57213e467410bf6c3afe0c2338820260",
-"group___u_a_r_t___a_p_i.html#a79df568ef30629847da05d9b073f1602",
-"group___u_s_b___a_p_i.html#gaf033cd9e8f538afc0192a1660f86bf84",
-"group___v_o_l_t_a_g_e___d_e_t_e_c_t_i_o_n___a_p_i.html#af826a22b3fdab85b162fc0ec15936672",
-"group___x_s_p_i___c_o_n_t_r_o_l_l_e_r.html#ga3c1fabc868a7cc0c6ca85c97efc0dae0"
+"group___a_d_c___a_p_i.html#gaafc4060027875f8fe46242b0656d7814a0e9bd7bb90cf4ca1ca40d962dab6ee48",
+"group___a_d_c___a_p_i.html#structadc__instance__t",
+"group___a_d_c___b.html#gga8e1fdcabde406d7f117e79916aa4a3e8ac2a561da756e843bcd6ecb5b2be6011a",
+"group___b_s_p___i_o.html#gga0adbfd4b7db319886d667acb4804d80aa75f46b7e6fc545357caf3e296d76449a",
+"group___b_s_p___m_c_u.html#gga0f8db6472715cfd8203eb499b26904e8a168d651ce2a508f98edc138c2c1d8e11",
+"group___b_s_p___m_c_u.html#gga7880302f0edd7cc4290c037809975950abe1fa349cfc690daebb406395a5a1bfb",
+"group___c_a_c___a_p_i.html#ga72f9630b697a9a6d09b349307611bf4cae6bb0769cf85c7285585892f30a504fe",
+"group___c_a_p_t_u_r_e___a_p_i.html#a1c4ad7a02f5c52f382a93b1f1da83efe",
+"group___c_r_c___a_p_i.html#a0c748a9f3b2eb21585c97e3493f285ac",
+"group___d_s_m_i_f.html#gga2d483fc22c3c6b91de847dc78afcfd19abc126d4902ff1cf81cdd9b0973825278",
+"group___e_t_h_e_r___p_h_y___a_p_i.html#gga118294e3043fe8486e757ea45c792bdea209902097191fb7e72d0c75e0461f854",
+"group___f_l_a_s_h___a_p_i.html#ga83b0266a3edcc6c865f79a3d04785c21",
+"group___g_p_t_p.html#ga5fc100b4532aa8bbd2ed27c9adf8c5da",
+"group___i3_c.html#ab41d161e01b3b7c174ef4775e78742ed",
+"group___i_i_c___b___m_a_s_t_e_r.html#a5f31fc0c25f0c09df01d1b727e1c165f",
+"group___i_o_p_o_r_t.html#gga3a0a7f66458384069f25931ecb83840ea0f0ef6cfcf90d585c2c25f77ede48412",
+"group___i_o_p_o_r_t.html#gga3a0a7f66458384069f25931ecb83840eaf7e8c915184b64bfedf4ea9117251b19",
+"group___l_a_y_e_r3___s_w_i_t_c_h.html#ga764348620bb502a2f564e06d3a251a1e",
+"group___l_p_m___a_p_i.html#gga93645998bccd96ec1dc8b97d84eea1a3a10c2ed5a6bb917390dc17df840afbbfb",
+"group___m_o_t_o_r___a_n_g_l_e___a_p_i.html#ad3acb6cc95597c3d1b8741cb3fe57fa0",
+"group___m_o_t_o_r___i_n_e_r_t_i_a___e_s_t_i_m_a_t_e.html#a0e00d41b777eafeb3d1d18ccba72194c",
+"group___m_o_t_o_r___s_p_e_e_d.html#ggab71db61d94f8e0e39bd0a113d7732c7cad0af718189bcc696a4a777997c01841c",
+"group___p_d_c.html#ga926341335ac197ca8cc6164a90a04aca",
+"group___p_o_e_g___a_p_i.html#ga6964e3b0b8b2d32d2428d86b32dfeef2a929680a05ecd96bb24dd053fb6dcc8b5",
+"group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#ggadfb1288da0fcc7ae1dc88c58601374f8a9b382a4ee94f03de684126c67d14ee50",
+"group___r_m___c_o_m_m_s___a_p_i.html#structrm__comms__api__t",
+"group___r_s_i_p___k_e_y___i_n_j_e_c_t_i_o_n___a_p_i.html#ab444175a5a058470b16626a1493e847d",
+"group___r_s_i_p___p_r_o_t_e_c_t_e_d___a_p_i.html#a5025156300d6f5b9dbdc230e94bc3776",
+"group___r_t_c.html#structrtc__instance__ctrl__t",
+"group___s_d_m_m_c___a_p_i.html#a24e4210d2ec82b9524d91ee080bae26e",
+"group___s_p_i___b.html#ggaaaaa1d37089a7f8d222de49d8295c116ace10a6e8df5d3a4140ac10cd1a0b293d",
+"group___t_i_m_e_r___a_p_i.html#gga8d600bb7885c5490bb7e8f989aa2ff83a6a5c25392297a9e6adcc2a31d210e654",
+"group___u_s_b___a_p_i.html#a8dac29bc5fea4b7c3382683d7485c2ea",
+"group___u_s_b___h_c_d_c___a_p_i.html#gga018a04577fdc4d43125c12f84785f548af4eccc35faa0a494841310321b929631",
+"group___w_d_t.html#gaff080d0dcc993cfbe7e99771396feffb",
+"group___x_s_p_i___c_o_n_t_r_o_l_l_e_r.html#gga8959cc4bd9dd330721265b12fc5febdea1b0251cbd4f15f33614861fd79f9ea85"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

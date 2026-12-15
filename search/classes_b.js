@@ -17,6 +17,8 @@ var searchData=
   ['rm_5fcomms_5fusb_5fpcdc_5finstance_5fctrl_5ft',['rm_comms_usb_pcdc_instance_ctrl_t',['../group___r_m___c_o_m_m_s___u_s_b___p_c_d_c.html#structrm__comms__usb__pcdc__instance__ctrl__t',1,'']]],
   ['rm_5fcomms_5fwrite_5fread_5fparams_5ft',['rm_comms_write_read_params_t',['../group___r_m___c_o_m_m_s___a_p_i.html#structrm__comms__write__read__params__t',1,'']]],
   ['rm_5femwin_5frx_5fport_5finstance_5fctrl_5ft',['rm_emwin_rx_port_instance_ctrl_t',['../structrm__emwin__rx__port__instance__ctrl__t.html',1,'']]],
+  ['rm_5femwin_5frx_5fport_5ftouch_5fcfg_5ft',['rm_emwin_rx_port_touch_cfg_t',['../structrm__emwin__rx__port__touch__cfg__t.html',1,'']]],
+  ['rm_5femwin_5frx_5fport_5ftouch_5fctrl_5ft',['rm_emwin_rx_port_touch_ctrl_t',['../structrm__emwin__rx__port__touch__ctrl__t.html',1,'']]],
   ['rm_5ffreertos_5fplus_5ffat_5fapi_5ft',['rm_freertos_plus_fat_api_t',['../group___r_m___f_r_e_e_r_t_o_s___p_l_u_s___f_a_t___a_p_i.html#structrm__freertos__plus__fat__api__t',1,'']]],
   ['rm_5ffreertos_5fplus_5ffat_5fcallback_5fargs_5ft',['rm_freertos_plus_fat_callback_args_t',['../group___r_m___f_r_e_e_r_t_o_s___p_l_u_s___f_a_t___a_p_i.html#structrm__freertos__plus__fat__callback__args__t',1,'']]],
   ['rm_5ffreertos_5fplus_5ffat_5fcfg_5ft',['rm_freertos_plus_fat_cfg_t',['../group___r_m___f_r_e_e_r_t_o_s___p_l_u_s___f_a_t___a_p_i.html#structrm__freertos__plus__fat__cfg__t',1,'']]],

@@ -2,6 +2,7 @@ var searchData=
 [
   ['sci_5fb_5fclk_5fsrc_5ft',['sci_b_clk_src_t',['../group___s_c_i___b___u_a_r_t.html#ga6c7272b892e958ee32afb345eb1d1bd0',1,'r_sci_b_uart.h']]],
   ['sci_5fb_5fi2c_5fclock_5fsource_5ft',['sci_b_i2c_clock_source_t',['../group___s_c_i___b___i2_c.html#ga0209d1279b18f095fb8147fee7933c55',1,'r_sci_b_i2c.h']]],
+  ['sci_5fb_5fuart_5fclock_5fsource_5ft',['sci_b_uart_clock_source_t',['../group___s_c_i___b___u_a_r_t.html#ga2c20cd45aadc51946062050175291c04',1,'r_sci_b_uart.h']]],
   ['sci_5fb_5fuart_5fflow_5fcontrol_5ft',['sci_b_uart_flow_control_t',['../group___s_c_i___b___u_a_r_t.html#gac7f2f9b2d11f95e1f0c627b7523bfa89',1,'r_sci_b_uart.h']]],
   ['sci_5fb_5fuart_5fnoise_5fcancellation_5ft',['sci_b_uart_noise_cancellation_t',['../group___s_c_i___b___u_a_r_t.html#ga0fc68d0039faa0c546bc0a3e19f64934',1,'r_sci_b_uart.h']]],
   ['sci_5fb_5fuart_5frs485_5fde_5fpolarity_5ft',['sci_b_uart_rs485_de_polarity_t',['../group___s_c_i___b___u_a_r_t.html#ga0563689caceebd791581b050e4961351',1,'r_sci_b_uart.h']]],

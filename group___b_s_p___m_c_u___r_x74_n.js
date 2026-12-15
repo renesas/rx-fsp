@@ -18,6 +18,10 @@ var group___b_s_p___m_c_u___r_x74_n =
       [ "ELC_INTERRUPT_1", "group___b_s_p___m_c_u___r_x74_n.html#gga7dd52664258987ceee5d52b2325d0f31a1934151a447c85c823aca890523678e6", null ],
       [ "ELC_INTERRUPT_2", "group___b_s_p___m_c_u___r_x74_n.html#gga7dd52664258987ceee5d52b2325d0f31a4f43d602e5f8fbe4eafb4b52272d8808", null ],
       [ "ELC_INTERRUPT_3", "group___b_s_p___m_c_u___r_x74_n.html#gga7dd52664258987ceee5d52b2325d0f31a1f95c04d2ebd7afb6a7585ee212e90cb", null ],
+      [ "ELC_INTERRUPT_4", "group___b_s_p___m_c_u___r_x74_n.html#gga7dd52664258987ceee5d52b2325d0f31a1c450196873f213bc0cb357d707cbf82", null ],
+      [ "ELC_INTERRUPT_1", "group___b_s_p___m_c_u___r_x74_n.html#gga7dd52664258987ceee5d52b2325d0f31a1934151a447c85c823aca890523678e6", null ],
+      [ "ELC_INTERRUPT_2", "group___b_s_p___m_c_u___r_x74_n.html#gga7dd52664258987ceee5d52b2325d0f31a4f43d602e5f8fbe4eafb4b52272d8808", null ],
+      [ "ELC_INTERRUPT_3", "group___b_s_p___m_c_u___r_x74_n.html#gga7dd52664258987ceee5d52b2325d0f31a1f95c04d2ebd7afb6a7585ee212e90cb", null ],
       [ "ELC_INTERRUPT_4", "group___b_s_p___m_c_u___r_x74_n.html#gga7dd52664258987ceee5d52b2325d0f31a1c450196873f213bc0cb357d707cbf82", null ]
     ] ],
     [ "icu_event_t", "group___b_s_p___m_c_u___r_x74_n.html#ga1e962f78bb332dfe44840fd60e119a8b", null ],

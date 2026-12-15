@@ -10,7 +10,8 @@ var group___r_e_n_e_s_a_s___n_e_t_w_o_r_k_i_n_g___m_o_d_u_l_e_s =
     [ "AWS coreHTTP", "group___a_w_s__core_h_t_t_p.html", null ],
     [ "AWS MQTT", "group___a_w_s___m_q_t_t.html", null ],
     [ "FreeRTOS+TCP Wrapper to r_ether (rm_freertos_plus_tcp)", "group___f_r_e_e_r_t_o_s___p_l_u_s___t_c_p.html", null ],
-    [ "gPTP Ethernet Switch Module(rm_gptp_eswm)", "group___r_m___g_p_t_p___e_s_w_m.html", null ],
+    [ "gPTP Ethernet Switch Module (rm_gptp_eswm)", "group___r_m___g_p_t_p___e_s_w_m.html", null ],
+    [ "gPTP Middleware (rm_gptp_middleware)", "group___r_m___g_p_t_p___m_i_d_d_l_e_w_a_r_e.html", null ],
     [ "gPTP Baremetal Porting Layer (rm_gptp_sys_baremetal)", "group___r_m___g_p_t_p___s_y_s___b_a_r_e_m_e_t_a_l.html", null ],
     [ "gPTP FreeRTOS Porting Layer (rm_gptp_sys_freertos)", "group___r_m___g_p_t_p___s_y_s___f_r_e_e_r_t_o_s.html", null ],
     [ "lwIP HTTP Server", "group___l_w_i_p___h_t_t_p___s_e_r_v_e_r.html", null ],
@@ -21,6 +22,5 @@ var group___r_e_n_e_s_a_s___n_e_t_w_o_r_k_i_n_g___m_o_d_u_l_e_s =
     [ "lwIP SNTP", "group___l_w_i_p___s_n_t_p.html", null ],
     [ "lwIP Ethernet Driver (rm_lwip_ether)", "group___r_m___l_w_i_p___e_t_h_e_r.html", "group___r_m___l_w_i_p___e_t_h_e_r" ],
     [ "lwIP Baremetal Porting Layer (rm_lwip_sys_baremetal)", "group___r_m___l_w_i_p___s_y_s___b_a_r_e_m_e_t_a_l.html", null ],
-    [ "lwIP FreeRTOS Porting Layer (rm_lwip_sys_freertos)", "group___r_m___l_w_i_p___s_y_s___f_r_e_e_r_t_o_s.html", null ],
-    [ "NetX Duo Ethernet Driver (rm_netxduo_ether)", "group___r_m___n_e_t_x_d_u_o___e_t_h_e_r.html", null ]
+    [ "lwIP FreeRTOS Porting Layer (rm_lwip_sys_freertos)", "group___r_m___l_w_i_p___s_y_s___f_r_e_e_r_t_o_s.html", null ]
 ];

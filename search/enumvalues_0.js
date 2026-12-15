@@ -307,5 +307,6 @@ var searchData=
   ['adc_5fstate_5fscan_5fin_5fprogress',['ADC_STATE_SCAN_IN_PROGRESS',['../group___a_d_c___a_p_i.html#gga2783ab2e29809bf0a50bc66c6fa8d3c6abe1c11b191e48669cc5129aca45800d7',1,'r_adc_api.h']]],
   ['adc_5ftrigger_5fasync_5fexternal',['ADC_TRIGGER_ASYNC_EXTERNAL',['../group___a_d_c___a_p_i.html#gga1ac380ffe2ebef256338616747d330e3a63f9a00e836c78964fa67c434a6718bc',1,'r_adc_api.h']]],
   ['adc_5ftrigger_5fsoftware',['ADC_TRIGGER_SOFTWARE',['../group___a_d_c___a_p_i.html#gga1ac380ffe2ebef256338616747d330e3a627b041b2095033f96a9a97dc474d26a',1,'r_adc_api.h']]],
-  ['adc_5ftrigger_5fsync_5felc',['ADC_TRIGGER_SYNC_ELC',['../group___a_d_c___a_p_i.html#gga1ac380ffe2ebef256338616747d330e3a2a4fc2c9166f5013e45f534136a15990',1,'r_adc_api.h']]]
+  ['adc_5ftrigger_5fsync_5felc',['ADC_TRIGGER_SYNC_ELC',['../group___a_d_c___a_p_i.html#gga1ac380ffe2ebef256338616747d330e3a2a4fc2c9166f5013e45f534136a15990',1,'r_adc_api.h']]],
+  ['audio_5fplayback_5fevent_5fplayback_5fcomplete',['AUDIO_PLAYBACK_EVENT_PLAYBACK_COMPLETE',['../group___a_u_d_i_o___p_l_a_y_b_a_c_k___a_p_i.html#gga937592eccbaa6ebe521017d834580610a8b02a2a7d463c5ac93f9816ebd744551',1,'rm_audio_playback_api.h']]]
 ];

@@ -37,19 +37,19 @@
   <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
   <td style="padding-left: 0.5em;">
    <div id="projectname">RX Flexible Software Package Documentation
-   &#160;<span id="projectnumber">Release v1.0.0</span>
+   &#160;<span id="projectnumber">Release v1.1.0</span>
    </div>
   </td>
    <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
- 
+
     <form id="lunrSearchForm" name="lunrSearchForm">
       <span class="left" >
           <img id="MSearchSelect" src="search/mag_sel.png"
                alt=""/>
-         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text"> 
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
       </span>
       <span class="right">
-          &nbsp; 
+          &nbsp;
       </span>
         <!--<input type="submit" value="Search">-->
     </form>
@@ -81,13 +81,13 @@ $(document).ready(function(){initNavTree('structrm__emwin__rx__port__instance__c
 
 <script src="search/mark.min.js"></script>
 <script type="text/javascript">
-  $(document).ready(function() { 
+  $(document).ready(function() {
     var options = {         // allows highlighting across element boundaries.
       "acrossElements": true
     };
-    var bodyText = $("div.contents").text(); // try contents instead of body. 
+    var bodyText = $("div.contents").text(); // try contents instead of body.
     // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
-    // If using div.contents - works 
+    // If using div.contents - works
     var fullURL = $(location).attr('href');
     var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
     if (splitURL.length > 1) {          // If any content after "?"
@@ -105,18 +105,18 @@ $(document).ready(function(){initNavTree('structrm__emwin__rx__port__instance__c
             len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
             term = bodyText.substr(start,len);
             if (termArray.includes(term) == false) {     // List all unique terms
-                termArray.push(bodyText.substr(start,len)); 
+                termArray.push(bodyText.substr(start,len));
             }
-          } 
+          }
     //      console.log(termArray);
           var context = document.querySelector("div.contents");
           var instance = new Mark(context);
           for(i=0;i<termArray.length; i+=1) {
             instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
-            }    
+            }
           var firstMark = document.querySelector("mark");
           firstMark.scrollIntoView(true);
-          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element. 
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
         }
             }
     }
@@ -145,7 +145,7 @@ $(document).ready(function(){initNavTree('structrm__emwin__rx__port__instance__c
 <div id="lunrResultBox" style="
         position: fixed;
         border: 1px solid black;
-        background-color: WhiteSmoke;  
+        background-color: WhiteSmoke;
         padding: 10px;
         width: 500px;
         height: 500px;
@@ -158,15 +158,82 @@ $(document).ready(function(){initNavTree('structrm__emwin__rx__port__instance__c
     <div id="searchResults"></div>
 </div>
 <div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Data Fields</a>  </div>
   <div class="headertitle">
 <div class="title">rm_emwin_rx_port_instance_ctrl_t Struct Reference</div>  </div>
 </div><!--header-->
 <div class="contents">
 
 <p><code>#include &lt;rm_emwin_rx_port.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
+Data Fields</h2></td></tr>
+<tr class="memitem:a961fe894d7f69f08fa6e318375be9123"><td class="memItemLeft" align="right" valign="top"><a id="a961fe894d7f69f08fa6e318375be9123"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structrm__emwin__rx__port__instance__ctrl__t.html#a961fe894d7f69f08fa6e318375be9123">open</a></td></tr>
+<tr class="memdesc:a961fe894d7f69f08fa6e318375be9123"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internal lifecycle marker, set only after all enabled transports are initialized. <br /></td></tr>
+<tr class="separator:a961fe894d7f69f08fa6e318375be9123"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3801b99131d92c577f92423b42ffa03e"><td class="memItemLeft" align="right" valign="top"><a id="a3801b99131d92c577f92423b42ffa03e"></a>
+volatile bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structrm__emwin__rx__port__instance__ctrl__t.html#a3801b99131d92c577f92423b42ffa03e">transfer_pending</a></td></tr>
+<tr class="memdesc:a3801b99131d92c577f92423b42ffa03e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Awaiting LCD SPI callback; cleared on completion or failure. <br /></td></tr>
+<tr class="separator:a3801b99131d92c577f92423b42ffa03e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a115d5152e0a061a21f33a32e91cab5f7"><td class="memItemLeft" align="right" valign="top"><a id="a115d5152e0a061a21f33a32e91cab5f7"></a>
+volatile <a class="el" href="group___s_p_i___a_p_i.html#ga6e4960e8b344a8a8ec60f0c11d60f54c">spi_event_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structrm__emwin__rx__port__instance__ctrl__t.html#a115d5152e0a061a21f33a32e91cab5f7">transfer_event</a></td></tr>
+<tr class="memdesc:a115d5152e0a061a21f33a32e91cab5f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">LCD SPI callback result; reset to aborted before transfer. <br /></td></tr>
+<tr class="separator:a115d5152e0a061a21f33a32e91cab5f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>RX serial emWin port control block. </p>
-</div><hr/>The documentation for this struct was generated from the following file:<ul>
+</div><h2 class="groupheader">Field Documentation</h2>
+<a id="a961fe894d7f69f08fa6e318375be9123"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a961fe894d7f69f08fa6e318375be9123">&#9670;&nbsp;</a></span>open</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t rm_emwin_rx_port_instance_ctrl_t::open</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Internal lifecycle marker, set only after all enabled transports are initialized. </p>
+
+</div>
+</div>
+<a id="a3801b99131d92c577f92423b42ffa03e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3801b99131d92c577f92423b42ffa03e">&#9670;&nbsp;</a></span>transfer_pending</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool rm_emwin_rx_port_instance_ctrl_t::transfer_pending</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Awaiting LCD SPI callback; cleared on completion or failure. </p>
+
+</div>
+</div>
+<a id="a115d5152e0a061a21f33a32e91cab5f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a115d5152e0a061a21f33a32e91cab5f7">&#9670;&nbsp;</a></span>transfer_event</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile <a class="el" href="group___s_p_i___a_p_i.html#ga6e4960e8b344a8a8ec60f0c11d60f54c">spi_event_t</a> rm_emwin_rx_port_instance_ctrl_t::transfer_event</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>LCD SPI callback result; reset to aborted before transfer. </p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
 <li>rm_emwin_rx_port.h</li>
 </ul>
 </div><!-- contents -->
@@ -176,7 +243,7 @@ $(document).ready(function(){initNavTree('structrm__emwin__rx__port__instance__c
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="structrm__emwin__rx__port__instance__ctrl__t.html">rm_emwin_rx_port_instance_ctrl_t</a></li>
-        <li class="footer">FSP Release v1.0.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
   </ul>
 </div>
 </body>

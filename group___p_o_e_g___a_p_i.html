@@ -37,19 +37,19 @@
   <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
   <td style="padding-left: 0.5em;">
    <div id="projectname">RX Flexible Software Package Documentation
-   &#160;<span id="projectnumber">Release v1.0.0</span>
+   &#160;<span id="projectnumber">Release v1.1.0</span>
    </div>
   </td>
    <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
- 
+
     <form id="lunrSearchForm" name="lunrSearchForm">
       <span class="left" >
           <img id="MSearchSelect" src="search/mag_sel.png"
                alt=""/>
-         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text"> 
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
       </span>
       <span class="right">
-          &nbsp; 
+          &nbsp;
       </span>
         <!--<input type="submit" value="Search">-->
     </form>
@@ -81,13 +81,13 @@ $(document).ready(function(){initNavTree('group___p_o_e_g___a_p_i.html','');});
 
 <script src="search/mark.min.js"></script>
 <script type="text/javascript">
-  $(document).ready(function() { 
+  $(document).ready(function() {
     var options = {         // allows highlighting across element boundaries.
       "acrossElements": true
     };
-    var bodyText = $("div.contents").text(); // try contents instead of body. 
+    var bodyText = $("div.contents").text(); // try contents instead of body.
     // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
-    // If using div.contents - works 
+    // If using div.contents - works
     var fullURL = $(location).attr('href');
     var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
     if (splitURL.length > 1) {          // If any content after "?"
@@ -105,18 +105,18 @@ $(document).ready(function(){initNavTree('group___p_o_e_g___a_p_i.html','');});
             len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
             term = bodyText.substr(start,len);
             if (termArray.includes(term) == false) {     // List all unique terms
-                termArray.push(bodyText.substr(start,len)); 
+                termArray.push(bodyText.substr(start,len));
             }
-          } 
+          }
     //      console.log(termArray);
           var context = document.querySelector("div.contents");
           var instance = new Mark(context);
           for(i=0;i<termArray.length; i+=1) {
             instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
-            }    
+            }
           var firstMark = document.querySelector("mark");
           firstMark.scrollIntoView(true);
-          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element. 
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
         }
             }
     }
@@ -145,7 +145,7 @@ $(document).ready(function(){initNavTree('group___p_o_e_g___a_p_i.html','');});
 <div id="lunrResultBox" style="
         position: fixed;
         border: 1px solid black;
-        background-color: WhiteSmoke;  
+        background-color: WhiteSmoke;
         padding: 10px;
         width: 500px;
         height: 500px;
@@ -175,6 +175,8 @@ Summary</h1>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
 Data Structures</h2></td></tr>
+<tr class="memitem:structpoeg__pin__input__status__t"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_o_e_g___a_p_i.html#structpoeg__pin__input__status__t">poeg_pin_input_status_t</a></td></tr>
+<tr class="separator:structpoeg__pin__input__status__t"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:structpoeg__status__t"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_o_e_g___a_p_i.html#structpoeg__status__t">poeg_status_t</a></td></tr>
 <tr class="separator:structpoeg__status__t"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:structpoeg__callback__args__t"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_o_e_g___a_p_i.html#structpoeg__callback__args__t">poeg_callback_args_t</a></td></tr>
@@ -201,8 +203,50 @@ Enumerations</h2></td></tr>
 <tr class="separator:gaab60100277a3b044c01007e6142704b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gab482b24d14d1c94f6f4ba9f5e39f8d0b"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_o_e_g___a_p_i.html#gab482b24d14d1c94f6f4ba9f5e39f8d0b">poeg_gtetrg_noise_filter_t</a> </td></tr>
 <tr class="separator:gab482b24d14d1c94f6f4ba9f5e39f8d0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga71c7804f1c1d37875ad52f5a1929b131"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_o_e_g___a_p_i.html#ga71c7804f1c1d37875ad52f5a1929b131">poeg_pin_input_state_t</a> </td></tr>
+<tr class="separator:ga71c7804f1c1d37875ad52f5a1929b131"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga90231e6a6c29c8e70cdd0d4767180d89"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_o_e_g___a_p_i.html#ga90231e6a6c29c8e70cdd0d4767180d89">poeg_elc_event_state_t</a> </td></tr>
+<tr class="separator:ga90231e6a6c29c8e70cdd0d4767180d89"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaadbf45303df95b1d3a2bbe7160ebe989"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_o_e_g___a_p_i.html#gaadbf45303df95b1d3a2bbe7160ebe989">poeg_cpu_break_state_t</a> </td></tr>
+<tr class="separator:gaadbf45303df95b1d3a2bbe7160ebe989"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0235f94f85607074f39afaf961b90850"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_o_e_g___a_p_i.html#ga0235f94f85607074f39afaf961b90850">poeg_sad_notification_signal_state_t</a> </td></tr>
+<tr class="separator:ga0235f94f85607074f39afaf961b90850"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga98f85b581443816f7d5e5baa96bf7820"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_o_e_g___a_p_i.html#ga98f85b581443816f7d5e5baa96bf7820">poeg_non_flag_based_state_t</a> </td></tr>
+<tr class="separator:ga98f85b581443816f7d5e5baa96bf7820"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae7a189a68efd1e7491dbbc2b3587f1a2"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___p_o_e_g___a_p_i.html#gae7a189a68efd1e7491dbbc2b3587f1a2">poeg_software_stop_disable_request_state_t</a> </td></tr>
+<tr class="separator:gae7a189a68efd1e7491dbbc2b3587f1a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structpoeg__pin__input__status__t" id="structpoeg__pin__input__status__t"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structpoeg__pin__input__status__t">&#9670;&nbsp;</a></span>poeg_pin_input_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct poeg_pin_input_status_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Pin Input status </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a35697d5dc54c55e379feeef92897e208"></a><a class="el" href="group___p_o_e_g___a_p_i.html#ga71c7804f1c1d37875ad52f5a1929b131">poeg_pin_input_state_t</a></td>
+<td class="fieldname">
+poeg_state</td>
+<td class="fielddoc">
+POEG pin input state. </td></tr>
+<tr><td class="fieldtype">
+<a id="a54f444d956ffc41c27e642495862031b"></a><a class="el" href="group___p_o_e_g___a_p_i.html#ga71c7804f1c1d37875ad52f5a1929b131">poeg_pin_input_state_t</a></td>
+<td class="fieldname">
+gtetrg_state</td>
+<td class="fielddoc">
+GTETRG pin input state. </td></tr>
+</table>
+
+</div>
+</div>
 <a name="structpoeg__status__t" id="structpoeg__status__t"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#structpoeg__status__t">&#9670;&nbsp;</a></span>poeg_status_t</h2>
 
@@ -223,6 +267,48 @@ Enumerations</h2></td></tr>
 state</td>
 <td class="fielddoc">
 Current state of POEG. </td></tr>
+<tr><td class="fieldtype">
+<a id="a04c7a07551b0dcf77577fad166086c7d"></a><a class="el" href="group___p_o_e_g___a_p_i.html#structpoeg__pin__input__status__t">poeg_pin_input_status_t</a></td>
+<td class="fieldname">
+pin_input_state</td>
+<td class="fielddoc">
+Current state of pin inputs. </td></tr>
+<tr><td class="fieldtype">
+<a id="a315f20cdbf235b4e5f2a66ea0f1bc196"></a><a class="el" href="group___p_o_e_g___a_p_i.html#ga90231e6a6c29c8e70cdd0d4767180d89">poeg_elc_event_state_t</a></td>
+<td class="fieldname">
+elc_event_state</td>
+<td class="fielddoc">
+ELC event detection state. </td></tr>
+<tr><td class="fieldtype">
+<a id="a75c508f6abf439c255a5386dd5f02691"></a><a class="el" href="group___p_o_e_g___a_p_i.html#gaadbf45303df95b1d3a2bbe7160ebe989">poeg_cpu_break_state_t</a></td>
+<td class="fieldname">
+cpu_break_state</td>
+<td class="fielddoc">
+CPU break detection state. </td></tr>
+<tr><td class="fieldtype">
+<a id="a88ee5c1eea7ac42f3c2ab1043da5146d"></a><a class="el" href="group___p_o_e_g___a_p_i.html#ga98f85b581443816f7d5e5baa96bf7820">poeg_non_flag_based_state_t</a></td>
+<td class="fieldname">
+non_flag_based_method_state</td>
+<td class="fielddoc">
+Non-Flag-Based method state. </td></tr>
+<tr><td class="fieldtype">
+<a id="aefd4c02c3dc496992fa808ca5e546c1e"></a><a class="el" href="group___p_o_e_g___a_p_i.html#gae7a189a68efd1e7491dbbc2b3587f1a2">poeg_software_stop_disable_request_state_t</a></td>
+<td class="fieldname">
+sofware_stop_disable_request</td>
+<td class="fielddoc">
+State of output disabling request issued by software. </td></tr>
+<tr><td class="fieldtype">
+<a id="a20fdae255bbd3b39e738882859273aa8"></a>bool</td>
+<td class="fieldname">
+sad_notification_detected</td>
+<td class="fielddoc">
+SAD notification detected by this POEG group. </td></tr>
+<tr><td class="fieldtype">
+<a id="a4b3ebc78ee528a33b43afe3d32bd82ce"></a>bool</td>
+<td class="fieldname">
+simultaneous_active_detected</td>
+<td class="fielddoc">
+Simultaneous active condition detected by the selected SAD detector. </td></tr>
 </table>
 
 </div>
@@ -721,13 +807,151 @@ Pointer to the API structure for this instance. </td></tr>
 
 </div>
 </div>
+<a id="ga71c7804f1c1d37875ad52f5a1929b131"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga71c7804f1c1d37875ad52f5a1929b131">&#9670;&nbsp;</a></span>poeg_pin_input_state_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___p_o_e_g___a_p_i.html#ga71c7804f1c1d37875ad52f5a1929b131">poeg_pin_input_state_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Pin Input State. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga71c7804f1c1d37875ad52f5a1929b131a61fcf1f631c01523cfc22c20e437c777"></a>POEG_STATE_PIN_INPUT_STATE_LOW&#160;</td><td class="fielddoc"><p>Pin input is low. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga71c7804f1c1d37875ad52f5a1929b131abfa13968b148b3836f0878f215d4a439"></a>POEG_STATE_PIN_INPUT_STATE_HIGH&#160;</td><td class="fielddoc"><p>Pin input is high. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga90231e6a6c29c8e70cdd0d4767180d89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga90231e6a6c29c8e70cdd0d4767180d89">&#9670;&nbsp;</a></span>poeg_elc_event_state_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___p_o_e_g___a_p_i.html#ga90231e6a6c29c8e70cdd0d4767180d89">poeg_elc_event_state_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>ELC event detection flag </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga90231e6a6c29c8e70cdd0d4767180d89a4e2ab7b31e1f5865b0d438e3bc97ee06"></a>POEG_ELC_EVENT_0_STATE&#160;</td><td class="fielddoc"><p>ELC event 0 detected. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90231e6a6c29c8e70cdd0d4767180d89adc2414f3455c8708986e9ed86877a724"></a>POEG_ELC_EVENT_1_STATE&#160;</td><td class="fielddoc"><p>ELC event 1 detected. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90231e6a6c29c8e70cdd0d4767180d89aa2f4c7467ff040eb630e301e8b4e2629"></a>POEG_ELC_EVENT_2_STATE&#160;</td><td class="fielddoc"><p>ELC event 2 detected. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90231e6a6c29c8e70cdd0d4767180d89a54119d9505f4fb796d9fb8135c665023"></a>POEG_ELC_EVENT_3_STATE&#160;</td><td class="fielddoc"><p>ELC event 3 detected. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90231e6a6c29c8e70cdd0d4767180d89a1ccfdee575d56a3b3f45415cbb61b023"></a>POEG_ELC_EVENT_4_STATE&#160;</td><td class="fielddoc"><p>ELC event 4 detected. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90231e6a6c29c8e70cdd0d4767180d89ac807e6e51034de403064d33756319bbe"></a>POEG_ELC_EVENT_5_STATE&#160;</td><td class="fielddoc"><p>ELC event 5 detected. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90231e6a6c29c8e70cdd0d4767180d89addd8100c7b0baebff3cb66e293c68a9c"></a>POEG_ELC_EVENT_6_STATE&#160;</td><td class="fielddoc"><p>ELC event 6 detected. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga90231e6a6c29c8e70cdd0d4767180d89aad845211495248d2db83e8b47ed99c4f"></a>POEG_ELC_EVENT_7_STATE&#160;</td><td class="fielddoc"><p>ELC event 7 detected. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gaadbf45303df95b1d3a2bbe7160ebe989"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaadbf45303df95b1d3a2bbe7160ebe989">&#9670;&nbsp;</a></span>poeg_cpu_break_state_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___p_o_e_g___a_p_i.html#gaadbf45303df95b1d3a2bbe7160ebe989">poeg_cpu_break_state_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>CPU break detection flag </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggaadbf45303df95b1d3a2bbe7160ebe989aec45d0e84c3c341a5d8cbce6b9540810"></a>POEG_CPU_BREAK_STATE_NOT_DETECTED&#160;</td><td class="fielddoc"><p>CPU break is not detected. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggaadbf45303df95b1d3a2bbe7160ebe989aeb87d365d5d2c0ef0297df8eb7440f2c"></a>POEG_CPU_BREAK_STATE_DETECTED&#160;</td><td class="fielddoc"><p>CPU break is detected. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga0235f94f85607074f39afaf961b90850"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0235f94f85607074f39afaf961b90850">&#9670;&nbsp;</a></span>poeg_sad_notification_signal_state_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___p_o_e_g___a_p_i.html#ga0235f94f85607074f39afaf961b90850">poeg_sad_notification_signal_state_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Simultaneously-Active-State Detection Notification Signal </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga0235f94f85607074f39afaf961b90850a4296f3945c6ec308bceb4fb4ac3bc8bc"></a>POEG_SAD_NOTIFICATION_SIGNAL_STATE_NOT_DETECTED&#160;</td><td class="fielddoc"><p>SAD notification signal is not detected. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga0235f94f85607074f39afaf961b90850a9ba35b2a1f1aa6d27ae8d1daf1c16103"></a>POEG_SAD_NOTIFICATION_SIGNAL_STATE_DETECTED&#160;</td><td class="fielddoc"><p>SAD notification signal is detected. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ga98f85b581443816f7d5e5baa96bf7820"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga98f85b581443816f7d5e5baa96bf7820">&#9670;&nbsp;</a></span>poeg_non_flag_based_state_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___p_o_e_g___a_p_i.html#ga98f85b581443816f7d5e5baa96bf7820">poeg_non_flag_based_state_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Non-Flag-Based method status </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga98f85b581443816f7d5e5baa96bf7820a668491ebf7e094c5118b6485b2dd7122"></a>POEG_NON_FLAG_BASED_STATE_NOT_DETECTED&#160;</td><td class="fielddoc"><p>Non-flag-based method is not detected. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga98f85b581443816f7d5e5baa96bf7820a9559471a1d3440793562740b8872dc28"></a>POEG_NON_FLAG_BASED_STATE_DETECTED&#160;</td><td class="fielddoc"><p>Non-flag-based method is detected. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="gae7a189a68efd1e7491dbbc2b3587f1a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae7a189a68efd1e7491dbbc2b3587f1a2">&#9670;&nbsp;</a></span>poeg_software_stop_disable_request_state_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="group___p_o_e_g___a_p_i.html#gae7a189a68efd1e7491dbbc2b3587f1a2">poeg_software_stop_disable_request_state_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Software-Requested Output Disabling </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggae7a189a68efd1e7491dbbc2b3587f1a2aa2c842d804c00f63c1a140295d8d698d"></a>POEG_SOFTWARE_STOP_DISABLE_STATE_NOT_REQUEST&#160;</td><td class="fielddoc"><p>Disables the output disabling request issued by software. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggae7a189a68efd1e7491dbbc2b3587f1a2a3c5a50bd0516ff3595982627b427b28b"></a>POEG_SOFTWARE_STOP_DISABLE_STATE_REQUEST&#160;</td><td class="fielddoc"><p>Enables the output disabling request issued by software. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- HTML footer for doxygen 1.8.7-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-        <li class="footer">FSP Release v1.0.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
   </ul>
 </div>
 </body>

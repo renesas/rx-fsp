@@ -37,19 +37,19 @@
   <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
   <td style="padding-left: 0.5em;">
    <div id="projectname">RX Flexible Software Package Documentation
-   &#160;<span id="projectnumber">Release v1.0.0</span>
+   &#160;<span id="projectnumber">Release v1.1.0</span>
    </div>
   </td>
    <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
- 
+
     <form id="lunrSearchForm" name="lunrSearchForm">
       <span class="left" >
           <img id="MSearchSelect" src="search/mag_sel.png"
                alt=""/>
-         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text"> 
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
       </span>
       <span class="right">
-          &nbsp; 
+          &nbsp;
       </span>
         <!--<input type="submit" value="Search">-->
     </form>
@@ -81,13 +81,13 @@ $(document).ready(function(){initNavTree('group___b_s_p___m_c_u___r_x74_m.html',
 
 <script src="search/mark.min.js"></script>
 <script type="text/javascript">
-  $(document).ready(function() { 
+  $(document).ready(function() {
     var options = {         // allows highlighting across element boundaries.
       "acrossElements": true
     };
-    var bodyText = $("div.contents").text(); // try contents instead of body. 
+    var bodyText = $("div.contents").text(); // try contents instead of body.
     // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
-    // If using div.contents - works 
+    // If using div.contents - works
     var fullURL = $(location).attr('href');
     var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
     if (splitURL.length > 1) {          // If any content after "?"
@@ -105,18 +105,18 @@ $(document).ready(function(){initNavTree('group___b_s_p___m_c_u___r_x74_m.html',
             len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
             term = bodyText.substr(start,len);
             if (termArray.includes(term) == false) {     // List all unique terms
-                termArray.push(bodyText.substr(start,len)); 
+                termArray.push(bodyText.substr(start,len));
             }
-          } 
+          }
     //      console.log(termArray);
           var context = document.querySelector("div.contents");
           var instance = new Mark(context);
           for(i=0;i<termArray.length; i+=1) {
             instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
-            }    
+            }
           var firstMark = document.querySelector("mark");
           firstMark.scrollIntoView(true);
-          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element. 
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
         }
             }
     }
@@ -145,7 +145,7 @@ $(document).ready(function(){initNavTree('group___b_s_p___m_c_u___r_x74_m.html',
 <div id="lunrResultBox" style="
         position: fixed;
         border: 1px solid black;
-        background-color: WhiteSmoke;  
+        background-color: WhiteSmoke;
         padding: 10px;
         width: 500px;
         height: 500px;
@@ -518,6 +518,22 @@ High (VCC &gt;= 2.7 V)</li>
 </ul>
 </td><td>High (VCC &gt;= 2.7 V) </td><td>When VCC is lower than 2.7 V, set VCC I/O Ports Voltage Mode to Low. </td></tr>
 <tr>
+<td>Power &gt; Voltage Scaling &gt; Target Mode</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+VSCR_1 (DCDC: 0.93 V / LDO: 0.90 V)</li>
+<li>
+VSCR_2 (DCDC: 0.90 V / LDO: 0.90 V)</li>
+</ul>
+</td><td>VSCR_2 (DCDC: 0.90 V / LDO: 0.90 V) </td><td>Selects VSCR.VSCM[2:0]. VSCR_1: VDD = 0.93 V in DCDC mode and 0.90 V in LDO mode. VSCR_2: VDD = 0.90 V in both modes (register reset setting). This option does not select DCDC or LDO operation. The selected mode must satisfy the device operating-frequency requirements. </td></tr>
+<tr>
+<td>Battery Backup &gt; Initialize When Not Used</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled (battery backup not used)</li>
+<li>
+Disabled (use separate battery backup initialization)</li>
+</ul>
+</td><td>Disabled (use separate battery backup initialization) </td><td>Enable only when the battery backup function is not used and VBATT is externally connected to VCC. The BSP must initialize the registers according to HWM Figure 12.9 and configure VBATTCR1.PSWDIS to 1 and VBATTCR2.VDETE to 0. </td></tr>
+<tr>
 <td>Enable inline BSP IRQ functions</td><td><ul style="margin-top:0;margin-bottom:0;">
 <li>
 Enabled</li>
@@ -668,6 +684,14 @@ Enumerations</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="gga7dd52664258987ceee5d52b2325d0f31a1c450196873f213bc0cb357d707cbf82"></a>ELC_INTERRUPT_4&#160;</td><td class="fielddoc"><p>Interrupt 4. </p>
 </td></tr>
+<tr><td class="fieldname"><a id="gga7dd52664258987ceee5d52b2325d0f31a1934151a447c85c823aca890523678e6"></a>ELC_INTERRUPT_1&#160;</td><td class="fielddoc"><p>Interrupt 1. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7dd52664258987ceee5d52b2325d0f31a4f43d602e5f8fbe4eafb4b52272d8808"></a>ELC_INTERRUPT_2&#160;</td><td class="fielddoc"><p>Interrupt 2. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7dd52664258987ceee5d52b2325d0f31a1f95c04d2ebd7afb6a7585ee212e90cb"></a>ELC_INTERRUPT_3&#160;</td><td class="fielddoc"><p>Interrupt 3. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga7dd52664258987ceee5d52b2325d0f31a1c450196873f213bc0cb357d707cbf82"></a>ELC_INTERRUPT_4&#160;</td><td class="fielddoc"><p>Interrupt 4. </p>
+</td></tr>
 </table>
 
 </div>
@@ -799,7 +823,7 @@ Enumerations</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-        <li class="footer">FSP Release v1.0.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
   </ul>
 </div>
 </body>

@@ -12,6 +12,8 @@ var searchData=
   ['ethernet_20generic_20ptp_20timer_20_28r_5fgptp_29',['Ethernet Generic PTP Timer (r_gptp)',['../group___g_p_t_p.html',1,'']]],
   ['external_20irq_20_28r_5ficu_29',['External IRQ (r_icu)',['../group___i_c_u.html',1,'']]],
   ['ethercat_20ssc_20port_20_28rm_5fethercat_5fssc_5fport_29',['EtherCAT SSC Port (rm_ethercat_ssc_port)',['../group___r_m___e_t_h_e_r_c_a_t___s_s_c___p_o_r_t.html',1,'']]],
+  ['eclipse_20threadx_20netx_20crypto_20hw_20acceleration_20_28rm_5fnetx_5fsecure_5fcrypto_29',['Eclipse ThreadX NetX Crypto HW Acceleration (rm_netx_secure_crypto)',['../group___r_m___n_e_t_x___s_e_c_u_r_e___c_r_y_p_t_o.html',1,'']]],
   ['ethernet_20_28r_5frmac_29',['Ethernet (r_rmac)',['../group___r_m_a_c.html',1,'']]],
-  ['ethernet_20_28r_5frmac_5fphy_29',['Ethernet (r_rmac_phy)',['../group___r_m_a_c___p_h_y.html',1,'']]]
+  ['ethernet_20_28r_5frmac_5fphy_29',['Ethernet (r_rmac_phy)',['../group___r_m_a_c___p_h_y.html',1,'']]],
+  ['eclipse_20threadx_20usbx_20port_20_28rm_5fusbx_5fport_29',['Eclipse ThreadX USBX Port (rm_usbx_port)',['../group___u_s_b_x.html',1,'']]]
 ];

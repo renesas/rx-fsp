@@ -37,19 +37,19 @@
   <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
   <td style="padding-left: 0.5em;">
    <div id="projectname">RX Flexible Software Package Documentation
-   &#160;<span id="projectnumber">Release v1.0.0</span>
+   &#160;<span id="projectnumber">Release v1.1.0</span>
    </div>
   </td>
    <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
- 
+
     <form id="lunrSearchForm" name="lunrSearchForm">
       <span class="left" >
           <img id="MSearchSelect" src="search/mag_sel.png"
                alt=""/>
-         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text"> 
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
       </span>
       <span class="right">
-          &nbsp; 
+          &nbsp;
       </span>
         <!--<input type="submit" value="Search">-->
     </form>
@@ -81,13 +81,13 @@ $(document).ready(function(){initNavTree('_l_i_n_k_e_r__s_e_c_t_i_o_n.html','');
 
 <script src="search/mark.min.js"></script>
 <script type="text/javascript">
-  $(document).ready(function() { 
+  $(document).ready(function() {
     var options = {         // allows highlighting across element boundaries.
       "acrossElements": true
     };
-    var bodyText = $("div.contents").text(); // try contents instead of body. 
+    var bodyText = $("div.contents").text(); // try contents instead of body.
     // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
-    // If using div.contents - works 
+    // If using div.contents - works
     var fullURL = $(location).attr('href');
     var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
     if (splitURL.length > 1) {          // If any content after "?"
@@ -105,18 +105,18 @@ $(document).ready(function(){initNavTree('_l_i_n_k_e_r__s_e_c_t_i_o_n.html','');
             len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
             term = bodyText.substr(start,len);
             if (termArray.includes(term) == false) {     // List all unique terms
-                termArray.push(bodyText.substr(start,len)); 
+                termArray.push(bodyText.substr(start,len));
             }
-          } 
+          }
     //      console.log(termArray);
           var context = document.querySelector("div.contents");
           var instance = new Mark(context);
           for(i=0;i<termArray.length; i+=1) {
             instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
-            }    
+            }
           var firstMark = document.querySelector("mark");
           firstMark.scrollIntoView(true);
-          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element. 
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
         }
             }
     }
@@ -145,7 +145,7 @@ $(document).ready(function(){initNavTree('_l_i_n_k_e_r__s_e_c_t_i_o_n.html','');
 <div id="lunrResultBox" style="
         position: fixed;
         border: 1px solid black;
-        background-color: WhiteSmoke;  
+        background-color: WhiteSmoke;
         padding: 10px;
         width: 500px;
         height: 500px;
@@ -254,6 +254,10 @@ A) Place objects or code without source edits (recommended)</h3>
 </div>
 <h3>B) Source‑level placement</h3>
 <p><code>BSP_PLACE_IN_SECTION("&lt;name&gt;")</code> is available. If you use the macro, use the <b>input names</b> as defined in <a href="#linker_section-appendix">the appendix</a>.</p>
+<h3>CC-RX specification</h3>
+<p>Unlike GCC for RX, which can automatically generate a separate section for each function or variable by using the <code>-ffunction-sections</code> and <code>-fdata-sections</code> options, CC-RX does not generate separate sections automatically.</p>
+<p>In the Linker Section Mapping settings, the section to be relocated can be specified using GNU ld syntax, for example, <code>*(&lt;section_name&gt;.&lt;function_name&gt;)</code> or <code>*(&lt;section_name&gt;.&lt;variable_name&gt;)</code>.</p>
+<p>Therefore, to relocate an individual function or variable when using CC-RX, apply the <code>BSP_PLACE_IN_SECTION</code> macro to the target. Explicitly specify <code>&lt;section_name&gt;.&lt;function_name&gt;</code> or <code>&lt;section_name&gt;.&lt;variable_name&gt;</code> as the section name so that it matches the section name referenced by the GNU ld syntax.</p>
 <h2><a class="anchor" id="linker_section-translation"></a>
 **Output** Section Translation (for GCC for RX, CC-RX, IAR)</h2>
 <div class="fragment"><div class="line">output_sections:</div><div class="line">  .text: [__flash_vectors$$ (Reset handler &amp; vectors), __flash_readonly$$ (code/rodata)]</div><div class="line">  .data: __ram_from_flash$$</div><div class="line">  .bss: __ram_zero$$</div><div class="line">  .noinit: __ram_noinit$$</div><div class="line">  .data_flash: [__data_flash_readonly$$, __data_flash_noinit$$]</div><div class="line">  .XSPI_DEVICE_0/.XSPI_DEVICE_1: XSPI family outputs #(e.g., __xspi0_cs0_from_flash$$, __xspi0_cs1_readonly$$) – pick readonly/from/zero/noinit as needed</div><div class="line">  .got: __flash_.got$$</div><div class="line">  .option_setting_*: fine‑grained __option_setting_*_reg$$</div></div><!-- fragment --> <blockquote class="doxtable">
@@ -380,7 +384,7 @@ Summary</h2>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-        <li class="footer">FSP Release v1.0.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
   </ul>
 </div>
 </body>

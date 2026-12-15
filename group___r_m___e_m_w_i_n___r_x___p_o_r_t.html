@@ -37,19 +37,19 @@
   <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
   <td style="padding-left: 0.5em;">
    <div id="projectname">RX Flexible Software Package Documentation
-   &#160;<span id="projectnumber">Release v1.0.0</span>
+   &#160;<span id="projectnumber">Release v1.1.0</span>
    </div>
   </td>
    <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
- 
+
     <form id="lunrSearchForm" name="lunrSearchForm">
       <span class="left" >
           <img id="MSearchSelect" src="search/mag_sel.png"
                alt=""/>
-         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text"> 
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
       </span>
       <span class="right">
-          &nbsp; 
+          &nbsp;
       </span>
         <!--<input type="submit" value="Search">-->
     </form>
@@ -81,13 +81,13 @@ $(document).ready(function(){initNavTree('group___r_m___e_m_w_i_n___r_x___p_o_r_
 
 <script src="search/mark.min.js"></script>
 <script type="text/javascript">
-  $(document).ready(function() { 
+  $(document).ready(function() {
     var options = {         // allows highlighting across element boundaries.
       "acrossElements": true
     };
-    var bodyText = $("div.contents").text(); // try contents instead of body. 
+    var bodyText = $("div.contents").text(); // try contents instead of body.
     // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
-    // If using div.contents - works 
+    // If using div.contents - works
     var fullURL = $(location).attr('href');
     var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
     if (splitURL.length > 1) {          // If any content after "?"
@@ -105,18 +105,18 @@ $(document).ready(function(){initNavTree('group___r_m___e_m_w_i_n___r_x___p_o_r_
             len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
             term = bodyText.substr(start,len);
             if (termArray.includes(term) == false) {     // List all unique terms
-                termArray.push(bodyText.substr(start,len)); 
+                termArray.push(bodyText.substr(start,len));
             }
-          } 
+          }
     //      console.log(termArray);
           var context = document.querySelector("div.contents");
           var instance = new Mark(context);
           for(i=0;i<termArray.length; i+=1) {
             instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
-            }    
+            }
           var firstMark = document.querySelector("mark");
           firstMark.scrollIntoView(true);
-          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element. 
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
         }
             }
     }
@@ -145,7 +145,7 @@ $(document).ready(function(){initNavTree('group___r_m___e_m_w_i_n___r_x___p_o_r_
 <div id="lunrResultBox" style="
         position: fixed;
         border: 1px solid black;
-        background-color: WhiteSmoke;  
+        background-color: WhiteSmoke;
         padding: 10px;
         width: 500px;
         height: 500px;
@@ -171,36 +171,44 @@ Functions</h2></td></tr>
 <tr class="memdesc:gae0803948c6304a5510751979c8a98999"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes one GPIO pin through the configured I/O port instance.  <a href="#gae0803948c6304a5510751979c8a98999">More...</a><br /></td></tr>
 <tr class="separator:gae0803948c6304a5510751979c8a98999"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gaea37bb8cd9473c15f8529e08cb2a70db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___e_m_w_i_n___r_x___p_o_r_t.html#gaea37bb8cd9473c15f8529e08cb2a70db">RM_EMWIN_RX_PORT_Open</a> (<a class="el" href="structrm__emwin__rx__port__instance__ctrl__t.html">rm_emwin_rx_port_instance_ctrl_t</a> *const p_ctrl, rm_emwin_rx_port_cfg_t const *const p_cfg)</td></tr>
-<tr class="memdesc:gaea37bb8cd9473c15f8529e08cb2a70db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the configured lower SPI driver.  <a href="#gaea37bb8cd9473c15f8529e08cb2a70db">More...</a><br /></td></tr>
+<tr class="memdesc:gaea37bb8cd9473c15f8529e08cb2a70db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the LCD SPI and, when enabled, the touch SPI transport.  <a href="#gaea37bb8cd9473c15f8529e08cb2a70db">More...</a><br /></td></tr>
 <tr class="separator:gaea37bb8cd9473c15f8529e08cb2a70db"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga07eef14b9532f36a791f83d83f083961"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___e_m_w_i_n___r_x___p_o_r_t.html#ga07eef14b9532f36a791f83d83f083961">RM_EMWIN_RX_PORT_Write</a> (<a class="el" href="structrm__emwin__rx__port__instance__ctrl__t.html">rm_emwin_rx_port_instance_ctrl_t</a> *const p_ctrl, uint8_t const *const p_data, uint32_t const length, bool const command)</td></tr>
 <tr class="memdesc:ga07eef14b9532f36a791f83d83f083961"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes command or data bytes to the serial LCD controller through the configured lower SPI driver.  <a href="#ga07eef14b9532f36a791f83d83f083961">More...</a><br /></td></tr>
 <tr class="separator:ga07eef14b9532f36a791f83d83f083961"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga85746ed600b129b53005ea3b5d4cd6ee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___e_m_w_i_n___r_x___p_o_r_t.html#ga85746ed600b129b53005ea3b5d4cd6ee">RM_EMWIN_RX_PORT_TouchTransfer</a> (<a class="el" href="structrm__emwin__rx__port__instance__ctrl__t.html">rm_emwin_rx_port_instance_ctrl_t</a> *const p_ctrl, uint8_t const *const p_tx, uint8_t *const p_rx, uint32_t const length, rm_emwin_rx_port_touch_transfer_mode_t const mode)</td></tr>
+<tr class="memdesc:ga85746ed600b129b53005ea3b5d4cd6ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs a synchronous touch data transfer or controls a multi-frame chip-select session.  <a href="#ga85746ed600b129b53005ea3b5d4cd6ee">More...</a><br /></td></tr>
+<tr class="separator:ga85746ed600b129b53005ea3b5d4cd6ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga63bc2e81d021cc85897ee7bc85aaf67a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___e_m_w_i_n___r_x___p_o_r_t.html#ga63bc2e81d021cc85897ee7bc85aaf67a">RM_EMWIN_RX_PORT_Close</a> (<a class="el" href="structrm__emwin__rx__port__instance__ctrl__t.html">rm_emwin_rx_port_instance_ctrl_t</a> *const p_ctrl)</td></tr>
-<tr class="memdesc:ga63bc2e81d021cc85897ee7bc85aaf67a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the configured lower SPI driver.  <a href="#ga63bc2e81d021cc85897ee7bc85aaf67a">More...</a><br /></td></tr>
+<tr class="memdesc:ga63bc2e81d021cc85897ee7bc85aaf67a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes enabled touch transport before closing the LCD SPI driver.  <a href="#ga63bc2e81d021cc85897ee7bc85aaf67a">More...</a><br /></td></tr>
 <tr class="separator:ga63bc2e81d021cc85897ee7bc85aaf67a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga8330bcf61600d7da844357d747ef4336"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___e_m_w_i_n___r_x___p_o_r_t.html#ga8330bcf61600d7da844357d747ef4336">rm_emwin_rx_port_spi_callback</a> (<a class="el" href="group___s_p_i___a_p_i.html#structspi__callback__args__t">spi_callback_args_t</a> *p_args)</td></tr>
-<tr class="memdesc:ga8330bcf61600d7da844357d747ef4336"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records the result of a lower SPI transfer.  <a href="#ga8330bcf61600d7da844357d747ef4336">More...</a><br /></td></tr>
-<tr class="separator:ga8330bcf61600d7da844357d747ef4336"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga9dd366a7fe383676eb0a448c13a020f1"><td class="memItemLeft" align="right" valign="top"><a id="ga9dd366a7fe383676eb0a448c13a020f1"></a>
 <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___e_m_w_i_n___r_x___p_o_r_t.html#ga9dd366a7fe383676eb0a448c13a020f1">rm_emwin_rx_port_transfer_wait</a> (<a class="el" href="structrm__emwin__rx__port__instance__ctrl__t.html">rm_emwin_rx_port_instance_ctrl_t</a> *p_ctrl, uint32_t timeout_ms)</td></tr>
 <tr class="memdesc:ga9dd366a7fe383676eb0a448c13a020f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Waits for the lower SPI callback for a bounded number of milliseconds. <br /></td></tr>
 <tr class="separator:ga9dd366a7fe383676eb0a448c13a020f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8330bcf61600d7da844357d747ef4336"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___e_m_w_i_n___r_x___p_o_r_t.html#ga8330bcf61600d7da844357d747ef4336">rm_emwin_rx_port_spi_callback</a> (<a class="el" href="group___s_p_i___a_p_i.html#structspi__callback__args__t">spi_callback_args_t</a> *p_args)</td></tr>
+<tr class="memdesc:ga8330bcf61600d7da844357d747ef4336"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records the result of a lower SPI transfer.  <a href="#ga8330bcf61600d7da844357d747ef4336">More...</a><br /></td></tr>
+<tr class="separator:ga8330bcf61600d7da844357d747ef4336"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga5f41f6d3ab8c6b089e81ba2fb6d1a9c2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___e_m_w_i_n___r_x___p_o_r_t.html#ga5f41f6d3ab8c6b089e81ba2fb6d1a9c2">rm_emwin_rx_port_touch_spi_callback</a> (<a class="el" href="group___s_p_i___a_p_i.html#structspi__callback__args__t">spi_callback_args_t</a> *p_args)</td></tr>
+<tr class="memdesc:ga5f41f6d3ab8c6b089e81ba2fb6d1a9c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records the result of a touch SPI transfer.  <a href="#ga5f41f6d3ab8c6b089e81ba2fb6d1a9c2">More...</a><br /></td></tr>
+<tr class="separator:ga5f41f6d3ab8c6b089e81ba2fb6d1a9c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>SEGGER emWin serial LCD port for RX MCUs. </p>
 <h1><a class="anchor" id="rm-emwin-rx-port-overview"></a>
 Overview</h1>
-<p>The SEGGER emWin RX Serial Port module provides the configuration and serial display support necessary to use emWin with supported LCD controllers on RX MCUs. The port connects the emWin FlexColor display driver to an FSP SPI lower driver and uses optional GPIO pins to control the display signals.</p>
-<dl class="section note"><dt>Note</dt><dd>The display port is managed internally by emWin through <code>GUI_X_Config</code>, <code>LCD_X_Config</code>, and <code>LCD_X_DisplayDriver</code>. Please consult the SEGGER emWin User Guide (UM03001) for details on how to use emWin in your project.</dd></dl>
+<p>The SEGGER emWin RX Serial Port module provides the configuration and serial LCD support necessary to use emWin on RX MCUs. The port connects the emWin FlexColor display driver to an FSP SPI-compatible lower driver. GPIO pins control the LCD data/command and chip-select signals.</p>
+<p>Optional XPT2046 resistive touch support uses a dedicated FSP SPI-compatible lower driver and a separate chip-select signal. <code>PIDConf.c</code> polls the touch controller through an emWin timer and passes touch input to emWin.</p>
+<dl class="section note"><dt>Note</dt><dd>The display is managed by emWin through <code>GUI_X_Config</code>, <code>LCD_X_Config</code>, and <code>LCD_X_DisplayDriver</code>. Applications use emWin APIs for drawing and touch input; the port manages the configured lower drivers.</dd></dl>
 <h2><a class="anchor" id="rm-emwin-rx-port-features"></a>
 Features</h2>
 <p>The SEGGER emWin RX Serial Port module supports the following features:</p>
 <ul>
-<li>Runtime configuration of the GUI heap, display size, color depth, LCD controller, orientation, write cache, SPI lower driver, and optional GPIO pins</li>
+<li>Configurable GUI heap, LCD size, color depth, orientation, write cache, SPI lower driver, and optional GPIO pins</li>
 <li>ST7715 and ILI9341 serial LCD controller profiles</li>
-<li>Synchronous command and data transfers through an FSP SPI lower driver<a class="anchor" id="um_emwin_rx_port_serial_write"></a></li>
-<li>emWin graphics, bitmap, and widget output through the serial LCD FlexColor driver<a class="anchor" id="um_emwin_rx_port_graphics_rendering"></a><a class="anchor" id="um_emwin_rx_port_bitmap_rendering"></a></li>
+<li>Synchronous LCD command and data writes through an FSP SPI lower driver<a class="anchor" id="um_emwin_rx_port_serial_write"></a></li>
+<li>Graphics, bitmap, and widget rendering through the emWin FlexColor driver<a class="anchor" id="um_emwin_rx_port_graphics_rendering"></a><a class="anchor" id="um_emwin_rx_port_bitmap_rendering"></a></li>
+<li>Optional XPT2046 resistive touch input through a dedicated SPI lower driver<a class="anchor" id="um_emwin_rx_port_touch_input"></a></li>
 <li>FreeRTOS, ThreadX, and bare-metal support <hr/>
 </li>
 </ul>
@@ -230,6 +238,26 @@ Disabled</li>
 <td>Memory Allocation &gt; GUI Heap Size</td><td>Value must be a positive integer</td><td>32768 </td><td>Set the heap size allocated exclusively for emWin. </td></tr>
 <tr>
 <td>Memory Allocation &gt; Section for GUI Heap</td><td>Manual Entry</td><td>.noinit </td><td>Specify the section used for the GUI heap. </td></tr>
+<tr>
+<td>LCD Settings &gt; Pins &gt; Data/Command Port</td><td>MCU Specific Options</td><td></td><td>Specify the port for the serial LCD D/C signal. </td></tr>
+<tr>
+<td>LCD Settings &gt; Pins &gt; Data/Command Pin</td><td>Refer to the RX Configuration tool for available options.</td><td>00 </td><td>Specify the pin for the serial LCD D/C signal. </td></tr>
+<tr>
+<td>LCD Settings &gt; Pins &gt; Chip Select Port</td><td>MCU Specific Options</td><td></td><td>Specify the port for the serial LCD CS signal. </td></tr>
+<tr>
+<td>LCD Settings &gt; Pins &gt; Chip Select Pin</td><td>Refer to the RX Configuration tool for available options.</td><td>00 </td><td>Specify the pin for the serial LCD CS signal. </td></tr>
+<tr>
+<td>LCD Settings &gt; Pins &gt; Display Enable Port</td><td>MCU Specific Options</td><td></td><td>Specify the port for the optional serial LCD DISP signal. Select Disabled if not used. </td></tr>
+<tr>
+<td>LCD Settings &gt; Pins &gt; Display Enable Pin</td><td>Refer to the RX Configuration tool for available options.</td><td>Disabled </td><td>Specify the pin for the optional serial LCD DISP signal. Select Disabled if not used. </td></tr>
+<tr>
+<td>LCD Settings &gt; Pins &gt; Backlight Port</td><td>MCU Specific Options</td><td></td><td>Specify the port for the optional serial LCD backlight signal. Select Disabled if not used. </td></tr>
+<tr>
+<td>LCD Settings &gt; Pins &gt; Backlight Pin</td><td>Refer to the RX Configuration tool for available options.</td><td>Disabled </td><td>Specify the pin for the optional serial LCD backlight signal. Select Disabled if not used. </td></tr>
+<tr>
+<td>LCD Settings &gt; Pins &gt; Reset Port</td><td>MCU Specific Options</td><td></td><td>Specify the port for the optional serial LCD reset signal. Select Disabled if not used. </td></tr>
+<tr>
+<td>LCD Settings &gt; Pins &gt; Reset Pin</td><td>Refer to the RX Configuration tool for available options.</td><td>Disabled </td><td>Specify the pin for the optional serial LCD reset signal. Select Disabled if not used. </td></tr>
 <tr>
 <td>LCD Settings &gt; Horizontal Pixels</td><td>Value must be a positive integer</td><td>480 </td><td>Physical LCD horizontal pixel count. </td></tr>
 <tr>
@@ -271,31 +299,24 @@ Disabled</li>
 </ul>
 </td><td>Disabled </td><td>Enable the emWin FlexColor write cache for 16 bpp serial LCD output. </td></tr>
 <tr>
-<td>Pins &gt; Data/Command Port</td><td>MCU Specific Options</td><td></td><td>Specify the port for the serial LCD D/C signal. </td></tr>
+<td>Touch Interface &gt; Pins &gt; Chip Select Port</td><td>MCU Specific Options</td><td></td><td>Specify the port for the touch controller chip-select signal. </td></tr>
 <tr>
-<td>Pins &gt; Data/Command Pin</td><td>Refer to the RX Configuration tool for available options.</td><td>00 </td><td>Specify the pin for the serial LCD D/C signal. </td></tr>
+<td>Touch Interface &gt; Pins &gt; Chip Select Pin</td><td>MCU Specific Options</td><td></td><td>Specify the active-low touch controller chip-select pin. </td></tr>
 <tr>
-<td>Pins &gt; Chip Select Port</td><td>MCU Specific Options</td><td></td><td>Specify the port for the serial LCD CS signal. </td></tr>
-<tr>
-<td>Pins &gt; Chip Select Pin</td><td>Refer to the RX Configuration tool for available options.</td><td>00 </td><td>Specify the pin for the serial LCD CS signal. </td></tr>
-<tr>
-<td>Pins &gt; Display Enable Port</td><td>MCU Specific Options</td><td></td><td>Specify the port for the optional serial LCD DISP signal. Select Disabled if not used. </td></tr>
-<tr>
-<td>Pins &gt; Display Enable Pin</td><td>Refer to the RX Configuration tool for available options.</td><td>Disabled </td><td>Specify the pin for the optional serial LCD DISP signal. Select Disabled if not used. </td></tr>
-<tr>
-<td>Pins &gt; Backlight Port</td><td>MCU Specific Options</td><td></td><td>Specify the port for the optional serial LCD backlight signal. Select Disabled if not used. </td></tr>
-<tr>
-<td>Pins &gt; Backlight Pin</td><td>Refer to the RX Configuration tool for available options.</td><td>Disabled </td><td>Specify the pin for the optional serial LCD backlight signal. Select Disabled if not used. </td></tr>
-<tr>
-<td>Pins &gt; Reset Port</td><td>MCU Specific Options</td><td></td><td>Specify the port for the optional serial LCD reset signal. Select Disabled if not used. </td></tr>
-<tr>
-<td>Pins &gt; Reset Pin</td><td>Refer to the RX Configuration tool for available options.</td><td>Disabled </td><td>Specify the pin for the optional serial LCD reset signal. Select Disabled if not used. </td></tr>
+<td>Touch Interface &gt; Use Touch Function</td><td><ul style="margin-top:0;margin-bottom:0;">
+<li>
+Enabled</li>
+<li>
+Disabled</li>
+</ul>
+</td><td>Disabled </td><td>Enable or disable the emWin touch function. </td></tr>
 </table>
 </p>
 <h2><a class="anchor" id="rm-emwin-rx-port-hw-config"></a>
 Hardware Configuration</h2>
 <p>Add one FSP SPI lower driver instance and configure its channel, bitrate, pins, transfer support, and interrupts for the LCD panel. The RX Serial Port uses 8-bit SPI transfers.</p>
 <p>Configure the required GPIO pins in the BSP pin configuration. Data/command and LCD chip select are normally required. Display enable, backlight, and reset can be enabled when required by the hardware. Configure each software-controlled chip-select pin as an output with an initial high level.</p>
+<p>If touch is used, add a separate FSP SPI-compatible lower driver instance and configure its interface channel, bitrate, SCK/MOSI/MISO pins, and interrupts. The touch backend owns the configured lower driver. Configure 8-bit SPI transfers. In the BSP pin configuration, set the touch chip-select pin as an output with an initial high level.</p>
 <h2><a class="anchor" id="rm-emwin-rx-port-display-config"></a>
 Display Configuration</h2>
 <p>Set the LCD controller, horizontal and vertical pixel counts, color depth, orientation, and write-cache selection in the RX Serial Port module configuration.</p>
@@ -304,7 +325,7 @@ Display Configuration</h2>
 <h2><a class="anchor" id="rm-emwin-rx-port-lib-config"></a>
 Library Configuration</h2>
 <p>emWin is provided as a pre-compiled library. To maximize compatibility the build-time options are configured as follows:</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#define GUI_OS                (1) // Context switch support enabled</span></div><div class="line"><span class="preprocessor">#define GUI_MAXTASK           (1) // One task supported by default</span></div><div class="line"><span class="preprocessor">#define GUI_NUM_LAYERS        (1) // Single display layer</span></div><div class="line"><span class="preprocessor">#define GUI_SUPPORT_TOUCH     (0) // Touch support excluded from this port</span></div><div class="line"><span class="preprocessor">#define GUI_SUPPORT_MOUSE     (0) // Mouse not supported by this port</span></div><div class="line"><span class="preprocessor">#define GUI_SUPPORT_MEMDEV    (1) // Memory devices available</span></div><div class="line"><span class="preprocessor">#define GUI_WINSUPPORT        (1) // Window manager available</span></div><div class="line"><span class="preprocessor">#define GUI_SUPPORT_BIDI      (1) // Bidirectional text enabled</span></div><div class="line"><span class="preprocessor">#define GUI_DEBUG_LEVEL       (2) // Parameter and consistency checks enabled (no logging)</span></div></div><!-- fragment --><p>All other options are left at the default settings in <code>GUI_ConfDefaults.h</code>. </p><hr/>
+<div class="fragment"><div class="line"><span class="preprocessor">#define GUI_OS                (1) // Context switch support enabled</span></div><div class="line"><span class="preprocessor">#define GUI_MAXTASK           (1) // One task supported by default</span></div><div class="line"><span class="preprocessor">#define GUI_NUM_LAYERS        (1) // Single display layer</span></div><div class="line"><span class="preprocessor">#define GUI_SUPPORT_TOUCH     (1) // Touch support enabled</span></div><div class="line"><span class="preprocessor">#define GUI_SUPPORT_MOUSE     (0) // Mouse not supported by this port</span></div><div class="line"><span class="preprocessor">#define GUI_SUPPORT_MEMDEV    (1) // Memory devices available</span></div><div class="line"><span class="preprocessor">#define GUI_WINSUPPORT        (1) // Window manager available</span></div><div class="line"><span class="preprocessor">#define GUI_SUPPORT_BIDI      (1) // Bidirectional text enabled</span></div><div class="line"><span class="preprocessor">#define GUI_DEBUG_LEVEL       (2) // Parameter and consistency checks enabled (no logging)</span></div></div><!-- fragment --><p>All other options are left at the default settings in <code>GUI_ConfDefaults.h</code>. </p><hr/>
 <h1><a class="anchor" id="rm-emwin-rx-port-usage_notes"></a>
 Usage Notes</h1>
 <h2><a class="anchor" id="rm-emwin-rx-port-getting_started"></a>
@@ -314,16 +335,22 @@ Getting Started</h2>
 <li>Open the RX Configuration editor for your project</li>
 <li>Add emWin to your project in the Stacks view by clicking <b>New Stack -&gt; SEGGER -&gt; SEGGER emWin</b></li>
 <li>Add the SEGGER emWin RX Serial Port module</li>
-<li>Add and configure an FSP SPI lower driver instance</li>
+<li>Add and configure an FSP SPI lower driver instance for the LCD</li>
+<li>If touch is used, add a separate FSP SPI-compatible lower driver instance for the touch controller</li>
 <li>Configure the LCD controller, display size, color depth, orientation, write cache, and required GPIO pins</li>
+<li>Configure touch chip select</li>
 <li>Ensure the lower-driver interrupts are enabled</li>
 <li>Confirm the application stack and the emWin GUI heap are configured as needed</li>
 <li>Click Generate Project Content to save and commit configuration changes</li>
 </ol>
-<p>At this point the project is ready to build with emWin. Call <code>GUI_Init()</code> before using emWin drawing APIs. The port opens the configured SPI lower driver and initializes the LCD controller during display initialization. Please refer to the SEGGER emWin User Guide (UM03001) as well as demo and sample code for details on how to create a GUI application.</p>
+<p>At this point the project is ready to build with emWin. Call <code>GUI_Init()</code> before using emWin drawing APIs. The port opens the configured LCD SPI driver and initializes the LCD controller during display initialization. If enabled, the separately configured touch lower driver is also opened. Please refer to the SEGGER emWin User Guide (UM03001) as well as demo and sample code for details on how to create a GUI application.</p>
 <h2><a class="anchor" id="rm-emwin-rx-port-serial-lcd-operation"></a>
 Serial LCD Operation</h2>
-<p>emWin calls <code>LCD_X_Config</code> to configure the display layer and <code>LCD_X_DisplayDriver</code> to initialize and control the serial LCD. The port opens the configured SPI lower driver during LCD controller initialization.<a class="anchor" id="um_emwin_rx_port_lower_spi_open"></a> The application does not need to open the lower SPI driver or call <code>RM_EMWIN_RX_PORT_Write</code> directly for emWin drawing. The lower driver remains responsible for the SPI clock, bitrate, pins, transfer engine, and interrupts. The port provides a bounded SPI transfer wait that reports completion, callback failure, and timeout.<a class="anchor" id="um_emwin_rx_port_transfer_wait_callback"></a> Call <code>GUI_Exit()</code> before <code>RM_EMWIN_RX_PORT_Close(&amp;g_rm_emwin_rx_port_ctrl)</code> when explicit teardown is required. Closing the port releases the configured SPI lower driver.</p>
+<p>emWin calls <code>LCD_X_Config</code> to configure the display layer and <code>LCD_X_DisplayDriver</code> to initialize and control the serial LCD. The port opens the configured SPI lower driver during LCD controller initialization.<a class="anchor" id="um_emwin_rx_port_lower_spi_open"></a> The application does not need to open the lower SPI driver or call <code>RM_EMWIN_RX_PORT_Write</code> directly for emWin drawing. The lower driver remains responsible for the SPI clock, bitrate, pins, transfer engine, and interrupts. The port provides a bounded SPI transfer wait that reports completion, callback failure, and timeout.<a class="anchor" id="um_emwin_rx_port_transfer_wait_callback"></a> Call <code>GUI_Exit()</code> before <code>RM_EMWIN_RX_PORT_Close(&amp;g_rm_emwin_rx_port_ctrl)</code> when explicit teardown is required. The PID exit hook closes touch transport; closing the port then releases the LCD SPI instance. <code><a class="el" href="group___r_m___e_m_w_i_n___r_x___p_o_r_t.html#ga63bc2e81d021cc85897ee7bc85aaf67a" title="Closes enabled touch transport before closing the LCD SPI driver. ">RM_EMWIN_RX_PORT_Close()</a></code> returns <code>FSP_ERR_IN_USE</code> if touch transport is still open. If the exit hook logs a close error, retry <code>PIDConf_TouchEnable(..., false)</code> before closing the port.</p>
+<h2><a class="anchor" id="rm-emwin-rx-port-touch-operation"></a>
+Touch Operation</h2>
+<p><code><a class="el" href="group___r_m___e_m_w_i_n___r_x___p_o_r_t.html#gaea37bb8cd9473c15f8529e08cb2a70db" title="Opens the LCD SPI and, when enabled, the touch SPI transport. ">RM_EMWIN_RX_PORT_Open()</a></code> opens the dedicated touch SPI-compatible lower driver and drives touch chip select high before marking the port open. Initialization and rollback access the I/O port directly; public <code><a class="el" href="group___r_m___e_m_w_i_n___r_x___p_o_r_t.html#gae0803948c6304a5510751979c8a98999" title="Writes one GPIO pin through the configured I/O port instance. ">RM_EMWIN_RX_PORT_PinWrite()</a></code> still requires an open port when parameter checking is enabled. <code>PID_X_Init()</code> initializes the touch protocol and starts polling the XPT2046 every 20 ms through an emWin timer.</p>
+<p>The application does not need to open the touch SPI driver or poll the controller directly. Call <code>GUI_Exec()</code> regularly to process touch input. The port manages chip select and SPI transfers; the lower driver remains responsible for the SPI clock, bitrate, pins, and interrupts.</p>
 <h2><a class="anchor" id="rm-emwin-rx-port-rtos-support"></a>
 RTOS Support</h2>
 <p>RTOS support is selected by the <code>EMWIN_CFG_RTOS</code> configuration macro. By default this macro follows <code>BSP_CFG_RTOS</code>.</p>
@@ -344,10 +371,9 @@ Limitations</h2>
 Examples</h1>
 <h2><a class="anchor" id="rm-emwin-rx-port-examples-minimal"></a>
 Basic Example</h2>
-<p>This is a basic example demonstrating a simple emWin application on an RX serial LCD. The screen is cleared to white, a title bar is drawn, and "Hello World!" is printed in the center.</p>
+<p>With the touch function enabled and its lower driver configured, this example displays <b>Next</b> and <b>Previous</b> buttons. Press and release <b>Next</b> to reach Slide 2, then press and release <b>Previous</b> to return to Slide 1. Holding a button does not change the slide; the example continues running for repeated navigation.</p>
 <dl class="section note"><dt>Note</dt><dd>emWin manages the configured SPI lower driver internally for display output; the lower driver does not need to be opened directly by the application.</dd></dl>
-<div class="fragment"><div class="line"><span class="keywordtype">void</span> emWinTask (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <span class="comment">/* LCD controller initialization opens the configured SPI lower driver. */</span></div><div class="line">    <span class="keywordflow">if</span> (0 != GUI_Init())</div><div class="line">    {</div><div class="line">        <span class="keywordflow">return</span>;</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordtype">int</span> <span class="keyword">const</span> x_size = LCD_GetXSize();</div><div class="line">    <span class="keywordtype">int</span> <span class="keyword">const</span> y_size = LCD_GetYSize();</div><div class="line"></div><div class="line">    GUI_SetBkColor(GUI_WHITE);</div><div class="line">    GUI_Clear();</div><div class="line"></div><div class="line">    GUI_SetColor(GUI_BLUE);</div><div class="line">    GUI_FillRect(0, 0, x_size - 1, RM_EMWIN_RX_PORT_EXAMPLE_TITLE_HEIGHT);</div><div class="line"></div><div class="line">    GUI_SetColor(GUI_WHITE);</div><div class="line">    GUI_SetBkColor(GUI_BLUE);</div><div class="line">    GUI_DispStringHCenterAt(<span class="stringliteral">&quot;RX Serial emWin&quot;</span>, x_size / 2, RM_EMWIN_RX_PORT_EXAMPLE_TITLE_TEXT_Y);</div><div class="line"></div><div class="line">    GUI_SetBkColor(GUI_WHITE);</div><div class="line">    GUI_SetColor(GUI_BLACK);</div><div class="line">    GUI_DispStringHCenterAt(<span class="stringliteral">&quot;Hello World!&quot;</span>, x_size / 2, y_size / 2);</div><div class="line"></div><div class="line">    <span class="keywordflow">while</span> (1)</div><div class="line">    {</div><div class="line">        GUI_Delay(20);</div><div class="line">    }</div><div class="line">}</div><div class="line"></div></div><!-- fragment --> <dl class="section note"><dt>Note</dt><dd>For further example code please consult SEGGER emWin documentation, which can be downloaded <a href="http://www.renesas.com/fsp#downloads">here</a>, as well as the Quick Start Guide and example project(s) provided with your Evaluation Kit (if applicable).</dd></dl>
-<h2 class="groupheader">Function Documentation</h2>
+<div class="fragment"><div class="line"><span class="keywordtype">void</span> emWinTask (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line">    <span class="comment">/* emWin initializes the LCD through LCDConf and optional touch through the PIDConf initialization hook. */</span></div><div class="line">    <span class="keywordflow">if</span> (0 != GUI_Init())</div><div class="line">    {</div><div class="line">        <span class="keywordflow">return</span>;</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordtype">int</span> <span class="keyword">const</span> x_size       = LCD_GetXSize();</div><div class="line">    <span class="keywordtype">int</span> <span class="keyword">const</span> y_size       = LCD_GetYSize();</div><div class="line">    <span class="keywordtype">int</span> <span class="keyword">const</span> button_width = (x_size - 12) / 2;</div><div class="line">    <span class="keywordtype">int</span> <span class="keyword">const</span> button_y = y_size - RM_EMWIN_RX_PORT_EXAMPLE_BUTTON_HEIGHT - 4;</div><div class="line"></div><div class="line">    GUI_SetBkColor(GUI_BLACK);</div><div class="line">    GUI_Clear();</div><div class="line">    BUTTON_Handle <span class="keyword">const</span> previous_button = BUTTON_CreateEx(4, button_y, button_width,</div><div class="line">        RM_EMWIN_RX_PORT_EXAMPLE_BUTTON_HEIGHT, WM_HBKWIN, WM_CF_SHOW, 0, GUI_ID_BUTTON0);</div><div class="line">    BUTTON_Handle <span class="keyword">const</span> next_button = BUTTON_CreateEx(button_width + 8, button_y, button_width,</div><div class="line">        RM_EMWIN_RX_PORT_EXAMPLE_BUTTON_HEIGHT, WM_HBKWIN, WM_CF_SHOW, 0, GUI_ID_BUTTON1);</div><div class="line">    <span class="keywordflow">if</span> (((BUTTON_Handle) 0 == previous_button) || ((BUTTON_Handle) 0 == next_button))</div><div class="line">    {</div><div class="line">        <span class="keywordflow">if</span> ((BUTTON_Handle) 0 != previous_button)</div><div class="line">        {</div><div class="line">            WM_DeleteWindow(previous_button);</div><div class="line">        }</div><div class="line"></div><div class="line">        <span class="keywordflow">if</span> ((BUTTON_Handle) 0 != next_button)</div><div class="line">        {</div><div class="line">            WM_DeleteWindow(next_button);</div><div class="line">        }</div><div class="line"></div><div class="line">        GUI_Exit();</div><div class="line">        (void) <a class="code" href="group___r_m___e_m_w_i_n___r_x___p_o_r_t.html#ga63bc2e81d021cc85897ee7bc85aaf67a">RM_EMWIN_RX_PORT_Close</a>(&amp;g_rm_emwin_rx_port_ctrl);</div><div class="line">        <span class="keywordflow">return</span>;</div><div class="line">    }</div><div class="line"></div><div class="line">    BUTTON_SetText(previous_button, <span class="stringliteral">&quot;Previous&quot;</span>);</div><div class="line">    BUTTON_SetText(next_button, <span class="stringliteral">&quot;Next&quot;</span>);</div><div class="line">    rm_emwin_rx_port_example_slide_draw(x_size, y_size, <span class="keyword">false</span>);</div><div class="line">    GUI_SetColor(GUI_WHITE);</div><div class="line">    GUI_SetTextAlign(GUI_TA_HCENTER | GUI_TA_TOP);</div><div class="line">    GUI_DispStringAt(<span class="stringliteral">&quot;Next -&gt; release -&gt; Previous -&gt; release&quot;</span>, x_size / 2, 2);</div><div class="line"></div><div class="line">    <span class="keywordtype">bool</span> second_slide = <span class="keyword">false</span>;</div><div class="line">    BUTTON_Handle pending_button = (BUTTON_Handle) 0;</div><div class="line">    <span class="keywordflow">while</span> (1)</div><div class="line">    {</div><div class="line">        GUI_Exec();</div><div class="line">        GUI_PID_STATE state = {0};</div><div class="line">        (void) GUI_TOUCH_GetState(&amp;state);</div><div class="line">        BUTTON_Handle <span class="keyword">const</span> expected_button = second_slide ? previous_button : next_button;</div><div class="line">        <span class="keywordflow">if</span> ((0U != state.Pressed) &amp;&amp; (0U != BUTTON_IsPressed(expected_button)))</div><div class="line">        {</div><div class="line">            pending_button = expected_button;</div><div class="line">        }</div><div class="line">        <span class="keywordflow">else</span> <span class="keywordflow">if</span> ((0U == state.Pressed) &amp;&amp; ((BUTTON_Handle) 0 != pending_button))</div><div class="line">        {</div><div class="line">            second_slide = !second_slide;</div><div class="line">            pending_button = (BUTTON_Handle) 0;</div><div class="line">            rm_emwin_rx_port_example_slide_draw(x_size, y_size, second_slide);</div><div class="line">        }</div><div class="line"></div><div class="line">        GUI_Delay(RM_EMWIN_RX_PORT_EXAMPLE_POLL_MS);</div><div class="line">    }</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><h2 class="groupheader">Function Documentation</h2>
 <a id="gae0803948c6304a5510751979c8a98999"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gae0803948c6304a5510751979c8a98999">&#9670;&nbsp;</a></span>RM_EMWIN_RX_PORT_PinWrite()</h2>
 
@@ -393,6 +419,7 @@ Basic Example</h2>
   <table class="retval">
     <tr><td class="paramname">FSP_SUCCESS</td><td>GPIO pin write completed successfully. </td></tr>
     <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required I/O port pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The emWin RX port is not open. </td></tr>
   </table>
   </dd>
 </dl>
@@ -429,7 +456,7 @@ Basic Example</h2>
       </table>
 </div><div class="memdoc">
 
-<p>Opens the configured lower SPI driver. </p>
+<p>Opens the LCD SPI and, when enabled, the touch SPI transport. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block for this instance. </td></tr>
@@ -439,9 +466,10 @@ Basic Example</h2>
 </dl>
 <dl class="retval"><dt>Return values</dt><dd>
   <table class="retval">
-    <tr><td class="paramname">FSP_SUCCESS</td><td>Lower SPI driver is open. </td></tr>
+    <tr><td class="paramname">FSP_SUCCESS</td><td>LCD and all enabled touch transport resources are open. </td></tr>
     <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
     <tr><td class="paramname">FSP_ERR_ALREADY_OPEN</td><td>Lower SPI driver is already owned by another user. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Enabled touch has no context/configuration, or touch wiring is invalid. </td></tr>
   </table>
   </dd>
 </dl>
@@ -519,6 +547,80 @@ Basic Example</h2>
 
 </div>
 </div>
+<a id="ga85746ed600b129b53005ea3b5d4cd6ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga85746ed600b129b53005ea3b5d4cd6ee">&#9670;&nbsp;</a></span>RM_EMWIN_RX_PORT_TouchTransfer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a> RM_EMWIN_RX_PORT_TouchTransfer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structrm__emwin__rx__port__instance__ctrl__t.html">rm_emwin_rx_port_instance_ctrl_t</a> *const&#160;</td>
+          <td class="paramname"><em>p_ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t const *const&#160;</td>
+          <td class="paramname"><em>p_tx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *const&#160;</td>
+          <td class="paramname"><em>p_rx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t const&#160;</td>
+          <td class="paramname"><em>length</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">rm_emwin_rx_port_touch_transfer_mode_t const&#160;</td>
+          <td class="paramname"><em>mode</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Performs a synchronous touch data transfer or controls a multi-frame chip-select session. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block for this instance. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_tx</td><td>Transmit buffer for SINGLE/CONTINUE; NULL for BEGIN/END. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">p_rx</td><td>Receive buffer for SINGLE/CONTINUE; NULL for BEGIN/END. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">length</td><td>Nonzero byte count for SINGLE/CONTINUE; zero for BEGIN/END. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">mode</td><td>SINGLE owns CS for one frame, BEGIN reserves CS, CONTINUE retains CS, END releases CS.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="retval"><dt>Return values</dt><dd>
+  <table class="retval">
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Requested operation completed successfully. </td></tr>
+    <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_ARGUMENT</td><td>Invalid mode or malformed control-only BEGIN/END arguments. </td></tr>
+    <tr><td class="paramname">FSP_ERR_INVALID_SIZE</td><td>A data transfer length is zero. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>Another touch operation or session owns the transport. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_ENABLED</td><td>Touch is disabled, or CONTINUE has no active session. </td></tr>
+    <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The emWin RX port is not open. </td></tr>
+    <tr><td class="paramname">FSP_ERR_TIMEOUT</td><td>The touch SPI callback was not received before the timeout. </td></tr>
+    <tr><td class="paramname">FSP_ERR_TRANSFER_ABORTED</td><td>The lower SPI reported an error, or a transport fault is latched. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or lower drivers for other return codes.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>BEGIN and END never clock data. END is idempotent and permits best-effort CS release during a latched fault. Transfer/GPIO faults block SINGLE, BEGIN and CONTINUE until port Close stops the drivers; END never clears a fault. Timeout does not cancel lower SPI activity: keep both buffers alive until port Close stops the drivers. Do not issue competing touch operations while emWin owns touch. Protocol interpretation belongs in PIDConf.c. </dd></dl>
+
+</div>
+</div>
 <a id="ga63bc2e81d021cc85897ee7bc85aaf67a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga63bc2e81d021cc85897ee7bc85aaf67a">&#9670;&nbsp;</a></span>RM_EMWIN_RX_PORT_Close()</h2>
 
@@ -535,7 +637,7 @@ Basic Example</h2>
       </table>
 </div><div class="memdoc">
 
-<p>Closes the configured lower SPI driver. </p>
+<p>Closes enabled touch transport before closing the LCD SPI driver. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">p_ctrl</td><td>Pointer to the control block for this instance.</td></tr>
@@ -544,17 +646,14 @@ Basic Example</h2>
 </dl>
 <dl class="retval"><dt>Return values</dt><dd>
   <table class="retval">
-    <tr><td class="paramname">FSP_SUCCESS</td><td>Lower SPI driver is closed. </td></tr>
+    <tr><td class="paramname">FSP_SUCCESS</td><td>Enabled lower transports are stopped and port state is reset. </td></tr>
     <tr><td class="paramname">FSP_ERR_ASSERTION</td><td>A required pointer is NULL. </td></tr>
-    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A transfer is in progress. </td></tr>
+    <tr><td class="paramname">FSP_ERR_IN_USE</td><td>A transfer is in progress or emWin has not released its touch lifecycle. </td></tr>
     <tr><td class="paramname">FSP_ERR_NOT_OPEN</td><td>The emWin RX port is not open. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>See <a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html">Common Error Codes</a> or lower level drivers for other possible return codes. This function calls<ul>
-<li><a class="el" href="group___s_p_i___a_p_i.html#structspi__api__t">spi_api_t</a>:close </li>
-</ul>
-</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>An I/O port chip-select release error is returned after both lower transports have stopped and all port state is reset; it does not retain retry ownership. This function calls <a class="el" href="group___s_p_i___a_p_i.html#structspi__api__t">spi_api_t</a>:close and <a class="el" href="group___i_o_p_o_r_t___a_p_i.html#structioport__api__t">ioport_api_t</a>:pinWrite. </dd></dl>
 
 </div>
 </div>
@@ -584,13 +683,39 @@ Basic Example</h2>
 
 </div>
 </div>
+<a id="ga5f41f6d3ab8c6b089e81ba2fb6d1a9c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5f41f6d3ab8c6b089e81ba2fb6d1a9c2">&#9670;&nbsp;</a></span>rm_emwin_rx_port_touch_spi_callback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rm_emwin_rx_port_touch_spi_callback </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group___s_p_i___a_p_i.html#structspi__callback__args__t">spi_callback_args_t</a> *&#160;</td>
+          <td class="paramname"><em>p_args</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Records the result of a touch SPI transfer. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p_args</td><td>Touch SPI callback arguments. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- HTML footer for doxygen 1.8.7-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-        <li class="footer">FSP Release v1.0.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
   </ul>
 </div>
 </body>

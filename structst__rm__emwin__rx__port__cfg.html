@@ -37,19 +37,19 @@
   <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
   <td style="padding-left: 0.5em;">
    <div id="projectname">RX Flexible Software Package Documentation
-   &#160;<span id="projectnumber">Release v1.0.0</span>
+   &#160;<span id="projectnumber">Release v1.1.0</span>
    </div>
   </td>
    <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
- 
+
     <form id="lunrSearchForm" name="lunrSearchForm">
       <span class="left" >
           <img id="MSearchSelect" src="search/mag_sel.png"
                alt=""/>
-         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text"> 
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
       </span>
       <span class="right">
-          &nbsp; 
+          &nbsp;
       </span>
         <!--<input type="submit" value="Search">-->
     </form>
@@ -81,13 +81,13 @@ $(document).ready(function(){initNavTree('structst__rm__emwin__rx__port__cfg.htm
 
 <script src="search/mark.min.js"></script>
 <script type="text/javascript">
-  $(document).ready(function() { 
+  $(document).ready(function() {
     var options = {         // allows highlighting across element boundaries.
       "acrossElements": true
     };
-    var bodyText = $("div.contents").text(); // try contents instead of body. 
+    var bodyText = $("div.contents").text(); // try contents instead of body.
     // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
-    // If using div.contents - works 
+    // If using div.contents - works
     var fullURL = $(location).attr('href');
     var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
     if (splitURL.length > 1) {          // If any content after "?"
@@ -105,18 +105,18 @@ $(document).ready(function(){initNavTree('structst__rm__emwin__rx__port__cfg.htm
             len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
             term = bodyText.substr(start,len);
             if (termArray.includes(term) == false) {     // List all unique terms
-                termArray.push(bodyText.substr(start,len)); 
+                termArray.push(bodyText.substr(start,len));
             }
-          } 
+          }
     //      console.log(termArray);
           var context = document.querySelector("div.contents");
           var instance = new Mark(context);
           for(i=0;i<termArray.length; i+=1) {
             instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
-            }    
+            }
           var firstMark = document.querySelector("mark");
           firstMark.scrollIntoView(true);
-          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element. 
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
         }
             }
     }
@@ -145,7 +145,7 @@ $(document).ready(function(){initNavTree('structst__rm__emwin__rx__port__cfg.htm
 <div id="lunrResultBox" style="
         position: fixed;
         border: 1px solid black;
-        background-color: WhiteSmoke;  
+        background-color: WhiteSmoke;
         padding: 10px;
         width: 500px;
         height: 500px;
@@ -173,6 +173,10 @@ Data Fields</h2></td></tr>
 <tr class="separator:a42bd5ec521ee3b070e21b37a35dff192"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac14f1c96e1786befdf958e0220b04b97"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___s_p_i___a_p_i.html#structspi__instance__t">spi_instance_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structst__rm__emwin__rx__port__cfg.html#ac14f1c96e1786befdf958e0220b04b97">p_lower_lvl_spi</a></td></tr>
 <tr class="separator:ac14f1c96e1786befdf958e0220b04b97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a398e980a5c15718839629fe8982c885c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structrm__emwin__rx__port__touch__ctrl__t.html">rm_emwin_rx_port_touch_ctrl_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structst__rm__emwin__rx__port__cfg.html#a398e980a5c15718839629fe8982c885c">p_touch_ctrl</a></td></tr>
+<tr class="separator:a398e980a5c15718839629fe8982c885c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48d9631d25a3ed719d1a9ebebf6f0d0a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structrm__emwin__rx__port__touch__cfg__t.html">rm_emwin_rx_port_touch_cfg_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structst__rm__emwin__rx__port__cfg.html#a48d9631d25a3ed719d1a9ebebf6f0d0a">p_touch_cfg</a></td></tr>
+<tr class="separator:a48d9631d25a3ed719d1a9ebebf6f0d0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa39a4bc87048840b54ebbf7f30175f89"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___i_o_p_o_r_t___a_p_i.html#structioport__instance__t">ioport_instance_t</a> const  *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structst__rm__emwin__rx__port__cfg.html#aa39a4bc87048840b54ebbf7f30175f89">p_ioport</a></td></tr>
 <tr class="separator:aa39a4bc87048840b54ebbf7f30175f89"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8f9d041a2f0824aea4ed611687af020f"><td class="memItemLeft" align="right" valign="top"><a id="a8f9d041a2f0824aea4ed611687af020f"></a>
@@ -239,6 +243,10 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="stru
 bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structst__rm__emwin__rx__port__cfg.html#a493aa59aa2368b2585787d5f445b1286">use_write_cache</a></td></tr>
 <tr class="memdesc:a493aa59aa2368b2585787d5f445b1286"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select cached FlexColor mode during GUI initialization for 16 bpp output. <br /></td></tr>
 <tr class="separator:a493aa59aa2368b2585787d5f445b1286"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d755697bfc5474847b7c5632afc0f9e"><td class="memItemLeft" align="right" valign="top"><a id="a3d755697bfc5474847b7c5632afc0f9e"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structst__rm__emwin__rx__port__cfg.html#a3d755697bfc5474847b7c5632afc0f9e">touch_enabled</a></td></tr>
+<tr class="memdesc:a3d755697bfc5474847b7c5632afc0f9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Status flag for touch enabling. <br /></td></tr>
+<tr class="separator:a3d755697bfc5474847b7c5632afc0f9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Extended configuration structure.</p>
@@ -271,6 +279,36 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="stru
       </table>
 </div><div class="memdoc">
 <p>Add an SPI instance. </p>
+
+</div>
+</div>
+<a id="a398e980a5c15718839629fe8982c885c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a398e980a5c15718839629fe8982c885c">&#9670;&nbsp;</a></span>p_touch_ctrl</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structrm__emwin__rx__port__touch__ctrl__t.html">rm_emwin_rx_port_touch_ctrl_t</a>* rm_emwin_rx_port_cfg_t::p_touch_ctrl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Caller-owned storage required when touch_enabled is true; ignored when false. </p>
+
+</div>
+</div>
+<a id="a48d9631d25a3ed719d1a9ebebf6f0d0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48d9631d25a3ed719d1a9ebebf6f0d0a">&#9670;&nbsp;</a></span>p_touch_cfg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structrm__emwin__rx__port__touch__cfg__t.html">rm_emwin_rx_port_touch_cfg_t</a> const* rm_emwin_rx_port_cfg_t::p_touch_cfg</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Touch configuration required when touch_enabled is true. Keep valid and unchanged until port close. </p>
 
 </div>
 </div>
@@ -545,6 +583,22 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="stru
 
 </div>
 </div>
+<a id="a3d755697bfc5474847b7c5632afc0f9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d755697bfc5474847b7c5632afc0f9e">&#9670;&nbsp;</a></span>touch_enabled</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rm_emwin_rx_port_cfg_t::touch_enabled</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Status flag for touch enabling. </p>
+
+</div>
+</div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
 <li>rm_emwin_rx_port.h</li>
 </ul>
@@ -555,7 +609,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="stru
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="structst__rm__emwin__rx__port__cfg.html">st_rm_emwin_rx_port_cfg</a></li>
-        <li class="footer">FSP Release v1.0.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
   </ul>
 </div>
 </body>

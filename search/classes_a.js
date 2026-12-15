@@ -23,6 +23,7 @@ var searchData=
   ['poeg_5fcfg_5ft',['poeg_cfg_t',['../group___p_o_e_g___a_p_i.html#structpoeg__cfg__t',1,'']]],
   ['poeg_5finstance_5fctrl_5ft',['poeg_instance_ctrl_t',['../group___p_o_e_g.html#structpoeg__instance__ctrl__t',1,'']]],
   ['poeg_5finstance_5ft',['poeg_instance_t',['../group___p_o_e_g___a_p_i.html#structpoeg__instance__t',1,'']]],
+  ['poeg_5fpin_5finput_5fstatus_5ft',['poeg_pin_input_status_t',['../group___p_o_e_g___a_p_i.html#structpoeg__pin__input__status__t',1,'']]],
   ['poeg_5fstatus_5ft',['poeg_status_t',['../group___p_o_e_g___a_p_i.html#structpoeg__status__t',1,'']]],
   ['pvd_5finstance_5fctrl_5ft',['pvd_instance_ctrl_t',['../group___p_v_d.html#structpvd__instance__ctrl__t',1,'']]]
 ];

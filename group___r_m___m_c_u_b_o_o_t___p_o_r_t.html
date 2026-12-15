@@ -37,19 +37,19 @@
   <td id="projectlogo"><img alt="Logo" src="logo_scaled.png"/></td>
   <td style="padding-left: 0.5em;">
    <div id="projectname">RX Flexible Software Package Documentation
-   &#160;<span id="projectnumber">Release v1.0.0</span>
+   &#160;<span id="projectnumber">Release v1.1.0</span>
    </div>
   </td>
    <td>        <br /><div id="MSearchBox" class="MSearchBoxInactive">
- 
+
     <form id="lunrSearchForm" name="lunrSearchForm">
       <span class="left" >
           <img id="MSearchSelect" src="search/mag_sel.png"
                alt=""/>
-         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text"> 
+         <input class="search-input" id="MSearchField" name="q" placeholder="Search" type="text">
       </span>
       <span class="right">
-          &nbsp; 
+          &nbsp;
       </span>
         <!--<input type="submit" value="Search">-->
     </form>
@@ -81,13 +81,13 @@ $(document).ready(function(){initNavTree('group___r_m___m_c_u_b_o_o_t___p_o_r_t.
 
 <script src="search/mark.min.js"></script>
 <script type="text/javascript">
-  $(document).ready(function() { 
+  $(document).ready(function() {
     var options = {         // allows highlighting across element boundaries.
       "acrossElements": true
     };
-    var bodyText = $("div.contents").text(); // try contents instead of body. 
+    var bodyText = $("div.contents").text(); // try contents instead of body.
     // If using body: Problem may be that text inside <script> tags is included in .text() - but not in cheerio?
-    // If using div.contents - works 
+    // If using div.contents - works
     var fullURL = $(location).attr('href');
     var splitURL = fullURL.split("?");  // Get param string: content after "?" in URL
     if (splitURL.length > 1) {          // If any content after "?"
@@ -105,18 +105,18 @@ $(document).ready(function(){initNavTree('group___r_m___m_c_u_b_o_o_t___p_o_r_t.
             len = splitPos[i+1]; // Needs error detection! Vulnerable if non-even # of pos entries
             term = bodyText.substr(start,len);
             if (termArray.includes(term) == false) {     // List all unique terms
-                termArray.push(bodyText.substr(start,len)); 
+                termArray.push(bodyText.substr(start,len));
             }
-          } 
+          }
     //      console.log(termArray);
           var context = document.querySelector("div.contents");
           var instance = new Mark(context);
           for(i=0;i<termArray.length; i+=1) {
             instance.mark(termArray[i],options);  // Use Mark.js to mark all terms in termArray
-            }    
+            }
           var firstMark = document.querySelector("mark");
           firstMark.scrollIntoView(true);
-          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element. 
+          //      console.log($("mark").first().text()); // Trying to scroll to first Mark element.
         }
             }
     }
@@ -145,7 +145,7 @@ $(document).ready(function(){initNavTree('group___r_m___m_c_u_b_o_o_t___p_o_r_t.
 <div id="lunrResultBox" style="
         position: fixed;
         border: 1px solid black;
-        background-color: WhiteSmoke;  
+        background-color: WhiteSmoke;
         padding: 10px;
         width: 500px;
         height: 500px;
@@ -158,10 +158,19 @@ $(document).ready(function(){initNavTree('group___r_m___m_c_u_b_o_o_t___p_o_r_t.
     <div id="searchResults"></div>
 </div>
 <div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a>  </div>
   <div class="headertitle">
 <div class="title">MCUboot Port (rm_mcuboot_port)<div class="ingroups"><a class="el" href="group___r_e_n_e_s_a_s___m_o_d_u_l_e_s.html">Modules</a> &raquo; <a class="el" href="group___r_e_n_e_s_a_s___b_o_o_t_l_o_a_d_e_r___m_o_d_u_l_e_s.html">Bootloader</a></div></div>  </div>
 </div><!--header-->
 <div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ga7ff71220780fcc9fcd3a095d4ad782d9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___r_m___m_c_u_b_o_o_t___p_o_r_t.html#ga7ff71220780fcc9fcd3a095d4ad782d9">RM_MCUBOOT_PORT_BootApp</a> (struct boot_rsp *rsp)</td></tr>
+<tr class="separator:ga7ff71220780fcc9fcd3a095d4ad782d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>MCUboot Port for RX MCUs. </p>
 <h1><a class="anchor" id="r-mcuboot-port-overview"></a>
 Overview</h1>
@@ -239,8 +248,6 @@ RSA 2048</li>
 RSA 3072</li>
 <li>
 ML-DSA 44</li>
-<li>
-ML-DSA 65</li>
 </ul>
 </td><td>ECDSA P-256 </td><td>Configure the signature type. </td></tr>
 <tr>
@@ -404,6 +411,8 @@ Bootloader region encoding</h3>
 <h2>External Memory Support</h2>
 <h1>XSPI</h1>
 <p>The current version does not support XSPI for secondary image storage.</p>
+<p>XSPI support for secondary image storage can be enabled in the configurator for RX74M/N: The bootloader expects the XSPI memory to be pre-configured by user code in the bootloader for read/write operation. The bootloader code operates under the assumption that the user has initialized the XSPI by calling <a class="el" href="group___x_s_p_i___c_o_n_t_r_o_l_l_e_r.html#ga06f31b197126c4f5e825cdb90fd9fdc3">R_XSPI_CONTROLLER_Open()</a> prior to invoking boot_go();.</p>
+<dl class="section note"><dt>Note</dt><dd>: The user can specify the XSPI erase block size for the area that will be erased/written to by MCUBoot. Do not use XSPI regions that span multiple block erase sizes or block erase sizes larger than the code flash erase size of 32K.</dd></dl>
 <h2>MCUboot Memory Map</h2>
 <p>For single-image projects that do not support external memory, as provided by the Single Image Bootloer template, the default memory map is as follows:</p>
 <div class="image">
@@ -421,9 +430,8 @@ MCUboot Memory Map</div></div>
 <h2><a class="anchor" id="rm-mcuboot-port-limitations"></a>
 Limitations</h2>
 <ul>
-<li>XSPI external storage functionality for secondary images is not supported.</li>
 <li>RSIP protected mode is not supported.</li>
-<li>Some signature verification methods are not supported (ECDSA-P384, RSA-3072, ML-DSA-44, ML-DSA-65).</li>
+<li>Signature verification with ML-DSA65 methods are not supported .</li>
 </ul>
 <h3>Notes</h3>
 <p>When encryption is enabled, MCUboot requires the image in the primary slot to be unencrypted. Only the image loaded in the secondary slot can be encrypted.</p>
@@ -442,13 +450,33 @@ Limitations</h2>
 Examples</h1>
 <h2>Basic Example</h2>
 <p>This is an example of using MCUboot in an application.</p>
-<div class="fragment"><div class="line"></div><div class="line"><span class="keywordtype">void</span> rm_mcuboot_port_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line"><span class="preprocessor">#ifdef MCUBOOT_USE_MBED_TLS</span></div><div class="line"></div><div class="line">    <span class="comment">/* Initialize mbedtls. */</span></div><div class="line">    <a class="code" href="structmbedtls__platform__context.html">mbedtls_platform_context</a> ctx = {0};</div><div class="line">    assert(0 == <a class="code" href="group___r_m___p_s_a___c_r_y_p_t_o.html#gaf0f37c11be234650bec95ce37e9a4a6b">mbedtls_platform_setup</a>(&amp;ctx));</div><div class="line"><span class="preprocessor">#else</span></div><div class="line"></div><div class="line">    <span class="comment">/* Initialize RSIP Protected Mode driver. */</span></div><div class="line">    assert(FSP_SUCCESS == <a class="code" href="group___r_s_i_p___p_r_o_t_e_c_t_e_d.html#ga0f3222e34aedf16a9eeba214db0aeeac">R_RSIP_Open</a>(&amp;g_rsip_ctrl, &amp;g_rsip_cfg));</div><div class="line"><span class="preprocessor">#endif</span></div><div class="line"></div><div class="line">    <span class="comment">/* (Optional) To check for updates, call boot_set_pending. */</span></div><div class="line">    <span class="keywordtype">bool</span> update = 0;</div><div class="line">    <span class="keywordflow">if</span> (update)</div><div class="line">    {</div><div class="line">        boot_set_pending(0);</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Verify the boot image and get its location. */</span></div><div class="line">    <span class="keyword">struct </span>boot_rsp rsp;</div><div class="line">    assert(0 == boot_go(&amp;rsp));</div><div class="line"></div><div class="line">    <span class="comment">/* Enter the application. */</span></div><div class="line">    RM_MCUBOOT_PORT_BootApp(&amp;rsp);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --></div><!-- contents -->
+<div class="fragment"><div class="line"></div><div class="line"><span class="keywordtype">void</span> rm_mcuboot_port_example (<span class="keywordtype">void</span>)</div><div class="line">{</div><div class="line"><span class="preprocessor">#ifdef MCUBOOT_USE_MBED_TLS</span></div><div class="line"></div><div class="line">    <span class="comment">/* Initialize mbedtls. */</span></div><div class="line">    <a class="code" href="structmbedtls__platform__context.html">mbedtls_platform_context</a> ctx = {0};</div><div class="line">    assert(0 == <a class="code" href="group___r_m___p_s_a___c_r_y_p_t_o.html#gaf0f37c11be234650bec95ce37e9a4a6b">mbedtls_platform_setup</a>(&amp;ctx));</div><div class="line"><span class="preprocessor">#else</span></div><div class="line"></div><div class="line">    <span class="comment">/* Initialize RSIP Protected Mode driver. */</span></div><div class="line">    assert(FSP_SUCCESS == <a class="code" href="group___r_s_i_p___p_r_o_t_e_c_t_e_d.html#ga0f3222e34aedf16a9eeba214db0aeeac">R_RSIP_Open</a>(&amp;g_rsip_ctrl, &amp;g_rsip_cfg));</div><div class="line"><span class="preprocessor">#endif</span></div><div class="line"></div><div class="line">    <span class="comment">/* (Optional) To check for updates, call boot_set_pending. */</span></div><div class="line">    <span class="keywordtype">bool</span> update = 0;</div><div class="line">    <span class="keywordflow">if</span> (update)</div><div class="line">    {</div><div class="line">        boot_set_pending(0);</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Verify the boot image and get its location. */</span></div><div class="line">    <span class="keyword">struct </span>boot_rsp rsp;</div><div class="line">    assert(0 == boot_go(&amp;rsp));</div><div class="line"></div><div class="line">    <span class="comment">/* Enter the application. */</span></div><div class="line">    <a class="code" href="group___r_m___m_c_u_b_o_o_t___p_o_r_t.html#ga7ff71220780fcc9fcd3a095d4ad782d9">RM_MCUBOOT_PORT_BootApp</a>(&amp;rsp);</div><div class="line">}</div><div class="line"></div></div><!-- fragment --><h2 class="groupheader">Function Documentation</h2>
+<a id="ga7ff71220780fcc9fcd3a095d4ad782d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga7ff71220780fcc9fcd3a095d4ad782d9">&#9670;&nbsp;</a></span>RM_MCUBOOT_PORT_BootApp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void RM_MCUBOOT_PORT_BootApp </td>
+          <td>(</td>
+          <td class="paramtype">struct boot_rsp *&#160;</td>
+          <td class="paramname"><em>rsp</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Cleans up resources used by bootloader port and branches to application image. </p>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <!-- HTML footer for doxygen 1.8.7-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-        <li class="footer">FSP Release v1.0.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
+        <li class="footer">FSP Release v1.1.0 User's Manual Copyright © (2026) Renesas Electronics Corporation. All Rights Reserved.</li>
   </ul>
 </div>
 </body>

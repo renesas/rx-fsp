@@ -10,6 +10,7 @@ var searchData=
   ['sci_5fb_5fuart_5fextended_5fcfg_5ft',['sci_b_uart_extended_cfg_t',['../group___s_c_i___b___u_a_r_t.html#structsci__b__uart__extended__cfg__t',1,'']]],
   ['sci_5fb_5fuart_5finstance_5fctrl_5ft',['sci_b_uart_instance_ctrl_t',['../group___s_c_i___b___u_a_r_t.html#structsci__b__uart__instance__ctrl__t',1,'']]],
   ['sci_5fb_5fuart_5frs485_5fsetting_5ft',['sci_b_uart_rs485_setting_t',['../group___s_c_i___b___u_a_r_t.html#structsci__b__uart__rs485__setting__t',1,'']]],
+  ['sdhi_5fextended_5fcfg_5ft',['sdhi_extended_cfg_t',['../structsdhi__extended__cfg__t.html',1,'']]],
   ['sdhi_5finstance_5fctrl_5ft',['sdhi_instance_ctrl_t',['../structsdhi__instance__ctrl__t.html',1,'']]],
   ['sdmmc_5fapi_5ft',['sdmmc_api_t',['../group___s_d_m_m_c___a_p_i.html#structsdmmc__api__t',1,'']]],
   ['sdmmc_5fcallback_5fargs_5ft',['sdmmc_callback_args_t',['../group___s_d_m_m_c___a_p_i.html#structsdmmc__callback__args__t',1,'']]],

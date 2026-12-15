@@ -28,5 +28,6 @@ var searchData=
   ['adc_5fmode_5ft',['adc_mode_t',['../group___a_d_c___a_p_i.html#ga760a8dafdcddcfadfea0aa3e01159164',1,'r_adc_api.h']]],
   ['adc_5fresolution_5ft',['adc_resolution_t',['../group___a_d_c___a_p_i.html#gaf88bfcbfc4a19c82f8bb423218d13cda',1,'r_adc_api.h']]],
   ['adc_5fstate_5ft',['adc_state_t',['../group___a_d_c___a_p_i.html#ga2783ab2e29809bf0a50bc66c6fa8d3c6',1,'r_adc_api.h']]],
-  ['adc_5ftrigger_5ft',['adc_trigger_t',['../group___a_d_c___a_p_i.html#ga1ac380ffe2ebef256338616747d330e3',1,'r_adc_api.h']]]
+  ['adc_5ftrigger_5ft',['adc_trigger_t',['../group___a_d_c___a_p_i.html#ga1ac380ffe2ebef256338616747d330e3',1,'r_adc_api.h']]],
+  ['audio_5fplayback_5fevent_5ft',['audio_playback_event_t',['../group___a_u_d_i_o___p_l_a_y_b_a_c_k___a_p_i.html#ga937592eccbaa6ebe521017d834580610',1,'rm_audio_playback_api.h']]]
 ];

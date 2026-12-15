@@ -161,6 +161,7 @@ var searchData=
   ['gptp_5ftimer_5fvalue_5ft',['gptp_timer_value_t',['../group___g_p_t_p___a_p_i.html#structgptp__timer__value__t',1,'']]],
   ['group_5fcount',['group_count',['../group___a_d_c___b.html#a1339a1728e5b205cf8c7bc2cd76fc5f4',1,'adc_b_scan_cfg_t']]],
   ['group_5fmask',['group_mask',['../group___a_d_c___a_p_i.html#a2e4f7b7ce1a5858b39f7a85ad16ab655',1,'adc_callback_args_t']]],
+  ['gtetrg_5fstate',['gtetrg_state',['../group___p_o_e_g___a_p_i.html#a54f444d956ffc41c27e642495862031b',1,'poeg_pin_input_status_t']]],
   ['gtioca',['gtioca',['../group___g_p_t.html#ad323c6db6a695028d2926dfbf0a0dda8',1,'gpt_extended_cfg_t']]],
   ['gtioca_5fdisable_5fsetting',['gtioca_disable_setting',['../group___g_p_t.html#af8c63e238ee298b4f1dac545a597eff7',1,'gpt_extended_pwm_cfg_t']]],
   ['gtiocb',['gtiocb',['../group___g_p_t.html#a78476af74debd54ee8394dd0aa6d2505',1,'gpt_extended_cfg_t']]],
@@ -169,7 +170,8 @@ var searchData=
   ['gui_5fheap_5fsize',['gui_heap_size',['../structst__rm__emwin__rx__port__cfg.html#abefa6b944675fd5516b2c076eaff06f1',1,'st_rm_emwin_rx_port_cfg']]],
   ['graphics',['Graphics',['../group___r_e_n_e_s_a_s___g_r_a_p_h_i_c_s___i_n_t_e_r_f_a_c_e_s.html',1,'']]],
   ['graphics',['Graphics',['../group___r_e_n_e_s_a_s___g_r_a_p_h_i_c_s___m_o_d_u_l_e_s.html',1,'']]],
-  ['gptp_20ethernet_20switch_20module_28rm_5fgptp_5feswm_29',['gPTP Ethernet Switch Module(rm_gptp_eswm)',['../group___r_m___g_p_t_p___e_s_w_m.html',1,'']]],
+  ['gptp_20ethernet_20switch_20module_20_28rm_5fgptp_5feswm_29',['gPTP Ethernet Switch Module (rm_gptp_eswm)',['../group___r_m___g_p_t_p___e_s_w_m.html',1,'']]],
+  ['gptp_20middleware_20_28rm_5fgptp_5fmiddleware_29',['gPTP Middleware (rm_gptp_middleware)',['../group___r_m___g_p_t_p___m_i_d_d_l_e_w_a_r_e.html',1,'']]],
   ['gptp_20baremetal_20porting_20layer_20_28rm_5fgptp_5fsys_5fbaremetal_29',['gPTP Baremetal Porting Layer (rm_gptp_sys_baremetal)',['../group___r_m___g_p_t_p___s_y_s___b_a_r_e_m_e_t_a_l.html',1,'']]],
   ['gptp_20freertos_20porting_20layer_20_28rm_5fgptp_5fsys_5ffreertos_29',['gPTP FreeRTOS Porting Layer (rm_gptp_sys_freertos)',['../group___r_m___g_p_t_p___s_y_s___f_r_e_e_r_t_o_s.html',1,'']]]
 ];

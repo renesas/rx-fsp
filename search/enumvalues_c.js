@@ -4,6 +4,8 @@ var searchData=
   ['sci_5fb_5fuart_5fclock_5fext8x',['SCI_B_UART_CLOCK_EXT8X',['../group___s_c_i___b___u_a_r_t.html#gga6c7272b892e958ee32afb345eb1d1bd0acf92ad58648eb51823b24f83fe3831eb',1,'r_sci_b_uart.h']]],
   ['sci_5fb_5fuart_5fclock_5fint',['SCI_B_UART_CLOCK_INT',['../group___s_c_i___b___u_a_r_t.html#gga6c7272b892e958ee32afb345eb1d1bd0ae7e751b6add47042b86579de38c7a594',1,'r_sci_b_uart.h']]],
   ['sci_5fb_5fuart_5fclock_5fint_5fwith_5fbaudrate_5foutput',['SCI_B_UART_CLOCK_INT_WITH_BAUDRATE_OUTPUT',['../group___s_c_i___b___u_a_r_t.html#gga6c7272b892e958ee32afb345eb1d1bd0a84f9bc793954950b01385a933f8b588f',1,'r_sci_b_uart.h']]],
+  ['sci_5fb_5fuart_5fclock_5fsource_5fpclk',['SCI_B_UART_CLOCK_SOURCE_PCLK',['../group___s_c_i___b___u_a_r_t.html#gga2c20cd45aadc51946062050175291c04a231deecc825bec144e188c0183412324',1,'r_sci_b_uart.h']]],
+  ['sci_5fb_5fuart_5fclock_5fsource_5fsciclk',['SCI_B_UART_CLOCK_SOURCE_SCICLK',['../group___s_c_i___b___u_a_r_t.html#gga2c20cd45aadc51946062050175291c04abcd55dce9a8ca8fb425e64e3a64918c3',1,'r_sci_b_uart.h']]],
   ['sci_5fb_5fuart_5fflow_5fcontrol_5fcts',['SCI_B_UART_FLOW_CONTROL_CTS',['../group___s_c_i___b___u_a_r_t.html#ggac7f2f9b2d11f95e1f0c627b7523bfa89a6336e452a610c15b03b15585894b3bed',1,'r_sci_b_uart.h']]],
   ['sci_5fb_5fuart_5fflow_5fcontrol_5fctsrts',['SCI_B_UART_FLOW_CONTROL_CTSRTS',['../group___s_c_i___b___u_a_r_t.html#ggac7f2f9b2d11f95e1f0c627b7523bfa89aabd2461e141009a78626768f0ac07583',1,'r_sci_b_uart.h']]],
   ['sci_5fb_5fuart_5fflow_5fcontrol_5fhardware_5fctsrts',['SCI_B_UART_FLOW_CONTROL_HARDWARE_CTSRTS',['../group___s_c_i___b___u_a_r_t.html#ggac7f2f9b2d11f95e1f0c627b7523bfa89ab135f56a360b5266eb0988bb59650276',1,'r_sci_b_uart.h']]],

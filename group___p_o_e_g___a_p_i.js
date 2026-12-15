@@ -1,7 +1,18 @@
 var group___p_o_e_g___a_p_i =
 [
+    [ "poeg_pin_input_status_t", "group___p_o_e_g___a_p_i.html#structpoeg__pin__input__status__t", [
+      [ "poeg_state", "group___p_o_e_g___a_p_i.html#a35697d5dc54c55e379feeef92897e208", null ],
+      [ "gtetrg_state", "group___p_o_e_g___a_p_i.html#a54f444d956ffc41c27e642495862031b", null ]
+    ] ],
     [ "poeg_status_t", "group___p_o_e_g___a_p_i.html#structpoeg__status__t", [
-      [ "state", "group___p_o_e_g___a_p_i.html#aeae55874b243b6034a81711e3494bc6d", null ]
+      [ "state", "group___p_o_e_g___a_p_i.html#aeae55874b243b6034a81711e3494bc6d", null ],
+      [ "pin_input_state", "group___p_o_e_g___a_p_i.html#a04c7a07551b0dcf77577fad166086c7d", null ],
+      [ "elc_event_state", "group___p_o_e_g___a_p_i.html#a315f20cdbf235b4e5f2a66ea0f1bc196", null ],
+      [ "cpu_break_state", "group___p_o_e_g___a_p_i.html#a75c508f6abf439c255a5386dd5f02691", null ],
+      [ "non_flag_based_method_state", "group___p_o_e_g___a_p_i.html#a88ee5c1eea7ac42f3c2ab1043da5146d", null ],
+      [ "sofware_stop_disable_request", "group___p_o_e_g___a_p_i.html#aefd4c02c3dc496992fa808ca5e546c1e", null ],
+      [ "sad_notification_detected", "group___p_o_e_g___a_p_i.html#a20fdae255bbd3b39e738882859273aa8", null ],
+      [ "simultaneous_active_detected", "group___p_o_e_g___a_p_i.html#a4b3ebc78ee528a33b43afe3d32bd82ce", null ]
     ] ],
     [ "poeg_callback_args_t", "group___p_o_e_g___a_p_i.html#structpoeg__callback__args__t", [
       [ "p_context", "group___p_o_e_g___a_p_i.html#a8f0c59e654e29b1cf52996e7cd14ae1a", null ]
@@ -90,5 +101,35 @@ var group___p_o_e_g___a_p_i =
       [ "POEG_GTETRG_NOISE_FILTER_CLK_SOURCE_DIV_8", "group___p_o_e_g___a_p_i.html#ggab482b24d14d1c94f6f4ba9f5e39f8d0ba9aba7e8afb814c0cf6afb6ecde8ce56a", null ],
       [ "POEG_GTETRG_NOISE_FILTER_CLK_SOURCE_DIV_32", "group___p_o_e_g___a_p_i.html#ggab482b24d14d1c94f6f4ba9f5e39f8d0baddaa499f1862688b45cba87f56d698de", null ],
       [ "POEG_GTETRG_NOISE_FILTER_CLK_SOURCE_DIV_128", "group___p_o_e_g___a_p_i.html#ggab482b24d14d1c94f6f4ba9f5e39f8d0bad0691487948bf5184215e6962445c58f", null ]
+    ] ],
+    [ "poeg_pin_input_state_t", "group___p_o_e_g___a_p_i.html#ga71c7804f1c1d37875ad52f5a1929b131", [
+      [ "POEG_STATE_PIN_INPUT_STATE_LOW", "group___p_o_e_g___a_p_i.html#gga71c7804f1c1d37875ad52f5a1929b131a61fcf1f631c01523cfc22c20e437c777", null ],
+      [ "POEG_STATE_PIN_INPUT_STATE_HIGH", "group___p_o_e_g___a_p_i.html#gga71c7804f1c1d37875ad52f5a1929b131abfa13968b148b3836f0878f215d4a439", null ]
+    ] ],
+    [ "poeg_elc_event_state_t", "group___p_o_e_g___a_p_i.html#ga90231e6a6c29c8e70cdd0d4767180d89", [
+      [ "POEG_ELC_EVENT_0_STATE", "group___p_o_e_g___a_p_i.html#gga90231e6a6c29c8e70cdd0d4767180d89a4e2ab7b31e1f5865b0d438e3bc97ee06", null ],
+      [ "POEG_ELC_EVENT_1_STATE", "group___p_o_e_g___a_p_i.html#gga90231e6a6c29c8e70cdd0d4767180d89adc2414f3455c8708986e9ed86877a724", null ],
+      [ "POEG_ELC_EVENT_2_STATE", "group___p_o_e_g___a_p_i.html#gga90231e6a6c29c8e70cdd0d4767180d89aa2f4c7467ff040eb630e301e8b4e2629", null ],
+      [ "POEG_ELC_EVENT_3_STATE", "group___p_o_e_g___a_p_i.html#gga90231e6a6c29c8e70cdd0d4767180d89a54119d9505f4fb796d9fb8135c665023", null ],
+      [ "POEG_ELC_EVENT_4_STATE", "group___p_o_e_g___a_p_i.html#gga90231e6a6c29c8e70cdd0d4767180d89a1ccfdee575d56a3b3f45415cbb61b023", null ],
+      [ "POEG_ELC_EVENT_5_STATE", "group___p_o_e_g___a_p_i.html#gga90231e6a6c29c8e70cdd0d4767180d89ac807e6e51034de403064d33756319bbe", null ],
+      [ "POEG_ELC_EVENT_6_STATE", "group___p_o_e_g___a_p_i.html#gga90231e6a6c29c8e70cdd0d4767180d89addd8100c7b0baebff3cb66e293c68a9c", null ],
+      [ "POEG_ELC_EVENT_7_STATE", "group___p_o_e_g___a_p_i.html#gga90231e6a6c29c8e70cdd0d4767180d89aad845211495248d2db83e8b47ed99c4f", null ]
+    ] ],
+    [ "poeg_cpu_break_state_t", "group___p_o_e_g___a_p_i.html#gaadbf45303df95b1d3a2bbe7160ebe989", [
+      [ "POEG_CPU_BREAK_STATE_NOT_DETECTED", "group___p_o_e_g___a_p_i.html#ggaadbf45303df95b1d3a2bbe7160ebe989aec45d0e84c3c341a5d8cbce6b9540810", null ],
+      [ "POEG_CPU_BREAK_STATE_DETECTED", "group___p_o_e_g___a_p_i.html#ggaadbf45303df95b1d3a2bbe7160ebe989aeb87d365d5d2c0ef0297df8eb7440f2c", null ]
+    ] ],
+    [ "poeg_sad_notification_signal_state_t", "group___p_o_e_g___a_p_i.html#ga0235f94f85607074f39afaf961b90850", [
+      [ "POEG_SAD_NOTIFICATION_SIGNAL_STATE_NOT_DETECTED", "group___p_o_e_g___a_p_i.html#gga0235f94f85607074f39afaf961b90850a4296f3945c6ec308bceb4fb4ac3bc8bc", null ],
+      [ "POEG_SAD_NOTIFICATION_SIGNAL_STATE_DETECTED", "group___p_o_e_g___a_p_i.html#gga0235f94f85607074f39afaf961b90850a9ba35b2a1f1aa6d27ae8d1daf1c16103", null ]
+    ] ],
+    [ "poeg_non_flag_based_state_t", "group___p_o_e_g___a_p_i.html#ga98f85b581443816f7d5e5baa96bf7820", [
+      [ "POEG_NON_FLAG_BASED_STATE_NOT_DETECTED", "group___p_o_e_g___a_p_i.html#gga98f85b581443816f7d5e5baa96bf7820a668491ebf7e094c5118b6485b2dd7122", null ],
+      [ "POEG_NON_FLAG_BASED_STATE_DETECTED", "group___p_o_e_g___a_p_i.html#gga98f85b581443816f7d5e5baa96bf7820a9559471a1d3440793562740b8872dc28", null ]
+    ] ],
+    [ "poeg_software_stop_disable_request_state_t", "group___p_o_e_g___a_p_i.html#gae7a189a68efd1e7491dbbc2b3587f1a2", [
+      [ "POEG_SOFTWARE_STOP_DISABLE_STATE_NOT_REQUEST", "group___p_o_e_g___a_p_i.html#ggae7a189a68efd1e7491dbbc2b3587f1a2aa2c842d804c00f63c1a140295d8d698d", null ],
+      [ "POEG_SOFTWARE_STOP_DISABLE_STATE_REQUEST", "group___p_o_e_g___a_p_i.html#ggae7a189a68efd1e7491dbbc2b3587f1a2a3c5a50bd0516ff3595982627b427b28b", null ]
     ] ]
 ];

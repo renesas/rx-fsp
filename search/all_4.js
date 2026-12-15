@@ -40,6 +40,7 @@ var searchData=
   ['dead_5ftime_5fcount_5fdown',['dead_time_count_down',['../group___g_p_t.html#aafd7df5d2639958e4602b2f05b877707',1,'gpt_extended_pwm_cfg_t']]],
   ['dead_5ftime_5fcount_5fup',['dead_time_count_up',['../group___g_p_t.html#ad6a0d3919d4334ec367619aecd96b0f0',1,'gpt_extended_pwm_cfg_t']]],
   ['decimation_5fcount',['decimation_count',['../group___d_s_m_i_f.html#af5088d1066b775dfd766d3450c49d4ed',1,'dsmif_filter_cfg_t']]],
+  ['decode',['decode',['../group___r_m___a_d_p_c_m___d_e_c_o_d_e_r___a_p_i.html#a41dd0a53c8ad80b599e3027508ebfdf4',1,'adpcm_decoder_api_t']]],
   ['default_5fhandler',['Default_Handler',['../group___b_s_p___m_c_u.html#ga4e0c522c1bb26af24accaf20e6b87d12',1,'startup.c']]],
   ['default_5fphy_5flsi_5fcfg_5findex',['default_phy_lsi_cfg_index',['../group___r_m_a_c___p_h_y.html#a2ec5bc1df86d2588d5e9fb5aab9cc837',1,'rmac_phy_extended_cfg_t']]],
   ['dei',['dei',['../group___l_a_y_e_r3___s_w_i_t_c_h.html#ac44f5ce0c2560e7d4879605b7549fadf',1,'layer3_switch_frame_vlan_tag_t']]],
