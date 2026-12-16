@@ -1,20 +1,20 @@
 /**************************************************************************/
+
 /* This file is a copy of the nx_crypto_cbc.c file from NetX Duo          */
 /* It has been modified to work with Renesas Secure Crypto Engine.        */
 /*  \file nx_crypto_cbc_alt.c                                             */
 /**************************************************************************/
 
-/**************************************************************************/
-/*                                                                        */
-/*       Copyright (c) Microsoft Corporation. All rights reserved.        */
-/*                                                                        */
-/*       This software is licensed under the Microsoft Software License   */
-/*       Terms for Microsoft Azure RTOS. Full text of the license can be  */
-/*       found in the LICENSE file at https://aka.ms/AzureRTOS_EULA       */
-/*       and in the root directory of this software.                      */
-/*                                                                        */
-/**************************************************************************/
-
+/***************************************************************************
+ * Copyright (c) 2024 Microsoft Corporation
+ * Copyright (c) 2025-present Eclipse ThreadX Contributors
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the MIT License which is available at
+ * https://opensource.org/licenses/MIT.
+ *
+ * SPDX-License-Identifier: MIT
+ **************************************************************************/
 
 /**************************************************************************/
 /**************************************************************************/
@@ -28,6 +28,7 @@
 #include "rm_netx_secure_crypto.h"
 #include "nx_crypto_cbc.h"
 #if (0U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT)
+
 /**************************************************************************/
 /*                                                                        */
 /*  FUNCTION                                               RELEASE        */
@@ -69,16 +70,18 @@
 /*  09-30-2020     Timothy Stapko           Initial Version 6.1           */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_cbc_xor(UCHAR *plaintext, UCHAR *key, UCHAR *ciphertext, UCHAR block_size)
+NX_CRYPTO_KEEP static VOID _nx_crypto_cbc_xor (UCHAR * plaintext, UCHAR * key, UCHAR * ciphertext, UCHAR block_size)
 {
-UINT i;
+    UINT i;
 
     for (i = 0; i < block_size; i++)
     {
         ciphertext[i] = plaintext[i] ^ key[i];
     }
 }
+
 #endif
+
 /**************************************************************************/
 /*                                                                        */
 /*  FUNCTION                                               RELEASE        */
@@ -131,41 +134,47 @@ UINT i;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_cbc_encrypt(VOID *crypto_metadata, NX_CRYPTO_CBC *cbc_metadata,
-                                           UINT (*crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
-                                           UCHAR *input, UCHAR *output, UINT length, UCHAR block_size)
+NX_CRYPTO_KEEP UINT _nx_crypto_cbc_encrypt (VOID * crypto_metadata,
+                                            NX_CRYPTO_CBC * cbc_metadata,
+                                            UINT (* crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
+                                            UCHAR * input,
+                                            UCHAR * output,
+                                            UINT length,
+                                            UCHAR block_size)
 {
-UCHAR *last_cipher;
-UINT   i;
+    UCHAR * last_cipher;
+    UINT    i;
 
     if (block_size == 0)
     {
-        return(NX_CRYPTO_INVALID_PARAMETER);
+        return NX_CRYPTO_INVALID_PARAMETER;
     }
 
     /* Determine if data length is multiple of block size. */
     if (length % block_size)
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
     /* Determine if block size is larger than the size of save_input. */
-    if (block_size > sizeof(cbc_metadata -> nx_crypto_cbc_last_block))
+    if (block_size > sizeof(cbc_metadata->nx_crypto_cbc_last_block))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
+
 #if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT)
     NX_CRYPTO_PARAMETER_NOT_USED(crypto_function); /* Directly using AES CBC procedures from SCE */
     NX_CRYPTO_PARAMETER_NOT_USED(last_cipher);
     NX_CRYPTO_PARAMETER_NOT_USED(i);
-    return(sce_nx_crypto_cbc_encrypt(crypto_metadata, cbc_metadata, input, output, length));
-#else 
+
+    return sce_nx_crypto_cbc_encrypt(crypto_metadata, cbc_metadata, input, output, length);
+#else
+
     /* Pick up last cipher. */
-    last_cipher = cbc_metadata -> nx_crypto_cbc_last_block;
+    last_cipher = cbc_metadata->nx_crypto_cbc_last_block;
 
     for (i = 0; i < length; i += block_size)
     {
-
         /* XOR. */
         _nx_crypto_cbc_xor(&input[i], last_cipher, output, block_size);
 
@@ -179,12 +188,11 @@ UINT   i;
     }
 
     /* Store the last cipher for next round. */
-    NX_CRYPTO_MEMCPY(cbc_metadata -> nx_crypto_cbc_last_block, last_cipher, block_size); /* Use case of memcpy is verified. */
+    NX_CRYPTO_MEMCPY(cbc_metadata->nx_crypto_cbc_last_block, last_cipher, block_size); /* Use case of memcpy is verified. */
 
-    return(NX_CRYPTO_SUCCESS);
-#endif    
+    return NX_CRYPTO_SUCCESS;
+#endif
 }
-
 
 /**************************************************************************/
 /*                                                                        */
@@ -238,44 +246,49 @@ UINT   i;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_cbc_decrypt(VOID *crypto_metadata, NX_CRYPTO_CBC *cbc_metadata,
-                                           UINT (*crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
-                                           UCHAR *input, UCHAR *output, UINT length, UCHAR block_size)
+NX_CRYPTO_KEEP UINT _nx_crypto_cbc_decrypt (VOID * crypto_metadata,
+                                            NX_CRYPTO_CBC * cbc_metadata,
+                                            UINT (* crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
+                                            UCHAR * input,
+                                            UCHAR * output,
+                                            UINT length,
+                                            UCHAR block_size)
 {
-UCHAR *last_cipher;
-UCHAR save_input[16];
-UINT  i;
+    UCHAR * last_cipher;
+    UCHAR   save_input[16];
+    UINT    i;
 
     if (block_size == 0)
     {
-        return(NX_CRYPTO_INVALID_PARAMETER);
+        return NX_CRYPTO_INVALID_PARAMETER;
     }
 
     /* Determine if data length is multiple of block size. */
     if (length % block_size)
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
     /* Determine if block size is larger than the size of save_input. */
-    if (block_size > sizeof(cbc_metadata -> nx_crypto_cbc_last_block))
+    if (block_size > sizeof(cbc_metadata->nx_crypto_cbc_last_block))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
-    
+
 #if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT)
     NX_CRYPTO_PARAMETER_NOT_USED(crypto_function); /* Directly using AES CBC procedures from SCE */
     NX_CRYPTO_PARAMETER_NOT_USED(last_cipher);
     NX_CRYPTO_PARAMETER_NOT_USED(save_input);
     NX_CRYPTO_PARAMETER_NOT_USED(i);
-    return(sce_nx_crypto_cbc_decrypt(crypto_metadata, cbc_metadata, input, output, length));
+
+    return sce_nx_crypto_cbc_decrypt(crypto_metadata, cbc_metadata, input, output, length);
 #else
-    last_cipher = cbc_metadata -> nx_crypto_cbc_last_block;
- 
+    last_cipher = cbc_metadata->nx_crypto_cbc_last_block;
+
     for (i = 0; i < length; i += block_size)
     {
         /* If input == output, the xor clobbers the input buffer so we need to save off our last ciphertext
-           before doing the xor. */
+         * before doing the xor. */
         NX_CRYPTO_MEMCPY(save_input, &input[i], block_size); /* Use case of memcpy is verified. */
 
         /* Decrypt the block.  */
@@ -287,14 +300,13 @@ UINT  i;
         NX_CRYPTO_MEMCPY(last_cipher, save_input, block_size); /* Use case of memcpy is verified. */
     }
 
-#ifdef NX_SECURE_KEY_CLEAR
+ #ifdef NX_SECURE_KEY_CLEAR
     NX_CRYPTO_MEMSET(save_input, 0, sizeof(save_input));
-#endif /* NX_SECURE_KEY_CLEAR  */
+ #endif                                /* NX_SECURE_KEY_CLEAR  */
 
-    return(NX_CRYPTO_SUCCESS);
-#endif    
+    return NX_CRYPTO_SUCCESS;
+#endif
 }
-
 
 /**************************************************************************/
 /*                                                                        */
@@ -340,17 +352,16 @@ UINT  i;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_cbc_encrypt_init(NX_CRYPTO_CBC *cbc_metadata, UCHAR *iv, UINT iv_len)
+NX_CRYPTO_KEEP UINT _nx_crypto_cbc_encrypt_init (NX_CRYPTO_CBC * cbc_metadata, UCHAR * iv, UINT iv_len)
 {
-
     /* Determine if IV size is larger than the size of save_input. */
-    if (iv_len > sizeof(cbc_metadata -> nx_crypto_cbc_last_block))
+    if (iv_len > sizeof(cbc_metadata->nx_crypto_cbc_last_block))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
     /* Copy IV to last cipher. */
-    NX_CRYPTO_MEMCPY(cbc_metadata -> nx_crypto_cbc_last_block, iv, iv_len); /* Use case of memcpy is verified. */
+    NX_CRYPTO_MEMCPY(cbc_metadata->nx_crypto_cbc_last_block, iv, iv_len); /* Use case of memcpy is verified. */
 
-    return(NX_CRYPTO_SUCCESS);
+    return NX_CRYPTO_SUCCESS;
 }

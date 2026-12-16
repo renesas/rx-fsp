@@ -729,6 +729,7 @@ fsp_err_t R_SCI_B_UART_BaudSet (uart_ctrl_t * const p_api_ctrl, void const * con
 
 #if (SCI_B_UART_CFG_PARAM_CHECKING_ENABLE)
     FSP_ASSERT(p_ctrl);
+    FSP_ASSERT(p_baud_setting);
     FSP_ERROR_RETURN(SCI_B_UART_OPEN == p_ctrl->open, FSP_ERR_NOT_OPEN);
 
     /* Verify that the On-Chip baud rate generator is currently selected. */
@@ -745,7 +746,13 @@ fsp_err_t R_SCI_B_UART_BaudSet (uart_ctrl_t * const p_api_ctrl, void const * con
     p_ctrl->p_tx_src = NULL;
 
     /* Apply new baud rate register settings. */
-    p_ctrl->p_reg->SCR2 = ((sci_b_baud_setting_t *) p_baud_setting)->baudrate_bits_u.baudrate_bits;
+    sci_b_baud_setting_t const * p_setting = (sci_b_baud_setting_t const *) p_baud_setting;
+    p_ctrl->p_reg->SCR2 = p_setting->baudrate_bits_u.baudrate_bits;
+
+    uint32_t scr3 = p_ctrl->p_reg->SCR3;
+    scr3               &= (uint32_t) ~R_SCI_B0_SCR3_SYNDIS_Msk;
+    scr3               |= ((uint32_t) p_setting->clock_source << R_SCI_B0_SCR3_SYNDIS_Pos) & R_SCI_B0_SCR3_SYNDIS_Msk;
+    p_ctrl->p_reg->SCR3 = scr3;
 
     /* Restore all settings except transmit interrupts. */
     p_ctrl->p_reg->SCR0 = preserved_scr0;
@@ -957,7 +964,8 @@ fsp_err_t R_SCI_B_UART_ReadStop (uart_ctrl_t * const p_api_ctrl, uint32_t * rema
  * @param[in]  bitrate_modulation        Enable bitrate modulation
  * @param[in]  baud_rate_error_x_1000    Max baud rate error. At most &lt;baud_rate_percent_error&gt; x 1000 required
  *                                       for module to function. Absolute max baud_rate_error is 15000 (15%).
- * @param[out] p_baud_setting            Baud setting information stored here if successful
+ * @param[in,out] p_baud_setting         Baud setting information. clock_source specifies SCICLK or PCLK.
+ *                                       Calculated register settings are stored here if successful.
  *
  * @retval     FSP_SUCCESS               Baud rate is set successfully
  * @retval     FSP_ERR_ASSERTION         Null pointer
@@ -988,14 +996,20 @@ fsp_err_t R_SCI_B_UART_BaudCalculate (uint32_t                     baudrate,
     int32_t  hit_bit_err = SCI_B_UART_100_PERCENT_X_1000;
     uint8_t  hit_mddr    = 0U;
     uint32_t divisor     = 0U;
+    uint32_t freq_hz     = 0U;
 
-#if (BSP_FEATURE_BSP_HAS_SCISPI_CLOCK)
-    uint32_t freq_hz = R_FSP_SciSpiClockHzGet();
-#elif (BSP_FEATURE_BSP_HAS_SCI_CLOCK)
-    uint32_t freq_hz = R_FSP_SciClockHzGet();
-#else
-    uint32_t freq_hz = R_FSP_SystemClockHzGet(BSP_FEATURE_SCI_CLOCK);
+    if (SCI_B_UART_CLOCK_SOURCE_PCLK == p_baud_setting->clock_source)
+    {
+        freq_hz = R_FSP_SystemClockHzGet(BSP_FEATURE_SCI_CLOCK);
+    }
+    else
+    {
+#if (BSP_FEATURE_BSP_HAS_SCI_CLOCK)
+        freq_hz = R_FSP_SciClockHzGet();
+#else                                  // (BSP_FEATURE_BSP_HAS_SCISPI_CLOCK)
+        freq_hz = R_FSP_SciSpiClockHzGet();
 #endif
+    }
 
     for (uint32_t select_16_base_clk_cycles = 0U;
          select_16_base_clk_cycles <= 1U && (hit_bit_err > ((int32_t) baud_rate_error_x_1000));
@@ -1303,6 +1317,8 @@ static void r_sci_b_uart_config_set (sci_b_uart_instance_ctrl_t * const p_ctrl, 
     scr3 |= ((uint32_t) p_extend->rx_edge_start << R_SCI_B0_SCR3_RXDESEL_Pos) & R_SCI_B0_SCR3_RXDESEL_Msk;
     scr3 |= ((uint32_t) p_extend->rs485_setting.enable << R_SCI_B0_SCR3_DEEN_Pos) & R_SCI_B0_SCR3_DEEN_Msk;
     scr3 |= ((uint32_t) p_extend->clock << SCI_B_UART_SCR3_CKE_OFFSET) & SCI_B_UART_SCR3_CKE_MASK;
+    scr3 |= ((uint32_t) p_baud_setting->clock_source << R_SCI_B0_SCR3_SYNDIS_Pos) & R_SCI_B0_SCR3_SYNDIS_Msk;
+
 #if SCI_B_UART_CFG_FIFO_SUPPORT
     if (p_ctrl->fifo_depth > 0U)
     {

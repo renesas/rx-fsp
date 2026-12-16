@@ -8,14 +8,22 @@
 #define R_CAC_REG_H
 
 /* =========================================================================================================================== */
-/* ================                                          R_CAC                                           ================ */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
+/* ================                                           R_CAC                                           ================ */
 /* =========================================================================================================================== */
 
 /**
  * @brief Clock Frequency Accuracy Measurement Circuit 0 (R_CAC)
  */
 
-typedef struct                         /*!< (@ 0x87802400) R_CAC Structure                                           */
+typedef struct                         /*!< (@ 0x87802400) R_CAC Structure                                            */
 {
     union
     {
@@ -41,13 +49,13 @@ typedef struct                         /*!< (@ 0x87802400) R_CAC Structure      
         {
 #if defined(__BIG) && defined(__GNUC__)
             __IOM uint8_t EDGES   : 2; /*!< [7..6] Valid Edge Select                                                  */
-            __IOM uint8_t TCSS    : 2; /*!< [5..4] Timer Count Clock Source Select                                    */
+            __IOM uint8_t TCSS    : 2; /*!< [5..4] Timer Count Source Select                                          */
             __IOM uint8_t FMCS    : 3; /*!< [3..1] Measurement Target Clock Select                                    */
             __IOM uint8_t CACREFE : 1; /*!< [0..0] CACREF Pin Input Enable                                            */
 #else
             __IOM uint8_t CACREFE : 1; /*!< [0..0] CACREF Pin Input Enable                                            */
             __IOM uint8_t FMCS    : 3; /*!< [3..1] Measurement Target Clock Select                                    */
-            __IOM uint8_t TCSS    : 2; /*!< [5..4] Timer Count Clock Source Select                                    */
+            __IOM uint8_t TCSS    : 2; /*!< [5..4] Timer Count Source Select                                          */
             __IOM uint8_t EDGES   : 2; /*!< [7..6] Valid Edge Select                                                  */
 #endif
         } CACR1_b;
@@ -128,4 +136,6 @@ typedef struct                         /*!< (@ 0x87802400) R_CAC Structure      
     __IM uint16_t  CACNTBR;            /*!< (@ 0x0000000A) CAC Counter Buffer Register                                */
 } R_CAC_Type;                          /*!< Size = 12 (0xc)                                                           */
 
-#endif                                 /* R_CAC_REG_H */
+/** @} */ /* End of group Device_Peripheral_peripherals */
+
+#endif /* R_CAC_REG_H */

@@ -8,6 +8,14 @@
 #define R_DSMIF_POSMSK_H
 
 /* =========================================================================================================================== */
+/* ================                                 Pos/Mask Cluster Section                                  ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup PosMask_clusters
+ * @{
+ */
+
+/* =========================================================================================================================== */
 /* ================                                            TR                                             ================ */
 /* =========================================================================================================================== */
 
@@ -23,81 +31,99 @@
 /* =========================================================================================================================== */
 
 /* =========================================================  DSICR  ========================================================= */
-#define R_DSMIF0_CH_DSICR_IUE_Pos             (0UL)          /*!< IUE (Bit 0)                                           */
-#define R_DSMIF0_CH_DSICR_IUE_Msk             (0x1UL)        /*!< IUE (Bitfield-Mask: 0x01)                             */
-#define R_DSMIF0_CH_DSICR_IAUE_Pos            (1UL)          /*!< IAUE (Bit 1)                                          */
-#define R_DSMIF0_CH_DSICR_IAUE_Msk            (0x2UL)        /*!< IAUE (Bitfield-Mask: 0x01)                            */
-#define R_DSMIF0_CH_DSICR_IBUE_Pos            (2UL)          /*!< IBUE (Bit 2)                                          */
-#define R_DSMIF0_CH_DSICR_IBUE_Msk            (0x4UL)        /*!< IBUE (Bitfield-Mask: 0x01)                            */
-#define R_DSMIF0_CH_DSICR_ISE_Pos             (3UL)          /*!< ISE (Bit 3)                                           */
-#define R_DSMIF0_CH_DSICR_ISE_Msk             (0x8UL)        /*!< ISE (Bitfield-Mask: 0x01)                             */
-#define R_DSMIF0_CH_DSICR_IOEL0_Pos           (8UL)          /*!< IOEL0 (Bit 8)                                         */
-#define R_DSMIF0_CH_DSICR_IOEL0_Msk           (0x100UL)      /*!< IOEL0 (Bitfield-Mask: 0x01)                           */
-#define R_DSMIF0_CH_DSICR_IOEH0_Pos           (9UL)          /*!< IOEH0 (Bit 9)                                         */
-#define R_DSMIF0_CH_DSICR_IOEH0_Msk           (0x200UL)      /*!< IOEH0 (Bitfield-Mask: 0x01)                           */
-#define R_DSMIF0_CH_DSICR_IOEL1_Pos           (10UL)         /*!< IOEL1 (Bit 10)                                        */
-#define R_DSMIF0_CH_DSICR_IOEL1_Msk           (0x400UL)      /*!< IOEL1 (Bitfield-Mask: 0x01)                           */
-#define R_DSMIF0_CH_DSICR_IOEH1_Pos           (11UL)         /*!< IOEH1 (Bit 11)                                        */
-#define R_DSMIF0_CH_DSICR_IOEH1_Msk           (0x800UL)      /*!< IOEH1 (Bitfield-Mask: 0x01)                           */
-#define R_DSMIF0_CH_DSICR_IOEL2_Pos           (12UL)         /*!< IOEL2 (Bit 12)                                        */
-#define R_DSMIF0_CH_DSICR_IOEL2_Msk           (0x1000UL)     /*!< IOEL2 (Bitfield-Mask: 0x01)                           */
-#define R_DSMIF0_CH_DSICR_IOEH2_Pos           (13UL)         /*!< IOEH2 (Bit 13)                                        */
-#define R_DSMIF0_CH_DSICR_IOEH2_Msk           (0x2000UL)     /*!< IOEH2 (Bitfield-Mask: 0x01)                           */
-#define R_DSMIF0_CH_DSICR_OWNE0_Pos           (16UL)         /*!< OWNE0 (Bit 16)                                        */
-#define R_DSMIF0_CH_DSICR_OWNE0_Msk           (0x10000UL)    /*!< OWNE0 (Bitfield-Mask: 0x01)                           */
-#define R_DSMIF0_CH_DSICR_OWNE1_Pos           (17UL)         /*!< OWNE1 (Bit 17)                                        */
-#define R_DSMIF0_CH_DSICR_OWNE1_Msk           (0x20000UL)    /*!< OWNE1 (Bitfield-Mask: 0x01)                           */
-#define R_DSMIF0_CH_DSICR_OWNE2_Pos           (18UL)         /*!< OWNE2 (Bit 18)                                        */
-#define R_DSMIF0_CH_DSICR_OWNE2_Msk           (0x40000UL)    /*!< OWNE2 (Bitfield-Mask: 0x01)                           */
 #define R_DSMIF0_CH_DSICR_OWNE3_Pos           (19UL)         /*!< OWNE3 (Bit 19)                                        */
 #define R_DSMIF0_CH_DSICR_OWNE3_Msk           (0x80000UL)    /*!< OWNE3 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSICR_OWNE2_Pos           (18UL)         /*!< OWNE2 (Bit 18)                                        */
+#define R_DSMIF0_CH_DSICR_OWNE2_Msk           (0x40000UL)    /*!< OWNE2 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSICR_OWNE1_Pos           (17UL)         /*!< OWNE1 (Bit 17)                                        */
+#define R_DSMIF0_CH_DSICR_OWNE1_Msk           (0x20000UL)    /*!< OWNE1 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSICR_OWNE0_Pos           (16UL)         /*!< OWNE0 (Bit 16)                                        */
+#define R_DSMIF0_CH_DSICR_OWNE0_Msk           (0x10000UL)    /*!< OWNE0 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSICR_IOEH2_Pos           (13UL)         /*!< IOEH2 (Bit 13)                                        */
+#define R_DSMIF0_CH_DSICR_IOEH2_Msk           (0x2000UL)     /*!< IOEH2 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSICR_IOEL2_Pos           (12UL)         /*!< IOEL2 (Bit 12)                                        */
+#define R_DSMIF0_CH_DSICR_IOEL2_Msk           (0x1000UL)     /*!< IOEL2 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSICR_IOEH1_Pos           (11UL)         /*!< IOEH1 (Bit 11)                                        */
+#define R_DSMIF0_CH_DSICR_IOEH1_Msk           (0x800UL)      /*!< IOEH1 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSICR_IOEL1_Pos           (10UL)         /*!< IOEL1 (Bit 10)                                        */
+#define R_DSMIF0_CH_DSICR_IOEL1_Msk           (0x400UL)      /*!< IOEL1 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSICR_IOEH0_Pos           (9UL)          /*!< IOEH0 (Bit 9)                                         */
+#define R_DSMIF0_CH_DSICR_IOEH0_Msk           (0x200UL)      /*!< IOEH0 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSICR_IOEL0_Pos           (8UL)          /*!< IOEL0 (Bit 8)                                         */
+#define R_DSMIF0_CH_DSICR_IOEL0_Msk           (0x100UL)      /*!< IOEL0 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSICR_ISE_Pos             (3UL)          /*!< ISE (Bit 3)                                           */
+#define R_DSMIF0_CH_DSICR_ISE_Msk             (0x8UL)        /*!< ISE (Bitfield-Mask: 0x01)                             */
+#define R_DSMIF0_CH_DSICR_IBUE_Pos            (2UL)          /*!< IBUE (Bit 2)                                          */
+#define R_DSMIF0_CH_DSICR_IBUE_Msk            (0x4UL)        /*!< IBUE (Bitfield-Mask: 0x01)                            */
+#define R_DSMIF0_CH_DSICR_IAUE_Pos            (1UL)          /*!< IAUE (Bit 1)                                          */
+#define R_DSMIF0_CH_DSICR_IAUE_Msk            (0x2UL)        /*!< IAUE (Bitfield-Mask: 0x01)                            */
+#define R_DSMIF0_CH_DSICR_IUE_Pos             (0UL)          /*!< IUE (Bit 0)                                           */
+#define R_DSMIF0_CH_DSICR_IUE_Msk             (0x1UL)        /*!< IUE (Bitfield-Mask: 0x01)                             */
 /* ========================================================  DSCMCCR  ======================================================== */
-#define R_DSMIF0_CH_DSCMCCR_CKDIR_Pos         (0UL)          /*!< CKDIR (Bit 0)                                         */
-#define R_DSMIF0_CH_DSCMCCR_CKDIR_Msk         (0x1UL)        /*!< CKDIR (Bitfield-Mask: 0x01)                           */
-#define R_DSMIF0_CH_DSCMCCR_SEDGE_Pos         (7UL)          /*!< SEDGE (Bit 7)                                         */
-#define R_DSMIF0_CH_DSCMCCR_SEDGE_Msk         (0x80UL)       /*!< SEDGE (Bitfield-Mask: 0x01)                           */
 #define R_DSMIF0_CH_DSCMCCR_CKDIV_Pos         (8UL)          /*!< CKDIV (Bit 8)                                         */
 #define R_DSMIF0_CH_DSCMCCR_CKDIV_Msk         (0x3f00UL)     /*!< CKDIV (Bitfield-Mask: 0x3f)                           */
+#define R_DSMIF0_CH_DSCMCCR_SEDGE_Pos         (7UL)          /*!< SEDGE (Bit 7)                                         */
+#define R_DSMIF0_CH_DSCMCCR_SEDGE_Msk         (0x80UL)       /*!< SEDGE (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSCMCCR_CKDIR_Pos         (0UL)          /*!< CKDIR (Bit 0)                                         */
+#define R_DSMIF0_CH_DSCMCCR_CKDIR_Msk         (0x1UL)        /*!< CKDIR (Bitfield-Mask: 0x01)                           */
 /* ========================================================  DSCMFCR  ======================================================== */
-#define R_DSMIF0_CH_DSCMFCR_CMSINC_Pos        (0UL)          /*!< CMSINC (Bit 0)                                        */
-#define R_DSMIF0_CH_DSCMFCR_CMSINC_Msk        (0x3UL)        /*!< CMSINC (Bitfield-Mask: 0x03)                          */
-#define R_DSMIF0_CH_DSCMFCR_CMDEC_Pos         (8UL)          /*!< CMDEC (Bit 8)                                         */
-#define R_DSMIF0_CH_DSCMFCR_CMDEC_Msk         (0xff00UL)     /*!< CMDEC (Bitfield-Mask: 0xff)                           */
 #define R_DSMIF0_CH_DSCMFCR_CMSH_Pos          (16UL)         /*!< CMSH (Bit 16)                                         */
 #define R_DSMIF0_CH_DSCMFCR_CMSH_Msk          (0x1f0000UL)   /*!< CMSH (Bitfield-Mask: 0x1f)                            */
+#define R_DSMIF0_CH_DSCMFCR_CMDEC_Pos         (8UL)          /*!< CMDEC (Bit 8)                                         */
+#define R_DSMIF0_CH_DSCMFCR_CMDEC_Msk         (0xff00UL)     /*!< CMDEC (Bitfield-Mask: 0xff)                           */
+#define R_DSMIF0_CH_DSCMFCR_CMSINC_Pos        (0UL)          /*!< CMSINC (Bit 0)                                        */
+#define R_DSMIF0_CH_DSCMFCR_CMSINC_Msk        (0x3UL)        /*!< CMSINC (Bitfield-Mask: 0x03)                          */
 /* =======================================================  DSCMCTCR  ======================================================== */
-#define R_DSMIF0_CH_DSCMCTCR_CTSELA_Pos       (0UL)          /*!< CTSELA (Bit 0)                                        */
-#define R_DSMIF0_CH_DSCMCTCR_CTSELA_Msk       (0x7UL)        /*!< CTSELA (Bitfield-Mask: 0x07)                          */
-#define R_DSMIF0_CH_DSCMCTCR_CTSELB_Pos       (8UL)          /*!< CTSELB (Bit 8)                                        */
-#define R_DSMIF0_CH_DSCMCTCR_CTSELB_Msk       (0x700UL)      /*!< CTSELB (Bitfield-Mask: 0x07)                          */
-#define R_DSMIF0_CH_DSCMCTCR_DITSEL_Pos       (16UL)         /*!< DITSEL (Bit 16)                                       */
-#define R_DSMIF0_CH_DSCMCTCR_DITSEL_Msk       (0x30000UL)    /*!< DITSEL (Bitfield-Mask: 0x03)                          */
 #define R_DSMIF0_CH_DSCMCTCR_DEDGE_Pos        (23UL)         /*!< DEDGE (Bit 23)                                        */
 #define R_DSMIF0_CH_DSCMCTCR_DEDGE_Msk        (0x800000UL)   /*!< DEDGE (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSCMCTCR_DITSEL_Pos       (16UL)         /*!< DITSEL (Bit 16)                                       */
+#define R_DSMIF0_CH_DSCMCTCR_DITSEL_Msk       (0x30000UL)    /*!< DITSEL (Bitfield-Mask: 0x03)                          */
+#define R_DSMIF0_CH_DSCMCTCR_CTSELB_Pos       (8UL)          /*!< CTSELB (Bit 8)                                        */
+#define R_DSMIF0_CH_DSCMCTCR_CTSELB_Msk       (0x700UL)      /*!< CTSELB (Bitfield-Mask: 0x07)                          */
+#define R_DSMIF0_CH_DSCMCTCR_CTSELA_Pos       (0UL)          /*!< CTSELA (Bit 0)                                        */
+#define R_DSMIF0_CH_DSCMCTCR_CTSELA_Msk       (0x7UL)        /*!< CTSELA (Bitfield-Mask: 0x07)                          */
 /* ========================================================  DSEDCR  ========================================================= */
 #define R_DSMIF0_CH_DSEDCR_SDE_Pos            (0UL)          /*!< SDE (Bit 0)                                           */
 #define R_DSMIF0_CH_DSEDCR_SDE_Msk            (0x1UL)        /*!< SDE (Bitfield-Mask: 0x01)                             */
 /* ========================================================  DSSCTSR  ======================================================== */
-#define R_DSMIF0_CH_DSSCTSR_SCNTL_Pos         (0UL)          /*!< SCNTL (Bit 0)                                         */
-#define R_DSMIF0_CH_DSSCTSR_SCNTL_Msk         (0x1fffUL)     /*!< SCNTL (Bitfield-Mask: 0x1fff)                         */
 #define R_DSMIF0_CH_DSSCTSR_SCNTH_Pos         (16UL)         /*!< SCNTH (Bit 16)                                        */
 #define R_DSMIF0_CH_DSSCTSR_SCNTH_Msk         (0x1fff0000UL) /*!< SCNTH (Bitfield-Mask: 0x1fff)                         */
+#define R_DSMIF0_CH_DSSCTSR_SCNTL_Pos         (0UL)          /*!< SCNTL (Bit 0)                                         */
+#define R_DSMIF0_CH_DSSCTSR_SCNTL_Msk         (0x1fffUL)     /*!< SCNTL (Bitfield-Mask: 0x1fff)                         */
 /* ========================================================  DSOCFCR  ======================================================== */
-#define R_DSMIF0_CH_DSOCFCR_OCSINC_Pos        (0UL)          /*!< OCSINC (Bit 0)                                        */
-#define R_DSMIF0_CH_DSOCFCR_OCSINC_Msk        (0x3UL)        /*!< OCSINC (Bitfield-Mask: 0x03)                          */
-#define R_DSMIF0_CH_DSOCFCR_OCDEC_Pos         (8UL)          /*!< OCDEC (Bit 8)                                         */
-#define R_DSMIF0_CH_DSOCFCR_OCDEC_Msk         (0xff00UL)     /*!< OCDEC (Bitfield-Mask: 0xff)                           */
 #define R_DSMIF0_CH_DSOCFCR_OCSH_Pos          (16UL)         /*!< OCSH (Bit 16)                                         */
 #define R_DSMIF0_CH_DSOCFCR_OCSH_Msk          (0x1f0000UL)   /*!< OCSH (Bitfield-Mask: 0x1f)                            */
+#define R_DSMIF0_CH_DSOCFCR_OCDEC_Pos         (8UL)          /*!< OCDEC (Bit 8)                                         */
+#define R_DSMIF0_CH_DSOCFCR_OCDEC_Msk         (0xff00UL)     /*!< OCDEC (Bitfield-Mask: 0xff)                           */
+#define R_DSMIF0_CH_DSOCFCR_OCSINC_Pos        (0UL)          /*!< OCSINC (Bit 0)                                        */
+#define R_DSMIF0_CH_DSOCFCR_OCSINC_Msk        (0x3UL)        /*!< OCSINC (Bitfield-Mask: 0x03)                          */
 /* ========================================================  DSODCR  ========================================================= */
-#define R_DSMIF0_CH_DSODCR_OWFEN_Pos          (16UL)         /*!< OWFEN0 (Bit 16)                                       */
-#define R_DSMIF0_CH_DSODCR_OWFEN_Msk          (0x10000UL)    /*!< OWFEN0 (Bitfield-Mask: 0x01)                          */
-#define R_DSMIF0_CH_DSODCR_OWFE_Pos           (8UL)          /*!< OWFE0 (Bit 8)                                         */
-#define R_DSMIF0_CH_DSODCR_OWFE_Msk           (0x100UL)      /*!< OWFE0 (Bitfield-Mask: 0x01)                           */
-#define R_DSMIF0_CH_DSODCR_ODEH_Pos           (1UL)          /*!< ODEH0 (Bit 1)                                         */
-#define R_DSMIF0_CH_DSODCR_ODEH_Msk           (0x2UL)        /*!< ODEH0 (Bitfield-Mask: 0x01)                           */
-#define R_DSMIF0_CH_DSODCR_ODEL_Pos           (0UL)          /*!< ODEL0 (Bit 0)                                         */
-#define R_DSMIF0_CH_DSODCR_ODEL_Msk           (0x1UL)        /*!< ODEL0 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSODCR_OWFEN2_Pos         (18UL)         /*!< OWFEN2 (Bit 18)                                       */
+#define R_DSMIF0_CH_DSODCR_OWFEN2_Msk         (0x40000UL)    /*!< OWFEN2 (Bitfield-Mask: 0x01)                          */
+#define R_DSMIF0_CH_DSODCR_OWFEN1_Pos         (17UL)         /*!< OWFEN1 (Bit 17)                                       */
+#define R_DSMIF0_CH_DSODCR_OWFEN1_Msk         (0x20000UL)    /*!< OWFEN1 (Bitfield-Mask: 0x01)                          */
+#define R_DSMIF0_CH_DSODCR_OWFEN_Pos         (16UL)         /*!< OWFEN0 (Bit 16)                                       */
+#define R_DSMIF0_CH_DSODCR_OWFEN_Msk         (0x10000UL)    /*!< OWFEN0 (Bitfield-Mask: 0x01)                          */
+#define R_DSMIF0_CH_DSODCR_OWFE3_Pos          (11UL)         /*!< OWFE3 (Bit 11)                                        */
+#define R_DSMIF0_CH_DSODCR_OWFE3_Msk          (0x800UL)      /*!< OWFE3 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSODCR_OWFE2_Pos          (10UL)         /*!< OWFE2 (Bit 10)                                        */
+#define R_DSMIF0_CH_DSODCR_OWFE2_Msk          (0x400UL)      /*!< OWFE2 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSODCR_OWFE1_Pos          (9UL)          /*!< OWFE1 (Bit 9)                                         */
+#define R_DSMIF0_CH_DSODCR_OWFE1_Msk          (0x200UL)      /*!< OWFE1 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSODCR_OWFE_Pos          (8UL)          /*!< OWFE0 (Bit 8)                                         */
+#define R_DSMIF0_CH_DSODCR_OWFE_Msk          (0x100UL)      /*!< OWFE0 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSODCR_ODEH2_Pos          (5UL)          /*!< ODEH2 (Bit 5)                                         */
+#define R_DSMIF0_CH_DSODCR_ODEH2_Msk          (0x20UL)       /*!< ODEH2 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSODCR_ODEL2_Pos          (4UL)          /*!< ODEL2 (Bit 4)                                         */
+#define R_DSMIF0_CH_DSODCR_ODEL2_Msk          (0x10UL)       /*!< ODEL2 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSODCR_ODEH1_Pos          (3UL)          /*!< ODEH1 (Bit 3)                                         */
+#define R_DSMIF0_CH_DSODCR_ODEH1_Msk          (0x8UL)        /*!< ODEH1 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSODCR_ODEL1_Pos          (2UL)          /*!< ODEL1 (Bit 2)                                         */
+#define R_DSMIF0_CH_DSODCR_ODEL1_Msk          (0x4UL)        /*!< ODEL1 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSODCR_ODEH_Pos          (1UL)          /*!< ODEH0 (Bit 1)                                         */
+#define R_DSMIF0_CH_DSODCR_ODEH_Msk          (0x2UL)        /*!< ODEH0 (Bitfield-Mask: 0x01)                           */
+#define R_DSMIF0_CH_DSODCR_ODEL_Pos          (0UL)          /*!< ODEL0 (Bit 0)                                         */
+#define R_DSMIF0_CH_DSODCR_ODEL_Msk          (0x1UL)        /*!< ODEL0 (Bitfield-Mask: 0x01)                           */
 /* ========================================================  DSODWCR  ======================================================== */
 #define R_DSMIF0_CH_DSODWCR_OWNHCD2_Pos       (14UL)         /*!< OWNHCD2 (Bit 14)                                      */
 #define R_DSMIF0_CH_DSODWCR_OWNHCD2_Msk       (0x4000UL)     /*!< OWNHCD2 (Bitfield-Mask: 0x01)                         */
@@ -119,7 +145,7 @@
 #define R_DSMIF0_CH_DSODWCR_OWNM10_Msk        (0x2UL)        /*!< OWNM10 (Bitfield-Mask: 0x01)                          */
 #define R_DSMIF0_CH_DSODWCR_OWNM00_Pos        (0UL)          /*!< OWNM00 (Bit 0)                                        */
 #define R_DSMIF0_CH_DSODWCR_OWNM00_Msk        (0x1UL)        /*!< OWNM00 (Bitfield-Mask: 0x01)                          */
-/* =====================================================  DSODWN0FCR  ===================================================== */
+/* ======================================================  DSODWN0FCR  ======================================================= */
 #define R_DSMIF0_CH_DSODWN0FCR_OWFINT0_Pos    (31UL)         /*!< OWFINT0 (Bit 31)                                      */
 #define R_DSMIF0_CH_DSODWN0FCR_OWFINT0_Msk    (0x80000000UL) /*!< OWFINT0 (Bitfield-Mask: 0x01)                         */
 #define R_DSMIF0_CH_DSODWN0FCR_OWDR0_Pos      (16UL)         /*!< OWDR0 (Bit 16)                                        */
@@ -128,7 +154,7 @@
 #define R_DSMIF0_CH_DSODWN0FCR_OWTH0_Msk      (0x1f00UL)     /*!< OWTH0 (Bitfield-Mask: 0x1f)                           */
 #define R_DSMIF0_CH_DSODWN0FCR_OWSN0_Pos      (0UL)          /*!< OWSN0 (Bit 0)                                         */
 #define R_DSMIF0_CH_DSODWN0FCR_OWSN0_Msk      (0x1fUL)       /*!< OWSN0 (Bitfield-Mask: 0x1f)                           */
-/* =====================================================  DSODWN1FCR  ===================================================== */
+/* ======================================================  DSODWN1FCR  ======================================================= */
 #define R_DSMIF0_CH_DSODWN1FCR_OWFINT1_Pos    (31UL)         /*!< OWFINT1 (Bit 31)                                      */
 #define R_DSMIF0_CH_DSODWN1FCR_OWFINT1_Msk    (0x80000000UL) /*!< OWFINT1 (Bitfield-Mask: 0x01)                         */
 #define R_DSMIF0_CH_DSODWN1FCR_OWDR1_Pos      (16UL)         /*!< OWDR1 (Bit 16)                                        */
@@ -137,7 +163,7 @@
 #define R_DSMIF0_CH_DSODWN1FCR_OWTH1_Msk      (0x1f00UL)     /*!< OWTH1 (Bitfield-Mask: 0x1f)                           */
 #define R_DSMIF0_CH_DSODWN1FCR_OWSN1_Pos      (0UL)          /*!< OWSN1 (Bit 0)                                         */
 #define R_DSMIF0_CH_DSODWN1FCR_OWSN1_Msk      (0x1fUL)       /*!< OWSN1 (Bitfield-Mask: 0x1f)                           */
-/* =====================================================  DSODWN2FCR  ===================================================== */
+/* ======================================================  DSODWN2FCR  ======================================================= */
 #define R_DSMIF0_CH_DSODWN2FCR_OWFINT2_Pos    (31UL)         /*!< OWFINT2 (Bit 31)                                      */
 #define R_DSMIF0_CH_DSODWN2FCR_OWFINT2_Msk    (0x80000000UL) /*!< OWFINT2 (Bitfield-Mask: 0x01)                         */
 #define R_DSMIF0_CH_DSODWN2FCR_OWDR2_Pos      (16UL)         /*!< OWDR2 (Bit 16)                                        */
@@ -146,7 +172,7 @@
 #define R_DSMIF0_CH_DSODWN2FCR_OWTH2_Msk      (0x1f00UL)     /*!< OWTH2 (Bitfield-Mask: 0x1f)                           */
 #define R_DSMIF0_CH_DSODWN2FCR_OWSN2_Pos      (0UL)          /*!< OWSN2 (Bit 0)                                         */
 #define R_DSMIF0_CH_DSODWN2FCR_OWSN2_Msk      (0x1fUL)       /*!< OWSN2 (Bitfield-Mask: 0x1f)                           */
-/* ======================================================  DSCLOCK  ======================================================= */
+/* ========================================================  DSCLOCK  ======================================================== */
 #define R_DSMIF0_CH_DSCLOCK_WNFCRL_Pos        (0UL)          /*!< WNFCRL (Bit 0)                                        */
 #define R_DSMIF0_CH_DSCLOCK_WNFCRL_Msk        (0x1UL)        /*!< WNFCRL (Bitfield-Mask: 0x01)                          */
 /* =======================================================  DSCSTRTR  ======================================================== */
@@ -212,7 +238,7 @@
 #define R_DSMIF0_CH_DSCSR_CAUF_Pos            (1UL)          /*!< CAUF (Bit 1)                                          */
 #define R_DSMIF0_CH_DSCSR_CAUF_Msk            (0x2UL)        /*!< CAUF (Bitfield-Mask: 0x01)                            */
 #define R_DSMIF0_CH_DSCSR_DUF_Pos             (0UL)          /*!< DUF (Bit 0)                                           */
-#define R_DSMIF0_CH_DSCSR_DUF_Msk             (0x1UL)        /*!< DUF (Bitfield-Mask: 0x01)                         */
+#define R_DSMIF0_CH_DSCSR_DUF_Msk             (0x1UL)        /*!< DUF (Bitfield-Mask: 0x01)                             */
 /* ========================================================  DSCSCR  ========================================================= */
 #define R_DSMIF0_CH_DSCSCR_CLROWD3N_Pos       (19UL)         /*!< CLROWD3N (Bit 19)                                     */
 #define R_DSMIF0_CH_DSCSCR_CLROWD3N_Msk       (0x80000UL)    /*!< CLROWD3N (Bitfield-Mask: 0x01)                        */
@@ -242,6 +268,16 @@
 #define R_DSMIF0_CH_DSCSCR_CLRCAUF_Msk        (0x2UL)        /*!< CLRCAUF (Bitfield-Mask: 0x01)                         */
 #define R_DSMIF0_CH_DSCSCR_CLRDUF_Pos         (0UL)          /*!< CLRDUF (Bit 0)                                        */
 #define R_DSMIF0_CH_DSCSCR_CLRDUF_Msk         (0x1UL)        /*!< CLRDUF (Bitfield-Mask: 0x01)                          */
+
+/** @} */ /* End of group PosMask_clusters */
+
+/* =========================================================================================================================== */
+/* ================                                Pos/Mask Peripheral Section                                ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup PosMask_peripherals
+ * @{
+ */
 
 /* =========================================================================================================================== */
 /* ================                                         R_DSMIF0                                          ================ */
@@ -428,8 +464,12 @@
 #define R_DSMIF0_DSCSR_DUF0_Pos             (0UL)        /*!< DUF0 (Bit 0)                                          */
 #define R_DSMIF0_DSCSR_DUF0_Msk             (0x1UL)      /*!< DUF0 (Bitfield-Mask: 0x01)                            */
 /* ========================================================  DSCSSR  ========================================================= */
-#define R_DSMIF0_DSCSSR_CHSTATE_Pos         (0UL)        /*!< CHSTATE0 (Bit 0)                                      */
-#define R_DSMIF0_DSCSSR_CHSTATE_Msk         (0x1UL)      /*!< CHSTATE0 (Bitfield-Mask: 0x01)                        */
+#define R_DSMIF0_DSCSSR_CHSTATE2_Pos        (8UL)        /*!< CHSTATE2 (Bit 8)                                      */
+#define R_DSMIF0_DSCSSR_CHSTATE2_Msk        (0x100UL)    /*!< CHSTATE2 (Bitfield-Mask: 0x01)                        */
+#define R_DSMIF0_DSCSSR_CHSTATE1_Pos        (4UL)        /*!< CHSTATE1 (Bit 4)                                      */
+#define R_DSMIF0_DSCSSR_CHSTATE1_Msk        (0x10UL)     /*!< CHSTATE1 (Bitfield-Mask: 0x01)                        */
+#define R_DSMIF0_DSCSSR_CHSTATE_Pos         (0UL)         /*!< CHSTATE (Bit 0)                                      */
+#define R_DSMIF0_DSCSSR_CHSTATE_Msk         (0x1UL)       /*!< CHSTATE (Bitfield-Mask: 0x01)                        */
 /* ========================================================  DSCESCR  ======================================================== */
 #define R_DSMIF0_DSCESCR_CLRSUMERRH_Pos     (17UL)       /*!< CLRSUMERRH (Bit 17)                                   */
 #define R_DSMIF0_DSCESCR_CLRSUMERRH_Msk     (0x20000UL)  /*!< CLRSUMERRH (Bitfield-Mask: 0x01)                      */
@@ -504,11 +544,25 @@
 #define R_DSMIF0_DSCOCNSCR_CLROWD0N0_Pos    (0UL)        /*!< CLROWD0N0 (Bit 0)                                     */
 #define R_DSMIF0_DSCOCNSCR_CLROWD0N0_Msk    (0x1UL)      /*!< CLROWD0N0 (Bitfield-Mask: 0x01)                       */
 /* ========================================================  DSCSCR  ========================================================= */
+#define R_DSMIF0_DSCSCR_CLRCBUF2_Pos        (10UL)       /*!< CLRCBUF2 (Bit 10)                                     */
+#define R_DSMIF0_DSCSCR_CLRCBUF2_Msk        (0x400UL)    /*!< CLRCBUF2 (Bitfield-Mask: 0x01)                        */
+#define R_DSMIF0_DSCSCR_CLRCBUF1_Pos        (9UL)        /*!< CLRCBUF1 (Bit 9)                                      */
+#define R_DSMIF0_DSCSCR_CLRCBUF1_Msk        (0x200UL)    /*!< CLRCBUF1 (Bitfield-Mask: 0x01)                        */
 #define R_DSMIF0_DSCSCR_CLRCBUF_Pos         (8UL)        /*!< CLRCBUF0 (Bit 8)                                      */
 #define R_DSMIF0_DSCSCR_CLRCBUF_Msk         (0x100UL)    /*!< CLRCBUF0 (Bitfield-Mask: 0x01)                        */
+#define R_DSMIF0_DSCSCR_CLRCAUF2_Pos        (6UL)        /*!< CLRCAUF2 (Bit 6)                                      */
+#define R_DSMIF0_DSCSCR_CLRCAUF2_Msk        (0x40UL)     /*!< CLRCAUF2 (Bitfield-Mask: 0x01)                        */
+#define R_DSMIF0_DSCSCR_CLRCAUF1_Pos        (5UL)        /*!< CLRCAUF1 (Bit 5)                                      */
+#define R_DSMIF0_DSCSCR_CLRCAUF1_Msk        (0x20UL)     /*!< CLRCAUF1 (Bitfield-Mask: 0x01)                        */
 #define R_DSMIF0_DSCSCR_CLRCAUF_Pos         (4UL)        /*!< CLRCAUF0 (Bit 4)                                      */
 #define R_DSMIF0_DSCSCR_CLRCAUF_Msk         (0x10UL)     /*!< CLRCAUF0 (Bitfield-Mask: 0x01)                        */
+#define R_DSMIF0_DSCSCR_CLRDUF2_Pos         (2UL)        /*!< CLRDUF2 (Bit 2)                                       */
+#define R_DSMIF0_DSCSCR_CLRDUF2_Msk         (0x4UL)      /*!< CLRDUF2 (Bitfield-Mask: 0x01)                         */
+#define R_DSMIF0_DSCSCR_CLRDUF1_Pos         (1UL)        /*!< CLRDUF1 (Bit 1)                                       */
+#define R_DSMIF0_DSCSCR_CLRDUF1_Msk         (0x2UL)      /*!< CLRDUF1 (Bitfield-Mask: 0x01)                         */
 #define R_DSMIF0_DSCSCR_CLRDUF_Pos          (0UL)        /*!< CLRDUF0 (Bit 0)                                       */
 #define R_DSMIF0_DSCSCR_CLRDUF_Msk          (0x1UL)      /*!< CLRDUF0 (Bitfield-Mask: 0x01)                         */
+
+/** @} */ /* End of group PosMask_peripherals */
 
 #endif /* R_DSMIF_POSMSK_H */

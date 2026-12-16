@@ -1,14 +1,13 @@
-/**************************************************************************/
-/*                                                                        */
-/*       Copyright (c) Microsoft Corporation. All rights reserved.        */
-/*                                                                        */
-/*       This software is licensed under the Microsoft Software License   */
-/*       Terms for Microsoft Azure RTOS. Full text of the license can be  */
-/*       found in the LICENSE file at https://aka.ms/AzureRTOS_EULA       */
-/*       and in the root directory of this software.                      */
-/*                                                                        */
-/**************************************************************************/
-
+/***************************************************************************
+ * Copyright (c) 2024 Microsoft Corporation
+ * Copyright (c) 2025-present Eclipse ThreadX Contributors
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the MIT License which is available at
+ * https://opensource.org/licenses/MIT.
+ *
+ * SPDX-License-Identifier: MIT
+ **************************************************************************/
 
 /**************************************************************************/
 /**************************************************************************/
@@ -22,7 +21,6 @@
 #include "rm_netx_secure_crypto_cfg.h"
 #include "rm_netx_secure_crypto.h"
 #include "nx_crypto_gcm.h"
-
 
 /**************************************************************************/
 /*                                                                        */
@@ -68,28 +66,28 @@
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_gcm_xor(UCHAR *plaintext, UCHAR *key, UCHAR *ciphertext)
+NX_CRYPTO_KEEP static VOID _nx_crypto_gcm_xor (UCHAR * plaintext, UCHAR * key, UCHAR * ciphertext)
 {
 #ifdef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
-UINT *p = (UINT *)plaintext;
-UINT *c = (UINT *)ciphertext;
-UINT *k = (UINT *)key;
+    UINT * p = (UINT *) plaintext;
+    UINT * c = (UINT *) ciphertext;
+    UINT * k = (UINT *) key;
 
     c[0] = p[0] ^ k[0];
     c[1] = p[1] ^ k[1];
     c[2] = p[2] ^ k[2];
     c[3] = p[3] ^ k[3];
 #else
-    ciphertext[0] = plaintext[0] ^ key[0];
-    ciphertext[1] = plaintext[1] ^ key[1];
-    ciphertext[2] = plaintext[2] ^ key[2];
-    ciphertext[3] = plaintext[3] ^ key[3];
-    ciphertext[4] = plaintext[4] ^ key[4];
-    ciphertext[5] = plaintext[5] ^ key[5];
-    ciphertext[6] = plaintext[6] ^ key[6];
-    ciphertext[7] = plaintext[7] ^ key[7];
-    ciphertext[8] = plaintext[8] ^ key[8];
-    ciphertext[9] = plaintext[9] ^ key[9];
+    ciphertext[0]  = plaintext[0] ^ key[0];
+    ciphertext[1]  = plaintext[1] ^ key[1];
+    ciphertext[2]  = plaintext[2] ^ key[2];
+    ciphertext[3]  = plaintext[3] ^ key[3];
+    ciphertext[4]  = plaintext[4] ^ key[4];
+    ciphertext[5]  = plaintext[5] ^ key[5];
+    ciphertext[6]  = plaintext[6] ^ key[6];
+    ciphertext[7]  = plaintext[7] ^ key[7];
+    ciphertext[8]  = plaintext[8] ^ key[8];
+    ciphertext[9]  = plaintext[9] ^ key[9];
     ciphertext[10] = plaintext[10] ^ key[10];
     ciphertext[11] = plaintext[11] ^ key[11];
     ciphertext[12] = plaintext[12] ^ key[12];
@@ -98,8 +96,6 @@ UINT *k = (UINT *)key;
     ciphertext[15] = plaintext[15] ^ key[15];
 #endif
 }
-
-
 
 /**************************************************************************/
 /*                                                                        */
@@ -141,26 +137,28 @@ UINT *k = (UINT *)key;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_gcm_inc32(UCHAR *counter_block)
+NX_CRYPTO_KEEP static VOID _nx_crypto_gcm_inc32 (UCHAR * counter_block)
 {
-USHORT result;
+    USHORT result;
 
     /* Add one for last byte. */
-    result = (USHORT)(counter_block[15] + 1);
-    counter_block[15] = (UCHAR)(result & 0xFF);
+    result            = (USHORT) (counter_block[15] + 1);
+    counter_block[15] = (UCHAR) (result & 0xFF);
 
     /* Handle carry. */
-    result = (USHORT)((result >> 8) + counter_block[14]);
-    counter_block[14] = (UCHAR)(result & 0xFF);
-    result = (USHORT)((result >> 8) + counter_block[13]);
-    counter_block[13] = (UCHAR)(result & 0xFF);
-    result = (USHORT)((result >> 8) + counter_block[12]);
-    counter_block[12] = (UCHAR)(result & 0xFF);
+    result            = (USHORT) ((result >> 8) + counter_block[14]);
+    counter_block[14] = (UCHAR) (result & 0xFF);
+    result            = (USHORT) ((result >> 8) + counter_block[13]);
+    counter_block[13] = (UCHAR) (result & 0xFF);
+    result            = (USHORT) ((result >> 8) + counter_block[12]);
+    counter_block[12] = (UCHAR) (result & 0xFF);
 }
+
 #if (0U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) || ((0U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) && \
-    (0U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) && (0U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) && \
-    (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) && (0U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) && \
+    (0U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) && (0U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) &&              \
+    (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) && (0U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) &&     \
     (0U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) && (0U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
+
 /**************************************************************************/
 /*                                                                        */
 /*  FUNCTION                                               RELEASE        */
@@ -203,13 +201,13 @@ USHORT result;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_gcm_multi(UCHAR *x, UCHAR *y, UCHAR *output)
+NX_CRYPTO_KEEP static VOID _nx_crypto_gcm_multi (UCHAR * x, UCHAR * y, UCHAR * output)
 {
-UINT i;
-INT j;
-UCHAR v[NX_CRYPTO_GCM_BLOCK_SIZE];
-UCHAR lsb;
-UCHAR mask;
+    UINT  i;
+    INT   j;
+    UCHAR v[NX_CRYPTO_GCM_BLOCK_SIZE];
+    UCHAR lsb;
+    UCHAR mask;
 
     NX_CRYPTO_MEMSET(output, 0, NX_CRYPTO_GCM_BLOCK_SIZE);
     NX_CRYPTO_MEMCPY(v, y, NX_CRYPTO_GCM_BLOCK_SIZE); /* Use case of memcpy is verified. */
@@ -217,7 +215,6 @@ UCHAR mask;
     mask = 0x80;
     for (i = 0; i < NX_CRYPTO_GCM_BLOCK_SIZE_BITS; i++)
     {
-
         /* output = output xor v when the ith bit of x is set. */
         if (*x & mask)
         {
@@ -225,14 +222,15 @@ UCHAR mask;
         }
 
         /* Store the LSB before shift right. */
-        j = NX_CRYPTO_GCM_BLOCK_SIZE - 1;
+        j   = NX_CRYPTO_GCM_BLOCK_SIZE - 1;
         lsb = v[j];
 
         /* v = v >> 1 */
-        for (; j > 0; j--)
+        for ( ; j > 0; j--)
         {
-            v[j] = (UCHAR)((v[j] >> 1) | (v[j - 1] << 7));
+            v[j] = (UCHAR) ((v[j] >> 1) | (v[j - 1] << 7));
         }
+
         v[0] = v[0] >> 1;
 
         /* v = v xor R when LSB of v is set. */
@@ -249,7 +247,9 @@ UCHAR mask;
         }
     }
 }
+
 #endif
+
 /**************************************************************************/
 /*                                                                        */
 /*  FUNCTION                                               RELEASE        */
@@ -295,21 +295,20 @@ UCHAR mask;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_gcm_ghash_update(UCHAR *hkey, UCHAR *input, UINT input_length, UCHAR *output)
+NX_CRYPTO_KEEP static VOID _nx_crypto_gcm_ghash_update (UCHAR * hkey, UCHAR * input, UINT input_length, UCHAR * output)
 {
 #if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || \
+    (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) ||              \
+    (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) ||     \
     (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
     sce_nx_crypto_gcm_ghash_update(hkey, input, input_length, output);
 #else
-UCHAR tmp_block[NX_CRYPTO_GCM_BLOCK_SIZE];
-UINT i, n;
+    UCHAR tmp_block[NX_CRYPTO_GCM_BLOCK_SIZE];
+    UINT  i, n;
 
     n = input_length >> NX_CRYPTO_GCM_BLOCK_SIZE_SHIFT;
     for (i = 0; i < n; i++)
     {
-
         /* output = (output xor input) multi hkey */
         _nx_crypto_gcm_xor(output, input, tmp_block);
         _nx_crypto_gcm_multi(tmp_block, hkey, output);
@@ -319,9 +318,8 @@ UINT i, n;
     input_length -= n << NX_CRYPTO_GCM_BLOCK_SIZE_SHIFT;
     if (input_length > 0)
     {
-
         /* Pad the block with zeros when the input length is not
-            multiple of the block size. */
+         *  multiple of the block size. */
         NX_CRYPTO_MEMCPY(tmp_block, input, input_length); /* Use case of memcpy is verified. */
         NX_CRYPTO_MEMSET(&tmp_block[input_length], 0, sizeof(tmp_block) - input_length);
         _nx_crypto_gcm_xor(output, tmp_block, tmp_block);
@@ -377,18 +375,20 @@ UINT i, n;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_gcm_gctr(VOID *crypto_metadata,
-                                               UINT (*crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
-                                               UCHAR *input, UCHAR *output, UINT length, UCHAR *counter_block)
+NX_CRYPTO_KEEP static VOID _nx_crypto_gcm_gctr (VOID * crypto_metadata,
+                                                UINT (* crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
+                                                UCHAR * input,
+                                                UCHAR * output,
+                                                UINT length,
+                                                UCHAR * counter_block)
 {
-UCHAR aes_output[NX_CRYPTO_GCM_BLOCK_SIZE];
-UINT i, n;
+    UCHAR aes_output[NX_CRYPTO_GCM_BLOCK_SIZE];
+    UINT  i, n;
 
     n = length >> NX_CRYPTO_GCM_BLOCK_SIZE_SHIFT;
 
     for (i = 0; i < n; i++)
     {
-
         /* Encrypt the counter. */
         crypto_function(crypto_metadata, counter_block, aes_output, NX_CRYPTO_GCM_BLOCK_SIZE);
 
@@ -398,7 +398,7 @@ UINT i, n;
         /* Increase the counter block. */
         _nx_crypto_gcm_inc32(counter_block);
 
-        input += NX_CRYPTO_GCM_BLOCK_SIZE;
+        input  += NX_CRYPTO_GCM_BLOCK_SIZE;
         output += NX_CRYPTO_GCM_BLOCK_SIZE;
     }
 
@@ -408,11 +408,10 @@ UINT i, n;
         crypto_function(crypto_metadata, counter_block, aes_output, NX_CRYPTO_GCM_BLOCK_SIZE);
 
         /* Perform XOR operation on local buffer when
-            remaining input length is smaller than block size. */
+         *  remaining input length is smaller than block size. */
         _nx_crypto_gcm_xor(input, aes_output, aes_output);
         NX_CRYPTO_MEMCPY(output, aes_output, length); /* Use case of memcpy is verified. */
     }
-
 }
 
 /**************************************************************************/
@@ -466,22 +465,25 @@ UINT i, n;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_gcm_encrypt_init(VOID *crypto_metadata, NX_CRYPTO_GCM *gcm_metadata,
-                                                UINT (*crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
-                                                VOID *additional_data, UINT additional_len,
-                                                UCHAR *iv, UINT block_size)
+NX_CRYPTO_KEEP UINT _nx_crypto_gcm_encrypt_init (VOID * crypto_metadata,
+                                                 NX_CRYPTO_GCM * gcm_metadata,
+                                                 UINT (* crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
+                                                 VOID * additional_data,
+                                                 UINT additional_len,
+                                                 UCHAR * iv,
+                                                 UINT block_size)
 {
-UCHAR *hkey = gcm_metadata -> nx_crypto_gcm_hkey;
-UCHAR *j0 = gcm_metadata -> nx_crypto_gcm_j0;
-UCHAR *s = gcm_metadata -> nx_crypto_gcm_s;
-UCHAR *counter = gcm_metadata -> nx_crypto_gcm_counter;
-UCHAR tmp_block[NX_CRYPTO_GCM_BLOCK_SIZE];
-UCHAR iv_len;
+    UCHAR * hkey    = gcm_metadata->nx_crypto_gcm_hkey;
+    UCHAR * j0      = gcm_metadata->nx_crypto_gcm_j0;
+    UCHAR * s       = gcm_metadata->nx_crypto_gcm_s;
+    UCHAR * counter = gcm_metadata->nx_crypto_gcm_counter;
+    UCHAR   tmp_block[NX_CRYPTO_GCM_BLOCK_SIZE];
+    UCHAR   iv_len;
 
     /* Check the block size.  */
     if (block_size != NX_CRYPTO_GCM_BLOCK_SIZE)
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
     /* Generate hash key by encrypt the zero block. */
@@ -490,10 +492,9 @@ UCHAR iv_len;
 
     /* Generate the pre-counter block j0. */
     iv_len = iv[0];
-    iv = iv + 1;
+    iv     = iv + 1;
     if (iv_len == NX_CRYPTO_GCM_BLOCK_SIZE - 4)
     {
-
         /* When the length of IV is 12 then 1 is appended to IV to form j0. */
         /* j0 in increased before GCTR. */
         NX_CRYPTO_MEMCPY(j0, iv, iv_len); /* Use case of memcpy is verified. */
@@ -504,31 +505,32 @@ UCHAR iv_len;
     }
     else
     {
-
         /* When the length of IV is not 12 then apply GHASH to the IV. */
         NX_CRYPTO_MEMSET(j0, 0, NX_CRYPTO_GCM_BLOCK_SIZE);
         _nx_crypto_gcm_ghash_update(hkey, iv, iv_len, j0);
 
         /* Apply GHASH to the length of IV to form j0.*/
         NX_CRYPTO_MEMSET(tmp_block, 0, NX_CRYPTO_GCM_BLOCK_SIZE);
-        tmp_block[NX_CRYPTO_GCM_BLOCK_SIZE - 2] = (UCHAR)(((iv_len << 3) & 0xFF00) >> 8);
-        tmp_block[NX_CRYPTO_GCM_BLOCK_SIZE - 1] = (UCHAR)((iv_len << 3) & 0x00FF);
+        tmp_block[NX_CRYPTO_GCM_BLOCK_SIZE - 2] = (UCHAR) (((iv_len << 3) & 0xFF00) >> 8);
+        tmp_block[NX_CRYPTO_GCM_BLOCK_SIZE - 1] = (UCHAR) ((iv_len << 3) & 0x00FF);
         _nx_crypto_gcm_ghash_update(hkey, tmp_block, NX_CRYPTO_GCM_BLOCK_SIZE, j0);
     }
 
 #if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || \
+    (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) ||              \
+    (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) ||     \
     (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
     NX_CRYPTO_PARAMETER_NOT_USED(counter);
-    UINT ret = sce_nx_crypto_gcm_encrypt_init ((NX_CRYPTO_AES *)crypto_metadata, j0, additional_data, additional_len);
+    UINT ret = sce_nx_crypto_gcm_encrypt_init((NX_CRYPTO_AES *) crypto_metadata, j0, additional_data, additional_len);
     if (NX_CRYPTO_SUCCESS != ret)
     {
         return ret;
     }
+
     /* Apply GHASH to the additional authenticated data. */
     NX_CRYPTO_MEMSET(s, 0, NX_CRYPTO_GCM_BLOCK_SIZE);
 #else
+
     /* Apply GHASH to the additional authenticated data. */
     NX_CRYPTO_MEMSET(s, 0, NX_CRYPTO_GCM_BLOCK_SIZE);
     _nx_crypto_gcm_ghash_update(hkey, additional_data, additional_len, s);
@@ -537,14 +539,14 @@ UCHAR iv_len;
     NX_CRYPTO_MEMCPY(counter, j0, NX_CRYPTO_GCM_BLOCK_SIZE); /* Use case of memcpy is verified. */
     _nx_crypto_gcm_inc32(counter);
 #endif
-    gcm_metadata -> nx_crypto_gcm_additional_data_len = additional_len;
-    gcm_metadata -> nx_crypto_gcm_input_total_length = 0;
+    gcm_metadata->nx_crypto_gcm_additional_data_len = additional_len;
+    gcm_metadata->nx_crypto_gcm_input_total_length  = 0;
 
 #ifdef NX_SECURE_KEY_CLEAR
     NX_CRYPTO_MEMSET(tmp_block, 0, sizeof(tmp_block));
 #endif
 
-    return(NX_CRYPTO_SUCCESS);
+    return NX_CRYPTO_SUCCESS;
 }
 
 /**************************************************************************/
@@ -593,43 +595,49 @@ UCHAR iv_len;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_gcm_encrypt_update(VOID *crypto_metadata, NX_CRYPTO_GCM *gcm_metadata,
-                                                  UINT (*crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
-                                                  UCHAR *input, UCHAR *output, UINT length,
-                                                  UINT block_size)
+NX_CRYPTO_KEEP UINT _nx_crypto_gcm_encrypt_update (VOID * crypto_metadata,
+                                                   NX_CRYPTO_GCM * gcm_metadata,
+                                                   UINT (* crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
+                                                   UCHAR * input,
+                                                   UCHAR * output,
+                                                   UINT length,
+                                                   UINT block_size)
 {
-UCHAR *hkey = gcm_metadata -> nx_crypto_gcm_hkey;
-UCHAR *s = gcm_metadata -> nx_crypto_gcm_s;
-UCHAR *counter = gcm_metadata -> nx_crypto_gcm_counter;
+    UCHAR * hkey    = gcm_metadata->nx_crypto_gcm_hkey;
+    UCHAR * s       = gcm_metadata->nx_crypto_gcm_s;
+    UCHAR * counter = gcm_metadata->nx_crypto_gcm_counter;
 
     /* Check the block size.  */
     if (block_size != NX_CRYPTO_GCM_BLOCK_SIZE)
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
+
 #if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || \
+    (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) ||              \
+    (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) ||     \
     (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
     NX_CRYPTO_PARAMETER_NOT_USED(hkey);
     NX_CRYPTO_PARAMETER_NOT_USED(s);
     NX_CRYPTO_PARAMETER_NOT_USED(counter);
     NX_CRYPTO_PARAMETER_NOT_USED(crypto_function);
-    UINT ret = sce_nx_crypto_gcm_encrypt_update((NX_CRYPTO_AES *)crypto_metadata, input, output, length);
+    UINT ret = sce_nx_crypto_gcm_encrypt_update((NX_CRYPTO_AES *) crypto_metadata, input, output, length);
     if (NX_CRYPTO_SUCCESS != ret)
     {
         return ret;
     }
+
 #else
+
     /* Invoke GCTR function to encrypt or decrypt the input message. */
     _nx_crypto_gcm_gctr(crypto_metadata, crypto_function, input, output, length, counter);
 
     /* Apply GHASH to the cipher text. */
     _nx_crypto_gcm_ghash_update(hkey, output, length, s);
 #endif
-    gcm_metadata -> nx_crypto_gcm_input_total_length += length;
+    gcm_metadata->nx_crypto_gcm_input_total_length += length;
 
-    return(NX_CRYPTO_SUCCESS);
+    return NX_CRYPTO_SUCCESS;
 }
 
 /**************************************************************************/
@@ -678,72 +686,77 @@ UCHAR *counter = gcm_metadata -> nx_crypto_gcm_counter;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_gcm_encrypt_calculate(VOID *crypto_metadata, NX_CRYPTO_GCM *gcm_metadata,
-                                                     UINT (*crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
-                                                     UCHAR *output, UINT icv_len, UINT block_size)
+NX_CRYPTO_KEEP UINT _nx_crypto_gcm_encrypt_calculate (VOID * crypto_metadata,
+                                                      NX_CRYPTO_GCM * gcm_metadata,
+                                                      UINT (* crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
+                                                      UCHAR * output,
+                                                      UINT icv_len,
+                                                      UINT block_size)
 {
-UCHAR *hkey = gcm_metadata -> nx_crypto_gcm_hkey;
-UCHAR *j0 = gcm_metadata -> nx_crypto_gcm_j0;
-UCHAR *s = gcm_metadata -> nx_crypto_gcm_s;
-UCHAR tmp_block[NX_CRYPTO_GCM_BLOCK_SIZE];
-UINT additional_len = gcm_metadata -> nx_crypto_gcm_additional_data_len;
-UINT length;
+    UCHAR * hkey = gcm_metadata->nx_crypto_gcm_hkey;
+    UCHAR * j0   = gcm_metadata->nx_crypto_gcm_j0;
+    UCHAR * s    = gcm_metadata->nx_crypto_gcm_s;
+    UCHAR   tmp_block[NX_CRYPTO_GCM_BLOCK_SIZE];
+    UINT    additional_len = gcm_metadata->nx_crypto_gcm_additional_data_len;
+    UINT    length;
 
     /* Check the block size.  */
     if (block_size != NX_CRYPTO_GCM_BLOCK_SIZE)
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
     /* Apply GHASH to the length of additional authenticated data and the length of cipher text. */
-    length = gcm_metadata -> nx_crypto_gcm_input_total_length;
-    tmp_block[0] = 0;
-    tmp_block[1] = 0;
-    tmp_block[2] = 0;
-    tmp_block[3] = 0;
-    tmp_block[4] = (UCHAR)(((additional_len << 3) & 0xFF000000) >> 24);
-    tmp_block[5] = (UCHAR)(((additional_len << 3) & 0x00FF0000) >> 16);
-    tmp_block[6] = (UCHAR)(((additional_len << 3) & 0x0000FF00) >> 8);
-    tmp_block[7] = (UCHAR)((additional_len << 3) & 0x000000FF);
-    tmp_block[8] = 0;
-    tmp_block[9] = 0;
+    length        = gcm_metadata->nx_crypto_gcm_input_total_length;
+    tmp_block[0]  = 0;
+    tmp_block[1]  = 0;
+    tmp_block[2]  = 0;
+    tmp_block[3]  = 0;
+    tmp_block[4]  = (UCHAR) (((additional_len << 3) & 0xFF000000) >> 24);
+    tmp_block[5]  = (UCHAR) (((additional_len << 3) & 0x00FF0000) >> 16);
+    tmp_block[6]  = (UCHAR) (((additional_len << 3) & 0x0000FF00) >> 8);
+    tmp_block[7]  = (UCHAR) ((additional_len << 3) & 0x000000FF);
+    tmp_block[8]  = 0;
+    tmp_block[9]  = 0;
     tmp_block[10] = 0;
     tmp_block[11] = 0;
-    tmp_block[12] = (UCHAR)(((length << 3) & 0xFF000000) >> 24);
-    tmp_block[13] = (UCHAR)(((length << 3) & 0x00FF0000) >> 16);
-    tmp_block[14] = (UCHAR)(((length << 3) & 0x0000FF00) >> 8);
-    tmp_block[15] = (UCHAR)((length << 3) & 0x000000FF);
+    tmp_block[12] = (UCHAR) (((length << 3) & 0xFF000000) >> 24);
+    tmp_block[13] = (UCHAR) (((length << 3) & 0x00FF0000) >> 16);
+    tmp_block[14] = (UCHAR) (((length << 3) & 0x0000FF00) >> 8);
+    tmp_block[15] = (UCHAR) ((length << 3) & 0x000000FF);
 #if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || \
+    (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) ||              \
+    (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) ||     \
     (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
     NX_CRYPTO_PARAMETER_NOT_USED(hkey);
     NX_CRYPTO_PARAMETER_NOT_USED(s);
     NX_CRYPTO_PARAMETER_NOT_USED(j0);
     NX_CRYPTO_PARAMETER_NOT_USED(crypto_function);
-    UINT ret = sce_nx_crypto_gcm_encrypt_calculate((NX_CRYPTO_AES *)crypto_metadata, tmp_block, icv_len, output);
-#ifdef NX_SECURE_KEY_CLEAR
+    UINT ret = sce_nx_crypto_gcm_encrypt_calculate((NX_CRYPTO_AES *) crypto_metadata, tmp_block, icv_len, output);
+ #ifdef NX_SECURE_KEY_CLEAR
     NX_CRYPTO_MEMSET(tmp_block, 0, sizeof(tmp_block));
-#endif
+ #endif
     if (NX_CRYPTO_SUCCESS != ret)
     {
         return ret;
     }
+
 #else
     _nx_crypto_gcm_ghash_update(hkey, tmp_block, NX_CRYPTO_GCM_BLOCK_SIZE, s);
 
     /* Encrypt the GHASH result using GCTR with j0 as initial counter block.
-        The result is the authentication tag. */
+     *  The result is the authentication tag. */
     _nx_crypto_gcm_gctr(crypto_metadata, crypto_function, s, s, NX_CRYPTO_GCM_BLOCK_SIZE, j0);
 
     /* Append authentication tag to the end of the cipher text. */
     NX_CRYPTO_MEMCPY(output, s, icv_len); /* Use case of memcpy is verified. */
 
-#ifdef NX_SECURE_KEY_CLEAR
+ #ifdef NX_SECURE_KEY_CLEAR
     NX_CRYPTO_MEMSET(tmp_block, 0, sizeof(tmp_block));
+ #endif
 #endif
-#endif
-    return(NX_CRYPTO_SUCCESS);
+
+    return NX_CRYPTO_SUCCESS;
 }
 
 /**************************************************************************/
@@ -792,19 +805,22 @@ UINT length;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_gcm_decrypt_update(VOID *crypto_metadata, NX_CRYPTO_GCM *gcm_metadata,
-                                                  UINT (*crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
-                                                  UCHAR *input, UCHAR *output, UINT length,
-                                                  UINT block_size)
+NX_CRYPTO_KEEP UINT _nx_crypto_gcm_decrypt_update (VOID * crypto_metadata,
+                                                   NX_CRYPTO_GCM * gcm_metadata,
+                                                   UINT (* crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
+                                                   UCHAR * input,
+                                                   UCHAR * output,
+                                                   UINT length,
+                                                   UINT block_size)
 {
-UCHAR *hkey = gcm_metadata -> nx_crypto_gcm_hkey;
-UCHAR *s = gcm_metadata -> nx_crypto_gcm_s;
-UCHAR *counter = gcm_metadata -> nx_crypto_gcm_counter;
+    UCHAR * hkey    = gcm_metadata->nx_crypto_gcm_hkey;
+    UCHAR * s       = gcm_metadata->nx_crypto_gcm_s;
+    UCHAR * counter = gcm_metadata->nx_crypto_gcm_counter;
 
     /* Check the block size.  */
     if (block_size != NX_CRYPTO_GCM_BLOCK_SIZE)
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
     /* Apply GHASH to the cipher text. */
@@ -813,9 +829,9 @@ UCHAR *counter = gcm_metadata -> nx_crypto_gcm_counter;
     /* Invoke GCTR function to encrypt or decrypt the input message. */
     _nx_crypto_gcm_gctr(crypto_metadata, crypto_function, input, output, length, counter);
 
-    gcm_metadata -> nx_crypto_gcm_input_total_length += length;
+    gcm_metadata->nx_crypto_gcm_input_total_length += length;
 
-    return(NX_CRYPTO_SUCCESS);
+    return NX_CRYPTO_SUCCESS;
 }
 
 /**************************************************************************/
@@ -863,42 +879,45 @@ UCHAR *counter = gcm_metadata -> nx_crypto_gcm_counter;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_gcm_decrypt_calculate(VOID *crypto_metadata, NX_CRYPTO_GCM *gcm_metadata,
-                                                     UINT (*crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
-                                                     UCHAR *input, UINT icv_len, UINT block_size)
+NX_CRYPTO_KEEP UINT _nx_crypto_gcm_decrypt_calculate (VOID * crypto_metadata,
+                                                      NX_CRYPTO_GCM * gcm_metadata,
+                                                      UINT (* crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
+                                                      UCHAR * input,
+                                                      UINT icv_len,
+                                                      UINT block_size)
 {
-UCHAR *hkey = gcm_metadata -> nx_crypto_gcm_hkey;
-UCHAR *j0 = gcm_metadata -> nx_crypto_gcm_j0;
-UCHAR *s = gcm_metadata -> nx_crypto_gcm_s;
-UCHAR tmp_block[NX_CRYPTO_GCM_BLOCK_SIZE];
-UINT additional_len = gcm_metadata -> nx_crypto_gcm_additional_data_len;
-UINT length;
-UINT i;
+    UCHAR * hkey = gcm_metadata->nx_crypto_gcm_hkey;
+    UCHAR * j0   = gcm_metadata->nx_crypto_gcm_j0;
+    UCHAR * s    = gcm_metadata->nx_crypto_gcm_s;
+    UCHAR   tmp_block[NX_CRYPTO_GCM_BLOCK_SIZE];
+    UINT    additional_len = gcm_metadata->nx_crypto_gcm_additional_data_len;
+    UINT    length;
+    UINT    i;
 
     /* Check the block size.  */
     if (block_size != NX_CRYPTO_GCM_BLOCK_SIZE)
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
     /* Apply GHASH to the length of additional authenticated data and the length of cipher text. */
-    length = gcm_metadata -> nx_crypto_gcm_input_total_length;
-    tmp_block[0] = 0;
-    tmp_block[1] = 0;
-    tmp_block[2] = 0;
-    tmp_block[3] = 0;
-    tmp_block[4] = (UCHAR)(((additional_len << 3) & 0xFF000000) >> 24);
-    tmp_block[5] = (UCHAR)(((additional_len << 3) & 0x00FF0000) >> 16);
-    tmp_block[6] = (UCHAR)(((additional_len << 3) & 0x0000FF00) >> 8);
-    tmp_block[7] = (UCHAR)((additional_len << 3) & 0x000000FF);
-    tmp_block[8] = 0;
-    tmp_block[9] = 0;
+    length        = gcm_metadata->nx_crypto_gcm_input_total_length;
+    tmp_block[0]  = 0;
+    tmp_block[1]  = 0;
+    tmp_block[2]  = 0;
+    tmp_block[3]  = 0;
+    tmp_block[4]  = (UCHAR) (((additional_len << 3) & 0xFF000000) >> 24);
+    tmp_block[5]  = (UCHAR) (((additional_len << 3) & 0x00FF0000) >> 16);
+    tmp_block[6]  = (UCHAR) (((additional_len << 3) & 0x0000FF00) >> 8);
+    tmp_block[7]  = (UCHAR) ((additional_len << 3) & 0x000000FF);
+    tmp_block[8]  = 0;
+    tmp_block[9]  = 0;
     tmp_block[10] = 0;
     tmp_block[11] = 0;
-    tmp_block[12] = (UCHAR)(((length << 3) & 0xFF000000) >> 24);
-    tmp_block[13] = (UCHAR)(((length << 3) & 0x00FF0000) >> 16);
-    tmp_block[14] = (UCHAR)(((length << 3) & 0x0000FF00) >> 8);
-    tmp_block[15] = (UCHAR)((length << 3) & 0x000000FF);
+    tmp_block[12] = (UCHAR) (((length << 3) & 0xFF000000) >> 24);
+    tmp_block[13] = (UCHAR) (((length << 3) & 0x00FF0000) >> 16);
+    tmp_block[14] = (UCHAR) (((length << 3) & 0x0000FF00) >> 8);
+    tmp_block[15] = (UCHAR) ((length << 3) & 0x000000FF);
     _nx_crypto_gcm_ghash_update(hkey, tmp_block, NX_CRYPTO_GCM_BLOCK_SIZE, s);
 
 #ifdef NX_SECURE_KEY_CLEAR
@@ -906,7 +925,7 @@ UINT i;
 #endif
 
     /* Encrypt the GHASH result using GCTR with j0 as initial counter block.
-        The result is the authentication tag. */
+     *  The result is the authentication tag. */
     _nx_crypto_gcm_gctr(crypto_metadata, crypto_function, s, s, NX_CRYPTO_GCM_BLOCK_SIZE, j0);
 
     for (i = 0; i < icv_len; i++)
@@ -915,26 +934,27 @@ UINT i;
         {
 
             /* Authentication failed. */
-            return(NX_CRYPTO_AUTHENTICATION_FAILED);
+            return NX_CRYPTO_AUTHENTICATION_FAILED;
         }
     }
 
-    return(NX_CRYPTO_SUCCESS);
+    return NX_CRYPTO_SUCCESS;
 }
 
 #if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || \
+    (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) ||              \
+    (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) ||     \
     (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
+
 /***********************************************************************************************************************
  * GCM Decrypt Init and AAD setup. This includes preparing the IV.
  *
- * @note _nx_crypto_gcm_decrypt_init does not exist in NetX Crypto code and is mapped to _nx_crypto_gcm_encrypt_init. 
+ * @note _nx_crypto_gcm_decrypt_init does not exist in NetX Crypto code and is mapped to _nx_crypto_gcm_encrypt_init.
  *       SCE9 APIs are different for Encryption and Decryption.
  *       sce_nx_crypto_gcm_decrypt_init is created here to mimic an equivalent _nx_crypto_gcm_decrypt_init.
  *       This is directly called by the _nx_crypto_method_aes_gcm_operation function when HW AES is enabled.
  *       Only GHASH and block cipher is HW accelerated due to the nature of SCE9 procedures in handling partial blocks.
- * @note Keeping this function here instead of the nx_crypto_gcm_alt_process.c to satisfy dependancy of 
+ * @note Keeping this function here instead of the nx_crypto_gcm_alt_process.c to satisfy dependancy of
  *       static function _nx_crypto_gcm_inc32.
  *
  * @retval NX_CRYPTO_SUCCESS              GCM initialization was successful.
@@ -990,6 +1010,7 @@ UINT sce_nx_crypto_gcm_decrypt_init (VOID * crypto_metadata,
         tmp_block[NX_CRYPTO_GCM_BLOCK_SIZE - 1] = (UCHAR) ((iv_len << 3) & 0x00FF);
         sce_nx_crypto_gcm_ghash_update(hkey, tmp_block, NX_CRYPTO_GCM_BLOCK_SIZE, j0);
     }
+
     /* Apply GHASH to the additional authenticated data. */
     NX_CRYPTO_MEMSET(s, 0, NX_CRYPTO_GCM_BLOCK_SIZE);
 
@@ -1008,4 +1029,5 @@ UINT sce_nx_crypto_gcm_decrypt_init (VOID * crypto_metadata,
 
     return NX_CRYPTO_SUCCESS;
 }
+
 #endif

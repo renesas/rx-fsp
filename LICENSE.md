@@ -10,22 +10,16 @@
 | rm_motor_position<br>(pre-compiled libraries)         | Renesas Electronics Corporation    | [Renesas Software License Agreement](https://www.renesas.com/us/en/document/oth/disclaimer002)|
 | rm_motor_speed<br>(pre-compiled libraries)            | Renesas Electronics Corporation    | [Renesas Software License Agreement](https://www.renesas.com/us/en/document/oth/disclaimer002)|
 |<tr> <td colspan="3"><strong>Third-Party components included in the packs<strong></td></tr>                                                                                               |
-| [Amazon coreMQTT](https://github.com/FreeRTOS/coreMQTT) | Amazon.com, Inc. or its affiliates | MIT |
-| [Amazon corePKCS11](https://github.com/FreeRTOS/corePKCS11) | Amazon.com, Inc. or its affiliates | MIT |
-| [Amazon FreeRTOS Kernel](https://github.com/FreeRTOS/FreeRTOS-Kernel) | Amazon.com, Inc. or its affiliates | MIT |
-| [Amazon FreeRTOS+TCP](https://github.com/FreeRTOS/FreeRTOS-Plus-TCP) | Amazon.com, Inc. or its affiliates | MIT |
-| [FreeRTOS](https://github.com/FreeRTOS/FreeRTOS) | Amazon.com, Inc. or its affiliates | MIT |
-| [Open-CMSIS-Pack-Spec](https://github.com/Open-CMSIS-Pack/Open-CMSIS-Pack-Spec) | ARM Limited | Apache-2.0 License |
+| [Eclipse ThreadX](https://github.com/eclipse-threadx) | Microsoft Corporation | MIT |
+| [Eclipse ThreadX FileX](https://github.com/eclipse-threadx/filex) | Microsoft Corporation | MIT |
+| [Eclipse ThreadX USBX](https://github.com/eclipse-threadx/usbx) | Microsoft Corporation | MIT |
+| [emWin](https://www.segger.com/downloads/emwin/) | SEGGER-Renesas | Renesas Sub-license Agreement |
+| [FreeRTOS Kernel](https://github.com/FreeRTOS) | Amazon.com, Inc. or its affiliates | MIT |
+| [Lightweight TCP/IP (lwIP)](https://github.com/lwip-tcpip/lwip) | Swedish Institute of Computer Science | [BSD-3-Clause](#bsd-3-clause-license) |
+| [LittleFS](https://github.com/littlefs-project/littlefs) | ARM Limited | [BSD-3-Clause](#bsd-3-clause-license) |
 | [Mbed TLS](https://github.com/renesas/mbedtls) | ARM Limited | Apache-2.0 License |
-| [LittleFS](https://github.com/littlefs-project/littlefs) | ARM Limited | BSD-3-Clause |
-| [Lightweight TCP/IP (lwIP)](https://github.com/lwip-tcpip/lwip) | Swedish Institute of Computer Science | BSD-3-Clause |
 | [MCUboot](https://github.com/mcu-tools/mcuboot) | TrustedFirmware.org | Apache-2.0 License |
-| [Azure RTOS NetX Duo](https://github.com/renesas/netxduo) | Microsoft Corporation | MIT |
-| [Azure RTOS ThreadX](https://github.com/eclipse-threadx/threadx) | Microsoft Corporation | MIT |
-| [Azure RTOS USBX](https://github.com/eclipse-threadx/usbx) | Microsoft Corporation | MIT |
-| [SEGGER emWin](https://www.segger.com/downloads/emwin/) | SEGGER-Renesas | Renesas Sub-license Agreement |
-| [Lab-Project-FreeRTOS-FAT](https://github.com/FreeRTOS/Lab-Project-FreeRTOS-FAT) | Amazon.com, Inc. or its affiliates | MIT |
-| [CoreHTTP](https://github.com/FreeRTOS/coreHTTP) | Amazon.com, Inc. or its affiliates | MIT |
+| [Open-CMSIS-Pack-Spec](https://github.com/Open-CMSIS-Pack/Open-CMSIS-Pack-Spec) | ARM Limited | Apache-2.0 License |
 
 ## BSD 3-Clause License
 

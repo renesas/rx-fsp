@@ -8,11 +8,19 @@
 #define R_DMAC_REG_H
 
 /* =========================================================================================================================== */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
 /* ================                                          R_DMAC0                                          ================ */
 /* =========================================================================================================================== */
 
 /**
- * @brief DMA Controller (R_DMAC0)
+ * @brief DMA Controller 0 (R_DMAC0)
  */
 
 typedef struct                         /*!< (@ 0x87007000) R_DMAC0 Structure                                          */
@@ -28,11 +36,11 @@ typedef struct                         /*!< (@ 0x87007000) R_DMAC0 Structure    
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 6;
-            __IOM uint32_t DMCRAH : 10; /*!< [25..16] Upper bits of transfer count                                     */
-            __IOM uint32_t DMCRAL : 16; /*!< [15..0] Lower bits of transfer count                                      */
+            __IOM uint32_t DMCRAH : 10; /*!< [25..16] Upper Bits of Transfer Count                                     */
+            __IOM uint32_t DMCRAL : 16; /*!< [15..0] Lower Bits of Transfer Count                                      */
 #else
-            __IOM uint32_t DMCRAL : 16; /*!< [15..0] Lower bits of transfer count                                      */
-            __IOM uint32_t DMCRAH : 10; /*!< [25..16] Upper bits of transfer count                                     */
+            __IOM uint32_t DMCRAL : 16; /*!< [15..0] Lower Bits of Transfer Count                                      */
+            __IOM uint32_t DMCRAH : 10; /*!< [25..16] Upper Bits of Transfer Count                                     */
             uint32_t              : 6;
 #endif
         } DMCRA_b;
@@ -45,15 +53,11 @@ typedef struct                         /*!< (@ 0x87007000) R_DMAC0 Structure    
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t DMCRBH : 16; /*!< [31..16] Specifies the number of block, repeat or repeat-block
-                                         *   transfer operations.                                                      */
-            __IOM uint32_t DMCRBL : 16; /*!< [15..0] Functions as a number of block, repeat or repeat-block
-                                         *   transfer operations.                                                      */
+            __IOM uint32_t DMCRBH : 16; /*!< [31..16] Upper Bits of Block Transfer Count                               */
+            __IOM uint32_t DMCRBL : 16; /*!< [15..0] Lower Bits of Block Transfer Count                                */
 #else
-            __IOM uint32_t DMCRBL : 16; /*!< [15..0] Functions as a number of block, repeat or repeat-block
-                                         *   transfer operations.                                                      */
-            __IOM uint32_t DMCRBH : 16; /*!< [31..16] Specifies the number of block, repeat or repeat-block
-                                         *   transfer operations.                                                      */
+            __IOM uint32_t DMCRBL : 16; /*!< [15..0] Lower Bits of Block Transfer Count                                */
+            __IOM uint32_t DMCRBH : 16; /*!< [31..16] Upper Bits of Block Transfer Count                               */
 #endif
         } DMCRB_b;
     };
@@ -69,13 +73,13 @@ typedef struct                         /*!< (@ 0x87007000) R_DMAC0 Structure    
             __IOM uint16_t DTS  : 2;   /*!< [13..12] Repeat Area Select                                               */
             uint16_t            : 1;
             __IOM uint16_t TKP  : 1;   /*!< [10..10] Transfer Keeping                                                 */
-            __IOM uint16_t SZ   : 2;   /*!< [9..8] Transfer Data Size Select                                          */
+            __IOM uint16_t SZ   : 2;   /*!< [9..8] Transfer Data Size                                                 */
             uint16_t            : 6;
             __IOM uint16_t DCTG : 2;   /*!< [1..0] Transfer Request Source Select                                     */
 #else
             __IOM uint16_t DCTG : 2;   /*!< [1..0] Transfer Request Source Select                                     */
             uint16_t            : 6;
-            __IOM uint16_t SZ   : 2;   /*!< [9..8] Transfer Data Size Select                                          */
+            __IOM uint16_t SZ   : 2;   /*!< [9..8] Transfer Data Size                                                 */
             __IOM uint16_t TKP  : 1;   /*!< [10..10] Transfer Keeping                                                 */
             uint16_t            : 1;
             __IOM uint16_t DTS  : 2;   /*!< [13..12] Repeat Area Select                                               */
@@ -120,25 +124,19 @@ typedef struct                         /*!< (@ 0x87007000) R_DMAC0 Structure    
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint16_t SM   : 2;   /*!< [15..14] Source Address Update Mode                                       */
-            __IOM uint16_t SADR : 1;   /*!< [13..13] Source Address Update Select After Reload                        */
-            __IOM uint16_t SARA : 5;   /*!< [12..8] Source Address Extended Repeat Area. Specifies the extended
-                                        *   repeat area on the source address. For details on the settings.           */
-            __IOM uint16_t DM   : 2;   /*!< [7..6] Destination Address Update Mode                                    */
-            __IOM uint16_t DADR : 1;   /*!< [5..5] Destination Address Update Select After Reload                     */
-            __IOM uint16_t DARA : 5;   /*!< [4..0] Destination Address Extended Repeat Area. Specifies the
-                                        *   extended repeat area on the destination address. For details
-                                        *   on the settings.                                                          */
+            __IOM uint16_t SM   : 2;   /*!< [15..14] Source Address Update Mode Select                                */
+            __IOM uint16_t SADR : 1;   /*!< [13..13] Source Address Update Setting after Reload                       */
+            __IOM uint16_t SARA : 5;   /*!< [12..8] Source Address Extended Repeat Area Setting                       */
+            __IOM uint16_t DM   : 2;   /*!< [7..6] Destination Address Update Mode Select                             */
+            __IOM uint16_t DADR : 1;   /*!< [5..5] Destination Address Update Setting after Reload                    */
+            __IOM uint16_t DARA : 5;   /*!< [4..0] Destination Address Extended Repeat Area Setting                   */
 #else
-            __IOM uint16_t DARA : 5;   /*!< [4..0] Destination Address Extended Repeat Area. Specifies the
-                                        *   extended repeat area on the destination address. For details
-                                        *   on the settings.                                                          */
-            __IOM uint16_t DADR : 1;   /*!< [5..5] Destination Address Update Select After Reload                     */
-            __IOM uint16_t DM   : 2;   /*!< [7..6] Destination Address Update Mode                                    */
-            __IOM uint16_t SARA : 5;   /*!< [12..8] Source Address Extended Repeat Area. Specifies the extended
-                                        *   repeat area on the source address. For details on the settings.           */
-            __IOM uint16_t SADR : 1;   /*!< [13..13] Source Address Update Select After Reload                        */
-            __IOM uint16_t SM   : 2;   /*!< [15..14] Source Address Update Mode                                       */
+            __IOM uint16_t DARA : 5;   /*!< [4..0] Destination Address Extended Repeat Area Setting                   */
+            __IOM uint16_t DADR : 1;   /*!< [5..5] Destination Address Update Setting after Reload                    */
+            __IOM uint16_t DM   : 2;   /*!< [7..6] Destination Address Update Mode Select                             */
+            __IOM uint16_t SARA : 5;   /*!< [12..8] Source Address Extended Repeat Area Setting                       */
+            __IOM uint16_t SADR : 1;   /*!< [13..13] Source Address Update Setting after Reload                       */
+            __IOM uint16_t SM   : 2;   /*!< [15..14] Source Address Update Mode Select                                */
 #endif
         } DMAMD_b;
     };
@@ -169,13 +167,13 @@ typedef struct                         /*!< (@ 0x87007000) R_DMAC0 Structure    
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint8_t             : 3;
-            __IOM uint8_t CLRS  : 1;   /*!< [4..4] DMA Software Start Bit Auto Clear Select                           */
+            __IOM uint8_t CLRS  : 1;   /*!< [4..4] DMA Software Start Bit Auto Clear Setting                          */
             uint8_t             : 3;
             __IOM uint8_t SWREQ : 1;   /*!< [0..0] DMA Software Start                                                 */
 #else
             __IOM uint8_t SWREQ : 1;   /*!< [0..0] DMA Software Start                                                 */
             uint8_t             : 3;
-            __IOM uint8_t CLRS  : 1;   /*!< [4..4] DMA Software Start Bit Auto Clear Select                           */
+            __IOM uint8_t CLRS  : 1;   /*!< [4..4] DMA Software Start Bit Auto Clear Setting                          */
             uint8_t             : 3;
 #endif
         } DMREQ_b;
@@ -205,7 +203,7 @@ typedef struct                         /*!< (@ 0x87007000) R_DMAC0 Structure    
 
     union
     {
-        __IOM uint8_t DMCSL;           /*!< (@ 0x0000001F) DMAC Activation Source Flag Control Register               */
+        __IOM uint8_t DMCSL;           /*!< (@ 0x0000001F) DMAC Trigger Source Flag Control Register                  */
 
         struct
         {
@@ -228,15 +226,11 @@ typedef struct                         /*!< (@ 0x87007000) R_DMAC0 Structure    
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t DMSBSH : 16; /*!< [31..16] Specifies the repeat-area size in repeat block transfer
-                                         *   mode.                                                                     */
-            __IOM uint32_t DMSBSL : 16; /*!< [15..0] Functions as data transfer counter in repeat block transfer
-                                         *   mode.                                                                     */
+            __IOM uint32_t DMSBSH : 16; /*!< [31..16] Upper Bits of Source Buffer Size                                 */
+            __IOM uint32_t DMSBSL : 16; /*!< [15..0] Lower Bits of Source Buffer Size                                  */
 #else
-            __IOM uint32_t DMSBSL : 16; /*!< [15..0] Functions as data transfer counter in repeat block transfer
-                                         *   mode.                                                                     */
-            __IOM uint32_t DMSBSH : 16; /*!< [31..16] Specifies the repeat-area size in repeat block transfer
-                                         *   mode.                                                                     */
+            __IOM uint32_t DMSBSL : 16; /*!< [15..0] Lower Bits of Source Buffer Size                                  */
+            __IOM uint32_t DMSBSH : 16; /*!< [31..16] Upper Bits of Source Buffer Size                                 */
 #endif
         } DMSBS_b;
     };
@@ -248,15 +242,11 @@ typedef struct                         /*!< (@ 0x87007000) R_DMAC0 Structure    
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t DMDBSH : 16; /*!< [31..16] Specifies the repeat-area size in repeat block transfer
-                                         *   mode.                                                                     */
-            __IOM uint32_t DMDBSL : 16; /*!< [15..0] Functions as data transfer counter in repeat block transfer
-                                         *   mode.                                                                     */
+            __IOM uint32_t DMDBSH : 16; /*!< [31..16] Upper Bits of Destination Buffer Size                            */
+            __IOM uint32_t DMDBSL : 16; /*!< [15..0] Lower Bits of Destination Buffer Size                             */
 #else
-            __IOM uint32_t DMDBSL : 16; /*!< [15..0] Functions as data transfer counter in repeat block transfer
-                                         *   mode.                                                                     */
-            __IOM uint32_t DMDBSH : 16; /*!< [31..16] Specifies the repeat-area size in repeat block transfer
-                                         *   mode.                                                                     */
+            __IOM uint32_t DMDBSL : 16; /*!< [15..0] Lower Bits of Destination Buffer Size                             */
+            __IOM uint32_t DMDBSH : 16; /*!< [31..16] Upper Bits of Destination Buffer Size                            */
 #endif
         } DMDBS_b;
     };
@@ -279,5 +269,7 @@ typedef struct                         /*!< (@ 0x87007000) R_DMAC0 Structure    
     __IM uint8_t  RESERVED2;
     __IM uint16_t RESERVED3;
 } R_DMAC0_Type;                        /*!< Size = 52 (0x34)                                                          */
+
+/** @} */ /* End of group Device_Peripheral_peripherals */
 
 #endif /* R_DMAC_REG_H */

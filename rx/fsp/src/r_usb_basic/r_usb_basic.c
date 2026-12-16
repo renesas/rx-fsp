@@ -20,27 +20,27 @@
 #include "src/hw/inc/r_usb_reg_access.h"
 
 #if (BSP_CFG_RTOS == 1)
- #include "../../../microsoft/azure-rtos/usbx/common/core/inc/ux_api.h"
- #include "../../../microsoft/azure-rtos/usbx/common/core/inc/ux_system.h"
+ #include "../../../eclipse-threadx/usbx/common/core/inc/ux_api.h"
+ #include "../../../eclipse-threadx/usbx/common/core/inc/ux_system.h"
  #if defined(USB_CFG_HCDC_USE)
-  #include "../../../microsoft/azure-rtos/usbx/common/usbx_host_classes/inc/ux_host_class_cdc_acm.h"
+  #include "../../../eclipse-threadx/usbx/common/usbx_host_classes/inc/ux_host_class_cdc_acm.h"
  #endif                                /* defined(USB_CFG_HCDC_USE) */
  #if defined(USB_CFG_HMSC_USE)
-  #include "../../../microsoft/azure-rtos/usbx/common/usbx_host_classes/inc/ux_host_class_storage.h"
+  #include "../../../eclipse-threadx/usbx/common/usbx_host_classes/inc/ux_host_class_storage.h"
  #endif                                /* defined(USB_CFG_HMSC_USE) */
  #if defined(USB_CFG_HHID_USE)
-  #include "../../../microsoft/azure-rtos/usbx/common/usbx_host_classes/inc/ux_host_class_hid.h"
-  #include "../../../microsoft/azure-rtos/usbx/common/usbx_host_classes/inc/ux_host_class_hid_keyboard.h"
-  #include "../../../microsoft/azure-rtos/usbx/common/usbx_host_classes/inc/ux_host_class_hid_mouse.h"
+  #include "../../../eclipse-threadx/usbx/common/usbx_host_classes/inc/ux_host_class_hid.h"
+  #include "../../../eclipse-threadx/usbx/common/usbx_host_classes/inc/ux_host_class_hid_keyboard.h"
+  #include "../../../eclipse-threadx/usbx/common/usbx_host_classes/inc/ux_host_class_hid_mouse.h"
  #endif                                /* defined(USB_CFG_HHID_USE) */
  #if defined(USB_CFG_HPRN_USE)
-  #include "../../../microsoft/azure-rtos/usbx/common/usbx_host_classes/inc/ux_host_class_printer.h"
+  #include "../../../eclipse-threadx/usbx/common/usbx_host_classes/inc/ux_host_class_printer.h"
  #endif                                /* defined(USB_CFG_HPRN_USE) */
  #if defined(USB_CFG_HUVC_USE)
-  #include "../../../microsoft/azure-rtos/usbx/common/usbx_host_classes/inc/ux_host_class_video.h"
+  #include "../../../eclipse-threadx/usbx/common/usbx_host_classes/inc/ux_host_class_video.h"
  #endif                                /* defined(USB_CFG_HUVC_USE) */
  #if ((USB_CFG_MODE & USB_CFG_HOST) == USB_CFG_HOST)
-  #include "../../../microsoft/azure-rtos/usbx/common/usbx_host_classes/inc/ux_host_class_hub.h"
+  #include "../../../eclipse-threadx/usbx/common/usbx_host_classes/inc/ux_host_class_hub.h"
  #endif /* ((USB_CFG_MODE & USB_CFG_HOST) == USB_CFG_HOST) */
 #endif                                 /* #if (BSP_CFG_RTOS == 1) */
 
@@ -436,6 +436,7 @@ fsp_err_t R_USB_Open (usb_ctrl_t * const p_ctrl, usb_cfg_t const * const p_cfg)
         case USB_CLASS_INTERNAL_PVND:
         case USB_CLASS_INTERNAL_PMSC:
         case USB_CLASS_INTERNAL_PAUD:
+        case USB_CLASS_INTERNAL_PUVC:
         case USB_CLASS_INTERNAL_PPRN:
         case USB_CLASS_INTERNAL_DFU:
         {
@@ -834,7 +835,7 @@ fsp_err_t R_USB_Open (usb_ctrl_t * const p_ctrl, usb_cfg_t const * const p_cfg)
         if (USB_MODE_HOST == p_cfg->usb_mode)
         {
 #if ((USB_CFG_MODE & USB_CFG_HOST) == USB_CFG_HOST)
-            g_usb_open_class[p_api_ctrl->module_number] |= (uint16_t) (1 << p_api_ctrl->type);  /* Set USB Open device class */
+            g_usb_open_class[p_api_ctrl->module_number] |= (1 << p_api_ctrl->type);             /* Set USB Open device class */
             if (USB_CLASS_INTERNAL_HCDC == (usb_class_internal_t) p_api_ctrl->type)
             {
                 g_usb_open_class[p_api_ctrl->module_number] |= (1 << USB_CLASS_INTERNAL_HCDCC); /* Set USB Open device class */
@@ -851,39 +852,43 @@ fsp_err_t R_USB_Open (usb_ctrl_t * const p_ctrl, usb_cfg_t const * const p_cfg)
         else
         {
 #if defined(USB_CFG_PCDC_USE)
-            g_usb_open_class[p_api_ctrl->module_number] |= (uint16_t) (1 << USB_CLASS_INTERNAL_PCDC);
-            g_usb_open_class[p_api_ctrl->module_number] |= (uint16_t) (1 << USB_CLASS_INTERNAL_PCDCC);
+            g_usb_open_class[p_api_ctrl->module_number] |= (1 << USB_CLASS_INTERNAL_PCDC);
+            g_usb_open_class[p_api_ctrl->module_number] |= (1 << USB_CLASS_INTERNAL_PCDCC);
  #if defined(USB_CFG_PCDC2_USE)
-            g_usb_open_class[p_api_ctrl->module_number] |= (uint16_t) (1 << USB_CLASS_INTERNAL_PCDC2);
-            g_usb_open_class[p_api_ctrl->module_number] |= (uint16_t) (1 << USB_CLASS_INTERNAL_PCDCC2);
+            g_usb_open_class[p_api_ctrl->module_number] |= (1 << USB_CLASS_INTERNAL_PCDC2);
+            g_usb_open_class[p_api_ctrl->module_number] |= (1 << USB_CLASS_INTERNAL_PCDCC2);
  #endif                                /* defined (USB_CFG_PCDC2_USE) */
 #endif                                 /* defined(USB_CFG_PCDC_USE) */
 
 #if defined(USB_CFG_PHID_USE)
-            g_usb_open_class[p_api_ctrl->module_number] |= (uint16_t) (1 << USB_CLASS_INTERNAL_PHID);
+            g_usb_open_class[p_api_ctrl->module_number] |= (1 << USB_CLASS_INTERNAL_PHID);
  #if ((USB_CFG_PHID_INT_IN2 != USB_NULL) || (USB_CFG_PHID_INT_OUT2 != USB_NULL))
-            g_usb_open_class[p_api_ctrl->module_number] |= (uint16_t) (1 << USB_CLASS_INTERNAL_PHID2);
+            g_usb_open_class[p_api_ctrl->module_number] |= (1 << USB_CLASS_INTERNAL_PHID2);
  #endif                                /* ((USB_CFG_PHID_INT_IN2 != USB_NULL) || (USB_CFG_PHID_INT_OUT2 != USB_NULL)) */
 #endif                                 /* defined(USB_CFG_PHID_USE) */
 
 #if defined(USB_CFG_PMSC_USE)
-            g_usb_open_class[p_api_ctrl->module_number] |= (uint16_t) (1 << USB_CLASS_INTERNAL_PMSC);
+            g_usb_open_class[p_api_ctrl->module_number] |= (1 << USB_CLASS_INTERNAL_PMSC);
 #endif                                 /* defined(USB_CFG_PMSC_USE) */
 
 #if defined(USB_CFG_PAUD_USE)
-            g_usb_open_class[p_api_ctrl->module_number] |= (uint16_t) (1 << USB_CLASS_INTERNAL_PAUD);
+            g_usb_open_class[p_api_ctrl->module_number] |= (1 << USB_CLASS_INTERNAL_PAUD);
 #endif                                 /* defined(USB_CFG_PAUD_USE) */
 
 #if defined(USB_CFG_PVND_USE)
-            g_usb_open_class[p_api_ctrl->module_number] |= (uint16_t) (1 << USB_CLASS_INTERNAL_PVND);
+            g_usb_open_class[p_api_ctrl->module_number] |= (1 << USB_CLASS_INTERNAL_PVND);
 #endif                                 /* defined(USB_CFG_PVND_USE) */
 
 #if defined(USB_CFG_PPRN_USE)
-            g_usb_open_class[p_api_ctrl->module_number] |= (uint16_t) (1 << USB_CLASS_INTERNAL_PPRN);
+            g_usb_open_class[p_api_ctrl->module_number] |= (1 << USB_CLASS_INTERNAL_PPRN);
 #endif                                 /* defined(USB_CFG_PPRN_USE) */
 
+#if defined(USB_CFG_PUVC_USE)
+            g_usb_open_class[p_api_ctrl->module_number] |= (1 << USB_CLASS_INTERNAL_PUVC);
+#endif                                 /* defined(USB_CFG_PUVC_USE) */
+
 #if defined(USB_CFG_DFU_USE)
-            g_usb_open_class[p_api_ctrl->module_number] |= (uint16_t) (1 << USB_CLASS_INTERNAL_DFU);
+            g_usb_open_class[p_api_ctrl->module_number] |= (1 << USB_CLASS_INTERNAL_DFU);
 #endif                                 /* defined(USB_CFG_PPRN_USE) */
 
 #if defined(USB_CFG_OTG_USE)
@@ -3660,7 +3665,7 @@ fsp_err_t R_USB_SetupGet (usb_ctrl_t * const p_ctrl, usb_setup_t * setup)
 }
 
 /**************************************************************************//**
- * @brief Set callback function to be called when the OTG role swap was completed on Azure RTOS
+ * @brief Set callback function to be called when the OTG role swap was completed on Eclipse ThreadX
  *
  * @retval FSP_SUCCESS              Successful completion.
  * @retval FSP_ERR_USB_FAILED       The function could not be completed successfully.
@@ -3693,7 +3698,7 @@ fsp_err_t R_USB_OtgCallbackSet (usb_ctrl_t * const p_ctrl, usb_otg_callback_t * 
 }
 
 /**************************************************************************//**
- * @brief  Start the SRP processing for OTG on Azure RTOS
+ * @brief  Start the SRP processing for OTG on Eclipse ThreadX
  *
  * @retval FSP_SUCCESS              Successful completion.
  * @retval FSP_ERR_USB_FAILED       The function could not be completed successfully.

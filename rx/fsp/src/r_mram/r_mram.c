@@ -969,7 +969,7 @@ static void mram_program_control (uint32_t address, bool enable)
     }
 
     /* Enable or Disable writing to Secure MRAM */
-    R_MRAM->MRCPCS = (uint16_t) (MRAM_PRV_MRCPCS_KEY | enable);
+    BSP_FEATURE_MRAM_MRCPC_REG = (uint16_t) (MRAM_PRV_MRCPCS_KEY | enable);
 }
 
 /*******************************************************************************************************************//**

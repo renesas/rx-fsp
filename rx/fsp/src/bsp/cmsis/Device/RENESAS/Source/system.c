@@ -240,7 +240,7 @@ void SystemInit (void)
     /* Initialize security features. */
     R_BSP_SecurityInit();
 #else
- #if  FSP_PRIV_PZ_USE_SECURE_REGS
+ #if  FSP_PRIV_PZ_USE_SECURE_REGS && defined(R_PSCU)
 
     /* Initialize peripherals to secure mode for flat projects */
     R_BSP_RegisterProtectDisable(BSP_REG_PROTECT_SAR);
@@ -317,9 +317,13 @@ void SystemInit (void)
   #endif
  #endif
 
+    /* Initialize non-existent pins */
+    bsp_non_existent_port_init();
+#endif
+
     /* Call Post C runtime initialization hook. */
     R_BSP_WarmStart(BSP_WARM_START_POST_C);
-#endif
+
 #if BSP_CFG_C_RUNTIME_INIT
 
     /* Initialize data placed in external memories. */

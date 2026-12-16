@@ -305,7 +305,7 @@ fsp_err_t R_TMR_Reset (timer_ctrl_t * const p_ctrl)
     else
     {
         /* Reset Counter 8-bits */
-        p_instance_ctrl->p_reg->TCNT_BY[p_instance_ctrl->index].TCNT = 0U;
+        p_instance_ctrl->p_reg->TCNT_BY[p_instance_ctrl->index] = 0U;
     }
 
     return FSP_SUCCESS;
@@ -383,7 +383,7 @@ fsp_err_t R_TMR_DutyCycleSet (timer_ctrl_t * const p_ctrl, uint32_t const duty_c
     else
     {
         /* Get period value to register TCORA 8-bit. */
-        period_counts = (uint16_t) p_instance_ctrl->p_reg->TCORA_BY[p_instance_ctrl->index].TCORA;
+        period_counts = (uint16_t) p_instance_ctrl->p_reg->TCORA_BY[p_instance_ctrl->index];
     }
 
     FSP_ERROR_RETURN(duty_cycle_counts <= (period_counts + 1U), FSP_ERR_INVALID_ARGUMENT);
@@ -405,7 +405,7 @@ fsp_err_t R_TMR_DutyCycleSet (timer_ctrl_t * const p_ctrl, uint32_t const duty_c
     else
     {
         /* Set duty cycle for register 8-bits. */
-        p_instance_ctrl->p_reg->TCORB_BY[p_instance_ctrl->index].TCORB = (uint8_t) duty_cycle_counts;
+        p_instance_ctrl->p_reg->TCORB_BY[p_instance_ctrl->index] = (uint8_t) duty_cycle_counts;
     }
 
     return FSP_SUCCESS;
@@ -504,7 +504,7 @@ fsp_err_t R_TMR_StatusGet (timer_ctrl_t * const p_ctrl, timer_status_t * const p
     else
     {
         /* Get counter value 8-bits. */
-        p_status->counter = (uint32_t) p_instance_ctrl->p_reg->TCNT_BY[p_instance_ctrl->index].TCNT;
+        p_status->counter = (uint32_t) p_instance_ctrl->p_reg->TCNT_BY[p_instance_ctrl->index];
     }
 
     return FSP_SUCCESS;
@@ -755,10 +755,10 @@ static void r_tmr_config_set (tmr_instance_ctrl_t * const p_instance_ctrl, timer
     else
     {
         /* Set period value to register TCORA 8-bit. */
-        p_instance_ctrl->p_reg->TCORA_BY[p_instance_ctrl->index].TCORA = (uint8_t) (p_cfg->period_counts - 1);
+        p_instance_ctrl->p_reg->TCORA_BY[p_instance_ctrl->index] = (uint8_t) (p_cfg->period_counts - 1);
 
         /* Set period value to register TCORB 8-bit. */
-        p_instance_ctrl->p_reg->TCORB_BY[p_instance_ctrl->index].TCORB = (uint8_t) duty_cycle_counts;
+        p_instance_ctrl->p_reg->TCORB_BY[p_instance_ctrl->index] = (uint8_t) duty_cycle_counts;
     }
 #endif
 
@@ -773,7 +773,7 @@ static void r_tmr_config_set (tmr_instance_ctrl_t * const p_instance_ctrl, timer
     else
     {
         /* Reset Counter 8-bits */
-        p_instance_ctrl->p_reg->TCNT_BY[p_instance_ctrl->index].TCNT = 0U;
+        p_instance_ctrl->p_reg->TCNT_BY[p_instance_ctrl->index] = 0U;
     }
 
     /* Enable required interrupts to bsp. */
@@ -828,7 +828,7 @@ static void r_tmr_period_register_set (tmr_instance_ctrl_t * p_instance_ctrl, ui
         else
         {
             /* Set period value to register TCORB 8-bit. */
-            p_instance_ctrl->p_reg->TCORB_BY[p_instance_ctrl->index].TCORB = (uint8_t) duty_cycle_counts;
+            p_instance_ctrl->p_reg->TCORB_BY[p_instance_ctrl->index] = (uint8_t) duty_cycle_counts;
         }
     }
 #endif
@@ -841,7 +841,7 @@ static void r_tmr_period_register_set (tmr_instance_ctrl_t * p_instance_ctrl, ui
     else
     {
         /* Set period value to register TCORA 8-bit. */
-        p_instance_ctrl->p_reg->TCORA_BY[p_instance_ctrl->index].TCORA = (uint8_t) (period_counts - 1);
+        p_instance_ctrl->p_reg->TCORA_BY[p_instance_ctrl->index] = (uint8_t) (period_counts - 1);
     }
 }
 
@@ -913,7 +913,7 @@ static void r_tmr_start_timer (tmr_instance_ctrl_t * const p_instance_ctrl)
     else
     {
         /* Reset Counter 8-bits */
-        p_instance_ctrl->p_reg->TCNT_BY[p_instance_ctrl->index].TCNT = 0U;
+        p_instance_ctrl->p_reg->TCNT_BY[p_instance_ctrl->index] = 0U;
     }
 
     /* Set value to TCCR register to start timer. */
@@ -1051,7 +1051,7 @@ void tmr_overflow_isr (void)
         else
         {
             /* Reset Counter 8-bits */
-            p_instance_ctrl->p_reg->TCNT_BY[p_instance_ctrl->index].TCNT = 0U;
+            p_instance_ctrl->p_reg->TCNT_BY[p_instance_ctrl->index] = 0U;
         }
 
         if (0 != p_instance_ctrl->index % 2)

@@ -13,16 +13,27 @@
 /**********************************************************************************************************************
  * Macro definitions
  **********************************************************************************************************************/
-#define DSMIF_OPEN                    ((uint32_t) ('D' << 24U) | ('S' << 16U) | ('M' << 8U) | ('I' << 0U))
+#define DSMIF_OPEN                       ((uint32_t) ('D' << 24U) | ('S' << 16U) | ('M' << 8U) | ('I' << 0U))
 
-#define DSMIF_DATA_CHANNEL_MASK       (0x03U)
-#define DSMIF_DATA_REGID_MASK         (0x0FU)
-#define DSMIF_DATA_TYPE_MASK          (0x70U)
-#define DSMIF_DATA_TYPE_SHIFT         (0x4U)
-#define DSMIF_CHANNEL_STATUS_SHIFT    (4U)
+#define DSMIF_DATA_CHANNEL_MASK          (0x03U)
+#define DSMIF_DATA_REGID_MASK            (0x0FU)
+#define DSMIF_DATA_TYPE_MASK             (0x70U)
+#define DSMIF_DATA_TYPE_SHIFT            (0x4U)
+#define DSMIF_CHANNEL_STATUS_SHIFT       (4U)
+
+#if DSMIF_CFG_ERROR_DETECTION_SUPPORT
+ #define DSMIF_CHANNEL_ERROR_IRQ_MASK    (R_DSMIF0_CH_DSICR_ISE_Msk |   \
+                                          R_DSMIF0_CH_DSICR_IOEL0_Msk | \
+                                          R_DSMIF0_CH_DSICR_IOEH0_Msk | \
+                                          R_DSMIF0_CH_DSICR_IOEL1_Msk | \
+                                          R_DSMIF0_CH_DSICR_IOEH1_Msk | \
+                                          R_DSMIF0_CH_DSICR_IOEL2_Msk | \
+                                          R_DSMIF0_CH_DSICR_IOEH2_Msk)
+ #define DSMIF_SUM_ERROR_IRQ_MASK        (R_DSMIF0_DSSEICR_ISEL_Msk | R_DSMIF0_DSSEICR_ISEH_Msk)
+#endif
 
 #ifndef DSMIF_START_STOP_TIMEOUT
- #define DSMIF_START_STOP_TIMEOUT     (1000000U)
+ #define DSMIF_START_STOP_TIMEOUT        (1000000U)
 #endif
 
 /***********************************************************************************************************************
@@ -61,6 +72,12 @@ static fsp_err_t r_dsmif_read(dsmif_instance_ctrl_t * const p_instance_ctrl,
 static void r_dsmif_irq_enable(dsmif_instance_ctrl_t * const       p_instance_ctrl,
                                dsmif_interrupt_cfg_t const * const p_irq_cfg);
 static void r_dsmif_irq_disable(dsmif_interrupt_cfg_t const * const p_irq_cfg);
+
+#if DSMIF_CFG_ERROR_DETECTION_SUPPORT
+static void r_dsmif_error_irq_sources_disable(dsmif_instance_ctrl_t * const p_instance_ctrl);
+static void r_dsmif_error_irq_sources_enable(dsmif_instance_ctrl_t * const p_instance_ctrl);
+
+#endif
 
 static void r_dsmif_call_callback(dsmif_instance_ctrl_t * p_instance_ctrl, adc_event_t event, adc_channel_t channel);
 
@@ -600,7 +617,7 @@ fsp_err_t R_DSMIF_InfoGet (adc_ctrl_t * const p_ctrl, adc_info_t * const p_adc_i
 }
 
 /*******************************************************************************************************************//**
- * Enable error detection.
+ * Enable error detection and re-arm error interrupt outputs that were masked after an error interrupt.
  *
  * @retval  FSP_SUCCESS                Configuration setting successfully.
  * @retval  FSP_ERR_ASSERTION          An input pointer was NULL.
@@ -650,6 +667,9 @@ fsp_err_t R_DSMIF_ErrorDetectionEnable (adc_ctrl_t * p_ctrl)
                      R_DSMIF0_DSSECR_SEEL_Pos) |
                     (p_cfg_extend->overcurrent_sum_error_u.overcurrent_sum_error_enable_b.upper_limit_enable <<
                      R_DSMIF0_DSSECR_SEEH_Pos));
+
+    /* Restore DSMIF error interrupt outputs after the error status has been cleared. */
+    r_dsmif_error_irq_sources_enable(p_instance_ctrl);
 
     return FSP_SUCCESS;
 #else
@@ -997,6 +1017,63 @@ static void r_dsmif_irq_disable (dsmif_interrupt_cfg_t const * const p_irq_cfg)
     }
 }
 
+#if DSMIF_CFG_ERROR_DETECTION_SUPPORT
+
+/*******************************************************************************************************************//**
+ * Masks DSMIF error interrupt outputs without affecting current/capture update interrupts or window notification
+ * outputs. This prevents a persistent error condition from repeatedly requesting the common DSMIF error interrupt.
+ *
+ * @param[in]  p_instance_ctrl    Pointer to the instance control block.
+ **********************************************************************************************************************/
+static void r_dsmif_error_irq_sources_disable (dsmif_instance_ctrl_t * const p_instance_ctrl)
+{
+    dsmif_extended_cfg_t const * p_extend = (dsmif_extended_cfg_t const *) p_instance_ctrl->p_cfg->p_extend;
+
+    for (uint32_t ch = 0U; ch < DSMIF_MAX_NUM_CHANNELS; ch++)
+    {
+        if (NULL != p_extend->p_channel_cfgs[ch])
+        {
+            p_instance_ctrl->p_reg->CH[ch].DSICR &= ~DSMIF_CHANNEL_ERROR_IRQ_MASK;
+        }
+    }
+
+    p_instance_ctrl->p_reg->DSSEICR &= ~DSMIF_SUM_ERROR_IRQ_MASK;
+}
+
+/*******************************************************************************************************************//**
+ * Restores DSMIF error interrupt outputs from the configured error-detection settings.
+ *
+ * @param[in]  p_instance_ctrl    Pointer to the instance control block.
+ **********************************************************************************************************************/
+static void r_dsmif_error_irq_sources_enable (dsmif_instance_ctrl_t * const p_instance_ctrl)
+{
+    dsmif_extended_cfg_t const * p_extend = (dsmif_extended_cfg_t const *) p_instance_ctrl->p_cfg->p_extend;
+
+    for (uint32_t ch = 0U; ch < DSMIF_MAX_NUM_CHANNELS; ch++)
+    {
+        if (NULL != p_extend->p_channel_cfgs[ch])
+        {
+            dsmif_error_detection_cfg_t const * p_error_detection_cfg =
+                &p_extend->p_channel_cfgs[ch]->error_detection_cfg;
+            uint32_t error_irq_enable =
+                ((uint32_t) p_error_detection_cfg->short_circuit_detection_enable << R_DSMIF0_CH_DSICR_ISE_Pos) |
+                ((uint32_t) p_error_detection_cfg->overcurrent_detection_u.overcurrent_detection_enable <<
+                    R_DSMIF0_CH_DSICR_IOEL0_Pos);
+
+            error_irq_enable &= DSMIF_CHANNEL_ERROR_IRQ_MASK;
+
+            p_instance_ctrl->p_reg->CH[ch].DSICR =
+                (p_instance_ctrl->p_reg->CH[ch].DSICR & ~DSMIF_CHANNEL_ERROR_IRQ_MASK) | error_irq_enable;
+        }
+    }
+
+    p_instance_ctrl->p_reg->DSSEICR =
+        (p_instance_ctrl->p_reg->DSSEICR & ~DSMIF_SUM_ERROR_IRQ_MASK) |
+        ((uint32_t) p_extend->overcurrent_sum_error_u.overcurrent_sum_error_enable & DSMIF_SUM_ERROR_IRQ_MASK);
+}
+
+#endif
+
 /*******************************************************************************************************************//**
  * Fill in the adc_callback_args_t, then call the user callback.
  **********************************************************************************************************************/
@@ -1239,10 +1316,17 @@ void dsmif_err_isr (void)
     IRQn_Type               irq             = R_FSP_CurrentIrqGet();
     dsmif_instance_ctrl_t * p_instance_ctrl = (dsmif_instance_ctrl_t *) R_FSP_IsrContextGet(irq);
 
-    r_dsmif_call_callback(p_instance_ctrl, ADC_EVENT_CONVERSION_ERROR, (adc_channel_t) 0);
+#if DSMIF_CFG_ERROR_DETECTION_SUPPORT
 
-    /* Clear pending IRQ to make sure it doesn't fire again after exiting */
+    /* Mask only DSMIF error outputs before notifying the application. A persistent comparison result can otherwise
+     * immediately re-request this common interrupt after its status flag is cleared by the callback. */
+    r_dsmif_error_irq_sources_disable(p_instance_ctrl);
+#endif
+
+    /* Clear the ICU pending request after its DSMIF source has been masked. */
     R_BSP_IrqStatusClear(irq);
+
+    r_dsmif_call_callback(p_instance_ctrl, ADC_EVENT_CONVERSION_ERROR, (adc_channel_t) 0);
 
     /* Restore context if RTOS is used */
     FSP_CONTEXT_RESTORE;

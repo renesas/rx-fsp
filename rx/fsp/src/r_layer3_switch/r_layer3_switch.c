@@ -1707,7 +1707,7 @@ static void r_layer3_switch_initialize_linkfix_table (layer3_switch_instance_ctr
                                             ((LAYER3_SWITCH_QUEUE_ADDRESS_UPPER_MASK &
                                               (uint64_t) (uintptr_t) p_instance_ctrl->p_descriptor_queue_list) >>
                                              LAYER3_SWITCH_QUEUE_ADDRESS_UPPER_POSITION);
-    p_instance_ctrl->p_gwca_reg->GWDCBAC1 = R_GWCA0_GWDCBAC1_DCBADP_Msk &
+    p_instance_ctrl->p_gwca_reg->GWDCBAC1 = R_GWCA0_GWDCBAC1_DCBAL_Msk &
                                             (uintptr_t) p_instance_ctrl->p_descriptor_queue_list;
 }                                      /* End of function r_layer3_switch_initialize_linkfix_table() */
 
@@ -2056,7 +2056,7 @@ static fsp_err_t r_layer3_switch_learn_mac_entry (layer3_switch_frame_filter_t c
     if (p_entry_cfg->entry_enable)
     {
         /* Set security and dynamic entry feature. */
-        R_MFWD->FWMACTL0 = (uint32_t) (p_entry_cfg->mac.dinamic_entry << R_MFWD_FWMACTL0_MACDEL_Pos) |
+        R_MFWD->FWMACTL0 = (uint32_t) (p_entry_cfg->forwarding.mac.dinamic_entry << R_MFWD_FWMACTL0_MACDEL_Pos) |
                            (uint32_t) (p_entry_cfg->security_enable << R_MFWD_FWMACTL0_MACSLL_Pos);
 
         /* Set MAC address. */
@@ -2156,7 +2156,7 @@ static fsp_err_t r_layer3_switch_search_mac_entry (layer3_switch_frame_filter_t 
     {
         /* If an entry is found successfully, copy the entry fields. */
         p_entry_cfg->security_enable                 = (bool) R_MFWD->FWMACTSR0_b.MACSLS;
-        p_entry_cfg->mac.dinamic_entry               = (bool) R_MFWD->FWMACTSR0_b.MACDES;
+        p_entry_cfg->forwarding.mac.dinamic_entry    = (bool) R_MFWD->FWMACTSR0_b.MACDES;
         p_entry_cfg->source_ports                    = R_MFWD->FWMACTSR1_b.MACDSLVS | R_MFWD->FWMACTSR1_b.MACSSLVS;
         p_entry_cfg->destination_queue_index         = R_MFWD->FWMACTSR20_b.MACCSDS;
         p_entry_cfg->destination_ports               = R_MFWD->FWMACTSR3_b.MACDVS;
@@ -2192,10 +2192,10 @@ static fsp_err_t r_layer3_switch_read_mac_entry (uint16_t offset, layer3_switch_
 
     if (R_MFWD->FWMACTRR0_b.MACEVR)
     {
-        p_entry->entry_cfg.security_enable   = (bool) R_MFWD->FWMACTRR1_b.MACSLR;
-        p_entry->entry_cfg.mac.dinamic_entry = (bool) R_MFWD->FWMACTRR1_b.MACDER;
-        p_entry->entry_cfg.source_ports      = R_MFWD->FWMACTRR4_b.MACDSLVR |
-                                               R_MFWD->FWMACTRR4_b.MACSSLVR;
+        p_entry->entry_cfg.security_enable              = (bool) R_MFWD->FWMACTRR1_b.MACSLR;
+        p_entry->entry_cfg.forwarding.mac.dinamic_entry = (bool) R_MFWD->FWMACTRR1_b.MACDER;
+        p_entry->entry_cfg.source_ports                 = R_MFWD->FWMACTRR4_b.MACDSLVR |
+                                                          R_MFWD->FWMACTRR4_b.MACSSLVR;
         p_entry->entry_cfg.destination_queue_index         = R_MFWD->FWMACTRR50_b.MACCSDR;
         p_entry->entry_cfg.destination_ports               = R_MFWD->FWMACTRR6_b.MACDVR;
         p_entry->entry_cfg.internal_priority_update_enable = R_MFWD->FWMACTRR6_b.MACIPUR;
@@ -2403,10 +2403,10 @@ static fsp_err_t r_layer3_switch_learn_l3_entry (layer3_switch_instance_ctrl_t  
     r_layer3_switch_calculate_l3_stream_id(p_target_frame, &stream_id);
 
     /* Set stream ID. */
-    R_MFWD->FWLTHTL1 = stream_id.words[0];
-    R_MFWD->FWLTHTL2 = stream_id.words[1];
-    R_MFWD->FWLTHTL3 = stream_id.words[2];
-    R_MFWD->FWLTHTL4 = stream_id.words[3];
+    R_MFWD->FWLTHTL1 = stream_id.stream_id_format.words[0];
+    R_MFWD->FWLTHTL2 = stream_id.stream_id_format.words[1];
+    R_MFWD->FWLTHTL3 = stream_id.stream_id_format.words[2];
+    R_MFWD->FWLTHTL4 = stream_id.stream_id_format.words[3];
 
     /* Calculate FRER number. */
     if (NULL != p_entry_cfg->p_frer_entry_cfg)
@@ -2500,7 +2500,8 @@ static fsp_err_t r_layer3_switch_learn_l3_entry (layer3_switch_instance_ctrl_t  
 
         /* Configure routing number and source ports. */
         R_MFWD->FWLTHTL7 =
-            (uint32_t) ((uint32_t) ((NULL != p_entry_cfg->layer3.p_update_configs) << R_MFWD_FWLTHTL7_LTHRVL_Pos) |
+            (uint32_t) ((uint32_t) ((NULL !=
+                                     p_entry_cfg->forwarding.layer3.p_update_configs) << R_MFWD_FWLTHTL7_LTHRVL_Pos) |
                         (R_MFWD_FWLTHTL7_LTHRNL_Msk &
                          (uint32_t) (p_instance_ctrl->l3_routing_number <<
                                      R_MFWD_FWLTHTL7_LTHRNL_Pos)) |
@@ -2548,21 +2549,22 @@ static fsp_err_t r_layer3_switch_learn_l3_entry (layer3_switch_instance_ctrl_t  
     if (err == FSP_SUCCESS)
     {
         /*  Configure L3 update feature. */
-        if (NULL != p_entry_cfg->layer3.p_update_configs)
+        if (NULL != p_entry_cfg->forwarding.layer3.p_update_configs)
         {
-            if (0 < p_entry_cfg->layer3.number_of_configs)
+            if (0 < p_entry_cfg->forwarding.layer3.number_of_configs)
             {
                 err =
-                    r_layer3_switch_learn_l3_update(p_instance_ctrl, &p_entry_cfg->layer3.p_update_configs[0]);
+                    r_layer3_switch_learn_l3_update(p_instance_ctrl,
+                                                    &p_entry_cfg->forwarding.layer3.p_update_configs[0]);
                 routing_number = (uint8_t) (p_instance_ctrl->l3_routing_number - 1);
             }
 
             /* When two or more config are passed, set it using remapping feature. */
-            for (uint32_t i = 1; (i < p_entry_cfg->layer3.number_of_configs) && (FSP_SUCCESS == err); i++)
+            for (uint32_t i = 1; (i < p_entry_cfg->forwarding.layer3.number_of_configs) && (FSP_SUCCESS == err); i++)
             {
                 err = r_layer3_switch_remapping_l3_update(p_instance_ctrl,
                                                           routing_number,
-                                                          &p_entry_cfg->layer3.p_update_configs[i]);
+                                                          &p_entry_cfg->forwarding.layer3.p_update_configs[i]);
             }
         }
 
@@ -2610,10 +2612,10 @@ static fsp_err_t r_layer3_switch_search_l3_entry (layer3_switch_frame_filter_t c
 
     /* Set stream ID of a entry. */
     R_MFWD->FWLTHTS0_b.LTHSSP0 = R_MFWD_FWLTHTS0_LTHSSP0_Msk & stream_id.frame_format_code;
-    R_MFWD->FWLTHTS1_b.LTHSSP1 = stream_id.words[0];
-    R_MFWD->FWLTHTS2_b.LTHSSP2 = stream_id.words[1];
-    R_MFWD->FWLTHTS3_b.LTHSSP3 = stream_id.words[2];
-    R_MFWD->FWLTHTS4_b.LTHSSP4 = stream_id.words[3];
+    R_MFWD->FWLTHTS1_b.LTHSSP1 = stream_id.stream_id_format.words[0];
+    R_MFWD->FWLTHTS2_b.LTHSSP2 = stream_id.stream_id_format.words[1];
+    R_MFWD->FWLTHTS3_b.LTHSSP3 = stream_id.stream_id_format.words[2];
+    R_MFWD->FWLTHTS4_b.LTHSSP4 = stream_id.stream_id_format.words[3];
 
     /* Wait completing search. */
     FSP_HARDWARE_REGISTER_WAIT(R_MFWD->FWLTHTSR0_b.LTHTS, 0);
@@ -2638,9 +2640,9 @@ static fsp_err_t r_layer3_switch_search_l3_entry (layer3_switch_frame_filter_t c
     if (err == FSP_SUCCESS)
     {
         /* Search and get update config. */
-        if (l3_update_enable && (NULL != p_entry_cfg->layer3.p_update_configs))
+        if (l3_update_enable && (NULL != p_entry_cfg->forwarding.layer3.p_update_configs))
         {
-            err = r_layer3_switch_search_l3_update(routing_number, &p_entry_cfg->layer3.p_update_configs[0]);
+            err = r_layer3_switch_search_l3_update(routing_number, &p_entry_cfg->forwarding.layer3.p_update_configs[0]);
         }
     }
 
@@ -3224,7 +3226,8 @@ static fsp_err_t r_layer3_switch_calculate_l3_stream_id (layer3_switch_frame_fil
     /* Common for stream filters. */
     p_stream_id->frame_format_code =
         r_layer3_switch_calculate_l3_format_code(p_frame);
-    p_stream_id->words[0] = r_layer3_switch_convert_vlan_tag_to_int(&p_frame->vlan_s_tag, &p_frame->vlan_c_tag);
+    p_stream_id->stream_id_format.words[0] = r_layer3_switch_convert_vlan_tag_to_int(&p_frame->vlan_s_tag,
+                                                                                     &p_frame->vlan_c_tag);
 
     if (LAYER3_SWITCH_IP_VERSION_NONE == p_frame->ip_version)
     {
@@ -3233,25 +3236,31 @@ static fsp_err_t r_layer3_switch_calculate_l3_stream_id (layer3_switch_frame_fil
         /* Set destination MAC address. */
         if (NULL != p_frame->p_destination_mac_address)
         {
-            p_stream_id->words[1] = r_layer3_switch_convert_array_to_int(&p_frame->p_destination_mac_address[0], 4);
-            p_stream_id->words[2] =
+            p_stream_id->stream_id_format.words[1] = r_layer3_switch_convert_array_to_int(
+                &p_frame->p_destination_mac_address[0],
+                4);
+            p_stream_id->stream_id_format.words[2] =
                 r_layer3_switch_convert_array_to_int(&p_frame->p_destination_mac_address[4], 2) << 16;
         }
 
         /* Source address should be input as 2 byte higher part and 4 byte lower part. */
         if (NULL != p_frame->p_source_mac_address)
         {
-            p_stream_id->words[2] |= r_layer3_switch_convert_array_to_int(&p_frame->p_source_mac_address[0], 2);
-            p_stream_id->words[3]  = r_layer3_switch_convert_array_to_int(&p_frame->p_source_mac_address[2], 4);
+            p_stream_id->stream_id_format.words[2] |= r_layer3_switch_convert_array_to_int(
+                &p_frame->p_source_mac_address[0],
+                2);
+            p_stream_id->stream_id_format.words[3] = r_layer3_switch_convert_array_to_int(
+                &p_frame->p_source_mac_address[2],
+                4);
         }
     }
     else
     {
         /* When IPv4/IPv6 stream filter. */
-        p_stream_id->words[1] = (uint32_t) ((p_frame->layer4_destination_port << 16) |
-                                            r_layer3_switch_calculate_l3_hash(p_frame));
-        p_stream_id->words[2] = ip_address0;
-        p_stream_id->words[3] = ip_address1;
+        p_stream_id->stream_id_format.words[1] = (uint32_t) ((p_frame->layer4_destination_port << 16) |
+                                                             r_layer3_switch_calculate_l3_hash(p_frame));
+        p_stream_id->stream_id_format.words[2] = ip_address0;
+        p_stream_id->stream_id_format.words[3] = ip_address1;
     }
 
     return FSP_SUCCESS;
@@ -3509,21 +3518,24 @@ static fsp_err_t r_layer3_switch_create_tx_timestamp_queue (ether_switch_ctrl_t 
     /* Initialize TS descriptor in queue. */
     for (uint8_t i = 0; i < (p_queue_cfg->array_length - 1); i++)
     {
-        p_ts_descriptor[i].ts_reception_descriptor_basic.dt  = LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY_ND;
-        p_ts_descriptor[i].ts_reception_descriptor_basic.die = 1;
+        p_ts_descriptor[i].ts_reception_descriptor.ts_reception_descriptor_basic.dt =
+            LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY_ND;
+        p_ts_descriptor[i].ts_reception_descriptor.ts_reception_descriptor_basic.die = 1;
     }
 
     p_ts_descriptor[(p_queue_cfg->array_length -
-                     1)].ts_reception_descriptor_basic.dt = LAYER3_SWITCH_DESCRIPTOR_TYPE_LINKFIX;
+                     1)].ts_reception_descriptor.ts_reception_descriptor_basic.dt =
+        LAYER3_SWITCH_DESCRIPTOR_TYPE_LINKFIX;
 
 #if defined(__BIG)
 
     /* Endian conversion must be applied to ptr_l before writing. */
     p_ts_descriptor[(p_queue_cfg->array_length -
-                     1)].ts_reception_descriptor_basic.ptr_l = LAYER3_SWITCH_BYTES_SWAP_32((uintptr_t) p_ts_descriptor);
+                     1)].ts_reception_descriptor.ts_reception_descriptor_basic.ptr_l =
+        LAYER3_SWITCH_BYTES_SWAP_32((uintptr_t) p_ts_descriptor);
 #else
     p_ts_descriptor[(p_queue_cfg->array_length -
-                     1)].ts_reception_descriptor_basic.ptr_l = (uintptr_t) p_ts_descriptor;
+                     1)].ts_reception_descriptor.ts_reception_descriptor_basic.ptr_l = (uintptr_t) p_ts_descriptor;
 #endif
 
     /* Set GWCA to CONFIG mode. */

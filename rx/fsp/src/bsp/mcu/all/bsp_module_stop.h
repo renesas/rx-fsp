@@ -133,8 +133,10 @@ FSP_HEADER
 #endif
 #define BSP_MSTP_REG_FSP_IP_TSN(channel)       R_MSTP->MSTPCRD
 #define BSP_MSTP_BIT_FSP_IP_TSN(channel)       (1U << (22U))
-#define BSP_MSTP_REG_FSP_IP_CMPC(channel)      *((channel < 6U) ? &R_MSTP->MSTPCRD : &R_MSTP->MSTPCRF)
-#define BSP_MSTP_BIT_FSP_IP_CMPC(channel)      ((channel == 5U) ? (1U << ((28U) - channel)) : (1U << ((31U) - channel)))
+
+#define BSP_MSTP_REG_FSP_IP_CMPC(channel)      (*(((channel) < 6U) ? &R_MSTP->MSTPCRD : &R_MSTP->MSTPCRF))
+#define BSP_MSTP_BIT_FSP_IP_CMPC(channel)      (((channel) < \
+                                                 6U) ? (1U << (28U - (channel))) : (1U << (31U - (channel))))
 
 #define BSP_MSTP_REG_FSP_IP_GPT(channel)       R_MSTP->MSTPCRE
 #define BSP_MSTP_BIT_FSP_IP_GPT(channel)       (1U << (31))

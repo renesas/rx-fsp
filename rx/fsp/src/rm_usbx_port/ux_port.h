@@ -1,14 +1,13 @@
-/**************************************************************************/
-
-/*                                                                        */
-/*       Copyright (c) Microsoft Corporation. All rights reserved.        */
-/*                                                                        */
-/*       This software is licensed under the Microsoft Software License   */
-/*       Terms for Microsoft Azure RTOS. Full text of the license can be  */
-/*       found in the LICENSE file at https://aka.ms/AzureRTOS_EULA       */
-/*       and in the root directory of this software.                      */
-/*                                                                        */
-/**************************************************************************/
+/***************************************************************************
+ * Copyright (c) 2024 Microsoft Corporation
+ * Copyright (c) 2026-present Eclipse ThreadX contributors
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the MIT License which is available at
+ * https://opensource.org/licenses/MIT.
+ *
+ * SPDX-License-Identifier: MIT
+ **************************************************************************/
 
 /**************************************************************************/
 /**************************************************************************/
@@ -24,8 +23,8 @@
 /*                                                                        */
 /*  PORT SPECIFIC C INFORMATION                            RELEASE        */
 /*                                                                        */
-/*    ux_port.h                                          Cortex-M4/GNU    */
-/*                                                           6.0          */
+/*    ux_port.h                                            RXv3/GNU       */
+/*                                                           6.3.0        */
 /*                                                                        */
 /*  AUTHOR                                                                */
 /*                                                                        */
@@ -35,12 +34,6 @@
 /*                                                                        */
 /*    This file contains data type definitions that make USBX function    */
 /*    identically on a variety of different processor architectures.      */
-/*                                                                        */
-/*  RELEASE HISTORY                                                       */
-/*                                                                        */
-/*    DATE              NAME                      DESCRIPTION             */
-/*                                                                        */
-/*  05-19-2020     Chaoqiong Xiao           Initial Version 6.0           */
 /*                                                                        */
 /**************************************************************************/
 
@@ -108,87 +101,91 @@ typedef long SLONG;
 /*  Generic USBX Project constants follow.  */
 
  #ifndef UX_PERIODIC_RATE
-  #define UX_PERIODIC_RATE                       1000
+  #define UX_PERIODIC_RATE                              1000
  #endif
 
  #ifndef UX_MAX_CLASS_DRIVER
-  #define UX_MAX_CLASS_DRIVER                    2
+  #define UX_MAX_CLASS_DRIVER                           2
  #endif
 
  #ifndef UX_MAX_SLAVE_CLASS_DRIVER
-  #define UX_MAX_SLAVE_CLASS_DRIVER              2
+  #define UX_MAX_SLAVE_CLASS_DRIVER                     2
  #endif
 
  #ifndef UX_MAX_HCD
-  #define UX_MAX_HCD                             2
+  #define UX_MAX_HCD                                    2
  #endif
 
  #ifndef UX_MAX_DEVICES
-  #define UX_MAX_DEVICES                         8
+  #define UX_MAX_DEVICES                                8
  #endif
 
  #ifndef UX_MAX_ED
-  #define UX_MAX_ED                              80
+  #define UX_MAX_ED                                     80
  #endif
 
  #ifndef UX_MAX_TD
-  #define UX_MAX_TD                              32
+  #define UX_MAX_TD                                     32
  #endif
 
  #ifndef UX_MAX_ISO_TD
-  #define UX_MAX_ISO_TD                          8
+  #define UX_MAX_ISO_TD                                 8
  #endif
 
  #ifndef UX_HOST_ENUM_THREAD_STACK_SIZE
-  #define UX_HOST_ENUM_THREAD_STACK_SIZE         (2 * 1024)
+  #define UX_HOST_ENUM_THREAD_STACK_SIZE                (2 * 1024)
  #endif
 
  #ifndef UX_THREAD_STACK_SIZE
-  #define UX_THREAD_STACK_SIZE                   (1 * 1024)
+  #define UX_THREAD_STACK_SIZE                          (1 * 1024)
  #endif
 
  #ifndef UX_THREAD_PRIORITY_ENUM
-  #define UX_THREAD_PRIORITY_ENUM                20
+  #define UX_THREAD_PRIORITY_ENUM                       20
  #endif
 
  #ifndef UX_THREAD_PRIORITY_CLASS
-  #define UX_THREAD_PRIORITY_CLASS               20
+  #define UX_THREAD_PRIORITY_CLASS                      20
  #endif
 
  #ifndef UX_THREAD_PRIORITY_KEYBOARD
-  #define UX_THREAD_PRIORITY_KEYBOARD            20
+  #define UX_THREAD_PRIORITY_KEYBOARD                   20
  #endif
 
  #ifndef UX_THREAD_PRIORITY_HCD
-  #define UX_THREAD_PRIORITY_HCD                 2
+  #define UX_THREAD_PRIORITY_HCD                        2
  #endif
 
  #ifndef UX_THREAD_PRIORITY_DCD
-  #define UX_THREAD_PRIORITY_DCD                 2
+  #define UX_THREAD_PRIORITY_DCD                        2
  #endif
 
  #ifndef UX_NO_TIME_SLICE
-  #define UX_NO_TIME_SLICE                       0
+  #define UX_NO_TIME_SLICE                              0
  #endif
 
  #ifndef UX_MAX_SLAVE_LUN
-  #define UX_MAX_SLAVE_LUN                       2
+  #define UX_MAX_SLAVE_LUN                              2
  #endif
 
  #ifndef UX_MAX_HOST_LUN
-  #define UX_MAX_HOST_LUN                        2
+  #define UX_MAX_HOST_LUN                               2
  #endif
 
  #ifndef UX_HOST_CLASS_STORAGE_MAX_MEDIA
-  #define UX_HOST_CLASS_STORAGE_MAX_MEDIA        2
+  #define UX_HOST_CLASS_STORAGE_MAX_MEDIA               2
+ #endif
+
+ #ifndef UX_HOST_CLASS_STORAGE_MAX_PARTITIONS_COUNT
+  #define UX_HOST_CLASS_STORAGE_MAX_PARTITIONS_COUNT    8
  #endif
 
  #ifndef UX_SLAVE_REQUEST_CONTROL_MAX_LENGTH
-  #define UX_SLAVE_REQUEST_CONTROL_MAX_LENGTH    256
+  #define UX_SLAVE_REQUEST_CONTROL_MAX_LENGTH           256
  #endif
 
  #ifndef UX_SLAVE_REQUEST_DATA_MAX_LENGTH
-  #define UX_SLAVE_REQUEST_DATA_MAX_LENGTH       2048
+  #define UX_SLAVE_REQUEST_DATA_MAX_LENGTH              2048
  #endif
 
  #ifndef UX_USE_IO_INSTRUCTIONS
@@ -226,7 +223,7 @@ void outpl(uint32_t, uint32_t);
 
  #ifdef  UX_SYSTEM_INIT
 CHAR _ux_version_id[] =
-    "Copyright (c) Microsoft Corporation. All rights reserved. * USBX Cortex-M4/GNU Version 6.0 *";
+    "(c) 2024 Microsoft Corp. (c) 2026-present Eclipse ThreadX contributors. * USBX RXv3/GNU Version 6.5.2.202603 *";
  #else
 extern CHAR _ux_version_id[];
  #endif

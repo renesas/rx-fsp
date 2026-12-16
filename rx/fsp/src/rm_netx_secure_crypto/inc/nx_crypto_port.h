@@ -1,14 +1,14 @@
-/**************************************************************************/
+/*****************************************************************************/
 
-/*                                                                        */
-/*       Copyright (c) Microsoft Corporation. All rights reserved.        */
-/*                                                                        */
-/*       This software is licensed under the Microsoft Software License   */
-/*       Terms for Microsoft Azure RTOS. Full text of the license can be  */
-/*       found in the LICENSE file at https://aka.ms/AzureRTOS_EULA       */
-/*       and in the root directory of this software.                      */
-/*                                                                        */
-/**************************************************************************/
+/* Copyright (c) 2024 Microsoft Corporation                                  */
+/* Copyright (c) 2025-present Eclipse ThreadX Contributors                   */
+/*                                                                           */
+/* This program and the accompanying materials are made available under the  */
+/* terms of the MIT License which is available at                            */
+/* https://opensource.org/licenses/MIT.                                      */
+/*                                                                           */
+/* SPDX-License-Identifier: MIT                                              */
+/*****************************************************************************/
 
 /**************************************************************************/
 /**************************************************************************/
@@ -58,11 +58,14 @@
 extern "C" {
   #endif
 
-/* Default to little endian, since this is what most ARM targets are.  */
-  #define NX_CRYPTO_LITTLE_ENDIAN    1
+/* Follow the compiler's data endianness (CC-RX and IAR define __LIT, GCC defines __RX_LITTLE_ENDIAN__).
+ * NX_CRYPTO_LITTLE_ENDIAN is tested with #ifdef by the crypto library, so leave it undefined for big endian. */
+  #if defined(__LIT) || defined(__RX_LITTLE_ENDIAN__)
+   #define NX_CRYPTO_LITTLE_ENDIAN    1
+  #endif
 
 /* Define macros that swap the endian for little endian ports.  */
-  #if NX_CRYPTO_LITTLE_ENDIAN
+  #ifdef NX_CRYPTO_LITTLE_ENDIAN
    #if defined(__GNUC__)               /* GCC compiler */
     #define NX_CRYPTO_CHANGE_ULONG_ENDIAN(arg)     (arg) = __builtin_bswap32(arg)
     #define NX_CRYPTO_CHANGE_USHORT_ENDIAN(arg)    (arg) = __builtin_bswap16(arg)
@@ -91,6 +94,11 @@ typedef long           LONG;
 typedef unsigned long  ULONG;
 typedef short          SHORT;
 typedef unsigned short USHORT;
+  #endif
+
+/* Integer type wide enough to hold a pointer. Normally defined by ThreadX; needed by nx_crypto_ec.c in standalone mode. */
+  #ifndef ALIGN_TYPE_DEFINED
+   #define ALIGN_TYPE    ULONG
   #endif
 
  #endif                                /* NX_CRYPTO_STANDALONE_ENABLE */

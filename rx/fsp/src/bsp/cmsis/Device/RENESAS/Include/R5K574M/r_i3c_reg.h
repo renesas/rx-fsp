@@ -16,13 +16,13 @@
  */
 
 /**
- * @brief R_I3C_ICTDATR [ICTDATR] (Target Device Address Table Register)
+ * @brief R_I3C0_ICTDATR [ICTDATR] (Target Device Address Table Register)
  */
 typedef struct
 {
     union
     {
-        __IOM uint32_t ICTDATR;        /*!< (@ 0x00000000) Target Device Address Register y (y = 0 to 7)              */
+        __IOM uint32_t ICTDATR;        /*!< (@ 0x00000000) Target Device Address Table Register                       */
 
         struct
         {
@@ -52,7 +52,8 @@ typedef struct
         } ICTDATR_b;
     };
     __IM uint32_t RESERVED;
-} R_I3C_ICTDATR_Type;                  /*!< Size = 8 (0x8)                                                            */
+} R_I3C0_ICTDATR_Type;                 /*!< Size = 8 (0x8)                                                            */
+
 /** @} */ /* End of group Device_Peripheral_clusters */
 
 /* =========================================================================================================================== */
@@ -64,14 +65,14 @@ typedef struct
  */
 
 /* =========================================================================================================================== */
-/* ================                                           R_I3C                                           ================ */
+/* ================                                          R_I3C0                                           ================ */
 /* =========================================================================================================================== */
 
 /**
- * @brief I3C Bus Interface (R_I3C)
+ * @brief I3C Bus Interface 0 (R_I3C0)
  */
 
-typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure                                            */
+typedef struct                         /*!< (@ 0x8745F000) R_I3C0 Structure                                           */
 {
     union
     {
@@ -92,7 +93,7 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
     union
     {
-        __IOM uint32_t ICCCR;          /*!< (@ 0x00000010) Communication Clock Control Register                       */
+        __IOM uint32_t ICCCR;          /*!< (@ 0x00000010) Communication Clock Control Regsiter                       */
 
         struct
         {
@@ -161,10 +162,10 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
             uint32_t              : 15;
             __IOM uint32_t ISRST  : 1; /*!< [16..16] Internal Status Reset                                            */
             uint32_t              : 3;
-            __IOM uint32_t HRBRST : 1; /*!< [12..12] High Priority Rx DATA Buffer Software Reset                      */
-            __IOM uint32_t HTBRST : 1; /*!< [11..11] High Priority Tx DATA Buffer Software Reset                      */
-            __IOM uint32_t HRQRST : 1; /*!< [10..10] High Priority Response Queue Software Reset                      */
-            __IOM uint32_t HCQRST : 1; /*!< [9..9] High Priority Command Queue Software Reset                         */
+            __IOM uint32_t HRBRST : 1; /*!< [12..12] High-Priority Receive Data Buffer Reset                          */
+            __IOM uint32_t HTBRST : 1; /*!< [11..11] High-Priority Transmit Data Buffer Reset                         */
+            __IOM uint32_t HRQRST : 1; /*!< [10..10] High-Priority Response Queue Reset                               */
+            __IOM uint32_t HCQRST : 1; /*!< [9..9] High-Priority Command Queue Reset                                  */
             uint32_t              : 2;
             __IOM uint32_t SQRST  : 1; /*!< [6..6] Receive Status Queue Reset                                         */
             __IOM uint32_t IQRST  : 1; /*!< [5..5] IBI Queue Reset                                                    */
@@ -182,10 +183,10 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
             __IOM uint32_t IQRST  : 1; /*!< [5..5] IBI Queue Reset                                                    */
             __IOM uint32_t SQRST  : 1; /*!< [6..6] Receive Status Queue Reset                                         */
             uint32_t              : 2;
-            __IOM uint32_t HCQRST : 1; /*!< [9..9] High Priority Command Queue Software Reset                         */
-            __IOM uint32_t HRQRST : 1; /*!< [10..10] High Priority Response Queue Software Reset                      */
-            __IOM uint32_t HTBRST : 1; /*!< [11..11] High Priority Tx DATA Buffer Software Reset                      */
-            __IOM uint32_t HRBRST : 1; /*!< [12..12] High Priority Rx DATA Buffer Software Reset                      */
+            __IOM uint32_t HCQRST : 1; /*!< [9..9] High-Priority Command Queue Reset                                  */
+            __IOM uint32_t HRQRST : 1; /*!< [10..10] High-Priority Response Queue Reset                               */
+            __IOM uint32_t HTBRST : 1; /*!< [11..11] High-Priority Transmit Data Buffer Reset                         */
+            __IOM uint32_t HRBRST : 1; /*!< [12..12] High-Priority Receive Data Buffer Reset                          */
             uint32_t              : 3;
             __IOM uint32_t ISRST  : 1; /*!< [16..16] Internal Status Reset                                            */
             uint32_t              : 15;
@@ -319,7 +320,7 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
     union
     {
-        __IOM uint32_t ICFER;          /*!< (@ 0x00000060) Function Enable Register                                   */
+        __IOM uint32_t ICFER;          /*!< (@ 0x00000060) Function Enable Regsiter                                   */
 
         struct
         {
@@ -460,15 +461,15 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
             struct
             {
 #if defined(__BIG) && defined(__GNUC__)
-                __IOM uint32_t DBL  : 1; /*!< [31..31] Open-Drain High/Low Width Doubling                               */
+                __IOM uint32_t DBL  : 1; /*!< [31..31] High/Low Width Doubling                                          */
                 uint32_t            : 15;
-                __IOM uint32_t HIGH : 8; /*!< [15..8] Open-Drain High Width Setting                                     */
-                __IOM uint32_t LOW  : 8; /*!< [7..0] Open-Drain Low Width Setting                                       */
+                __IOM uint32_t HIGH : 8; /*!< [15..8] High Width Setting                                                */
+                __IOM uint32_t LOW  : 8; /*!< [7..0] Low Width Setting                                                  */
 #else
-                __IOM uint32_t LOW  : 8; /*!< [7..0] Open-Drain Low Width Setting                                       */
-                __IOM uint32_t HIGH : 8; /*!< [15..8] Open-Drain High Width Setting                                     */
+                __IOM uint32_t LOW  : 8; /*!< [7..0] Low Width Setting                                                  */
+                __IOM uint32_t HIGH : 8; /*!< [15..8] High Width Setting                                                */
                 uint32_t            : 15;
-                __IOM uint32_t DBL  : 1; /*!< [31..31] Open-Drain High/Low Width Doubling                               */
+                __IOM uint32_t DBL  : 1; /*!< [31..31] High/Low Width Doubling                                          */
 #endif
             } ICFBR_b;
         };
@@ -518,18 +519,19 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
             } ICHBR_b;
         };
     };
+
     union
     {
-        __OM uint32_t ICBFTR;          /*!< (@ 0x0000007C) Bus Free Time Setting Register                             */
+        __IOM uint32_t ICBFTR;         /*!< (@ 0x0000007C) Bus Free Time Setting Register                             */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            uint32_t             : 23;
-            __OM uint32_t ICBFTR : 9;  /*!< [8..0] This register specifies the time from when the STOP condition
+            uint32_t              : 23;
+            __IOM uint32_t ICBFTR : 9; /*!< [8..0] This register specifies the time from when the STOP condition
                                         *   is detected until ICBSR.BFREE flag is set to 1.                           */
 #else
-            __OM uint32_t ICBFTR : 9;  /*!< [8..0] This register specifies the time from when the STOP condition
+            __IOM uint32_t ICBFTR : 9; /*!< [8..0] This register specifies the time from when the STOP condition
                                         *   is detected until ICBSR.BFREE flag is set to 1.                           */
             uint32_t : 23;
 #endif
@@ -538,16 +540,16 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
     union
     {
-        __OM uint32_t ICBATR;          /*!< (@ 0x00000080) Bus Available Time Setting Register                        */
+        __IOM uint32_t ICBATR;         /*!< (@ 0x00000080) Bus Available Time Setting Register                        */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            uint32_t             : 23;
-            __OM uint32_t ICBATR : 9;  /*!< [8..0] This register specifies the time from when the STOP condition
+            uint32_t              : 23;
+            __IOM uint32_t ICBATR : 9; /*!< [8..0] This register specifies the time from when the STOP condition
                                         *   is detected until the ICBSR.BAVL flag is set to 1.                        */
 #else
-            __OM uint32_t ICBATR : 9;  /*!< [8..0] This register specifies the time from when the STOP condition
+            __IOM uint32_t ICBATR : 9; /*!< [8..0] This register specifies the time from when the STOP condition
                                         *   is detected until the ICBSR.BAVL flag is set to 1.                        */
             uint32_t : 23;
 #endif
@@ -556,19 +558,19 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
     union
     {
-        __OM uint32_t ICBITR;          /*!< (@ 0x00000084) Bus Idle Time Setting Register                             */
+        __IOM uint32_t ICBITR;         /*!< (@ 0x00000084) Bus Idle Time Setting Register                             */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            uint32_t             : 14;
-            __OM uint32_t ICBITR : 18; /*!< [17..0] This register specifies the time from when the STOP
-                                        *   condition is detected until the ICBSR.BIDL flag is set
-                                        *   to 1.                                                                     */
+            uint32_t              : 14;
+            __IOM uint32_t ICBITR : 18; /*!< [17..0] This register specifies the time from when the STOP
+                                         *   condition is detected until the ICBSR.BIDL flag is set
+                                         *   to 1.                                                                     */
 #else
-            __OM uint32_t ICBITR : 18; /*!< [17..0] This register specifies the time from when the STOP
-                                        *   condition is detected until the ICBSR.BIDL flag is set
-                                        *   to 1.                                                                     */
+            __IOM uint32_t ICBITR : 18; /*!< [17..0] This register specifies the time from when the STOP
+                                         *   condition is detected until the ICBSR.BIDL flag is set
+                                         *   to 1.                                                                     */
             uint32_t : 14;
 #endif
         } ICBITR_b;
@@ -653,25 +655,25 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
     union
     {
-        __IOM uint32_t ICWUCR;         /*!< (@ 0x00000098) Wake Up Unit Control Register                              */
+        __IOM uint32_t ICWUCR;         /*!< (@ 0x00000098) Wake-Up Unit Control Register                              */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 24;
-            __IOM uint32_t WUFE    : 1; /*!< [7..7] Wake Up function Enable                                            */
-            __IOM uint32_t WUFSYNE : 1; /*!< [6..6] Wake-Up function Synchronous Enable                                */
+            __IOM uint32_t WUFE    : 1; /*!< [7..7] Wake-Up Function Enable                                            */
+            __IOM uint32_t WUFSYNE : 1; /*!< [6..6] Synchronous Operation Select                                       */
             uint32_t               : 1;
-            __IOM uint32_t WUANFE  : 1; /*!< [4..4] Wake-Up Analog Noise Filter Selection                              */
+            __IOM uint32_t WUANFE  : 1; /*!< [4..4] Analog Noise Filter Enable                                         */
             uint32_t               : 3;
-            __IOM uint32_t WUACKS  : 1; /*!< [0..0] Wake-Up Acknowledge Selection                                      */
+            __IOM uint32_t WUACKS  : 1; /*!< [0..0] Wake-Up Acknowledge Select                                         */
 #else
-            __IOM uint32_t WUACKS  : 1; /*!< [0..0] Wake-Up Acknowledge Selection                                      */
+            __IOM uint32_t WUACKS  : 1; /*!< [0..0] Wake-Up Acknowledge Select                                         */
             uint32_t               : 3;
-            __IOM uint32_t WUANFE  : 1; /*!< [4..4] Wake-Up Analog Noise Filter Selection                              */
+            __IOM uint32_t WUANFE  : 1; /*!< [4..4] Analog Noise Filter Enable                                         */
             uint32_t               : 1;
-            __IOM uint32_t WUFSYNE : 1; /*!< [6..6] Wake-Up function Synchronous Enable                                */
-            __IOM uint32_t WUFE    : 1; /*!< [7..7] Wake Up function Enable                                            */
+            __IOM uint32_t WUFSYNE : 1; /*!< [6..6] Synchronous Operation Select                                       */
+            __IOM uint32_t WUFE    : 1; /*!< [7..7] Wake-Up Function Enable                                            */
             uint32_t               : 24;
 #endif
         } ICWUCR_b;
@@ -688,9 +690,9 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
             uint32_t             : 29;
             __OM uint32_t  ACKWP : 1;  /*!< [2..2] ACKBT Write Protect                                                */
             __IOM uint32_t ACKBT : 1;  /*!< [1..1] Transmit Acknowledge                                               */
-            __IM uint32_t  ACKBR : 1;  /*!< [0..0] Receive Acknowledge                                                */
+            __IM uint32_t  ACKBR : 1;  /*!< [0..0] Received Acknowledge                                               */
 #else
-            __IM uint32_t  ACKBR : 1;  /*!< [0..0] Receive Acknowledge                                                */
+            __IM uint32_t  ACKBR : 1;  /*!< [0..0] Received Acknowledge                                               */
             __IOM uint32_t ACKBT : 1;  /*!< [1..1] Transmit Acknowledge                                               */
             __OM uint32_t  ACKWP : 1;  /*!< [2..2] ACKBT Write Protect                                                */
             uint32_t             : 29;
@@ -767,9 +769,9 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 31;
-            __IOM uint32_t STOE : 1;   /*!< [0..0] Synchronous Timing output Enable                                   */
+            __IOM uint32_t STOE : 1;   /*!< [0..0] Synchronous Timing Event Output Enable                             */
 #else
-            __IOM uint32_t STOE : 1;   /*!< [0..0] Synchronous Timing output Enable                                   */
+            __IOM uint32_t STOE : 1;   /*!< [0..0] Synchronous Timing Event Output Enable                             */
             uint32_t            : 31;
 #endif
         } ICSYTCR_b;
@@ -783,17 +785,17 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 16;
-            __IOM uint32_t CDIV   : 8; /*!< [15..8] TCLK Counter Divide Setting                                       */
+            __IOM uint32_t CDIV   : 8; /*!< [15..8] I3CCLK Divide Setting                                             */
             uint32_t              : 5;
             __IOM uint32_t ABEOE  : 1; /*!< [2..2] Additional Bus Event Output Enable                                 */
-            __IOM uint32_t CREFOE : 1; /*!< [1..1] C_REF Event Output Enable (Capture Event / Counter Overflow)       */
-            __IOM uint32_t ATTRGS : 1; /*!< [0..0] Asynchronous Timing Trigger Select                                 */
+            __IOM uint32_t CREFOE : 1; /*!< [1..1] C_REF Event Output Enable                                          */
+            __IOM uint32_t ATTRGS : 1; /*!< [0..0] Synchronous Timing Trigger Select                                  */
 #else
-            __IOM uint32_t ATTRGS : 1; /*!< [0..0] Asynchronous Timing Trigger Select                                 */
-            __IOM uint32_t CREFOE : 1; /*!< [1..1] C_REF Event Output Enable (Capture Event / Counter Overflow)       */
+            __IOM uint32_t ATTRGS : 1; /*!< [0..0] Synchronous Timing Trigger Select                                  */
+            __IOM uint32_t CREFOE : 1; /*!< [1..1] C_REF Event Output Enable                                          */
             __IOM uint32_t ABEOE  : 1; /*!< [2..2] Additional Bus Event Output Enable                                 */
             uint32_t              : 5;
-            __IOM uint32_t CDIV   : 8; /*!< [15..8] TCLK Counter Divide Setting                                       */
+            __IOM uint32_t CDIV   : 8; /*!< [15..8] I3CCLK Divide Setting                                             */
             uint32_t              : 16;
 #endif
         } ICASTCR_b;
@@ -807,9 +809,9 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 31;
-            __OM uint32_t ATSTRG : 1;  /*!< [0..0] Asynchronous Timing Software Trigger                               */
+            __OM uint32_t ATSTRG : 1;  /*!< [0..0] Software Trigger                                                   */
 #else
-            __OM uint32_t ATSTRG : 1;  /*!< [0..0] Asynchronous Timing Software Trigger                               */
+            __OM uint32_t ATSTRG : 1;  /*!< [0..0] Software Trigger                                                   */
             uint32_t             : 31;
 #endif
         } ICASTTR_b;
@@ -817,15 +819,15 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
     union
     {
-        __IOM uint32_t ICASTCCR;       /*!< (@ 0x0000012C) Asynchronous Timing Control Register                       */
+        __IOM uint32_t ICASTCCR;       /*!< (@ 0x0000012C) Asynchronous Timing Counter Control Register               */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 31;
-            __IOM uint32_t ATCE : 1;   /*!< [0..0] Asynchronous Timing Counter Enable                                 */
+            __IOM uint32_t ATCE : 1;   /*!< [0..0] Asynchronous Timing Counter Operation Enable                       */
 #else
-            __IOM uint32_t ATCE : 1;   /*!< [0..0] Asynchronous Timing Counter Enable                                 */
+            __IOM uint32_t ATCE : 1;   /*!< [0..0] Asynchronous Timing Counter Operation Enable                       */
             uint32_t            : 31;
 #endif
         } ICASTCCR_b;
@@ -858,9 +860,9 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
     __IM uint32_t  RESERVED14[8];
     __IOM uint32_t ICIQR;              /*!< (@ 0x0000017C) IBI Queue Register                                         */
     __IM uint32_t  ICSQR;              /*!< (@ 0x00000180) Receive Status Queue Register                              */
-    __OM uint32_t  ICHCQR;             /*!< (@ 0x00000184) High Priority Command Queue Register                       */
-    __IM uint32_t  ICHRQR;             /*!< (@ 0x00000188) High Priority Response Queue Register                      */
-    __IOM uint32_t ICHDR;              /*!< (@ 0x0000018C) High Priority Transfer Data Buffer Register                */
+    __OM uint32_t  ICHCQR;             /*!< (@ 0x00000184) High-Priority Command Queue Register                       */
+    __IM uint32_t  ICHRQR;             /*!< (@ 0x00000188) High-Priority Response Queue Register                      */
+    __IOM uint32_t ICHDR;              /*!< (@ 0x0000018C) High-Priority Transmit/Receive Data Register               */
 
     union
     {
@@ -929,46 +931,52 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
     union
     {
-        __IOM uint32_t ICHQBTCR;       /*!< (@ 0x000001C4) High Priority Queue Threshold Control Register             */
+        __IOM uint32_t ICHQBTCR;       /*!< (@ 0x000001C4) High-Priority Queue Buffer Threshold Control
+                                        *                  Register                                                   */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 16;
-            __IOM uint32_t HRQTH : 8;  /*!< [15..8] High Priority Response Queue Threshold                            */
-            __IOM uint32_t HCQTH : 8;  /*!< [7..0] High Priority Command Ready Queue Threshold                        */
+            __IOM uint32_t HRQTH : 8;  /*!< [15..8] High-Priority Response Queue Full Interrupt Threshold
+                                        *   Setting                                                                   */
+            __IOM uint32_t HCQTH : 8;  /*!< [7..0] High-Priority Command Queue Empty Interrupt Threshold
+                                        *   Setting                                                                   */
 #else
-            __IOM uint32_t HCQTH : 8;  /*!< [7..0] High Priority Command Ready Queue Threshold                        */
-            __IOM uint32_t HRQTH : 8;  /*!< [15..8] High Priority Response Queue Threshold                            */
-            uint32_t             : 16;
+            __IOM uint32_t HCQTH : 8;  /*!< [7..0] High-Priority Command Queue Empty Interrupt Threshold
+                                        *   Setting                                                                   */
+            __IOM uint32_t HRQTH : 8;  /*!< [15..8] High-Priority Response Queue Full Interrupt Threshold
+                                        *   Setting                                                                   */
+            uint32_t : 16;
 #endif
         } ICHQBTCR_b;
     };
 
     union
     {
-        __IOM uint32_t ICHDBTCR;       /*!< (@ 0x000001C8) High Priority Transfer Data Buffer Threshold
-                                        *                  Control Register                                           */
+        __IOM uint32_t ICHDBTCR;       /*!< (@ 0x000001C8) High-Priority Data Buffer Threshold Control Register       */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 5;
-            __IOM uint32_t HRSTH : 3;  /*!< [26..24] High Priority Rx Start Threshold                                 */
+            __IOM uint32_t HRSTH : 3;  /*!< [26..24] High-Priority Receive Start Threshold Setting                    */
             uint32_t             : 5;
-            __IOM uint32_t HTSTH : 3;  /*!< [18..16] High Priority Tx Start Threshold                                 */
+            __IOM uint32_t HTSTH : 3;  /*!< [18..16] High-Priority Transmit Start Threshold Setting                   */
             uint32_t             : 5;
-            __IOM uint32_t HRFTH : 3;  /*!< [10..8] High Priority Rx Data Buffer Threshold                            */
+            __IOM uint32_t HRFTH : 3;  /*!< [10..8] High-Priority Receive Data Full Interrupt Threshold
+                                        *   Setting                                                                   */
             uint32_t             : 5;
-            __IOM uint32_t HTETH : 3;  /*!< [2..0] High Priority Tx Data Buffer Threshold                             */
+            __IOM uint32_t HTETH : 3;  /*!< [2..0] High-Priority Transmit Data Empty Interrupt ThresholdSetting       */
 #else
-            __IOM uint32_t HTETH : 3;  /*!< [2..0] High Priority Tx Data Buffer Threshold                             */
+            __IOM uint32_t HTETH : 3;  /*!< [2..0] High-Priority Transmit Data Empty Interrupt ThresholdSetting       */
             uint32_t             : 5;
-            __IOM uint32_t HRFTH : 3;  /*!< [10..8] High Priority Rx Data Buffer Threshold                            */
+            __IOM uint32_t HRFTH : 3;  /*!< [10..8] High-Priority Receive Data Full Interrupt Threshold
+                                        *   Setting                                                                   */
             uint32_t             : 5;
-            __IOM uint32_t HTSTH : 3;  /*!< [18..16] High Priority Tx Start Threshold                                 */
+            __IOM uint32_t HTSTH : 3;  /*!< [18..16] High-Priority Transmit Start Threshold Setting                   */
             uint32_t             : 5;
-            __IOM uint32_t HRSTH : 3;  /*!< [26..24] High Priority Rx Start Threshold                                 */
+            __IOM uint32_t HRSTH : 3;  /*!< [26..24] High-Priority Receive Start Threshold Setting                    */
             uint32_t             : 5;
 #endif
         } ICHDBTCR_b;
@@ -1063,13 +1071,13 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 7;
-            __IOM uint32_t WUDIE  : 1; /*!< [24..24] Wake-Up Condition Detection Interrupt Enable                     */
+            __IOM uint32_t WUDIE  : 1; /*!< [24..24] Wake-Up Interrupt Enable                                         */
             uint32_t              : 3;
             __IOM uint32_t TMOIE  : 1; /*!< [20..20] Timeout Detection Interrupt Enable                               */
             uint32_t              : 3;
             __IOM uint32_t ALIE   : 1; /*!< [16..16] Arbitration Lost Detection Interrupt Enable                      */
             uint32_t              : 7;
-            __IOM uint32_t TEIE   : 1; /*!< [8..8] Transmit End Interrupt Enable                                      */
+            __IOM uint32_t TEIE   : 1; /*!< [8..8] Transmission End Interrupt Enable                                  */
             uint32_t              : 3;
             __IOM uint32_t NAKIE  : 1; /*!< [4..4] NACK Detection Interrupt Enable                                    */
             uint32_t              : 1;
@@ -1083,13 +1091,13 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
             uint32_t              : 1;
             __IOM uint32_t NAKIE  : 1; /*!< [4..4] NACK Detection Interrupt Enable                                    */
             uint32_t              : 3;
-            __IOM uint32_t TEIE   : 1; /*!< [8..8] Transmit End Interrupt Enable                                      */
+            __IOM uint32_t TEIE   : 1; /*!< [8..8] Transmission End Interrupt Enable                                  */
             uint32_t              : 7;
             __IOM uint32_t ALIE   : 1; /*!< [16..16] Arbitration Lost Detection Interrupt Enable                      */
             uint32_t              : 3;
             __IOM uint32_t TMOIE  : 1; /*!< [20..20] Timeout Detection Interrupt Enable                               */
             uint32_t              : 3;
-            __IOM uint32_t WUDIE  : 1; /*!< [24..24] Wake-Up Condition Detection Interrupt Enable                     */
+            __IOM uint32_t WUDIE  : 1; /*!< [24..24] Wake-Up Interrupt Enable                                         */
             uint32_t              : 7;
 #endif
         } ICSIER_b;
@@ -1201,29 +1209,29 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
     union
     {
-        __IOM uint32_t ICHCSR;         /*!< (@ 0x00000200) High Priority Transfer Status Register                     */
+        __IOM uint32_t ICHCSR;         /*!< (@ 0x00000200) High-Priority Communication Status Register                */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 22;
-            __IOM uint32_t HDTEF : 1;  /*!< [9..9] High Priority Transfer Error Flag                                  */
+            __IOM uint32_t HDTEF : 1;  /*!< [9..9] High-Priority Data Transfer Error Flag                             */
             uint32_t             : 3;
-            __IOM uint32_t HDTAF : 1;  /*!< [5..5] High Priority Transfer Abort Flag                                  */
-            __IOM uint32_t HRQFF : 1;  /*!< [4..4] High Priority Response Queue Full Flag                             */
-            __IOM uint32_t HCQEF : 1;  /*!< [3..3] High Priority Command Queue Empty Flag                             */
+            __IOM uint32_t HDTAF : 1;  /*!< [5..5] High-Priority Data Transfer Abort Flag                             */
+            __IOM uint32_t HRQFF : 1;  /*!< [4..4] High-Priority Response Queue Full Flag                             */
+            __IOM uint32_t HCQEF : 1;  /*!< [3..3] High-Priority Command Queue Empty Flag                             */
             uint32_t             : 1;
-            __IOM uint32_t HRDRF : 1;  /*!< [1..1] High Priority Rx Data Buffer Full Flag                             */
-            __IOM uint32_t HTDRE : 1;  /*!< [0..0] High Priority Tx Data Buffer Empty Flag                            */
+            __IOM uint32_t HRDRF : 1;  /*!< [1..1] High-Priority Receive Data Full Flag                               */
+            __IOM uint32_t HTDRE : 1;  /*!< [0..0] High-Priority Transmit Data Empty Flag                             */
 #else
-            __IOM uint32_t HTDRE : 1;  /*!< [0..0] High Priority Tx Data Buffer Empty Flag                            */
-            __IOM uint32_t HRDRF : 1;  /*!< [1..1] High Priority Rx Data Buffer Full Flag                             */
+            __IOM uint32_t HTDRE : 1;  /*!< [0..0] High-Priority Transmit Data Empty Flag                             */
+            __IOM uint32_t HRDRF : 1;  /*!< [1..1] High-Priority Receive Data Full Flag                               */
             uint32_t             : 1;
-            __IOM uint32_t HCQEF : 1;  /*!< [3..3] High Priority Command Queue Empty Flag                             */
-            __IOM uint32_t HRQFF : 1;  /*!< [4..4] High Priority Response Queue Full Flag                             */
-            __IOM uint32_t HDTAF : 1;  /*!< [5..5] High Priority Transfer Abort Flag                                  */
+            __IOM uint32_t HCQEF : 1;  /*!< [3..3] High-Priority Command Queue Empty Flag                             */
+            __IOM uint32_t HRQFF : 1;  /*!< [4..4] High-Priority Response Queue Full Flag                             */
+            __IOM uint32_t HDTAF : 1;  /*!< [5..5] High-Priority Data Transfer Abort Flag                             */
             uint32_t             : 3;
-            __IOM uint32_t HDTEF : 1;  /*!< [9..9] High Priority Transfer Error Flag                                  */
+            __IOM uint32_t HDTEF : 1;  /*!< [9..9] High-Priority Data Transfer Error Flag                             */
             uint32_t             : 22;
 #endif
         } ICHCSR_b;
@@ -1231,29 +1239,30 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
     union
     {
-        __IOM uint32_t ICHCSER;        /*!< (@ 0x00000204) High Priority Transfer Status Enable Register              */
+        __IOM uint32_t ICHCSER;        /*!< (@ 0x00000204) High-Priority Communication Status Detection
+                                        *                  Enable Register                                            */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 22;
-            __IOM uint32_t HDTEDE : 1; /*!< [9..9] High Priority Transfer Error Enable                                */
+            __IOM uint32_t HDTEDE : 1; /*!< [9..9] High-Priority Data Transfer Error Detection Enable                 */
             uint32_t              : 3;
-            __IOM uint32_t HDTADE : 1; /*!< [5..5] High Priority Transfer Abort Enable                                */
-            __IOM uint32_t HRQFDE : 1; /*!< [4..4] High Priority Response Queue Full Enable                           */
-            __IOM uint32_t HCQEDE : 1; /*!< [3..3] High Priority Command Queue Empty Enable.                          */
+            __IOM uint32_t HDTADE : 1; /*!< [5..5] High-Priority Data Transfer Abort Detection Enable                 */
+            __IOM uint32_t HRQFDE : 1; /*!< [4..4] High-Priority Response Queue Full Detection Enable                 */
+            __IOM uint32_t HCQEDE : 1; /*!< [3..3] High-Priority Command Queue Empty Detection Enable                 */
             uint32_t              : 1;
-            __IOM uint32_t HRDE   : 1; /*!< [1..1] High Priority Rx Data Buffer Full Enable                           */
-            __IOM uint32_t HTDE   : 1; /*!< [0..0] High Priority Tx Data Buffer Empty Enable                          */
+            __IOM uint32_t HRDE   : 1; /*!< [1..1] High-Priority Receive Data Full Detection Enable                   */
+            __IOM uint32_t HTDE   : 1; /*!< [0..0] High-Priority Transmit Data Empty Detection Enable                 */
 #else
-            __IOM uint32_t HTDE   : 1; /*!< [0..0] High Priority Tx Data Buffer Empty Enable                          */
-            __IOM uint32_t HRDE   : 1; /*!< [1..1] High Priority Rx Data Buffer Full Enable                           */
+            __IOM uint32_t HTDE   : 1; /*!< [0..0] High-Priority Transmit Data Empty Detection Enable                 */
+            __IOM uint32_t HRDE   : 1; /*!< [1..1] High-Priority Receive Data Full Detection Enable                   */
             uint32_t              : 1;
-            __IOM uint32_t HCQEDE : 1; /*!< [3..3] High Priority Command Queue Empty Enable.                          */
-            __IOM uint32_t HRQFDE : 1; /*!< [4..4] High Priority Response Queue Full Enable                           */
-            __IOM uint32_t HDTADE : 1; /*!< [5..5] High Priority Transfer Abort Enable                                */
+            __IOM uint32_t HCQEDE : 1; /*!< [3..3] High-Priority Command Queue Empty Detection Enable                 */
+            __IOM uint32_t HRQFDE : 1; /*!< [4..4] High-Priority Response Queue Full Detection Enable                 */
+            __IOM uint32_t HDTADE : 1; /*!< [5..5] High-Priority Data Transfer Abort Detection Enable                 */
             uint32_t              : 3;
-            __IOM uint32_t HDTEDE : 1; /*!< [9..9] High Priority Transfer Error Enable                                */
+            __IOM uint32_t HDTEDE : 1; /*!< [9..9] High-Priority Data Transfer Error Detection Enable                 */
             uint32_t              : 22;
 #endif
         } ICHCSER_b;
@@ -1261,29 +1270,30 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
     union
     {
-        __IOM uint32_t ICHCSIER;       /*!< (@ 0x00000208) High Priority Transfer Interrupt Enable Register           */
+        __IOM uint32_t ICHCSIER;       /*!< (@ 0x00000208) High-Priority Communication Status Interrupt
+                                        *                  Enable Register                                            */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 22;
-            __IOM uint32_t HDTEIE : 1; /*!< [9..9] High Priority Transfer Error Interrupt Enable                      */
+            __IOM uint32_t HDTEIE : 1; /*!< [9..9] High-Priority Data Transfer Error Interrupt Enable                 */
             uint32_t              : 3;
-            __IOM uint32_t HDTAIE : 1; /*!< [5..5] High Priority Transfer Abort Interrupt Enable                      */
-            __IOM uint32_t HRQFIE : 1; /*!< [4..4] High Priority Response Queue Full Interrupt Enable                 */
-            __IOM uint32_t HCQEIE : 1; /*!< [3..3] High Priority Command Queue Empty Interrupt Enable                 */
+            __IOM uint32_t HDTAIE : 1; /*!< [5..5] High-Priority Data Transfer Abort Interrupt Enable                 */
+            __IOM uint32_t HRQFIE : 1; /*!< [4..4] High-Priority Response Queue Full Interrupt Enable                 */
+            __IOM uint32_t HCQEIE : 1; /*!< [3..3] High-Priority Command Queue Empty Interrupt Enable                 */
             uint32_t              : 1;
-            __IOM uint32_t HRIE   : 1; /*!< [1..1] High Priority Rx Data Buffer Full Interrupt Enable                 */
-            __IOM uint32_t HTIE   : 1; /*!< [0..0] High Priority Tx Data Buffer Empty Interrupt Enable                */
+            __IOM uint32_t HRIE   : 1; /*!< [1..1] High-Priority Receive Data Full Interrupt Enable                   */
+            __IOM uint32_t HTIE   : 1; /*!< [0..0] High-Priority Transmit Data Empty Interrupt Enable                 */
 #else
-            __IOM uint32_t HTIE   : 1; /*!< [0..0] High Priority Tx Data Buffer Empty Interrupt Enable                */
-            __IOM uint32_t HRIE   : 1; /*!< [1..1] High Priority Rx Data Buffer Full Interrupt Enable                 */
+            __IOM uint32_t HTIE   : 1; /*!< [0..0] High-Priority Transmit Data Empty Interrupt Enable                 */
+            __IOM uint32_t HRIE   : 1; /*!< [1..1] High-Priority Receive Data Full Interrupt Enable                   */
             uint32_t              : 1;
-            __IOM uint32_t HCQEIE : 1; /*!< [3..3] High Priority Command Queue Empty Interrupt Enable                 */
-            __IOM uint32_t HRQFIE : 1; /*!< [4..4] High Priority Response Queue Full Interrupt Enable                 */
-            __IOM uint32_t HDTAIE : 1; /*!< [5..5] High Priority Transfer Abort Interrupt Enable                      */
+            __IOM uint32_t HCQEIE : 1; /*!< [3..3] High-Priority Command Queue Empty Interrupt Enable                 */
+            __IOM uint32_t HRQFIE : 1; /*!< [4..4] High-Priority Response Queue Full Interrupt Enable                 */
+            __IOM uint32_t HDTAIE : 1; /*!< [5..5] High-Priority Data Transfer Abort Interrupt Enable                 */
             uint32_t              : 3;
-            __IOM uint32_t HDTEIE : 1; /*!< [9..9] High Priority Transfer Error Interrupt Enable                      */
+            __IOM uint32_t HDTEIE : 1; /*!< [9..9] High-Priority Data Transfer Error Interrupt Enable                 */
             uint32_t              : 22;
 #endif
         } ICHCSIER_b;
@@ -1344,23 +1354,23 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
     union
     {
-        __IM uint32_t ICWUSR;          /*!< (@ 0x00000218) Wake Up Unit Status Register                               */
+        __IM uint32_t ICWUSR;          /*!< (@ 0x00000218) Wake-Up Unit Status Register                               */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 31;
-            __IM uint32_t WUASYNF : 1; /*!< [0..0] Wake-Up function Asynchronous operation status Flag                */
+            __IM uint32_t WUASYNF : 1; /*!< [0..0] Wake-Up Detection Circuit Status Flag                              */
 #else
-            __IM uint32_t WUASYNF : 1; /*!< [0..0] Wake-Up function Asynchronous operation status Flag                */
+            __IM uint32_t WUASYNF : 1; /*!< [0..0] Wake-Up Detection Circuit Status Flag                              */
             uint32_t              : 31;
 #endif
         } ICWUSR_b;
     };
-    __IM uint32_t            ICCSCCR;    /*!< (@ 0x0000021C) C_SyncCNT Capture Register                                 */
-    __IM uint32_t            RESERVED20;
-    __IOM R_I3C_ICTDATR_Type ICTDATR[8]; /*!< (@ 0x00000224) Target Device Address Table Register                       */
-    __IM uint32_t            RESERVED21[15];
+    __IM uint32_t             ICCSCCR;    /*!< (@ 0x0000021C) C_SyncCNT Capture Register                                 */
+    __IM uint32_t             RESERVED20;
+    __IOM R_I3C0_ICTDATR_Type ICTDATR[8]; /*!< (@ 0x00000224) Target Device Address Table Register                       */
+    __IM uint32_t             RESERVED21[15];
 
     union
     {
@@ -1391,41 +1401,41 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
     {
         union
         {
-            __IOM uint32_t ICDAR0;     /*!< (@ 0x000002B0) Device Address Register 0                                    */
+            __IOM uint32_t ICDAR0;     /*!< (@ 0x000002B0) Device Address Register 0                                  */
 
             struct
             {
 #if defined(__BIG) && defined(__GNUC__)
-                uint32_t            : 9;
-                __IOM uint32_t DADR : 7;  /*!< [22..16] Dynamic Address                                                  */
-                uint32_t            : 3;
-                __IM uint32_t IBIPL : 1;  /*!< [12..12] IBI Payload                                                      */
-                uint32_t            : 2;
-                __IOM uint32_t SADR : 10; /*!< [9..0] Static Address                                                     */
+                uint32_t             : 9;
+                __IOM uint32_t DADR  : 7;  /*!< [22..16] Dynamic Address                                                  */
+                uint32_t             : 3;
+                __IOM uint32_t IBIPL : 1;  /*!< [12..12] IBI Payload                                                      */
+                uint32_t             : 2;
+                __IOM uint32_t SADR  : 10; /*!< [9..0] Static Address                                                     */
 #else
-                __IOM uint32_t SADR : 10; /*!< [9..0] Static Address                                                     */
-                uint32_t            : 2;
-                __IM uint32_t IBIPL : 1;  /*!< [12..12] IBI Payload                                                      */
-                uint32_t            : 3;
-                __IOM uint32_t DADR : 7;  /*!< [22..16] Dynamic Address                                                  */
-                uint32_t            : 9;
+                __IOM uint32_t SADR  : 10; /*!< [9..0] Static Address                                                     */
+                uint32_t             : 2;
+                __IOM uint32_t IBIPL : 1;  /*!< [12..12] IBI Payload                                                      */
+                uint32_t             : 3;
+                __IOM uint32_t DADR  : 7;  /*!< [22..16] Dynamic Address                                                  */
+                uint32_t             : 9;
 #endif
             } ICDAR0_b;
         };
 
         union
         {
-            __IOM uint32_t SAR0;       /*!< (@ 0x000002B0) Slave Address Register 0                                     */
+            __IOM uint32_t SAR0;       /*!< (@ 0x000002B0) Slave Address Register 0                                   */
 
             struct
             {
 #if defined(__BIG) && defined(__GNUC__)
                 uint32_t           : 21;
-                __IOM uint32_t FS  : 1;  /*!< [10..10] Address Format Selection                                         */
+                __IOM uint32_t FS  : 1;  /*!< [10..10] Address Format Select                                            */
                 __IOM uint32_t SVA : 10; /*!< [9..0] Slave Address                                                      */
 #else
                 __IOM uint32_t SVA : 10; /*!< [9..0] Slave Address                                                      */
-                __IOM uint32_t FS  : 1;  /*!< [10..10] Address Format Selection                                         */
+                __IOM uint32_t FS  : 1;  /*!< [10..10] Address Format Select                                            */
                 uint32_t           : 21;
 #endif
             } SAR0_b;
@@ -1436,41 +1446,41 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
     {
         union
         {
-            __IOM uint32_t ICDAR1;     /*!< (@ 0x000002B4) Device Address Register 1                                    */
+            __IOM uint32_t ICDAR1;     /*!< (@ 0x000002B4) Device Address Register 1                                  */
 
             struct
             {
 #if defined(__BIG) && defined(__GNUC__)
-                uint32_t            : 9;
-                __IOM uint32_t DADR : 7;  /*!< [22..16] Dynamic Address                                                  */
-                uint32_t            : 3;
-                __IM uint32_t IBIPL : 1;  /*!< [12..12] IBI Payload                                                      */
-                uint32_t            : 2;
-                __IOM uint32_t SADR : 10; /*!< [9..0] Static Address                                                     */
+                uint32_t             : 9;
+                __IOM uint32_t DADR  : 7;  /*!< [22..16] Dynamic Address                                                  */
+                uint32_t             : 3;
+                __IOM uint32_t IBIPL : 1;  /*!< [12..12] IBI Payload                                                      */
+                uint32_t             : 2;
+                __IOM uint32_t SADR  : 10; /*!< [9..0] Static Address                                                     */
 #else
-                __IOM uint32_t SADR : 10; /*!< [9..0] Static Address                                                     */
-                uint32_t            : 2;
-                __IM uint32_t IBIPL : 1;  /*!< [12..12] IBI Payload                                                      */
-                uint32_t            : 3;
-                __IOM uint32_t DADR : 7;  /*!< [22..16] Dynamic Address                                                  */
-                uint32_t            : 9;
+                __IOM uint32_t SADR  : 10; /*!< [9..0] Static Address                                                     */
+                uint32_t             : 2;
+                __IOM uint32_t IBIPL : 1;  /*!< [12..12] IBI Payload                                                      */
+                uint32_t             : 3;
+                __IOM uint32_t DADR  : 7;  /*!< [22..16] Dynamic Address                                                  */
+                uint32_t             : 9;
 #endif
             } ICDAR1_b;
         };
 
         union
         {
-            __IOM uint32_t SAR1;       /*!< (@ 0x000002B4) Slave Address Register 1                                     */
+            __IOM uint32_t SAR1;       /*!< (@ 0x000002B4) Slave Address Register 1                                   */
 
             struct
             {
 #if defined(__BIG) && defined(__GNUC__)
                 uint32_t           : 21;
-                __IOM uint32_t FS  : 1;  /*!< [10..10] Address Format Selection                                         */
+                __IOM uint32_t FS  : 1;  /*!< [10..10] Address Format Select                                            */
                 __IOM uint32_t SVA : 10; /*!< [9..0] Slave Address                                                      */
 #else
                 __IOM uint32_t SVA : 10; /*!< [9..0] Slave Address                                                      */
-                __IOM uint32_t FS  : 1;  /*!< [10..10] Address Format Selection                                         */
+                __IOM uint32_t FS  : 1;  /*!< [10..10] Address Format Select                                            */
                 uint32_t           : 21;
 #endif
             } SAR1_b;
@@ -1481,41 +1491,41 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
     {
         union
         {
-            __IOM uint32_t ICDAR2;     /*!< (@ 0x000002B8) Device Address Register 2                                    */
+            __IOM uint32_t ICDAR2;     /*!< (@ 0x000002B8) Device Address Register 2                                  */
 
             struct
             {
 #if defined(__BIG) && defined(__GNUC__)
-                uint32_t            : 9;
-                __IOM uint32_t DADR : 7;  /*!< [22..16] Dynamic Address                                                  */
-                uint32_t            : 3;
-                __IM uint32_t IBIPL : 1;  /*!< [12..12] IBI Payload                                                      */
-                uint32_t            : 2;
-                __IOM uint32_t SADR : 10; /*!< [9..0] Static Address                                                     */
+                uint32_t             : 9;
+                __IOM uint32_t DADR  : 7;  /*!< [22..16] Dynamic Address                                                  */
+                uint32_t             : 3;
+                __IOM uint32_t IBIPL : 1;  /*!< [12..12] IBI Payload                                                      */
+                uint32_t             : 2;
+                __IOM uint32_t SADR  : 10; /*!< [9..0] Static Address                                                     */
 #else
-                __IOM uint32_t SADR : 10; /*!< [9..0] Static Address                                                     */
-                uint32_t            : 2;
-                __IM uint32_t IBIPL : 1;  /*!< [12..12] IBI Payload                                                      */
-                uint32_t            : 3;
-                __IOM uint32_t DADR : 7;  /*!< [22..16] Dynamic Address                                                  */
-                uint32_t            : 9;
+                __IOM uint32_t SADR  : 10; /*!< [9..0] Static Address                                                     */
+                uint32_t             : 2;
+                __IOM uint32_t IBIPL : 1;  /*!< [12..12] IBI Payload                                                      */
+                uint32_t             : 3;
+                __IOM uint32_t DADR  : 7;  /*!< [22..16] Dynamic Address                                                  */
+                uint32_t             : 9;
 #endif
             } ICDAR2_b;
         };
 
         union
         {
-            __IOM uint32_t SAR2;       /*!< (@ 0x000002B8) Slave Address Register 2                                     */
+            __IOM uint32_t SAR2;       /*!< (@ 0x000002B8) Slave Address Register 2                                   */
 
             struct
             {
 #if defined(__BIG) && defined(__GNUC__)
                 uint32_t           : 21;
-                __IOM uint32_t FS  : 1;  /*!< [10..10] Address Format Selection                                         */
+                __IOM uint32_t FS  : 1;  /*!< [10..10] Address Format Select                                            */
                 __IOM uint32_t SVA : 10; /*!< [9..0] Slave Address                                                      */
 #else
                 __IOM uint32_t SVA : 10; /*!< [9..0] Slave Address                                                      */
-                __IOM uint32_t FS  : 1;  /*!< [10..10] Address Format Selection                                         */
+                __IOM uint32_t FS  : 1;  /*!< [10..10] Address Format Select                                            */
                 uint32_t           : 21;
 #endif
             } SAR2_b;
@@ -1525,15 +1535,16 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
     union
     {
-        __IOM uint32_t ICTDCTR[8];     /*!< (@ 0x000002D0) Target Device Characteristics Register                     */
+        __IOM uint32_t ICTDCTR[8];     /*!< (@ 0x000002D0) Target Device Characteristics Table Register
+                                        *                  [0..7]                                                     */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 16;
             __IOM uint32_t ROLE   : 2; /*!< [15..14] Device Role Setting                                              */
-            __IOM uint32_t ADVCAP : 1; /*!< [13..13] SDR Only / SDR and HDR Capable                                   */
-            __IOM uint32_t VTSUP  : 1; /*!< [12..12] Bridge Identifier                                                */
+            __IOM uint32_t ADVCAP : 1; /*!< [13..13] Advanced Capabilities                                            */
+            __IOM uint32_t VTSUP  : 1; /*!< [12..12] Virtual Target Support                                           */
             __IOM uint32_t OFLC   : 1; /*!< [11..11] Offline Capable                                                  */
             __IOM uint32_t IBIPL  : 1; /*!< [10..10] IBI Payload                                                      */
             __IOM uint32_t IBIRQC : 1; /*!< [9..9] IBI Request Capable                                                */
@@ -1545,8 +1556,8 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
             __IOM uint32_t IBIRQC : 1; /*!< [9..9] IBI Request Capable                                                */
             __IOM uint32_t IBIPL  : 1; /*!< [10..10] IBI Payload                                                      */
             __IOM uint32_t OFLC   : 1; /*!< [11..11] Offline Capable                                                  */
-            __IOM uint32_t VTSUP  : 1; /*!< [12..12] Bridge Identifier                                                */
-            __IOM uint32_t ADVCAP : 1; /*!< [13..13] SDR Only / SDR and HDR Capable                                   */
+            __IOM uint32_t VTSUP  : 1; /*!< [12..12] Virtual Target Support                                           */
+            __IOM uint32_t ADVCAP : 1; /*!< [13..13] Advanced Capabilities                                            */
             __IOM uint32_t ROLE   : 2; /*!< [15..14] Device Role Setting                                              */
             uint32_t              : 16;
 #endif
@@ -1563,8 +1574,8 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 16;
             __IOM uint32_t ROLE   : 2; /*!< [15..14] Device Role Setting                                              */
-            __IOM uint32_t ADVCAP : 1; /*!< [13..13] SDR Only / SDR and HDR Capable                                   */
-            __IOM uint32_t VTSUP  : 1; /*!< [12..12] Bridge Identifier                                                */
+            __IOM uint32_t ADVCAP : 1; /*!< [13..13] Advanced Capabilities                                            */
+            __IOM uint32_t VTSUP  : 1; /*!< [12..12] Virtual Target Support                                           */
             __IOM uint32_t OFLC   : 1; /*!< [11..11] Offline Capable                                                  */
             __IOM uint32_t IBIPL  : 1; /*!< [10..10] IBI Payload                                                      */
             __IOM uint32_t IBIRQC : 1; /*!< [9..9] IBI Request Capable                                                */
@@ -1576,8 +1587,8 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
             __IOM uint32_t IBIRQC : 1; /*!< [9..9] IBI Request Capable                                                */
             __IOM uint32_t IBIPL  : 1; /*!< [10..10] IBI Payload                                                      */
             __IOM uint32_t OFLC   : 1; /*!< [11..11] Offline Capable                                                  */
-            __IOM uint32_t VTSUP  : 1; /*!< [12..12] Bridge Identifier                                                */
-            __IOM uint32_t ADVCAP : 1; /*!< [13..13] SDR Only / SDR and HDR Capable                                   */
+            __IOM uint32_t VTSUP  : 1; /*!< [12..12] Virtual Target Support                                           */
+            __IOM uint32_t ADVCAP : 1; /*!< [13..13] Advanced Capabilities                                            */
             __IOM uint32_t ROLE   : 2; /*!< [15..14] Device Role Setting                                              */
             uint32_t              : 16;
 #endif
@@ -1586,11 +1597,12 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
     __IOM uint32_t ICPIDLR;            /*!< (@ 0x00000324) Provisioned ID Low Register                                */
     __IOM uint32_t ICPIDHR;            /*!< (@ 0x00000328) Provisioned ID High Register                               */
     __IM uint32_t  RESERVED25;
+
     union
     {
         union
         {
-            __IM uint32_t ICDAMR0;     /*!< (@ 0x00000330) Device Address Monitor Register                                */
+            __IM uint32_t ICDAMR0;     /*!< (@ 0x00000330) Device Address Monitor Register 0                          */
 
             struct
             {
@@ -1598,11 +1610,11 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
                 __IM uint32_t DAV  : 1;  /*!< [31..31] Dynamic Address Valid Flag                                       */
                 __IM uint32_t SAV  : 1;  /*!< [30..30] Static Address Valid Flag                                        */
                 uint32_t           : 4;
-                __IM uint32_t TADR : 10; /*!< [25..16] Target Address                                                   */
+                __IM uint32_t TADR : 10; /*!< [25..16] Slave/Target Address                                             */
                 uint32_t           : 16;
 #else
                 uint32_t           : 16;
-                __IM uint32_t TADR : 10; /*!< [25..16] Target Address                                                   */
+                __IM uint32_t TADR : 10; /*!< [25..16] Slave/Target Address                                             */
                 uint32_t           : 4;
                 __IM uint32_t SAV  : 1;  /*!< [30..30] Static Address Valid Flag                                        */
                 __IM uint32_t DAV  : 1;  /*!< [31..31] Dynamic Address Valid Flag                                       */
@@ -1612,7 +1624,7 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
         union
         {
-            __IM uint32_t SAMR0;       /*!< (@ 0x00000330) Slave Address Monitor Register                                */
+            __IM uint32_t SAMR0;       /*!< (@ 0x00000330) Slave Address Monitor Register 0                           */
 
             struct
             {
@@ -1622,11 +1634,11 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
                 uint32_t          : 2;
                 __IM uint32_t FS  : 1;  /*!< [27..27] Address Format Flag                                              */
                 uint32_t          : 1;
-                __IM uint32_t SVA : 10; /*!< [25..16] Slave Address                                                    */
+                __IM uint32_t SVA : 10; /*!< [25..16] Slave/Target Address                                             */
                 uint32_t          : 16;
 #else
                 uint32_t          : 16;
-                __IM uint32_t SVA : 10; /*!< [25..16] Slave Address                                                    */
+                __IM uint32_t SVA : 10; /*!< [25..16] Slave/Target Address                                             */
                 uint32_t          : 1;
                 __IM uint32_t FS  : 1;  /*!< [27..27] Address Format Flag                                              */
                 uint32_t          : 2;
@@ -1641,7 +1653,7 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
     {
         union
         {
-            __IM uint32_t ICDAMR1;     /*!< (@ 0x00000334) Device Address Monitor Register                                */
+            __IM uint32_t ICDAMR1;     /*!< (@ 0x00000334) Device Address Monitor Register 1                          */
 
             struct
             {
@@ -1649,11 +1661,11 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
                 __IM uint32_t DAV  : 1;  /*!< [31..31] Dynamic Address Valid Flag                                       */
                 __IM uint32_t SAV  : 1;  /*!< [30..30] Static Address Valid Flag                                        */
                 uint32_t           : 4;
-                __IM uint32_t TADR : 10; /*!< [25..16] Target Address                                                   */
+                __IM uint32_t TADR : 10; /*!< [25..16] Slave/Target Address                                             */
                 uint32_t           : 16;
 #else
                 uint32_t           : 16;
-                __IM uint32_t TADR : 10; /*!< [25..16] Target Address                                                   */
+                __IM uint32_t TADR : 10; /*!< [25..16] Slave/Target Address                                             */
                 uint32_t           : 4;
                 __IM uint32_t SAV  : 1;  /*!< [30..30] Static Address Valid Flag                                        */
                 __IM uint32_t DAV  : 1;  /*!< [31..31] Dynamic Address Valid Flag                                       */
@@ -1663,7 +1675,7 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
         union
         {
-            __IM uint32_t SAMR1;       /*!< (@ 0x00000334) Slave Address Monitor Register                                */
+            __IM uint32_t SAMR1;       /*!< (@ 0x00000334) Slave Address Monitor Register 1                           */
 
             struct
             {
@@ -1673,11 +1685,11 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
                 uint32_t          : 2;
                 __IM uint32_t FS  : 1;  /*!< [27..27] Address Format Flag                                              */
                 uint32_t          : 1;
-                __IM uint32_t SVA : 10; /*!< [25..16] Slave Address                                                    */
+                __IM uint32_t SVA : 10; /*!< [25..16] Slave/Target Address                                             */
                 uint32_t          : 16;
 #else
                 uint32_t          : 16;
-                __IM uint32_t SVA : 10; /*!< [25..16] Slave Address                                                    */
+                __IM uint32_t SVA : 10; /*!< [25..16] Slave/Target Address                                             */
                 uint32_t          : 1;
                 __IM uint32_t FS  : 1;  /*!< [27..27] Address Format Flag                                              */
                 uint32_t          : 2;
@@ -1692,7 +1704,7 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
     {
         union
         {
-            __IM uint32_t ICDAMR2;     /*!< (@ 0x00000338) Device Address Monitor Register                                */
+            __IM uint32_t ICDAMR2;     /*!< (@ 0x00000338) Device Address Monitor Register 2                          */
 
             struct
             {
@@ -1700,11 +1712,11 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
                 __IM uint32_t DAV  : 1;  /*!< [31..31] Dynamic Address Valid Flag                                       */
                 __IM uint32_t SAV  : 1;  /*!< [30..30] Static Address Valid Flag                                        */
                 uint32_t           : 4;
-                __IM uint32_t TADR : 10; /*!< [25..16] Target Address                                                   */
+                __IM uint32_t TADR : 10; /*!< [25..16] Slave/Target Address                                             */
                 uint32_t           : 16;
 #else
                 uint32_t           : 16;
-                __IM uint32_t TADR : 10; /*!< [25..16] Target Address                                                   */
+                __IM uint32_t TADR : 10; /*!< [25..16] Slave/Target Address                                             */
                 uint32_t           : 4;
                 __IM uint32_t SAV  : 1;  /*!< [30..30] Static Address Valid Flag                                        */
                 __IM uint32_t DAV  : 1;  /*!< [31..31] Dynamic Address Valid Flag                                       */
@@ -1714,7 +1726,7 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
         union
         {
-            __IM uint32_t SAMR2;       /*!< (@ 0x00000338) Slave Address Monitor Register                                */
+            __IM uint32_t SAMR2;       /*!< (@ 0x00000338) Slave Address Monitor Register 2                           */
 
             struct
             {
@@ -1724,11 +1736,11 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
                 uint32_t          : 2;
                 __IM uint32_t FS  : 1;  /*!< [27..27] Address Format Flag                                              */
                 uint32_t          : 1;
-                __IM uint32_t SVA : 10; /*!< [25..16] Slave Address                                                    */
+                __IM uint32_t SVA : 10; /*!< [25..16] Slave/Target Address                                             */
                 uint32_t          : 16;
 #else
                 uint32_t          : 16;
-                __IM uint32_t SVA : 10; /*!< [25..16] Slave Address                                                    */
+                __IM uint32_t SVA : 10; /*!< [25..16] Slave/Target Address                                             */
                 uint32_t          : 1;
                 __IM uint32_t FS  : 1;  /*!< [27..27] Address Format Flag                                              */
                 uint32_t          : 2;
@@ -1838,8 +1850,8 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 16;
-            __IOM uint32_t VRSV   : 8; /*!< [15..8] Vendor Reserved                                                   */
-            __IOM uint32_t CAS    : 2; /*!< [7..6] Current Activity Mode                                              */
+            __IOM uint32_t VRSV   : 8; /*!< [15..8] Vendor Reserved Area                                              */
+            __IOM uint32_t CAS    : 2; /*!< [7..6] Current Activity State                                             */
             __IM uint32_t  PERR   : 1; /*!< [5..5] Protocol Error Flag                                                */
             uint32_t              : 1;
             __IOM uint32_t PNDINT : 4; /*!< [3..0] Pending Interrupt Number                                           */
@@ -1847,8 +1859,8 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
             __IOM uint32_t PNDINT : 4; /*!< [3..0] Pending Interrupt Number                                           */
             uint32_t              : 1;
             __IM uint32_t  PERR   : 1; /*!< [5..5] Protocol Error Flag                                                */
-            __IOM uint32_t CAS    : 2; /*!< [7..6] Current Activity Mode                                              */
-            __IOM uint32_t VRSV   : 8; /*!< [15..8] Vendor Reserved                                                   */
+            __IOM uint32_t CAS    : 2; /*!< [7..6] Current Activity State                                             */
+            __IOM uint32_t VRSV   : 8; /*!< [15..8] Vendor Reserved Area                                              */
             uint32_t              : 16;
 #endif
         } ICDSR_b;
@@ -1895,13 +1907,13 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t MRTTE : 1;  /*!< [31..31] Maximum Read Turnaround Time Enable                              */
+            __IOM uint32_t MRTTE : 1;  /*!< [31..31] Maximum Read Turnaround Time Transmit Enable                     */
             uint32_t             : 7;
             __IOM uint32_t MRTT  : 24; /*!< [23..0] Maximum Read Turnaround Time                                      */
 #else
             __IOM uint32_t MRTT  : 24; /*!< [23..0] Maximum Read Turnaround Time                                      */
             uint32_t             : 7;
-            __IOM uint32_t MRTTE : 1;  /*!< [31..31] Maximum Read Turnaround Time Enable                              */
+            __IOM uint32_t MRTTE : 1;  /*!< [31..31] Maximum Read Turnaround Time Transmit Enable                     */
 #endif
         } ICMTTR_b;
     };
@@ -1940,7 +1952,7 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 24;
-            __IOM uint32_t OVF  : 1;   /*!< [7..7] Internal Counter Overflow                                          */
+            __IOM uint32_t OVF  : 1;   /*!< [7..7] Overflow Flag                                                      */
             uint32_t            : 4;
             __IOM uint32_t AM1E : 1;   /*!< [2..2] Async Mode 1 Enabled                                               */
             __IOM uint32_t AM0E : 1;   /*!< [1..1] Async Mode 0 Enabled                                               */
@@ -1950,7 +1962,7 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
             __IOM uint32_t AM0E : 1;   /*!< [1..1] Async Mode 0 Enabled                                               */
             __IOM uint32_t AM1E : 1;   /*!< [2..2] Async Mode 1 Enabled                                               */
             uint32_t            : 4;
-            __IOM uint32_t OVF  : 1;   /*!< [7..7] Internal Counter Overflow                                          */
+            __IOM uint32_t OVF  : 1;   /*!< [7..7] Overflow Flag                                                      */
             uint32_t            : 24;
 #endif
         } ICTSIR2_b;
@@ -2033,17 +2045,17 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
     union
     {
-        __IM uint32_t ICHQBSR;         /*!< (@ 0x000003C4) High Priority Queue Status Level Register                  */
+        __IM uint32_t ICHQBSR;         /*!< (@ 0x000003C4) High-Priority Queue Buffer Status Registe                  */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 16;
-            __IM uint32_t HRQFL : 8;   /*!< [15..8] High Priority Response Queue Level                                */
-            __IM uint32_t HCQFL : 8;   /*!< [7..0] High Priority Command Queue Level                                  */
+            __IM uint32_t HRQFL : 8;   /*!< [15..8] High-Priority Response Queue Fill Level                           */
+            __IM uint32_t HCQFL : 8;   /*!< [7..0] High-Priority Command Queue Free Level                             */
 #else
-            __IM uint32_t HCQFL : 8;   /*!< [7..0] High Priority Command Queue Level                                  */
-            __IM uint32_t HRQFL : 8;   /*!< [15..8] High Priority Response Queue Level                                */
+            __IM uint32_t HCQFL : 8;   /*!< [7..0] High-Priority Command Queue Free Level                             */
+            __IM uint32_t HRQFL : 8;   /*!< [15..8] High-Priority Response Queue Fill Level                           */
             uint32_t            : 16;
 #endif
         } ICHQBSR_b;
@@ -2051,17 +2063,17 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
     union
     {
-        __IM uint32_t ICHDBSR;         /*!< (@ 0x000003C8) High Priority Data Buffer Status Level Register            */
+        __IM uint32_t ICHDBSR;         /*!< (@ 0x000003C8) High-Priority Data Buffer Status Register                  */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 16;
-            __IM uint32_t HRBFL : 8;   /*!< [15..8] High Priority Rx Data Buffer Level                                */
-            __IM uint32_t HTBFL : 8;   /*!< [7..0] High Priority Tx Data Buffer Free Level                            */
+            __IM uint32_t HRBFL : 8;   /*!< [15..8] High-Priority Receive Data Buffer Fill Level                      */
+            __IM uint32_t HTBFL : 8;   /*!< [7..0] High-Priority Transmit Data Buffer Free Level                      */
 #else
-            __IM uint32_t HTBFL : 8;   /*!< [7..0] High Priority Tx Data Buffer Free Level                            */
-            __IM uint32_t HRBFL : 8;   /*!< [15..8] High Priority Rx Data Buffer Level                                */
+            __IM uint32_t HTBFL : 8;   /*!< [7..0] High-Priority Transmit Data Buffer Free Level                      */
+            __IM uint32_t HRBFL : 8;   /*!< [15..8] High-Priority Receive Data Buffer Fill Level                      */
             uint32_t            : 16;
 #endif
         } ICHDBSR_b;
@@ -2108,15 +2120,15 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
     union
     {
-        __IM uint32_t ICTC1CR;         /*!< (@ 0x000003E0) SC1 Capture monitor Register                               */
+        __IM uint32_t ICTC1CR;         /*!< (@ 0x000003E0) T_C1 Capture Register                                      */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t           : 16;
-            __IM uint32_t SC1C : 16;   /*!< [15..0] SC1 Capture                                                       */
+            __IM uint32_t SC1C : 16;   /*!< [15..0] T_C1 Capture                                                      */
 #else
-            __IM uint32_t SC1C : 16;   /*!< [15..0] SC1 Capture                                                       */
+            __IM uint32_t SC1C : 16;   /*!< [15..0] T_C1 Capture                                                      */
             uint32_t           : 16;
 #endif
         } ICTC1CR_b;
@@ -2124,19 +2136,21 @@ typedef struct                         /*!< (@ 0x8745F000) R_I3C Structure      
 
     union
     {
-        __IM uint32_t ICTC2CR;         /*!< (@ 0x000003E4) SC2 Capture monitor Register                               */
+        __IM uint32_t ICTC2CR;         /*!< (@ 0x000003E4) T_C2 Capture Register                                      */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t           : 16;
-            __IM uint32_t SC2C : 16;   /*!< [15..0] SC2 Capture                                                       */
+            __IM uint32_t SC2C : 16;   /*!< [15..0] T_C2 Capture                                                      */
 #else
-            __IM uint32_t SC2C : 16;   /*!< [15..0] SC2 Capture                                                       */
+            __IM uint32_t SC2C : 16;   /*!< [15..0] T_C2 Capture                                                      */
             uint32_t           : 16;
 #endif
         } ICTC2CR_b;
     };
 } R_I3C0_Type;                         /*!< Size = 1000 (0x3e8)                                                       */
 
-#endif                                 /* R_I3C_REG_H */
+/** @} */ /* End of group Device_Peripheral_peripherals */
+
+#endif /* R_I3C_REG_H */

@@ -39,6 +39,13 @@ typedef enum e_sci_b_clk_src
     SCI_B_UART_CLOCK_EXT16X                    ///< Use external clock 16x baud rate
 } sci_b_clk_src_t;
 
+/** SCI UART clock source */
+typedef enum e_sci_b_uart_clock_source
+{
+    SCI_B_UART_CLOCK_SOURCE_SCICLK = 0U, ///< Dedicated SCI clock (SCICLK)
+    SCI_B_UART_CLOCK_SOURCE_PCLK   = 1U, ///< Peripheral module clock (PCLK)
+} sci_b_uart_clock_source_t;
+
 /** UART flow control mode definition */
 typedef enum e_sci_b_uart_flow_control
 {
@@ -158,19 +165,20 @@ typedef struct st_sci_b_baud_setting_t
 #else
             uint32_t       : 3;
             uint32_t       : 1;
-            uint32_t bgdm  : 1;        ///< Baud Rate Generator Double-Speed Mode Select
-            uint32_t abcs  : 1;        ///< Asynchronous Mode Base Clock Select
-            uint32_t abcse : 1;        ///< Asynchronous Mode Extended Base Clock Select 1
+            uint32_t bgdm  : 1;             ///< Baud Rate Generator Double-Speed Mode Select
+            uint32_t abcs  : 1;             ///< Asynchronous Mode Base Clock Select
+            uint32_t abcse : 1;             ///< Asynchronous Mode Extended Base Clock Select 1
             uint32_t       : 1;
-            uint32_t brr   : 8;        ///< Bit Rate Register setting
-            uint32_t brme  : 1;        ///< Bit Rate Modulation Enable
+            uint32_t brr   : 8;             ///< Bit Rate Register setting
+            uint32_t brme  : 1;             ///< Bit Rate Modulation Enable
             uint32_t       : 3;
-            uint32_t cks   : 2;        ///< CKS  value to get divisor (CKS = N)
+            uint32_t cks   : 2;             ///< CKS  value to get divisor (CKS = N)
             uint32_t       : 2;
-            uint32_t mddr  : 8;        ///< Modulation Duty Register setting
+            uint32_t mddr  : 8;             ///< Modulation Duty Register setting
 #endif
         } baudrate_bits_b;
     } baudrate_bits_u;
+    sci_b_uart_clock_source_t clock_source; ///< Clock source: SCICLK or PCLK
 } sci_b_baud_setting_t;
 
 /** Configuration settings for controlling the DE signal for RS-485. */

@@ -8,6 +8,14 @@
 #define R_CRC_REG_H
 
 /* =========================================================================================================================== */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
 /* ================                                           R_CRC                                           ================ */
 /* =========================================================================================================================== */
 
@@ -19,12 +27,12 @@ typedef struct                         /*!< (@ 0x87410000) R_CRC Structure      
 {
     union
     {
-        __IOM uint8_t CRCCR0;          /*!< (@ 0x00000000) CRC Control Register                                       */
+        __IOM uint8_t CRCCR0;           /*!< (@ 0x00000000) CRC Control Register                                       */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint8_t DORCLR : 1;  /*!< [7..7] CRCDOR Register Clear                                              */
+            __OM uint8_t  DORCLR : 1;  /*!< [7..7] CRCDOR Register Clear                                              */
             __IOM uint8_t LMS    : 1;  /*!< [6..6] CRC Calculation Switching                                          */
             uint8_t              : 3;
             __IOM uint8_t GPS    : 3;  /*!< [2..0] CRC Generating Polynomial Switching                                */
@@ -32,9 +40,9 @@ typedef struct                         /*!< (@ 0x87410000) R_CRC Structure      
             __IOM uint8_t GPS    : 3;  /*!< [2..0] CRC Generating Polynomial Switching                                */
             uint8_t              : 3;
             __IOM uint8_t LMS    : 1;  /*!< [6..6] CRC Calculation Switching                                          */
-            __IOM uint8_t DORCLR : 1;  /*!< [7..7] CRCDOR Register Clear                                              */
+            __OM uint8_t  DORCLR : 1;  /*!< [7..7] CRCDOR Register Clear                                              */
 #endif
-        } CRCCR_b;
+        } CRCCR0_b;
     };
     __IM uint8_t  RESERVED;
     __IM uint16_t RESERVED1;
@@ -95,5 +103,7 @@ typedef struct                         /*!< (@ 0x87410000) R_CRC Structure      
         };
     };
 } R_CRC_Type;                                /*!< Size = 12 (0xc)                                                           */
+
+/** @} */ /* End of group Device_Peripheral_peripherals */
 
 #endif /* R_CRC_REG_H */

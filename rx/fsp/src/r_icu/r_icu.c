@@ -161,7 +161,7 @@ fsp_err_t R_ICU_ExternalIrqOpen (external_irq_ctrl_t * const p_api_ctrl, externa
    #if BSP_FEATURE_ICU_HAS_FILTER_MODE
 
     /* Set the digital filter mode. */
-    irqcr |= (uint8_t) (p_extend->filter_mode << R_ICU_IRQCR_FLTMD_Pos);
+    irqcr |= (uint8_t) (p_extend->filter_mode << R_ICU_IRQCR_IRQCR_FLTMD_Pos);
    #endif
   #endif
 

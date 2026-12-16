@@ -64,45 +64,45 @@ typedef struct st_layer3_switch_descriptor
     volatile layer3_switch_basic_descriptor_t basic; ///< Basic descriptor fields.
 
     /* Extended descriptor fields. */
-    union
+    union u_info1
     {
         /* INFO1 of RX descriptor. */
         struct st_info1_rx
         {
 #if defined(__BIG) && defined(__GNUC__)
-            volatile          uint8_t : 1;   ///< 7 (1 bit),        Reserved.
-            volatile uint8_t  tn      : 1;   ///< 6 (1 bit),        Timer utilized for capture/insertion.
-            volatile uint8_t  crt     : 1;   ///< 5 (1 bit),        Residence time calculation request.
-            volatile uint8_t  iet     : 1;   ///< 4 (1 bit),        Time stamp insertion request.
-            volatile uint8_t  txc     : 1;   ///< 3 (1 bit),        TX Time stamp capture.
-            volatile uint8_t  fmt     : 1;   ///< 2 (1 bit),        Descriptor format.
-            volatile uint8_t  sec     : 1;   ///< 1 (1 bit),        Secure descriptor.
-            volatile uint8_t  fi      : 1;   ///< 0 (1 bit),        FCS in.
-            volatile uint8_t  tsun;          ///< 8..15 (8 bits),   Time stamp unique number.
-            volatile uint8_t  saef;          ///< 16..23 (8 bits),  Source agent error flags.
-            volatile uint8_t  rn;            ///< 24..31 (8 bits),  Routing number.
-            volatile uint32_t fesf     : 24; ///< 40..63 (24 bits), Forwarding engine status flags.
-            volatile          uint32_t : 1;  ///< 39 (1 bit),       Reserved.
-            volatile uint32_t spn      : 3;  ///< 36..38 (3 bits),  Source port number.
-            volatile uint32_t rv       : 1;  ///< 35 (1 bit),       Routing valid.
-            volatile          uint32_t : 3;  ///< 32..34 (3 bits),  Reserved.
+            uint8_t               : 1;   ///< 7 (1 bit),        Reserved.
+            volatile uint8_t  tn  : 1;   ///< 6 (1 bit),        Timer utilized for capture/insertion.
+            volatile uint8_t  crt : 1;   ///< 5 (1 bit),        Residence time calculation request.
+            volatile uint8_t  iet : 1;   ///< 4 (1 bit),        Time stamp insertion request.
+            volatile uint8_t  txc : 1;   ///< 3 (1 bit),        TX Time stamp capture.
+            volatile uint8_t  fmt : 1;   ///< 2 (1 bit),        Descriptor format.
+            volatile uint8_t  sec : 1;   ///< 1 (1 bit),        Secure descriptor.
+            volatile uint8_t  fi  : 1;   ///< 0 (1 bit),        FCS in.
+            volatile uint8_t  tsun;      ///< 8..15 (8 bits),   Time stamp unique number.
+            volatile uint8_t  saef;      ///< 16..23 (8 bits),  Source agent error flags.
+            volatile uint8_t  rn;        ///< 24..31 (8 bits),  Routing number.
+            volatile uint32_t fesf : 24; ///< 40..63 (24 bits), Forwarding engine status flags.
+            uint32_t               : 1;  ///< 39 (1 bit),       Reserved.
+            volatile uint32_t spn  : 3;  ///< 36..38 (3 bits),  Source port number.
+            volatile uint32_t rv   : 1;  ///< 35 (1 bit),       Routing valid.
+            uint32_t               : 3;  ///< 32..34 (3 bits),  Reserved.
 #else
-            volatile uint8_t  fi      : 1;   ///< 0 (1 bit),        FCS in.
-            volatile uint8_t  sec     : 1;   ///< 1 (1 bit),        Secure descriptor.
-            volatile uint8_t  fmt     : 1;   ///< 2 (1 bit),        Descriptor format.
-            volatile uint8_t  txc     : 1;   ///< 3 (1 bit),        TX Time stamp capture.
-            volatile uint8_t  iet     : 1;   ///< 4 (1 bit),        Time stamp insertion request.
-            volatile uint8_t  crt     : 1;   ///< 5 (1 bit),        Residence time calculation request.
-            volatile uint8_t  tn      : 1;   ///< 6 (1 bit),        Timer utilized for capture/insertion.
-            volatile          uint8_t : 1;   ///< 7 (1 bit),        Reserved.
-            volatile uint8_t  tsun;          ///< 8..15 (8 bits),   Time stamp unique number.
-            volatile uint8_t  saef;          ///< 16..23 (8 bits),  Source agent error flags.
-            volatile uint8_t  rn;            ///< 24..31 (8 bits),  Routing number.
-            volatile          uint32_t : 3;  ///< 32..34 (3 bits),  Reserved.
-            volatile uint32_t rv       : 1;  ///< 35 (1 bit),       Routing valid.
-            volatile uint32_t spn      : 3;  ///< 36..38 (3 bits),  Source port number.
-            volatile          uint32_t : 1;  ///< 39 (1 bit),       Reserved.
-            volatile uint32_t fesf     : 24; ///< 40..63 (24 bits), Forwarding engine status flags.
+            volatile uint8_t fi  : 1;    ///< 0 (1 bit),        FCS in.
+            volatile uint8_t sec : 1;    ///< 1 (1 bit),        Secure descriptor.
+            volatile uint8_t fmt : 1;    ///< 2 (1 bit),        Descriptor format.
+            volatile uint8_t txc : 1;    ///< 3 (1 bit),        TX Time stamp capture.
+            volatile uint8_t iet : 1;    ///< 4 (1 bit),        Time stamp insertion request.
+            volatile uint8_t crt : 1;    ///< 5 (1 bit),        Residence time calculation request.
+            volatile uint8_t tn  : 1;    ///< 6 (1 bit),        Timer utilized for capture/insertion.
+            uint8_t              : 1;    ///< 7 (1 bit),        Reserved.
+            volatile uint8_t tsun;       ///< 8..15 (8 bits),   Time stamp unique number.
+            volatile uint8_t saef;       ///< 16..23 (8 bits),  Source agent error flags.
+            volatile uint8_t rn;         ///< 24..31 (8 bits),  Routing number.
+            uint32_t               : 3;  ///< 32..34 (3 bits),  Reserved.
+            volatile uint32_t rv   : 1;  ///< 35 (1 bit),       Routing valid.
+            volatile uint32_t spn  : 3;  ///< 36..38 (3 bits),  Source port number.
+            uint32_t               : 1;  ///< 39 (1 bit),       Reserved.
+            volatile uint32_t fesf : 24; ///< 40..63 (24 bits), Forwarding engine status flags.
 #endif
         } info1_rx;
 
@@ -110,76 +110,76 @@ typedef struct st_layer3_switch_descriptor
         struct st_info1_tx
         {
 #if defined(__BIG) && defined(__GNUC__)
-            volatile         uint8_t : 1; ///< 7 (1 bit),       Reserved.
-            volatile uint8_t tn      : 1; ///< 6 (1 bit),       Timer utilized for capture/insertion.
-            volatile uint8_t crt     : 1; ///< 5 (1 bit),       Residence time calculation request.
-            volatile uint8_t iet     : 1; ///< 4 (1 bit),       Time stamp insertion request.
-            volatile uint8_t txc     : 1; ///< 3 (1 bit),       TX Time stamp capture.
-            volatile uint8_t fmt     : 1; ///< 2 (1 bit),       Descriptor format.
-            volatile uint8_t sec     : 1; ///< 1 (1 bit),       Secure descriptor.
-            volatile uint8_t fi      : 1; ///< 0 (1 bit),       FCS in.
-            volatile uint8_t tsun;        ///< 8..15 (8 bits),  Time stamp unique number.
-            volatile uint8_t rn;          ///< 16..23 (8 bits), Routing number.
-            volatile uint8_t fw      : 1; ///< 31 (1 bit),      FCS contained in frame is wrong.
-            volatile uint8_t ipv     : 3; ///< 28..30 (3 bits), Internal priority value.
-            volatile uint8_t rv      : 1; ///< 27 (1 bit),      Routing valid.
-            volatile         uint8_t : 3; ///< 24..26 (3 bits), Reserved.
-            volatile         uint8_t : 1; ///< 39 (1 bit),      Reserved.
-            volatile uint8_t csd0    : 7; ///< 32..38 (7 bits), CPU sub destination for GWCA0.
-            volatile uint8_t reserved1;   ///< 40..47 (8 bits), Reserved.
-            volatile         uint8_t : 1; ///< 55 (1 bit),      Reserved.
-            volatile uint8_t dv      : 7; ///< 48..54 (7 bits), Destination vector.
-            volatile uint8_t reserved2;   ///< 56..63 (8 bits), Reserved.
+            uint8_t              : 1;   ///< 7 (1 bit),       Reserved.
+            volatile uint8_t tn  : 1;   ///< 6 (1 bit),       Timer utilized for capture/insertion.
+            volatile uint8_t crt : 1;   ///< 5 (1 bit),       Residence time calculation request.
+            volatile uint8_t iet : 1;   ///< 4 (1 bit),       Time stamp insertion request.
+            volatile uint8_t txc : 1;   ///< 3 (1 bit),       TX Time stamp capture.
+            volatile uint8_t fmt : 1;   ///< 2 (1 bit),       Descriptor format.
+            volatile uint8_t sec : 1;   ///< 1 (1 bit),       Secure descriptor.
+            volatile uint8_t fi  : 1;   ///< 0 (1 bit),       FCS in.
+            volatile uint8_t tsun;      ///< 8..15 (8 bits),  Time stamp unique number.
+            volatile uint8_t rn;        ///< 16..23 (8 bits), Routing number.
+            volatile uint8_t fw   : 1;  ///< 31 (1 bit),      FCS contained in frame is wrong.
+            volatile uint8_t ipv  : 3;  ///< 28..30 (3 bits), Internal priority value.
+            volatile uint8_t rv   : 1;  ///< 27 (1 bit),      Routing valid.
+            uint8_t               : 3;  ///< 24..26 (3 bits), Reserved.
+            uint8_t               : 1;  ///< 39 (1 bit),      Reserved.
+            volatile uint8_t csd0 : 7;  ///< 32..38 (7 bits), CPU sub destination for GWCA0.
+            volatile uint8_t reserved1; ///< 40..47 (8 bits), Reserved.
+            uint8_t             : 1;    ///< 55 (1 bit),      Reserved.
+            volatile uint8_t dv : 7;    ///< 48..54 (7 bits), Destination vector.
+            volatile uint8_t reserved2; ///< 56..63 (8 bits), Reserved.
 #else
-            volatile uint8_t fi      : 1; ///< 0 (1 bit),       FCS in.
-            volatile uint8_t sec     : 1; ///< 1 (1 bit),       Secure descriptor.
-            volatile uint8_t fmt     : 1; ///< 2 (1 bit),       Descriptor format.
-            volatile uint8_t txc     : 1; ///< 3 (1 bit),       TX Time stamp capture.
-            volatile uint8_t iet     : 1; ///< 4 (1 bit),       Time stamp insertion request.
-            volatile uint8_t crt     : 1; ///< 5 (1 bit),       Residence time calculation request.
-            volatile uint8_t tn      : 1; ///< 6 (1 bit),       Timer utilized for capture/insertion.
-            volatile         uint8_t : 1; ///< 7 (1 bit),       Reserved.
-            volatile uint8_t tsun;        ///< 8..15 (8 bits),  Time stamp unique number.
-            volatile uint8_t rn;          ///< 16..23 (8 bits), Routing number.
-            volatile         uint8_t : 3; ///< 24..26 (3 bits), Reserved.
-            volatile uint8_t rv      : 1; ///< 27 (1 bit),      Routing valid.
-            volatile uint8_t ipv     : 3; ///< 28..30 (3 bits), Internal priority value.
-            volatile uint8_t fw      : 1; ///< 31 (1 bit),      FCS contained in frame is wrong.
-            volatile uint8_t csd0    : 7; ///< 32..38 (7 bits), CPU sub destination for GWCA0.
-            volatile         uint8_t : 1; ///< 39 (1 bit),      Reserved.
-            volatile uint8_t reserved1;   ///< 40..47 (8 bits), Reserved.
-            volatile uint8_t dv      : 7; ///< 48..54 (7 bits), Destination vector.
-            volatile         uint8_t : 1; ///< 55 (1 bit),      Reserved.
-            volatile uint8_t reserved2;   ///< 56..63 (8 bits), Reserved.
+            volatile uint8_t fi  : 1;   ///< 0 (1 bit),       FCS in.
+            volatile uint8_t sec : 1;   ///< 1 (1 bit),       Secure descriptor.
+            volatile uint8_t fmt : 1;   ///< 2 (1 bit),       Descriptor format.
+            volatile uint8_t txc : 1;   ///< 3 (1 bit),       TX Time stamp capture.
+            volatile uint8_t iet : 1;   ///< 4 (1 bit),       Time stamp insertion request.
+            volatile uint8_t crt : 1;   ///< 5 (1 bit),       Residence time calculation request.
+            volatile uint8_t tn  : 1;   ///< 6 (1 bit),       Timer utilized for capture/insertion.
+            uint8_t              : 1;   ///< 7 (1 bit),       Reserved.
+            volatile uint8_t tsun;      ///< 8..15 (8 bits),  Time stamp unique number.
+            volatile uint8_t rn;        ///< 16..23 (8 bits), Routing number.
+            uint8_t               : 3;  ///< 24..26 (3 bits), Reserved.
+            volatile uint8_t rv   : 1;  ///< 27 (1 bit),      Routing valid.
+            volatile uint8_t ipv  : 3;  ///< 28..30 (3 bits), Internal priority value.
+            volatile uint8_t fw   : 1;  ///< 31 (1 bit),      FCS contained in frame is wrong.
+            volatile uint8_t csd0 : 7;  ///< 32..38 (7 bits), CPU sub destination for GWCA0.
+            uint8_t               : 1;  ///< 39 (1 bit),      Reserved.
+            volatile uint8_t reserved1; ///< 40..47 (8 bits), Reserved.
+            volatile uint8_t dv : 7;    ///< 48..54 (7 bits), Destination vector.
+            uint8_t             : 1;    ///< 55 (1 bit),      Reserved.
+            volatile uint8_t reserved2; ///< 56..63 (8 bits), Reserved.
 #endif
         } info1_tx;
-    };
+    } info1;
 #if LAYER3_SWITCH_CFG_GPTP_ENABLE
 
     /* Reception descriptor TS fields. */
-    union
+    union u_reception_descriptor
     {
         /* Reception direct descriptor TS. */
         struct st_reception_direct_descriptor
         {
  #if defined(__BIG) && defined(__GNUC__)
-            volatile          uint8_t : 1; ///< 7 (1 bit),       Reserved
-            volatile uint8_t  csd0    : 7; ///< 0..6 (7 bit),    CPU sub destination for GWCA0
-            volatile          uint8_t : 1; ///< 15 (1 bit),      Reserved
-            volatile uint8_t  csd1    : 7; ///< 8..14 (7 bit),   CPU sub destination for GWCA1
-            volatile          uint8_t : 1; ///< 23 (1 bit),      Reserved
-            volatile uint8_t  dv      : 7; ///< 16..22 (7 bit),  Destination vector
-            volatile uint8_t  reserved1;   ///< 24..31 (8 bit),  Reserved
-            volatile uint32_t reserved2;   ///< 32..63 (32 bit), Reserved
+            uint8_t               : 1;   ///< 7 (1 bit),       Reserved
+            volatile uint8_t csd0 : 7;   ///< 0..6 (7 bit),    CPU sub destination for GWCA0
+            uint8_t               : 1;   ///< 15 (1 bit),      Reserved
+            volatile uint8_t csd1 : 7;   ///< 8..14 (7 bit),   CPU sub destination for GWCA1
+            uint8_t               : 1;   ///< 23 (1 bit),      Reserved
+            volatile uint8_t  dv  : 7;   ///< 16..22 (7 bit),  Destination vector
+            volatile uint8_t  reserved1; ///< 24..31 (8 bit),  Reserved
+            volatile uint32_t reserved2; ///< 32..63 (32 bit), Reserved
  #else
-            volatile uint8_t  csd0    : 7; ///< 0..6 (7 bit),    CPU sub destination for GWCA0
-            volatile          uint8_t : 1; ///< 7 (1 bit),       Reserved
-            volatile uint8_t  csd1    : 7; ///< 8..14 (7 bit),   CPU sub destination for GWCA1
-            volatile          uint8_t : 1; ///< 15 (1 bit),      Reserved
-            volatile uint8_t  dv      : 7; ///< 16..22 (7 bit),  Destination vector
-            volatile          uint8_t : 1; ///< 23 (1 bit),      Reserved
-            volatile uint8_t  reserved1;   ///< 24..31 (8 bit),  Reserved
-            volatile uint32_t reserved2;   ///< 32..63 (32 bit), Reserved
+            volatile uint8_t csd0 : 7;   ///< 0..6 (7 bit),    CPU sub destination for GWCA0
+            uint8_t               : 1;   ///< 7 (1 bit),       Reserved
+            volatile uint8_t csd1 : 7;   ///< 8..14 (7 bit),   CPU sub destination for GWCA1
+            uint8_t               : 1;   ///< 15 (1 bit),      Reserved
+            volatile uint8_t dv   : 7;   ///< 16..22 (7 bit),  Destination vector
+            uint8_t               : 1;   ///< 23 (1 bit),      Reserved
+            volatile uint8_t  reserved1; ///< 24..31 (8 bit),  Reserved
+            volatile uint32_t reserved2; ///< 32..63 (32 bit), Reserved
  #endif
         } reception_direct_descriptor;
 
@@ -198,7 +198,7 @@ typedef struct st_layer3_switch_descriptor
             volatile uint32_t tss;       ///< 32..63 (32 bit), Timestamp second [gPTP] PCH header timestamp
  #endif
         } reception_ethernet_descriptor;
-    };
+    } reception_descriptor;
 #endif
 } layer3_switch_descriptor_t;
 
@@ -207,7 +207,7 @@ typedef struct st_layer3_switch_descriptor
  */
 typedef struct st_layer3_switch_ts_reception_process_descriptor
 {
-    union
+    union u_ts_reception_descriptor
     {
         struct st_ts_reception_descriptor_basic
         {
@@ -243,48 +243,48 @@ typedef struct st_layer3_switch_ts_reception_process_descriptor
         struct st_ts_reception_descriptor_result
         {
 #if defined(__BIG) && defined(__GNUC__)
-            volatile uint8_t  ds_l;          ///< 0..7 (8 bit),     Descriptor size
-            volatile uint8_t  info0 : 4;     ///< 12..15 (4 bit),   Information 0
-            volatile uint8_t  ds_h  : 4;     ///< 8..11 (4 bit),    Descriptor size
-            volatile uint8_t  dt    : 4;     ///< 20..23 (4 bit),   Descriptor Type
-            volatile uint8_t  die   : 1;     ///< 19 (1 bit),       Descriptor Interrupt Enable
-            volatile uint8_t  axie  : 1;     ///< 18 (1 bit),       AXI Bus Error
-            volatile uint8_t  dse   : 1;     ///< 17 (1 bit),       Data Size Error
-            volatile uint8_t  err   : 1;     ///< 16 (1 bit),       Error
-            volatile uint8_t  ptr;           ///< 24..31 (8 bit),   Pointer
-            volatile uint8_t  tsun;          ///< 32..39 (8 bit),   Timestamp unique number
-            volatile          uint8_t  : 6;  ///< 42..47 (6 bit),   Reserved
-            volatile uint8_t  spn      : 2;  ///< 40..41 (2 bit),   Port number from which the timestamp corresponding frame entered the switch
-            volatile          uint8_t  : 7;  ///< 49..55 (7 bit),   Reserved
-            volatile uint8_t  dpn      : 1;  ///< 48 (1 bit),       Port number by which the timestamp has been taken
-            volatile          uint8_t  : 7;  ///< 57..63 (7 bit),   Reserved
-            volatile uint8_t  tn       : 1;  ///< 56 (1 bit),       Timer Number
-            volatile          uint32_t : 2;  ///< 94..95 (2 bit),   Reserved
-            volatile uint32_t tsns     : 30; ///< 64..93 (30 bit),  Timestamp nanosecond
-            volatile uint32_t tss;           ///< 96..127 (32 bit), Timestamp second
+            volatile uint8_t ds_l;       ///< 0..7 (8 bit),     Descriptor size
+            volatile uint8_t info0 : 4;  ///< 12..15 (4 bit),   Information 0
+            volatile uint8_t ds_h  : 4;  ///< 8..11 (4 bit),    Descriptor size
+            volatile uint8_t dt    : 4;  ///< 20..23 (4 bit),   Descriptor Type
+            volatile uint8_t die   : 1;  ///< 19 (1 bit),       Descriptor Interrupt Enable
+            volatile uint8_t axie  : 1;  ///< 18 (1 bit),       AXI Bus Error
+            volatile uint8_t dse   : 1;  ///< 17 (1 bit),       Data Size Error
+            volatile uint8_t err   : 1;  ///< 16 (1 bit),       Error
+            volatile uint8_t ptr;        ///< 24..31 (8 bit),   Pointer
+            volatile uint8_t tsun;       ///< 32..39 (8 bit),   Timestamp unique number
+            uint8_t                : 6;  ///< 42..47 (6 bit),   Reserved
+            volatile uint8_t spn   : 2;  ///< 40..41 (2 bit),   Port number from which the timestamp corresponding frame entered the switch
+            uint8_t                : 7;  ///< 49..55 (7 bit),   Reserved
+            volatile uint8_t dpn   : 1;  ///< 48 (1 bit),       Port number by which the timestamp has been taken
+            uint8_t                : 7;  ///< 57..63 (7 bit),   Reserved
+            volatile uint8_t tn    : 1;  ///< 56 (1 bit),       Timer Number
+            uint32_t               : 2;  ///< 94..95 (2 bit),   Reserved
+            volatile uint32_t tsns : 30; ///< 64..93 (30 bit),  Timestamp nanosecond
+            volatile uint32_t tss;       ///< 96..127 (32 bit), Timestamp second
 #else
-            volatile uint8_t  ds_l;          ///< 0..7 (8 bit),     Descriptor size
-            volatile uint8_t  ds_h  : 4;     ///< 8..11 (4 bit),    Descriptor size
-            volatile uint8_t  info0 : 4;     ///< 12..15 (4 bit),   Information 0
-            volatile uint8_t  err   : 1;     ///< 16 (1 bit),       Error
-            volatile uint8_t  dse   : 1;     ///< 17 (1 bit),       Data Size Error
-            volatile uint8_t  axie  : 1;     ///< 18 (1 bit),       AXI Bus Error
-            volatile uint8_t  die   : 1;     ///< 19 (1 bit),       Descriptor Interrupt Enable
-            volatile uint8_t  dt    : 4;     ///< 20..23 (4 bit),   Descriptor Type
-            volatile uint8_t  ptr;           ///< 24..31 (8 bit),   Pointer
-            volatile uint8_t  tsun;          ///< 32..39 (8 bit),   Timestamp unique number
-            volatile uint8_t  spn      : 2;  ///< 40..41 (2 bit),   Port number from which the timestamp corresponding frame entered the switch
-            volatile          uint8_t  : 6;  ///< 42..47 (6 bit),   Reserved
-            volatile uint8_t  dpn      : 1;  ///< 48 (1 bit),       Port number by which the timestamp has been taken
-            volatile          uint8_t  : 7;  ///< 49..55 (7 bit),   Reserved
-            volatile uint8_t  tn       : 1;  ///< 56 (1 bit),       Timer Number
-            volatile          uint8_t  : 7;  ///< 57..63 (7 bit),   Reserved
-            volatile uint32_t tsns     : 30; ///< 64..93 (30 bit),  Timestamp nanosecond
-            volatile          uint32_t : 2;  ///< 94..95 (2 bit),   Reserved
-            volatile uint32_t tss;           ///< 96..127 (32 bit), Timestamp second
+            volatile uint8_t ds_l;       ///< 0..7 (8 bit),     Descriptor size
+            volatile uint8_t ds_h  : 4;  ///< 8..11 (4 bit),    Descriptor size
+            volatile uint8_t info0 : 4;  ///< 12..15 (4 bit),   Information 0
+            volatile uint8_t err   : 1;  ///< 16 (1 bit),       Error
+            volatile uint8_t dse   : 1;  ///< 17 (1 bit),       Data Size Error
+            volatile uint8_t axie  : 1;  ///< 18 (1 bit),       AXI Bus Error
+            volatile uint8_t die   : 1;  ///< 19 (1 bit),       Descriptor Interrupt Enable
+            volatile uint8_t dt    : 4;  ///< 20..23 (4 bit),   Descriptor Type
+            volatile uint8_t ptr;        ///< 24..31 (8 bit),   Pointer
+            volatile uint8_t tsun;       ///< 32..39 (8 bit),   Timestamp unique number
+            volatile uint8_t spn   : 2;  ///< 40..41 (2 bit),   Port number from which the timestamp corresponding frame entered the switch
+            uint8_t                : 6;  ///< 42..47 (6 bit),   Reserved
+            volatile uint8_t dpn   : 1;  ///< 48 (1 bit),       Port number by which the timestamp has been taken
+            uint8_t                : 7;  ///< 49..55 (7 bit),   Reserved
+            volatile uint8_t tn    : 1;  ///< 56 (1 bit),       Timer Number
+            uint8_t                : 7;  ///< 57..63 (7 bit),   Reserved
+            volatile uint32_t tsns : 30; ///< 64..93 (30 bit),  Timestamp nanosecond
+            uint32_t               : 2;  ///< 94..95 (2 bit),   Reserved
+            volatile uint32_t tss;       ///< 96..127 (32 bit), Timestamp second
 #endif
         } ts_reception_descriptor_result;
-    };
+    } ts_reception_descriptor;
 } layer3_switch_ts_reception_process_descriptor_t;
 
 /** GWCA descriptor type. */
@@ -672,11 +672,11 @@ typedef struct st_layer3_switch_l3_stream_filter_cfg
 typedef struct st_layer3_switch_stream_id
 {
     uint8_t frame_format_code;         ///< Format code that implies which filter created this stream ID.
-    union
+    union u_stream_id_format
     {
         uint32_t words[4];             ///< Stream ID as words.
         uint8_t  bytes[16];            ///< Stream ID as bytes.
-    };
+    } stream_id_format;
 } layer3_switch_stream_id_t;
 
 /** VLAN tag structure. */
@@ -750,7 +750,7 @@ typedef struct st_layer3_switch_table_entry_cfg
     uint32_t internal_priority_update_value;                         ///< Internal priority when updating is enabled.
 
     /* Forwarding protocol specific features. */
-    union
+    union u_forwarding
     {
         /* MAC forwarding entry fields. */
         struct st_mac
@@ -764,7 +764,7 @@ typedef struct st_layer3_switch_table_entry_cfg
             layer3_switch_l3_update_config_t * p_update_configs; ///< Pointer to an array of a L2/L3 update configurations.
             uint32_t number_of_configs;                          ///< Number of the update configs.
         } layer3;
-    };
+    } forwarding;
 } layer3_switch_table_entry_cfg_t;
 
 /** Table entry of MAC/VLAN/Layer3 forwarding. */

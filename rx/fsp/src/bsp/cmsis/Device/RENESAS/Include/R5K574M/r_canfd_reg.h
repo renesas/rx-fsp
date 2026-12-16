@@ -4,6 +4,9 @@
 * SPDX-License-Identifier: BSD-3-Clause
 */
 
+#ifndef R_CANFD_REG_H
+#define R_CANFD_REG_H
+
 /* =========================================================================================================================== */
 /* ================                              Device Specific Cluster Section                              ================ */
 /* =========================================================================================================================== */
@@ -19,7 +22,7 @@ typedef struct
 {
     union
     {
-        __IOM uint32_t NBCR;           /*!< (@ 0x00000000) Nominal Bit rate Configuration Register                    */
+        __IOM uint32_t NBCR;           /*!< (@ 0x00000000) Nominal Bit Rate Configuration Register                    */
 
         struct
         {
@@ -39,7 +42,7 @@ typedef struct
 
     union
     {
-        __IOM uint32_t CHCR;           /*!< (@ 0x00000004) Channel Control Registers                                  */
+        __IOM uint32_t CHCR;           /*!< (@ 0x00000004) Channel Control Register                                   */
 
         struct
         {
@@ -55,7 +58,7 @@ typedef struct
             __IOM uint32_t TDCVIE : 1; /*!< [19..19] Transceiver Delay Compensation Violation Interrupt
                                         *   enable                                                                    */
             __IOM uint32_t SCOVIE : 1; /*!< [18..18] Successful Occurrence Counter Overflow Interrupt enable          */
-            __IOM uint32_t ECOVIE : 1; /*!< [17..17] Error occurrence counter overflow Interrupt enable               */
+            __IOM uint32_t ECOVIE : 1; /*!< [17..17] Error Occurrence Counter Overflow Interrupt Enable               */
             __IOM uint32_t TAIE   : 1; /*!< [16..16] Transmission abort Interrupt Enable                              */
             __IOM uint32_t ALIE   : 1; /*!< [15..15] Arbitration Lost Interrupt Enable                                */
             __IOM uint32_t BLIE   : 1; /*!< [14..14] Bus Lock Interrupt Enable                                        */
@@ -83,7 +86,7 @@ typedef struct
             __IOM uint32_t BLIE   : 1; /*!< [14..14] Bus Lock Interrupt Enable                                        */
             __IOM uint32_t ALIE   : 1; /*!< [15..15] Arbitration Lost Interrupt Enable                                */
             __IOM uint32_t TAIE   : 1; /*!< [16..16] Transmission abort Interrupt Enable                              */
-            __IOM uint32_t ECOVIE : 1; /*!< [17..17] Error occurrence counter overflow Interrupt enable               */
+            __IOM uint32_t ECOVIE : 1; /*!< [17..17] Error Occurrence Counter Overflow Interrupt Enable               */
             __IOM uint32_t SCOVIE : 1; /*!< [18..18] Successful Occurrence Counter Overflow Interrupt enable          */
             __IOM uint32_t TDCVIE : 1; /*!< [19..19] Transceiver Delay Compensation Violation Interrupt
                                         *   enable                                                                    */
@@ -101,13 +104,13 @@ typedef struct
 
     union
     {
-        __IOM uint32_t CHSR;           /*!< (@ 0x00000008) Channel Status Registers                                   */
+        __IOM uint32_t CHSR;           /*!< (@ 0x00000008) Channel Status Register                                    */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t TEC   : 8;  /*!< [31..24] Transmission Error Count                                         */
-            __IM uint32_t  REC   : 8;  /*!< [23..16] Reception Error Count                                            */
+            __IM uint32_t TEC    : 8;  /*!< [31..24] Transmission Error Count                                         */
+            __IM uint32_t REC    : 8;  /*!< [23..16] Reception Error Count                                            */
             uint32_t             : 7;
             __IOM uint32_t RESI  : 1;  /*!< [8..8] Receive ESI Flag                                                   */
             __IM uint32_t  CRDY  : 1;  /*!< [7..7] Communication Ready Flag                                           */
@@ -129,8 +132,8 @@ typedef struct
             __IM uint32_t  CRDY  : 1;  /*!< [7..7] Communication Ready Flag                                           */
             __IOM uint32_t RESI  : 1;  /*!< [8..8] Receive ESI Flag                                                   */
             uint32_t             : 7;
-            __IM uint32_t  REC   : 8;  /*!< [23..16] Reception Error Count                                            */
-            __IOM uint32_t TEC   : 8;  /*!< [31..24] Transmission Error Count                                         */
+            __IM uint32_t REC    : 8;  /*!< [23..16] Reception Error Count                                            */
+            __IM uint32_t TEC    : 8;  /*!< [31..24] Transmission Error Count                                         */
 #endif
         } CHSR_b;
     };
@@ -197,7 +200,7 @@ typedef struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 4;
-            __IOM uint32_t SJW   : 4;  /*!< [27..24] Resynchronization Jump WidthControl                              */
+            __IOM uint32_t SJW   : 4;  /*!< [27..24] Resynchronization Jump Width Control                             */
             uint32_t             : 4;
             __IOM uint32_t TSEG2 : 4;  /*!< [19..16] Time Segment 2 Control                                           */
             uint32_t             : 3;
@@ -209,7 +212,7 @@ typedef struct
             uint32_t             : 3;
             __IOM uint32_t TSEG2 : 4;  /*!< [19..16] Time Segment 2 Control                                           */
             uint32_t             : 4;
-            __IOM uint32_t SJW   : 4;  /*!< [27..24] Resynchronization Jump WidthControl                              */
+            __IOM uint32_t SJW   : 4;  /*!< [27..24] Resynchronization Jump Width Control                             */
             uint32_t             : 4;
 #endif
         } DBCR_b;
@@ -227,21 +230,21 @@ typedef struct
             __IOM uint32_t REFE : 1;   /*!< [29..29] Receive Edge Filter Enable                                       */
             __IOM uint32_t FDOE : 1;   /*!< [28..28] FD Only Mode Enable                                              */
             uint32_t            : 4;
-            __IOM uint32_t TDCO : 8;   /*!< [23..16] Transceiver Delay CompensationOffset                             */
+            __IOM uint32_t TDCO : 8;   /*!< [23..16] Transceiver Delay Compensation Offset                            */
             uint32_t            : 5;
             __IOM uint32_t TESI : 1;   /*!< [10..10] Transmit ESI Configuration                                       */
-            __IOM uint32_t TDCE : 1;   /*!< [9..9] Transceiver Delay CompensationEnable                               */
-            __IOM uint32_t SSPC : 1;   /*!< [8..8] Secondary Sample PointConfiguration                                */
+            __IOM uint32_t TDCE : 1;   /*!< [9..9] Transceiver Delay Compensation Enable                              */
+            __IOM uint32_t SSPC : 1;   /*!< [8..8] Secondary Sample Point Configuration                               */
             uint32_t            : 5;
-            __IOM uint32_t ECC  : 3;   /*!< [2..0] Error Occurrence CounterConfiguration                              */
+            __IOM uint32_t ECC  : 3;   /*!< [2..0] Error Occurrence Counter Configuration                             */
 #else
-            __IOM uint32_t ECC  : 3;   /*!< [2..0] Error Occurrence CounterConfiguration                              */
+            __IOM uint32_t ECC  : 3;   /*!< [2..0] Error Occurrence Counter Configuration                             */
             uint32_t            : 5;
-            __IOM uint32_t SSPC : 1;   /*!< [8..8] Secondary Sample PointConfiguration                                */
-            __IOM uint32_t TDCE : 1;   /*!< [9..9] Transceiver Delay CompensationEnable                               */
+            __IOM uint32_t SSPC : 1;   /*!< [8..8] Secondary Sample Point Configuration                               */
+            __IOM uint32_t TDCE : 1;   /*!< [9..9] Transceiver Delay Compensation Enable                              */
             __IOM uint32_t TESI : 1;   /*!< [10..10] Transmit ESI Configuration                                       */
             uint32_t            : 5;
-            __IOM uint32_t TDCO : 8;   /*!< [23..16] Transceiver Delay CompensationOffset                             */
+            __IOM uint32_t TDCO : 8;   /*!< [23..16] Transceiver Delay Compensation Offset                            */
             uint32_t            : 4;
             __IOM uint32_t FDOE : 1;   /*!< [28..28] FD Only Mode Enable                                              */
             __IOM uint32_t REFE : 1;   /*!< [29..29] Receive Edge Filter Enable                                       */
@@ -278,17 +281,17 @@ typedef struct
 #if defined(__BIG) && defined(__GNUC__)
             __IM uint32_t  SC   : 8;   /*!< [31..24] Success Occurrence Counter                                       */
             __IM uint32_t  EC   : 8;   /*!< [23..16] Error Occurrence Counter                                         */
-            __IOM uint32_t TDCV : 1;   /*!< [15..15] Transceiver Delay CompensationViolation Flag                     */
+            __IOM uint32_t TDCV : 1;   /*!< [15..15] Transceiver Delay Compensation Violation Flag                    */
             uint32_t            : 5;
-            __IOM uint32_t SCOV : 1;   /*!< [9..9] Success Occurrence CounterOverflow Flag                            */
-            __IOM uint32_t ECOV : 1;   /*!< [8..8] Error Occurrence Counter OverflowFlag                              */
+            __IOM uint32_t SCOV : 1;   /*!< [9..9] Success Occurrence Counter Overflow Flag                           */
+            __IOM uint32_t ECOV : 1;   /*!< [8..8] Error Occurrence Counter Overflow Flag                             */
             __IM uint32_t  TDCR : 8;   /*!< [7..0] Transceiver Delay Compensation Result                              */
 #else
             __IM uint32_t  TDCR : 8;   /*!< [7..0] Transceiver Delay Compensation Result                              */
-            __IOM uint32_t ECOV : 1;   /*!< [8..8] Error Occurrence Counter OverflowFlag                              */
-            __IOM uint32_t SCOV : 1;   /*!< [9..9] Success Occurrence CounterOverflow Flag                            */
+            __IOM uint32_t ECOV : 1;   /*!< [8..8] Error Occurrence Counter Overflow Flag                             */
+            __IOM uint32_t SCOV : 1;   /*!< [9..9] Success Occurrence Counter Overflow Flag                           */
             uint32_t            : 5;
-            __IOM uint32_t TDCV : 1;   /*!< [15..15] Transceiver Delay CompensationViolation Flag                     */
+            __IOM uint32_t TDCV : 1;   /*!< [15..15] Transceiver Delay Compensation Violation Flag                    */
             __IM uint32_t  EC   : 8;   /*!< [23..16] Error Occurrence Counter                                         */
             __IM uint32_t  SC   : 8;   /*!< [31..24] Success Occurrence Counter                                       */
 #endif
@@ -297,7 +300,7 @@ typedef struct
 
     union
     {
-        __IOM uint32_t FDCRC;          /*!< (@ 0x00000010) CAN FD CRC Register                                        */
+        __IM uint32_t FDCRC;           /*!< (@ 0x00000010) CAN FD CRC Register                                        */
 
         struct
         {
@@ -331,11 +334,11 @@ typedef struct
 #if defined(__BIG) && defined(__GNUC__)
             __IOM uint32_t IDE : 1;    /*!< [31..31] IDE                                                              */
             __IOM uint32_t RTR : 1;    /*!< [30..30] RTR                                                              */
-            __IOM uint32_t LPC : 1;    /*!< [29..29] Loopback Configuration                                           */
+            __IOM uint32_t LPC : 1;    /*!< [29..29] Loop-Back Configuration                                          */
             __IOM uint32_t ID  : 29;   /*!< [28..0] ID Field                                                          */
 #else
             __IOM uint32_t ID  : 29;   /*!< [28..0] ID Field                                                          */
-            __IOM uint32_t LPC : 1;    /*!< [29..29] Loopback Configuration                                           */
+            __IOM uint32_t LPC : 1;    /*!< [29..29] Loop-Back Configuration                                          */
             __IOM uint32_t RTR : 1;    /*!< [30..30] RTR                                                              */
             __IOM uint32_t IDE : 1;    /*!< [31..31] IDE                                                              */
 #endif
@@ -370,7 +373,7 @@ typedef struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             __IOM uint32_t PTR  : 16;  /*!< [31..16] Pointer                                                          */
-            __IOM uint32_t DMBE : 1;   /*!< [15..15] Destination Message Buffer SettingEnable                         */
+            __IOM uint32_t DMBE : 1;   /*!< [15..15] Destination Message Buffer Setting Enable                        */
             uint32_t            : 2;
             __IOM uint32_t DMB  : 5;   /*!< [12..8] Destination Message Buffer Setting                                */
             __IOM uint32_t IFL0 : 1;   /*!< [7..7] Information Label 0                                                */
@@ -382,7 +385,7 @@ typedef struct
             __IOM uint32_t IFL0 : 1;   /*!< [7..7] Information Label 0                                                */
             __IOM uint32_t DMB  : 5;   /*!< [12..8] Destination Message Buffer Setting                                */
             uint32_t            : 2;
-            __IOM uint32_t DMBE : 1;   /*!< [15..15] Destination Message Buffer SettingEnable                         */
+            __IOM uint32_t DMBE : 1;   /*!< [15..15] Destination Message Buffer Setting Enable                        */
             __IOM uint32_t PTR  : 16;  /*!< [31..16] Pointer                                                          */
 #endif
         } PTR0_b;
@@ -443,13 +446,13 @@ typedef struct
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t DLC : 4;    /*!< [31..28] Timestamp                                                        */
+            __IOM uint32_t DLC : 4;    /*!< [31..28] Data Length Code                                                 */
             uint32_t           : 12;
-            __IOM uint32_t TS  : 16;   /*!< [15..0] Data Length Code                                                  */
+            __IOM uint32_t TS  : 16;   /*!< [15..0] Timestamp                                                         */
 #else
-            __IOM uint32_t TS  : 16;   /*!< [15..0] Data Length Code                                                  */
+            __IOM uint32_t TS  : 16;   /*!< [15..0] Timestamp                                                         */
             uint32_t           : 12;
-            __IOM uint32_t DLC : 4;    /*!< [31..28] Timestamp                                                        */
+            __IOM uint32_t DLC : 4;    /*!< [31..28] Data Length Code                                                 */
 #endif
         } HF1_b;
     };
@@ -560,11 +563,11 @@ typedef struct
 
     union
     {
-        __IOM uint8_t DF[64];          /*!< (@ 0x0000000C) Transmit Message Buffer Data Register                      */
+        __IOM uint8_t DF[64];          /*!< (@ 0x0000000C) Transmit Message Buffer Data Field Register                */
 
         struct
         {
-            __IOM uint8_t DATA : 8;    /*!< [7..0] TX Message Buffer Data Byte                                        */
+            __IOM uint8_t DATA : 8;    /*!< [7..0] Transmit Message Buffer Data Byte                                  */
         } DF_b[64];
     };
 } R_CANFD_TMB_Type;                    /*!< Size = 76 (0x4c)                                                          */
@@ -576,7 +579,7 @@ typedef struct
 {
     union
     {
-        __IOM uint32_t ACR0;           /*!< (@ 0x00000000) Transmission History Access Register 0                     */
+        __IM uint32_t ACR0;            /*!< (@ 0x00000000) Transmission History Access Register 0                     */
 
         struct
         {
@@ -596,7 +599,7 @@ typedef struct
 
     union
     {
-        __IOM uint32_t ACR1;           /*!< (@ 0x00000004) Transmission History Access Register 1                     */
+        __IM uint32_t ACR1;            /*!< (@ 0x00000004) Transmission History Access Register 1                     */
 
         struct
         {
@@ -620,7 +623,7 @@ typedef struct
 {
     union
     {
-        __IOM uint32_t HF0;            /*!< (@ 0x00000000) Receive Message Buffer Header Field 0                      */
+        __IM uint32_t HF0;             /*!< (@ 0x00000000) Receive Message Buffer Header Field 0                      */
 
         struct
         {
@@ -640,7 +643,7 @@ typedef struct
 
     union
     {
-        __IOM uint32_t HF1;            /*!< (@ 0x00000004) Receive Message Buffer Header Field 1                      */
+        __IM uint32_t HF1;             /*!< (@ 0x00000004) Receive Message Buffer Header Field 1                      */
 
         struct
         {
@@ -658,7 +661,7 @@ typedef struct
 
     union
     {
-        __IOM uint32_t HF2;            /*!< (@ 0x00000008) Receive Message Buffer Header Field 2                      */
+        __IM uint32_t HF2;             /*!< (@ 0x00000008) Receive Message Buffer Header Field 2                      */
 
         struct
         {
@@ -688,7 +691,7 @@ typedef struct
 
         struct
         {
-            __IM uint8_t DATA : 8;     /*!< [7..0] RX Message Buffer Data Byte                                        */
+            __IM uint8_t DATA : 8;     /*!< [7..0] Receive Message Buffer Data Byte                                   */
         } DF_b[64];
     };
 } R_CANFD_RMB_RM_Type;                 /*!< Size = 76 (0x4c)                                                          */
@@ -709,7 +712,7 @@ typedef struct
 {
     union
     {
-        __IOM uint32_t HF0;            /*!< (@ 0x00000000) Receive FIFO Header Filed 0                                */
+        __IM uint32_t HF0;             /*!< (@ 0x00000000) Receive FIFO Header Field 0                                */
 
         struct
         {
@@ -729,7 +732,7 @@ typedef struct
 
     union
     {
-        __IOM uint32_t HF1;            /*!< (@ 0x00000004) Receive FIFO Header Filed 1                                */
+        __IM uint32_t HF1;             /*!< (@ 0x00000004) Receive FIFO Header Field 1                                */
 
         struct
         {
@@ -747,7 +750,7 @@ typedef struct
 
     union
     {
-        __IOM uint32_t HF2;            /*!< (@ 0x00000008) Receive FIFO Header Field 2                                */
+        __IM uint32_t HF2;             /*!< (@ 0x00000008) Receive FIFO Header Field 2                                */
 
         struct
         {
@@ -773,11 +776,11 @@ typedef struct
 
     union
     {
-        __IM uint8_t DF[64];           /*!< (@ 0x0000000C) Receive FIFO Data Field                                    */
+        __IM uint8_t DF[64];           /*!< (@ 0x0000000C) Receive FIFO Data Field Register                           */
 
         struct
         {
-            __IM uint8_t DATA : 8;     /*!< [7..0] RX FIFO Buffer Data Byte                                           */
+            __IM uint8_t DATA : 8;     /*!< [7..0] Receive FIFO Data Byte                                             */
         } DF_b[64];
     };
 } R_CANFD_RFB_Type;                    /*!< Size = 76 (0x4c)                                                          */
@@ -793,14 +796,14 @@ typedef struct
  */
 
 /* =========================================================================================================================== */
-/* ================                                       R_CANFD                                        ================ */
+/* ================                                          R_CANFD                                          ================ */
 /* =========================================================================================================================== */
 
 /**
- * @brief CANFD Module 0 (R_CANFD)
+ * @brief CAN FD Module (R_CANFD)
  */
 
-typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure                                     */
+typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure                                          */
 {
     __IOM R_CANFD_CFDC_Type CFDC[1];   /*!< (@ 0x00000000) Channel Control/Status                                     */
     __IM uint32_t           RESERVED;
@@ -851,7 +854,7 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
             uint32_t             : 4;
             __IOM uint32_t POIE  : 1;  /*!< [11..11] Payload Overflow Interrupt Enable                                */
             __IOM uint32_t THLIE : 1;  /*!< [10..10] Transmission History Entry Lost Interrupt Enable                 */
-            __IOM uint32_t MLIE  : 1;  /*!< [9..9] Message lost Interrupt Enable                                      */
+            __IOM uint32_t MLIE  : 1;  /*!< [9..9] Message Lost Interrupt Enable                                      */
             __IOM uint32_t DEIE  : 1;  /*!< [8..8] DLC Error Interrupt Enable                                         */
             uint32_t             : 5;
             __IOM uint32_t SLPRQ : 1;  /*!< [2..2] GL_SLEEP Mode Request                                              */
@@ -861,7 +864,7 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
             __IOM uint32_t SLPRQ : 1;  /*!< [2..2] GL_SLEEP Mode Request                                              */
             uint32_t             : 5;
             __IOM uint32_t DEIE  : 1;  /*!< [8..8] DLC Error Interrupt Enable                                         */
-            __IOM uint32_t MLIE  : 1;  /*!< [9..9] Message lost Interrupt Enable                                      */
+            __IOM uint32_t MLIE  : 1;  /*!< [9..9] Message Lost Interrupt Enable                                      */
             __IOM uint32_t THLIE : 1;  /*!< [10..10] Transmission History Entry Lost Interrupt Enable                 */
             __IOM uint32_t POIE  : 1;  /*!< [11..11] Payload Overflow Interrupt Enable                                */
             uint32_t             : 4;
@@ -873,7 +876,7 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
 
     union
     {
-        __IOM uint32_t GSR;            /*!< (@ 0x0000001C) Global Status Register                                     */
+        __IM uint32_t GSR;             /*!< (@ 0x0000001C) Global Status Register                                     */
 
         struct
         {
@@ -901,19 +904,19 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 15;
-            __IOM uint32_t EEDF0 : 1;  /*!< [16..16] Channel 0 ECC Error Detect Flag                                  */
+            __IOM uint32_t EEDF0 : 1;  /*!< [16..16] ECC Error Detect Flag                                            */
             uint32_t             : 12;
             __IOM uint32_t PODF  : 1;  /*!< [3..3] Payload Overflow Detect Flag                                       */
-            __IM uint32_t  THLDF : 1;  /*!< [2..2] Transmission History Entry LostDetect Flag                         */
+            __IM uint32_t  THLDF : 1;  /*!< [2..2] Transmission History Entry Lost Detect Flag                        */
             __IM uint32_t  MLDF  : 1;  /*!< [1..1] Message Lost Detect Flag                                           */
             __IOM uint32_t DEDF  : 1;  /*!< [0..0] DLC Error Detect Flag                                              */
 #else
             __IOM uint32_t DEDF  : 1;  /*!< [0..0] DLC Error Detect Flag                                              */
             __IM uint32_t  MLDF  : 1;  /*!< [1..1] Message Lost Detect Flag                                           */
-            __IM uint32_t  THLDF : 1;  /*!< [2..2] Transmission History Entry LostDetect Flag                         */
+            __IM uint32_t  THLDF : 1;  /*!< [2..2] Transmission History Entry Lost Detect Flag                        */
             __IOM uint32_t PODF  : 1;  /*!< [3..3] Payload Overflow Detect Flag                                       */
             uint32_t             : 12;
-            __IOM uint32_t EEDF0 : 1;  /*!< [16..16] Channel 0 ECC Error Detect Flag                                  */
+            __IOM uint32_t EEDF0 : 1;  /*!< [16..16] ECC Error Detect Flag                                            */
             uint32_t             : 15;
 #endif
         } GESR_b;
@@ -921,7 +924,7 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
 
     union
     {
-        __IOM uint32_t TSCR;           /*!< (@ 0x00000024) Timestamp Counter Register                                 */
+        __IM uint32_t TSCR;            /*!< (@ 0x00000024) Timestamp Counter Register                                 */
 
         struct
         {
@@ -944,11 +947,9 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 23;
             __IOM uint32_t AFLWE : 1;  /*!< [8..8] AFL Write Enable                                                   */
-            uint32_t             : 7;
-            __IOM uint32_t PAGE  : 1;  /*!< [0..0] Access Page Setting                                                */
+            uint32_t             : 8;
 #else
-            __IOM uint32_t PAGE  : 1;  /*!< [0..0] Access Page Setting                                                */
-            uint32_t             : 7;
+            uint32_t             : 8;
             __IOM uint32_t AFLWE : 1;  /*!< [8..8] AFL Write Enable                                                   */
             uint32_t             : 23;
 #endif
@@ -1056,7 +1057,7 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 16;
-            __IOM uint32_t RFITH : 3;  /*!< [15..13] Receive FIFO Interrupt ThresholdSetting                          */
+            __IOM uint32_t RFITH : 3;  /*!< [15..13] Receive FIFO Interrupt Threshold Setting                         */
             __IOM uint32_t RFIM  : 1;  /*!< [12..12] Receive FIFO Interrupt Mode Setting                              */
             uint32_t             : 1;
             __IOM uint32_t FDS   : 3;  /*!< [10..8] FIFO Depth Setting                                                */
@@ -1074,7 +1075,7 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
             __IOM uint32_t FDS   : 3;  /*!< [10..8] FIFO Depth Setting                                                */
             uint32_t             : 1;
             __IOM uint32_t RFIM  : 1;  /*!< [12..12] Receive FIFO Interrupt Mode Setting                              */
-            __IOM uint32_t RFITH : 3;  /*!< [15..13] Receive FIFO Interrupt ThresholdSetting                          */
+            __IOM uint32_t RFITH : 3;  /*!< [15..13] Receive FIFO Interrupt Threshold Setting                         */
             uint32_t             : 16;
 #endif
         } RFCR_b[2];
@@ -1176,8 +1177,8 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
             uint32_t             : 18;
             __IM uint32_t FLVL   : 6;  /*!< [13..8] Common FIFO Fill Level                                            */
             uint32_t             : 3;
-            __IOM uint32_t CFTIF : 1;  /*!< [4..4] Common FIFO Transmit InterruptFlag                                 */
-            __IOM uint32_t CFRIF : 1;  /*!< [3..3] Common FIFO Receive InterruptFlag                                  */
+            __IOM uint32_t CFTIF : 1;  /*!< [4..4] Common FIFO Transmit Interrupt Flag                                */
+            __IOM uint32_t CFRIF : 1;  /*!< [3..3] Common FIFO Receive Interrupt Flag                                 */
             __IOM uint32_t LOST  : 1;  /*!< [2..2] Message Lost Flag                                                  */
             __IM uint32_t  FULL  : 1;  /*!< [1..1] Common FIFO Full Flag                                              */
             __IM uint32_t  EMPTY : 1;  /*!< [0..0] Common FIFO Empty Flag                                             */
@@ -1185,8 +1186,8 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
             __IM uint32_t  EMPTY : 1;  /*!< [0..0] Common FIFO Empty Flag                                             */
             __IM uint32_t  FULL  : 1;  /*!< [1..1] Common FIFO Full Flag                                              */
             __IOM uint32_t LOST  : 1;  /*!< [2..2] Message Lost Flag                                                  */
-            __IOM uint32_t CFRIF : 1;  /*!< [3..3] Common FIFO Receive InterruptFlag                                  */
-            __IOM uint32_t CFTIF : 1;  /*!< [4..4] Common FIFO Transmit InterruptFlag                                 */
+            __IOM uint32_t CFRIF : 1;  /*!< [3..3] Common FIFO Receive Interrupt Flag                                 */
+            __IOM uint32_t CFTIF : 1;  /*!< [4..4] Common FIFO Transmit Interrupt Flag                                */
             uint32_t             : 3;
             __IM uint32_t FLVL   : 6;  /*!< [13..8] Common FIFO Fill Level                                            */
             uint32_t             : 18;
@@ -1212,7 +1213,7 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
 
     union
     {
-        __IOM uint32_t FESR;           /*!< (@ 0x00000060) FIFO Empty Status Register                                 */
+        __IM uint32_t FESR;            /*!< (@ 0x00000060) FIFO Empty Status Register                                 */
 
         struct
         {
@@ -1234,7 +1235,7 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
 
     union
     {
-        __IOM uint32_t FFSR;           /*!< (@ 0x00000064) FIFO Full Status Register                                  */
+        __IM uint32_t FFSR;            /*!< (@ 0x00000064) FIFO Full Status Register                                  */
 
         struct
         {
@@ -1256,7 +1257,7 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
 
     union
     {
-        __IOM uint32_t FMLSR;          /*!< (@ 0x00000068) FIFO Message Lost Status Register                          */
+        __IM uint32_t FMLSR;           /*!< (@ 0x00000068) FIFO Message Lost Status Register                          */
 
         struct
         {
@@ -1278,7 +1279,7 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
 
     union
     {
-        __IOM uint32_t RFISR;          /*!< (@ 0x0000006C) Receive FIFO Interrupt Status Register                     */
+        __IM uint32_t RFISR;           /*!< (@ 0x0000006C) Receive FIFO Interrupt Status Register                     */
 
         struct
         {
@@ -1338,29 +1339,29 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
 
     union
     {
-        __IOM uint32_t TMTRSR[1];      /*!< (@ 0x00000078) Transmit Message Buffer Transmission Request
+        __IM uint32_t TMTRSR[1];       /*!< (@ 0x00000078) Transmit Message Buffer Transmission Request
                                         *                  Status Register                                            */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 28;
-            __IM uint32_t TXRQS3 : 1;  /*!< [3..3] Transmit Message Buffer 3Transmission Request Status
+            __IM uint32_t TXRQS3 : 1;  /*!< [3..3] Transmit Message Buffer 3 Transmission Request Status
                                         *   Flag                                                                      */
-            __IM uint32_t TXRQS2 : 1;  /*!< [2..2] Transmit Message Buffer 2Transmission Request Status
+            __IM uint32_t TXRQS2 : 1;  /*!< [2..2] Transmit Message Buffer 2 Transmission Request Status
                                         *   Flag                                                                      */
-            __IM uint32_t TXRQS1 : 1;  /*!< [1..1] Transmit Message Buffer 1Transmission Request Status
+            __IM uint32_t TXRQS1 : 1;  /*!< [1..1] Transmit Message Buffer 1 Transmission Request Status
                                         *   Flag                                                                      */
-            __IM uint32_t TXRQS0 : 1;  /*!< [0..0] Transmit Message Buffer 0Transmission Request Status
+            __IM uint32_t TXRQS0 : 1;  /*!< [0..0] Transmit Message Buffer 0 Transmission Request Status
                                         *   Flag                                                                      */
 #else
-            __IM uint32_t TXRQS0 : 1;  /*!< [0..0] Transmit Message Buffer 0Transmission Request Status
+            __IM uint32_t TXRQS0 : 1;  /*!< [0..0] Transmit Message Buffer 0 Transmission Request Status
                                         *   Flag                                                                      */
-            __IM uint32_t TXRQS1 : 1;  /*!< [1..1] Transmit Message Buffer 1Transmission Request Status
+            __IM uint32_t TXRQS1 : 1;  /*!< [1..1] Transmit Message Buffer 1 Transmission Request Status
                                         *   Flag                                                                      */
-            __IM uint32_t TXRQS2 : 1;  /*!< [2..2] Transmit Message Buffer 2Transmission Request Status
+            __IM uint32_t TXRQS2 : 1;  /*!< [2..2] Transmit Message Buffer 2 Transmission Request Status
                                         *   Flag                                                                      */
-            __IM uint32_t TXRQS3 : 1;  /*!< [3..3] Transmit Message Buffer 3Transmission Request Status
+            __IM uint32_t TXRQS3 : 1;  /*!< [3..3] Transmit Message Buffer 3 Transmission Request Status
                                         *   Flag                                                                      */
             uint32_t : 28;
 #endif
@@ -1369,30 +1370,30 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
 
     union
     {
-        __IOM uint32_t TMARSR[1];      /*!< (@ 0x0000007C) Transmit Message Buffer Transmission Abort Request
+        __IM uint32_t TMARSR[1];       /*!< (@ 0x0000007C) Transmit Message Buffer Transmission Abort Request
                                         *                  Status Register                                            */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 28;
-            __IM uint32_t TARQS3 : 1;  /*!< [3..3] Transmit Message Buffer 3Transmission Abort Request Status
-                                        *   Flag                                                                      */
-            __IM uint32_t TARQS2 : 1;  /*!< [2..2] Transmit Message Buffer 2Transmission Abort Request Status
-                                        *   Flag                                                                      */
-            __IM uint32_t TARQS1 : 1;  /*!< [1..1] Transmit Message Buffer 1Transmission Abort Request Status
-                                        *   Flag                                                                      */
-            __IM uint32_t TARQS0 : 1;  /*!< [0..0] Transmit Message Buffer 0Transmission Abort Request Status
-                                        *   Flag                                                                      */
+            __IM uint32_t TARQS3 : 1;  /*!< [3..3] Transmit Message Buffer 3 Transmission Abort Request
+                                        *   Status Flag                                                               */
+            __IM uint32_t TARQS2 : 1;  /*!< [2..2] Transmit Message Buffer 2 Transmission Abort Request
+                                        *   Status Flag                                                               */
+            __IM uint32_t TARQS1 : 1;  /*!< [1..1] Transmit Message Buffer 1 Transmission Abort Request
+                                        *   Status Flag                                                               */
+            __IM uint32_t TARQS0 : 1;  /*!< [0..0] Transmit Message Buffer 0 Transmission Abort Request
+                                        *   Status Flag                                                               */
 #else
-            __IM uint32_t TARQS0 : 1;  /*!< [0..0] Transmit Message Buffer 0Transmission Abort Request Status
-                                        *   Flag                                                                      */
-            __IM uint32_t TARQS1 : 1;  /*!< [1..1] Transmit Message Buffer 1Transmission Abort Request Status
-                                        *   Flag                                                                      */
-            __IM uint32_t TARQS2 : 1;  /*!< [2..2] Transmit Message Buffer 2Transmission Abort Request Status
-                                        *   Flag                                                                      */
-            __IM uint32_t TARQS3 : 1;  /*!< [3..3] Transmit Message Buffer 3Transmission Abort Request Status
-                                        *   Flag                                                                      */
+            __IM uint32_t TARQS0 : 1;  /*!< [0..0] Transmit Message Buffer 0 Transmission Abort Request
+                                        *   Status Flag                                                               */
+            __IM uint32_t TARQS1 : 1;  /*!< [1..1] Transmit Message Buffer 1 Transmission Abort Request
+                                        *   Status Flag                                                               */
+            __IM uint32_t TARQS2 : 1;  /*!< [2..2] Transmit Message Buffer 2 Transmission Abort Request
+                                        *   Status Flag                                                               */
+            __IM uint32_t TARQS3 : 1;  /*!< [3..3] Transmit Message Buffer 3 Transmission Abort Request
+                                        *   Status Flag                                                               */
             uint32_t : 28;
 #endif
         } TMARSR_b[1];
@@ -1407,15 +1408,15 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 28;
-            __IM uint32_t TXCF3 : 1;   /*!< [3..3] Transmit Message Buffer 3Transmission Complete Flag                */
-            __IM uint32_t TXCF2 : 1;   /*!< [2..2] Transmit Message Buffer 2Transmission Complete Flag                */
-            __IM uint32_t TXCF1 : 1;   /*!< [1..1] Transmit Message Buffer 1Transmission Complete Flag                */
-            __IM uint32_t TXCF0 : 1;   /*!< [0..0] Transmit Message Buffer 0Transmission Complete Flag                */
+            __IM uint32_t TXCF3 : 1;   /*!< [3..3] Transmit Message Buffer 3 Transmission Complete Flag               */
+            __IM uint32_t TXCF2 : 1;   /*!< [2..2] Transmit Message Buffer 2 Transmission Complete Flag               */
+            __IM uint32_t TXCF1 : 1;   /*!< [1..1] Transmit Message Buffer 1 Transmission Complete Flag               */
+            __IM uint32_t TXCF0 : 1;   /*!< [0..0] Transmit Message Buffer 0 Transmission Complete Flag               */
 #else
-            __IM uint32_t TXCF0 : 1;   /*!< [0..0] Transmit Message Buffer 0Transmission Complete Flag                */
-            __IM uint32_t TXCF1 : 1;   /*!< [1..1] Transmit Message Buffer 1Transmission Complete Flag                */
-            __IM uint32_t TXCF2 : 1;   /*!< [2..2] Transmit Message Buffer 2Transmission Complete Flag                */
-            __IM uint32_t TXCF3 : 1;   /*!< [3..3] Transmit Message Buffer 3Transmission Complete Flag                */
+            __IM uint32_t TXCF0 : 1;   /*!< [0..0] Transmit Message Buffer 0 Transmission Complete Flag               */
+            __IM uint32_t TXCF1 : 1;   /*!< [1..1] Transmit Message Buffer 1 Transmission Complete Flag               */
+            __IM uint32_t TXCF2 : 1;   /*!< [2..2] Transmit Message Buffer 2 Transmission Complete Flag               */
+            __IM uint32_t TXCF3 : 1;   /*!< [3..3] Transmit Message Buffer 3 Transmission Complete Flag               */
             uint32_t            : 28;
 #endif
         } TMTCSR_b[1];
@@ -1430,15 +1431,15 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t           : 28;
-            __IM uint32_t TAF3 : 1;    /*!< [3..3] Transmit Message Buffer 3Transmission Abort Status Flag            */
-            __IM uint32_t TAF2 : 1;    /*!< [2..2] Transmit Message Buffer 2Transmission Abort Status Flag            */
-            __IM uint32_t TAF1 : 1;    /*!< [1..1] Transmit Message Buffer 1Transmission Abort Status Flag            */
-            __IM uint32_t TAF0 : 1;    /*!< [0..0] Transmit Message Buffer 0Transmission Abort Status Flag            */
+            __IM uint32_t TAF3 : 1;    /*!< [3..3] Transmit Message Buffer 3 Transmission Abort Status Flag           */
+            __IM uint32_t TAF2 : 1;    /*!< [2..2] Transmit Message Buffer 2 Transmission Abort Status Flag           */
+            __IM uint32_t TAF1 : 1;    /*!< [1..1] Transmit Message Buffer 1 Transmission Abort Status Flag           */
+            __IM uint32_t TAF0 : 1;    /*!< [0..0] Transmit Message Buffer 0 Transmission Abort Status Flag           */
 #else
-            __IM uint32_t TAF0 : 1;    /*!< [0..0] Transmit Message Buffer 0Transmission Abort Status Flag            */
-            __IM uint32_t TAF1 : 1;    /*!< [1..1] Transmit Message Buffer 1Transmission Abort Status Flag            */
-            __IM uint32_t TAF2 : 1;    /*!< [2..2] Transmit Message Buffer 2Transmission Abort Status Flag            */
-            __IM uint32_t TAF3 : 1;    /*!< [3..3] Transmit Message Buffer 3Transmission Abort Status Flag            */
+            __IM uint32_t TAF0 : 1;    /*!< [0..0] Transmit Message Buffer 0 Transmission Abort Status Flag           */
+            __IM uint32_t TAF1 : 1;    /*!< [1..1] Transmit Message Buffer 1 Transmission Abort Status Flag           */
+            __IM uint32_t TAF2 : 1;    /*!< [2..2] Transmit Message Buffer 2 Transmission Abort Status Flag           */
+            __IM uint32_t TAF3 : 1;    /*!< [3..3] Transmit Message Buffer 3 Transmission Abort Status Flag           */
             uint32_t           : 28;
 #endif
         } TMTASR_b[1];
@@ -1475,7 +1476,7 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 22;
             __IOM uint32_t QDS  : 2;   /*!< [9..8] Queue Depth Setting                                                */
-            __IOM uint32_t TQIM : 1;   /*!< [7..7] Transmit Queue Interrupt ModeSetting                               */
+            __IOM uint32_t TQIM : 1;   /*!< [7..7] Transmit Queue Interrupt Mode Setting                              */
             uint32_t            : 1;
             __IOM uint32_t TQIE : 1;   /*!< [5..5] Transmit Queue Interrupt Enable                                    */
             uint32_t            : 4;
@@ -1485,7 +1486,7 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
             uint32_t            : 4;
             __IOM uint32_t TQIE : 1;   /*!< [5..5] Transmit Queue Interrupt Enable                                    */
             uint32_t            : 1;
-            __IOM uint32_t TQIM : 1;   /*!< [7..7] Transmit Queue Interrupt ModeSetting                               */
+            __IOM uint32_t TQIM : 1;   /*!< [7..7] Transmit Queue Interrupt Mode Setting                              */
             __IOM uint32_t QDS  : 2;   /*!< [9..8] Queue Depth Setting                                                */
             uint32_t            : 22;
 #endif
@@ -1600,23 +1601,23 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
 
     union
     {
-        __IOM uint32_t TISR;           /*!< (@ 0x000000A4) Transmit Interrupt Status Register                         */
+        __IM uint32_t TISR;            /*!< (@ 0x000000A4) Transmit Interrupt Status Register                         */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 27;
-            __IM uint32_t THIF0  : 1;  /*!< [4..4] Channel 0 Transmission HistoryInterrupt Flag                       */
-            __IM uint32_t CFTIF0 : 1;  /*!< [3..3] Channel 0 Common FIFOTransmission Interrupt Flag                   */
-            __IM uint32_t TQIF0  : 1;  /*!< [2..2] Channel 0 Transmit Queue InterruptFlag                             */
-            __IM uint32_t TAIF0  : 1;  /*!< [1..1] Channel 0 Transmission AbortInterrupt Flag                         */
-            __IM uint32_t TSIF0  : 1;  /*!< [0..0] Channel 0 Transmission SuccessfulInterrupt Flag                    */
+            __IM uint32_t THIF0  : 1;  /*!< [4..4] Transmission History Interrupt Flag                                */
+            __IM uint32_t CFTIF0 : 1;  /*!< [3..3] Common FIFO Transmission Interrupt Flag                            */
+            __IM uint32_t TQIF0  : 1;  /*!< [2..2] Transmit Queue Interrupt Flag                                      */
+            __IM uint32_t TAIF0  : 1;  /*!< [1..1] Transmission Abort Interrupt Flag                                  */
+            __IM uint32_t TSIF0  : 1;  /*!< [0..0] Transmission Successful Interrupt Flag                             */
 #else
-            __IM uint32_t TSIF0  : 1;  /*!< [0..0] Channel 0 Transmission SuccessfulInterrupt Flag                    */
-            __IM uint32_t TAIF0  : 1;  /*!< [1..1] Channel 0 Transmission AbortInterrupt Flag                         */
-            __IM uint32_t TQIF0  : 1;  /*!< [2..2] Channel 0 Transmit Queue InterruptFlag                             */
-            __IM uint32_t CFTIF0 : 1;  /*!< [3..3] Channel 0 Common FIFOTransmission Interrupt Flag                   */
-            __IM uint32_t THIF0  : 1;  /*!< [4..4] Channel 0 Transmission HistoryInterrupt Flag                       */
+            __IM uint32_t TSIF0  : 1;  /*!< [0..0] Transmission Successful Interrupt Flag                             */
+            __IM uint32_t TAIF0  : 1;  /*!< [1..1] Transmission Abort Interrupt Flag                                  */
+            __IM uint32_t TQIF0  : 1;  /*!< [2..2] Transmit Queue Interrupt Flag                                      */
+            __IM uint32_t CFTIF0 : 1;  /*!< [3..3] Common FIFO Transmission Interrupt Flag                            */
+            __IM uint32_t THIF0  : 1;  /*!< [4..4] Transmission History Interrupt Flag                                */
             uint32_t             : 27;
 #endif
         } TISR_b;
@@ -1630,11 +1631,11 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 12;
-            __IOM uint32_t RTPS : 4;   /*!< [19..16] RAM Test Mode Page Select                                        */
+            __IOM uint32_t RTPS : 4;   /*!< [19..16] RAM Test Page Select                                             */
             uint32_t            : 16;
 #else
             uint32_t            : 16;
-            __IOM uint32_t RTPS : 4;   /*!< [19..16] RAM Test Mode Page Select                                        */
+            __IOM uint32_t RTPS : 4;   /*!< [19..16] RAM Test Page Select                                             */
             uint32_t            : 12;
 #endif
         } GTMCR_b;
@@ -1698,7 +1699,7 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
 
     union
     {
-        __IOM uint32_t AFIGSR;         /*!< (@ 0x000000C0) Acceptance Filter List Ignore Entry Setting Reg            */
+        __IOM uint32_t AFIGSR;         /*!< (@ 0x000000C0) Acceptance Filter List Ignore Entry Setting Register       */
 
         struct
         {
@@ -1720,13 +1721,13 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 16;
-            __OM uint32_t KEY   : 8;   /*!< [15..8] Key code                                                          */
+            __OM uint32_t KEY   : 8;   /*!< [15..8] Key Code                                                          */
             uint32_t            : 7;
-            __IOM uint32_t IGEE : 1;   /*!< [0..0] Ignore Rule Enable                                                 */
+            __IOM uint32_t IGEE : 1;   /*!< [0..0] Ignore Entry Enable                                                */
 #else
-            __IOM uint32_t IGEE : 1;   /*!< [0..0] Ignore Rule Enable                                                 */
+            __IOM uint32_t IGEE : 1;   /*!< [0..0] Ignore Entry Enable                                                */
             uint32_t            : 7;
-            __OM uint32_t KEY   : 8;   /*!< [15..8] Key code                                                          */
+            __OM uint32_t KEY   : 8;   /*!< [15..8] Key Code                                                          */
             uint32_t            : 16;
 #endif
         } AFIGER_b;
@@ -1756,21 +1757,21 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
 
     union
     {
-        __IOM uint32_t DTSR;           /*!< (@ 0x000000CC) DMA Transfer Status Register                               */
+        __IM uint32_t DTSR;            /*!< (@ 0x000000CC) DMA Transfer Status Register                               */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 23;
-            __IM uint32_t CFDTS0 : 1;  /*!< [8..8] Common FIFO 0 DMA TransferStatus Flag                              */
+            __IM uint32_t CFDTS0 : 1;  /*!< [8..8] Common FIFO 0 DMA Transfer Status Flag                             */
             uint32_t             : 6;
-            __IM uint32_t RFDTS1 : 1;  /*!< [1..1] Receive FIFO 1 DMA Transfer StatusFlag                             */
-            __IM uint32_t RFDTS0 : 1;  /*!< [0..0] Receive FIFO 0 DMA Transfer StatusFlag                             */
+            __IM uint32_t RFDTS1 : 1;  /*!< [1..1] Receive FIFO 1 DMA Transfer Status Flag                            */
+            __IM uint32_t RFDTS0 : 1;  /*!< [0..0] Receive FIFO 0 DMA Transfer Status Flag                            */
 #else
-            __IM uint32_t RFDTS0 : 1;  /*!< [0..0] Receive FIFO 0 DMA Transfer StatusFlag                             */
-            __IM uint32_t RFDTS1 : 1;  /*!< [1..1] Receive FIFO 1 DMA Transfer StatusFlag                             */
+            __IM uint32_t RFDTS0 : 1;  /*!< [0..0] Receive FIFO 0 DMA Transfer Status Flag                            */
+            __IM uint32_t RFDTS1 : 1;  /*!< [1..1] Receive FIFO 1 DMA Transfer Status Flag                            */
             uint32_t             : 6;
-            __IM uint32_t CFDTS0 : 1;  /*!< [8..8] Common FIFO 0 DMA TransferStatus Flag                              */
+            __IM uint32_t CFDTS0 : 1;  /*!< [8..8] Common FIFO 0 DMA Transfer Status Flag                             */
             uint32_t             : 23;
 #endif
         } DTSR_b;
@@ -1785,13 +1786,13 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 16;
-            __OM uint32_t KEY   : 8;   /*!< [15..8] Key code                                                          */
+            __OM uint32_t KEY   : 8;   /*!< [15..8] Key Code                                                          */
             uint32_t            : 7;
             __IOM uint32_t SRST : 1;   /*!< [0..0] Software Reset                                                     */
 #else
             __IOM uint32_t SRST : 1;   /*!< [0..0] Software Reset                                                     */
             uint32_t            : 7;
-            __OM uint32_t KEY   : 8;   /*!< [15..8] Key code                                                          */
+            __OM uint32_t KEY   : 8;   /*!< [15..8] Key Code                                                          */
             uint32_t            : 16;
 #endif
         } GRCR_b;
@@ -1818,6 +1819,93 @@ typedef struct                         /*!< (@ 0x87470000) R_CANFD Structure    
     __IOM R_CANFD_TH_Type  TH[1];      /*!< (@ 0x00000740) Channel TX History List                                    */
     __IM uint32_t          RESERVED9[118];
     __IOM R_CANFD_RMB_Type RMB[4];     /*!< (@ 0x00000920) RX Message Buffer Access Clusters                          */
-} R_CANFD_Type;                        /*!< Size = 6432 (0x1920)                                                      */
+} R_CANFD_Type;                        /*!< Size = 4384 (0x1120)                                                      */
+
+/* =========================================================================================================================== */
+/* ================                                        R_CANFD_ECC                                        ================ */
+/* =========================================================================================================================== */
+
+/**
+ * @brief CAN FD Module (R_CANFD_ECC)
+ */
+
+typedef struct                         /*!< (@ 0x8746F000) R_CANFD_ECC Structure                                      */
+{
+    __IM uint32_t RESERVED[128];
+
+    union
+    {
+        __IOM uint32_t ECCSR;          /*!< (@ 0x00000200) ECC Control/Status Register                                */
+
+        struct
+        {
+#if defined(__BIG) && defined(__GNUC__)
+            uint32_t              : 14;
+            __IM uint32_t  EC2EAS : 1; /*!< [17..17] 2-Bit ECC Error Detected Address Stored Flag                     */
+            __IM uint32_t  EC1EAS : 1; /*!< [16..16] 1-Bit ECC Error Detected Address Stored Flag                     */
+            __IOM uint32_t ECEDWC : 2; /*!< [15..14] ECEDE Bit Write Control                                          */
+            uint32_t              : 2;
+            __IM uint32_t  ECOVF  : 1; /*!< [11..11] ECC Overflow Detection Flag                                      */
+            __IOM uint32_t EC2EC  : 1; /*!< [10..10] EC2EF Flag Clear                                                 */
+            __IOM uint32_t EC1EC  : 1; /*!< [9..9] EC1EF Flag Clear                                                   */
+            uint32_t              : 2;
+            __IOM uint32_t ECEDE  : 1; /*!< [6..6] ECC Error Detection Enable                                         */
+            __IOM uint32_t EC1ECD : 1; /*!< [5..5] 1-Bit ECC Error Correction Disable                                 */
+            __IOM uint32_t EC2EIE : 1; /*!< [4..4] 2-Bit ECC Error Detection Interrupt Enable                         */
+            __IOM uint32_t EC1EIE : 1; /*!< [3..3] 1-Bit ECC Error Detection Interrupt Enable                         */
+            __IM uint32_t  EC2EF  : 1; /*!< [2..2] 2-Bit ECC Error Detection Flag                                     */
+            __IM uint32_t  EC1EF  : 1; /*!< [1..1] 1-Bit ECC Error Detection Flag                                     */
+            __IM uint32_t  ECEF   : 1; /*!< [0..0] ECC Error Flag                                                     */
+#else
+            __IM uint32_t  ECEF   : 1; /*!< [0..0] ECC Error Flag                                                     */
+            __IM uint32_t  EC1EF  : 1; /*!< [1..1] 1-Bit ECC Error Detection Flag                                     */
+            __IM uint32_t  EC2EF  : 1; /*!< [2..2] 2-Bit ECC Error Detection Flag                                     */
+            __IOM uint32_t EC1EIE : 1; /*!< [3..3] 1-Bit ECC Error Detection Interrupt Enable                         */
+            __IOM uint32_t EC2EIE : 1; /*!< [4..4] 2-Bit ECC Error Detection Interrupt Enable                         */
+            __IOM uint32_t EC1ECD : 1; /*!< [5..5] 1-Bit ECC Error Correction Disable                                 */
+            __IOM uint32_t ECEDE  : 1; /*!< [6..6] ECC Error Detection Enable                                         */
+            uint32_t              : 2;
+            __IOM uint32_t EC1EC  : 1; /*!< [9..9] EC1EF Flag Clear                                                   */
+            __IOM uint32_t EC2EC  : 1; /*!< [10..10] EC2EF Flag Clear                                                 */
+            __IM uint32_t  ECOVF  : 1; /*!< [11..11] ECC Overflow Detection Flag                                      */
+            uint32_t              : 2;
+            __IOM uint32_t ECEDWC : 2; /*!< [15..14] ECEDE Bit Write Control                                          */
+            __IM uint32_t  EC1EAS : 1; /*!< [16..16] 1-Bit ECC Error Detected Address Stored Flag                     */
+            __IM uint32_t  EC2EAS : 1; /*!< [17..17] 2-Bit ECC Error Detected Address Stored Flag                     */
+            uint32_t              : 14;
+#endif
+        } ECCSR_b;
+    };
+
+    union
+    {
+        __IOM uint16_t ECTMR;          /*!< (@ 0x00000204) ECC Test Mode Register                                     */
+
+        struct
+        {
+#if defined(__BIG) && defined(__GNUC__)
+            __IOM uint16_t ECTMWC : 2; /*!< [15..14] ECTME Bit Write Control                                          */
+            uint16_t              : 6;
+            __IOM uint16_t ECTME  : 1; /*!< [7..7] ECC Test Mode Enable                                               */
+            uint16_t              : 5;
+            __IOM uint16_t ECDIS  : 1; /*!< [1..1] ECC Decoder Input Select                                           */
+            uint16_t              : 1;
+#else
+            uint16_t              : 1;
+            __IOM uint16_t ECDIS  : 1; /*!< [1..1] ECC Decoder Input Select                                           */
+            uint16_t              : 5;
+            __IOM uint16_t ECTME  : 1; /*!< [7..7] ECC Test Mode Enable                                               */
+            uint16_t              : 6;
+            __IOM uint16_t ECTMWC : 2; /*!< [15..14] ECTME Bit Write Control                                          */
+#endif
+        } ECTMR_b;
+    };
+    __IM uint16_t  RESERVED1;
+    __IM uint32_t  RESERVED2;
+    __IOM uint32_t ECTDR;              /*!< (@ 0x0000020C) ECC Decoder Test Data Register                             */
+    __IM uint32_t  ECEAR;              /*!< (@ 0x00000210) ECC Error Address Register                                 */
+} R_CANFD_ECC_Type;                    /*!< Size = 532 (0x214)                                                        */
 
 /** @} */ /* End of group Device_Peripheral_peripherals */
+
+#endif /* R_CANFD_REG_H */

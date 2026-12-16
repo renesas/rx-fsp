@@ -1,20 +1,20 @@
 /**************************************************************************/
+
 /* This file is a copy of the nx_crypto_ctr.c file from NetX Duo          */
 /* It has been modified to work with Renesas Secure Crypto Engine.        */
 /*  \file nx_crypto_ctr_alt.c                                             */
 /**************************************************************************/
 
-/**************************************************************************/
-/*                                                                        */
-/*       Copyright (c) Microsoft Corporation. All rights reserved.        */
-/*                                                                        */
-/*       This software is licensed under the Microsoft Software License   */
-/*       Terms for Microsoft Azure RTOS. Full text of the license can be  */
-/*       found in the LICENSE file at https://aka.ms/AzureRTOS_EULA       */
-/*       and in the root directory of this software.                      */
-/*                                                                        */
-/**************************************************************************/
-
+/***************************************************************************
+ * Copyright (c) 2024 Microsoft Corporation
+ * Copyright (c) 2025-present Eclipse ThreadX Contributors
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the MIT License which is available at
+ * https://opensource.org/licenses/MIT.
+ *
+ * SPDX-License-Identifier: MIT
+ **************************************************************************/
 
 /**************************************************************************/
 /**************************************************************************/
@@ -30,6 +30,7 @@
 #include "nx_crypto_ctr.h"
 
 #if (0U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT)
+
 /**************************************************************************/
 /*                                                                        */
 /*  FUNCTION                                               RELEASE        */
@@ -72,35 +73,35 @@
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_ctr_xor(UCHAR *plaintext, UCHAR *key, UCHAR *ciphertext)
+NX_CRYPTO_KEEP static VOID _nx_crypto_ctr_xor (UCHAR * plaintext, UCHAR * key, UCHAR * ciphertext)
 {
-#ifdef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
-UINT *p = (UINT *)plaintext;
-UINT *c = (UINT *)ciphertext;
-UINT *k = (UINT *)key;
+ #ifdef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
+    UINT * p = (UINT *) plaintext;
+    UINT * c = (UINT *) ciphertext;
+    UINT * k = (UINT *) key;
 
     c[0] = p[0] ^ k[0];
     c[1] = p[1] ^ k[1];
     c[2] = p[2] ^ k[2];
     c[3] = p[3] ^ k[3];
-#else
-    ciphertext[0] = plaintext[0] ^ key[0];
-    ciphertext[1] = plaintext[1] ^ key[1];
-    ciphertext[2] = plaintext[2] ^ key[2];
-    ciphertext[3] = plaintext[3] ^ key[3];
-    ciphertext[4] = plaintext[4] ^ key[4];
-    ciphertext[5] = plaintext[5] ^ key[5];
-    ciphertext[6] = plaintext[6] ^ key[6];
-    ciphertext[7] = plaintext[7] ^ key[7];
-    ciphertext[8] = plaintext[8] ^ key[8];
-    ciphertext[9] = plaintext[9] ^ key[9];
+ #else
+    ciphertext[0]  = plaintext[0] ^ key[0];
+    ciphertext[1]  = plaintext[1] ^ key[1];
+    ciphertext[2]  = plaintext[2] ^ key[2];
+    ciphertext[3]  = plaintext[3] ^ key[3];
+    ciphertext[4]  = plaintext[4] ^ key[4];
+    ciphertext[5]  = plaintext[5] ^ key[5];
+    ciphertext[6]  = plaintext[6] ^ key[6];
+    ciphertext[7]  = plaintext[7] ^ key[7];
+    ciphertext[8]  = plaintext[8] ^ key[8];
+    ciphertext[9]  = plaintext[9] ^ key[9];
     ciphertext[10] = plaintext[10] ^ key[10];
     ciphertext[11] = plaintext[11] ^ key[11];
     ciphertext[12] = plaintext[12] ^ key[12];
     ciphertext[13] = plaintext[13] ^ key[13];
     ciphertext[14] = plaintext[14] ^ key[14];
     ciphertext[15] = plaintext[15] ^ key[15];
-#endif
+ #endif
 }
 
 /**************************************************************************/
@@ -142,22 +143,23 @@ UINT *k = (UINT *)key;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_ctr_add_one(UCHAR *control_block)
+NX_CRYPTO_KEEP static VOID _nx_crypto_ctr_add_one (UCHAR * control_block)
 {
-USHORT result;
+    USHORT result;
 
     /* Add one for last byte. */
-    result = (USHORT)(control_block[15] + 1);
-    control_block[15] = (UCHAR)(result & 0xFF);
+    result            = (USHORT) (control_block[15] + 1);
+    control_block[15] = (UCHAR) (result & 0xFF);
 
     /* Handle carry. */
-    result = (USHORT)((result >> 8) + control_block[14]);
-    control_block[14] = (UCHAR)(result & 0xFF);
-    result = (USHORT)((result >> 8) + control_block[13]);
-    control_block[13] = (UCHAR)(result & 0xFF);
-    result = (USHORT)((result >> 8) + control_block[12]);
-    control_block[12] = (UCHAR)(result & 0xFF);
+    result            = (USHORT) ((result >> 8) + control_block[14]);
+    control_block[14] = (UCHAR) (result & 0xFF);
+    result            = (USHORT) ((result >> 8) + control_block[13]);
+    control_block[13] = (UCHAR) (result & 0xFF);
+    result            = (USHORT) ((result >> 8) + control_block[12]);
+    control_block[12] = (UCHAR) (result & 0xFF);
 }
+
 #endif
 
 /**************************************************************************/
@@ -216,23 +218,28 @@ USHORT result;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_ctr_encrypt(VOID *crypto_metadata, NX_CRYPTO_CTR *ctr_metadata,
-                                           UINT (*crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
-                                           UCHAR *input, UCHAR *output, UINT length, UINT block_size)
+NX_CRYPTO_KEEP UINT _nx_crypto_ctr_encrypt (VOID * crypto_metadata,
+                                            NX_CRYPTO_CTR * ctr_metadata,
+                                            UINT (* crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
+                                            UCHAR * input,
+                                            UCHAR * output,
+                                            UINT length,
+                                            UINT block_size)
 {
     /* Check the block size.  */
     if (block_size != NX_CRYPTO_CTR_BLOCK_SIZE)
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
 #if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT)
     FSP_PARAMETER_NOT_USED(crypto_function);
+
     return sce_nx_crypto_ctr_encrypt(crypto_metadata, ctr_metadata, input, output, length);
 #else
-    UCHAR  *control_block = ctr_metadata -> nx_crypto_ctr_counter_block;
-    UCHAR  aes_output[NX_CRYPTO_CTR_BLOCK_SIZE];
-    UINT   i;
+    UCHAR * control_block = ctr_metadata->nx_crypto_ctr_counter_block;
+    UCHAR   aes_output[NX_CRYPTO_CTR_BLOCK_SIZE];
+    UINT    i;
 
     for (i = 0; i < length; i += block_size)
     {
@@ -240,6 +247,7 @@ NX_CRYPTO_KEEP UINT _nx_crypto_ctr_encrypt(VOID *crypto_metadata, NX_CRYPTO_CTR 
         {
             break;
         }
+
         crypto_function(crypto_metadata, control_block, aes_output, block_size);
         _nx_crypto_ctr_xor(&input[i], aes_output, &output[i]);
         _nx_crypto_ctr_add_one(control_block);
@@ -253,11 +261,11 @@ NX_CRYPTO_KEEP UINT _nx_crypto_ctr_encrypt(VOID *crypto_metadata, NX_CRYPTO_CTR 
         NX_CRYPTO_MEMCPY(&output[i], aes_output, length - i); /* Use case of memcpy is verified. */
     }
 
-#ifdef NX_SECURE_KEY_CLEAR
+ #ifdef NX_SECURE_KEY_CLEAR
     NX_CRYPTO_MEMSET(aes_output, 0, sizeof(aes_output));
-#endif /* NX_SECURE_KEY_CLEAR  */
+ #endif                                /* NX_SECURE_KEY_CLEAR  */
 
-    return(NX_CRYPTO_SUCCESS);
+    return NX_CRYPTO_SUCCESS;
 #endif
 }
 
@@ -305,15 +313,18 @@ NX_CRYPTO_KEEP UINT _nx_crypto_ctr_encrypt(VOID *crypto_metadata, NX_CRYPTO_CTR 
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_ctr_encrypt_init(NX_CRYPTO_CTR *ctr_metadata, UCHAR *iv, UINT iv_len,
-                                                UCHAR *nonce, UINT nonce_len)
+NX_CRYPTO_KEEP UINT _nx_crypto_ctr_encrypt_init (NX_CRYPTO_CTR * ctr_metadata,
+                                                 UCHAR         * iv,
+                                                 UINT            iv_len,
+                                                 UCHAR         * nonce,
+                                                 UINT            nonce_len)
 {
-UCHAR  *control_block = ctr_metadata -> nx_crypto_ctr_counter_block;
+    UCHAR * control_block = ctr_metadata->nx_crypto_ctr_counter_block;
 
     /* Check IV length and Nonce length. */
     if ((iv_len != 8) || (nonce_len != 4))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
     /* Control block consists of the following data:
@@ -322,9 +333,8 @@ UCHAR  *control_block = ctr_metadata -> nx_crypto_ctr_counter_block;
      */
     NX_CRYPTO_MEMSET(control_block, 0x0, 16);
     control_block[15] = 1;
-    NX_CRYPTO_MEMCPY(&control_block[4], iv, 8); /* Use case of memcpy is verified. */
+    NX_CRYPTO_MEMCPY(&control_block[4], iv, 8);    /* Use case of memcpy is verified. */
     NX_CRYPTO_MEMCPY(&control_block[0], nonce, 4); /* Use case of memcpy is verified. */
 
-    return(NX_CRYPTO_SUCCESS);
+    return NX_CRYPTO_SUCCESS;
 }
-

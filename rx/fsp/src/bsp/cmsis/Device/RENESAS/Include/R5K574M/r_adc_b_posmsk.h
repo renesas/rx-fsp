@@ -8,6 +8,14 @@
 #define R_ADC_B_POSMSK_H
 
 /* =========================================================================================================================== */
+/* ================                                Pos/Mask Peripheral Section                                ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup PosMask_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
 /* ================                                         R_ADC_B0                                          ================ */
 /* =========================================================================================================================== */
 
@@ -2506,9 +2514,9 @@
 #define R_ADC_B0_ADCMPEXSCR_CMPEXC0_Msk        (0x1UL)        /*!< CMPEXC0 (Bitfield-Mask: 0x01)                         */
 /* =======================================================  ADCALSTR  ======================================================== */
 #define R_ADC_B0_ADCALSTR_ADCALST2_Pos         (16UL)         /*!< ADCALST2 (Bit 16)                                     */
-#define R_ADC_B0_ADCALSTR_ADCALST2_Msk         (0x70000UL)    /*!< ADCALST2 (Bitfield-Mask: 0x07)                        */
+#define R_ADC_B0_ADCALSTR_ADCALST2_Msk         (0x30000UL)    /*!< ADCALST2 (Bitfield-Mask: 0x03)                        */
 #define R_ADC_B0_ADCALSTR_ADCALST1_Pos         (8UL)          /*!< ADCALST1 (Bit 8)                                      */
-#define R_ADC_B0_ADCALSTR_ADCALST1_Msk         (0x700UL)      /*!< ADCALST1 (Bitfield-Mask: 0x07)                        */
+#define R_ADC_B0_ADCALSTR_ADCALST1_Msk         (0x300UL)      /*!< ADCALST1 (Bitfield-Mask: 0x03)                        */
 #define R_ADC_B0_ADCALSTR_ADCALST0_Pos         (0UL)          /*!< ADCALST0 (Bit 0)                                      */
 #define R_ADC_B0_ADCALSTR_ADCALST0_Msk         (0x7UL)        /*!< ADCALST0 (Bitfield-Mask: 0x07)                        */
 /* =======================================================  ADSHCSCR  ======================================================== */
@@ -2524,7 +2532,7 @@
 /* ========================================================  ADSYSTR  ======================================================== */
 #define R_ADC_B0_ADSYSTR_ADSYSTn_Pos           (0UL)          /*!< ADSYSTn (Bit 0)                                       */
 #define R_ADC_B0_ADSYSTR_ADSYSTn_Msk           (0xfffUL)      /*!< ADSYSTn (Bitfield-Mask: 0xfff)                        */
-/* ========================================================  ADSTR   ========================================================= */
+/* =========================================================  ADSTR  ========================================================= */
 #define R_ADC_B0_ADSTR_ADST_Pos                (0UL)          /*!< ADST (Bit 0)                                          */
 #define R_ADC_B0_ADSTR_ADST_Msk                (0x1UL)        /*!< ADST (Bitfield-Mask: 0x01)                            */
 /* ========================================================  ADSTOPR  ======================================================== */
@@ -2803,7 +2811,7 @@
 #define R_ADC_B0_ADFIFOERSCR_FIFOFLCn_Msk      (0xfff0000UL)  /*!< FIFOFLCn (Bitfield-Mask: 0xfff)                       */
 #define R_ADC_B0_ADFIFOERSCR_FIFOOVFCn_Pos     (0UL)          /*!< FIFOOVFCn (Bit 0)                                     */
 #define R_ADC_B0_ADFIFOERSCR_FIFOOVFCn_Msk     (0xfffUL)      /*!< FIFOOVFCn (Bitfield-Mask: 0xfff)                      */
-/* =========================================================  ADDR =========================================================== */
+/* =========================================================  ADDR  ========================================================== */
 #define R_ADC_B0_ADDR_ERR_Pos                  (31UL)         /*!< ERR (Bit 31)                                          */
 #define R_ADC_B0_ADDR_ERR_Msk                  (0x80000000UL) /*!< ERR (Bitfield-Mask: 0x01)                             */
 #define R_ADC_B0_ADDR_DATA_Pos                 (0UL)          /*!< DATA (Bit 0)                                          */
@@ -2899,5 +2907,7 @@
 #define R_ADC_B0_ADFIFODR11_CH_Msk             (0x7f000000UL) /*!< CH (Bitfield-Mask: 0x7f)                              */
 #define R_ADC_B0_ADFIFODR11_DATA_Pos           (0UL)          /*!< DATA (Bit 0)                                          */
 #define R_ADC_B0_ADFIFODR11_DATA_Msk           (0xffffUL)     /*!< DATA (Bitfield-Mask: 0xffff)                          */
+
+/** @} */ /* End of group PosMask_peripherals */
 
 #endif /* R_ADC_B_POSMSK_H */

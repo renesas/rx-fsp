@@ -32,7 +32,7 @@
 #define BSP_PERIPHERAL_ANALOG_PRESENT                  (0)
 #define BSP_PERIPHERAL_BUS_PRESENT                     (1)
 #define BSP_PERIPHERAL_CAC_PRESENT                     (1)
-#define BSP_PERIPHERAL_CACHE_PRESENT                   (0)
+#define BSP_PERIPHERAL_CACHE_PRESENT                   (1)
 #define BSP_PERIPHERAL_CAN_PRESENT                     (0)
 #define BSP_PERIPHERAL_CAN_CHANNEL_MASK                (0x0U)
 #define BSP_PERIPHERAL_CANFD_PRESENT                   (1)

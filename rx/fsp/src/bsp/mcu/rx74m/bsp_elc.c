@@ -12,7 +12,6 @@
 /***********************************************************************************************************************
  * Macro definitions
  **********************************************************************************************************************/
-
 #define ELC_PRV_ELC_BASE_SLIR    (154UL) // First value of ELC selectable factor value
 
 /***********************************************************************************************************************
@@ -31,6 +30,7 @@ uint64_t elc_peripheral_mask[] =
 inline elc_interrupt_t bsp_elc_interrutp_factor (uint8_t irq)
 {
     uint16_t slir = 0;
+
     if (BSP_INTERRUPT_SLIR_ENTRY_NUM >= irq)
     {
         slir = R_ICU->SLIXR[irq - BSP_INTERRUPT_SLIXR_ENTRY_NUM].SLIXR;

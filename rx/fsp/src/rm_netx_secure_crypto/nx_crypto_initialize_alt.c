@@ -5,16 +5,16 @@
 /*  \file nx_crypto_initialize_alt.c                                      */
 /**************************************************************************/
 
-/**************************************************************************/
-/*                                                                        */
-/*       Copyright (c) Microsoft Corporation. All rights reserved.        */
-/*                                                                        */
-/*       This software is licensed under the Microsoft Software License   */
-/*       Terms for Microsoft Azure RTOS. Full text of the license can be  */
-/*       found in the LICENSE file at https://aka.ms/AzureRTOS_EULA       */
-/*       and in the root directory of this software.                      */
-/*                                                                        */
-/**************************************************************************/
+/***************************************************************************
+ * Copyright (c) 2024 Microsoft Corporation
+ * Copyright (c) 2025-present Eclipse ThreadX Contributors
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the MIT License which is available at
+ * https://opensource.org/licenses/MIT.
+ *
+ * SPDX-License-Identifier: MIT
+ **************************************************************************/
 
 /**************************************************************************/
 /**************************************************************************/
@@ -30,11 +30,9 @@
 #include "hw_sce_private.h"
 #include "nx_crypto.h"
 
-
 #ifdef NX_CRYPTO_SELF_TEST
 
 /* Include necessary system files.  */
-
 
 /**************************************************************************/
 /*                                                                        */
@@ -83,15 +81,15 @@
 /*                                            resulting in version 6.1.7  */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP VOID *_nx_crypto_self_test_memcpy(void *dest, const void *src, size_t size)
+NX_CRYPTO_KEEP VOID * _nx_crypto_self_test_memcpy (void * dest, const void * src, size_t size)
 {
-    char *from, *to;
+    char       * from, * to;
     unsigned int i;
 
-    from = (char*)src;
-    to = (char*)dest;
+    from = (char *) src;
+    to   = (char *) dest;
 
-    for(i = 0; i < size; i++)
+    for (i = 0; i < size; i++)
     {
         to[i] = from[i];
     }
@@ -146,15 +144,15 @@ NX_CRYPTO_KEEP VOID *_nx_crypto_self_test_memcpy(void *dest, const void *src, si
 /*                                            resulting in version 6.1.7  */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP VOID *_nx_crypto_self_test_memset(void *dest, int value, size_t size)
+NX_CRYPTO_KEEP VOID * _nx_crypto_self_test_memset (void * dest, int value, size_t size)
 {
-    char  *to;
+    char       * to;
     unsigned int i;
-    char v;
+    char         v;
 
-    to = (char*)dest;
-    v = (char)(value & 0xFF);
-    for(i = 0; i < size; i++)
+    to = (char *) dest;
+    v  = (char) (value & 0xFF);
+    for (i = 0; i < size; i++)
     {
         to[i] = v;
     }
@@ -211,21 +209,23 @@ NX_CRYPTO_KEEP VOID *_nx_crypto_self_test_memset(void *dest, int value, size_t s
 /*                                            resulting in version 6.1.7  */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP int _nx_crypto_self_test_memcmp(const void *str1, const void *str2, size_t size)
+NX_CRYPTO_KEEP int _nx_crypto_self_test_memcmp (const void * str1, const void * str2, size_t size)
 {
-    char *string1;
-    char *string2;
+    char       * string1;
+    char       * string2;
     unsigned int i;
 
-    string1 = (char*)str1;
-    string2 = (char*)str2;
-    for(i = 0; i < size; i++)
+    string1 = (char *) str1;
+    string2 = (char *) str2;
+    for (i = 0; i < size; i++)
     {
-        if(*string1++ != *string2++)
-            return(1);
+        if (*string1++ != *string2++)
+        {
+            return 1;
         }
+    }
 
-    return(0);
+    return 0;
 }
 
 /**************************************************************************/
@@ -274,30 +274,31 @@ NX_CRYPTO_KEEP int _nx_crypto_self_test_memcmp(const void *str1, const void *str
 /*                                            resulting in version 6.1.7  */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP void* _nx_crypto_self_test_memmove(void *dest, const void *src, size_t size)
+NX_CRYPTO_KEEP void * _nx_crypto_self_test_memmove (void * dest, const void * src, size_t size)
 {
-    char *from, *to;
+    char       * from, * to;
     unsigned int i;
 
-    from = (char*)src;
-    to = (char*)dest;
+    from = (char *) src;
+    to   = (char *) dest;
 
-    if((ULONG)dest < (ULONG)src)
+    if ((ULONG) dest < (ULONG) src)
     {
-        for(i = 0; i < size; i++)
+        for (i = 0; i < size; i++)
         {
             to[i] = from[i];
         }
     }
-    else if((ULONG)dest > (ULONG)src)
+    else if ((ULONG) dest > (ULONG) src)
     {
-
-        for(i = size; i != 0; i--)
+        for (i = size; i != 0; i--)
+        {
             to[i - 1] = from[i - 1];
+        }
     }
-    return(dest);
-}
 
+    return dest;
+}
 
 /**************************************************************************/
 /*                                                                        */
@@ -342,14 +343,12 @@ NX_CRYPTO_KEEP void* _nx_crypto_self_test_memmove(void *dest, const void *src, s
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_module_state_get(VOID)
+NX_CRYPTO_KEEP UINT _nx_crypto_module_state_get (VOID)
 {
-    return(_nx_crypto_library_state);
-
+    return _nx_crypto_library_state;
 }
 
 #endif
-
 
 /**************************************************************************/
 /*                                                                        */
@@ -389,7 +388,7 @@ NX_CRYPTO_KEEP UINT _nx_crypto_module_state_get(VOID)
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_initialize(VOID)
+NX_CRYPTO_KEEP UINT _nx_crypto_initialize (VOID)
 {
 #if (1U == NETX_SECURE_CRYPTO_HW_ACCELERATE)
     fsp_err_t iret = FSP_ERR_CRYPTO_SCE_FAIL;

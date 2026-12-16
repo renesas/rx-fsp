@@ -1031,7 +1031,7 @@ static void r_ssi_tx_fifo_write (ssi_instance_ctrl_t * p_instance_ctrl, uint32_t
         uint16_t * p_src16 = (uint16_t *) p_instance_ctrl->p_tx_src;
         for (uint32_t i = 0; i < stages_to_write; i++)
         {
-            p_instance_ctrl->p_reg->SSIFTDR16 = *p_src16;
+            p_instance_ctrl->p_reg->SSIFTDR_H = *p_src16;
             p_src16++;
         }
     }
@@ -1042,7 +1042,7 @@ static void r_ssi_tx_fifo_write (ssi_instance_ctrl_t * p_instance_ctrl, uint32_t
         uint8_t * p_src8 = (uint8_t *) p_instance_ctrl->p_tx_src;
         for (uint32_t i = 0; i < stages_to_write; i++)
         {
-            p_instance_ctrl->p_reg->SSIFTDR8 = *p_src8;
+            p_instance_ctrl->p_reg->SSIFTDR_HH = *p_src8;
             p_src8++;
         }
     }
@@ -1073,7 +1073,7 @@ static void r_ssi_rx_fifo_read (ssi_instance_ctrl_t * p_instance_ctrl, uint32_t 
         uint16_t * p_dest16 = (uint16_t *) p_instance_ctrl->p_rx_dest;
         for (uint32_t i = 0; i < stages_to_read; i++)
         {
-            *p_dest16 = p_instance_ctrl->p_reg->SSIFRDR16;
+            *p_dest16 = p_instance_ctrl->p_reg->SSIFRDR_H;
             p_dest16++;
         }
     }
@@ -1084,7 +1084,7 @@ static void r_ssi_rx_fifo_read (ssi_instance_ctrl_t * p_instance_ctrl, uint32_t 
         uint8_t * p_dest8 = (uint8_t *) p_instance_ctrl->p_rx_dest;
         for (uint32_t i = 0; i < stages_to_read; i++)
         {
-            *p_dest8 = p_instance_ctrl->p_reg->SSIFRDR8;
+            *p_dest8 = p_instance_ctrl->p_reg->SSIFRDR_HH;
             p_dest8++;
         }
     }

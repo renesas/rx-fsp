@@ -8,34 +8,52 @@
 #define R_DOTF_REG_H
 
 /* =========================================================================================================================== */
-/* ================                                         R_DOTF0                                           ================ */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
+/* ================                                          R_DOTF                                          ================ */
 /* =========================================================================================================================== */
 
 /**
- * @brief Decryption On The Fly (R_DOTF)
+ * @brief Decryption On The Fly 0 (R_DOTF)
  */
 
-typedef struct                         /*!< (@ 0x87868800) R_DOTF Structure                                           */
+typedef struct                         /*!< (@ 0x87868800) R_DOTF Structure                                          */
 {
     union
     {
-        __IOM uint32_t CONVAREAST;     /*!< (@ 0x00000000) DOTF Conversion Area Start Address Register                */
+        __IOM uint32_t CONVAREAST;     /*!< (@ 0x00000000) Decryption Area Start Address Register                     */
 
         struct
         {
+#if defined(__BIG) && defined(__GNUC__)
+            __IOM uint32_t CONVAREAST : 20; /*!< [31..12] First address of decryption processing area                      */
             uint32_t                  : 12;
-            __IOM uint32_t CONVAREAST : 20; /*!< [31..12] First address of decryption processing area                 */
+#else
+            uint32_t                  : 12;
+            __IOM uint32_t CONVAREAST : 20; /*!< [31..12] First address of decryption processing area                      */
+#endif
         } CONVAREAST_b;
     };
 
     union
     {
-        __IOM uint32_t CONVAREAED;     /*!< (@ 0x00000004) DOTF Conversion Area End Address Register                 */
+        __IOM uint32_t CONVAREAED;     /*!< (@ 0x00000004) Decryption Area End Address Register                       */
 
         struct
         {
+#if defined(__BIG) && defined(__GNUC__)
+            __IOM uint32_t CONVAREAED : 20; /*!< [31..12] End address of decryption processing area                        */
             uint32_t                  : 12;
-            __IOM uint32_t CONVAREAED : 20; /*!< [31..12] End address of decryption processing area                   */
+#else
+            uint32_t                  : 12;
+            __IOM uint32_t CONVAREAED : 20; /*!< [31..12] End address of decryption processing area                        */
+#endif
         } CONVAREAED_b;
     };
     __IM uint32_t RESERVED[30];
@@ -46,10 +64,24 @@ typedef struct                         /*!< (@ 0x87868800) R_DOTF Structure     
 
         struct
         {
+#if defined(__BIG) && defined(__GNUC__)
+            uint32_t           : 2;
+            __IOM uint32_t B28 : 2;    /*!< [29..28] Bit28-29                                                         */
+            uint32_t           : 2;
+            __IOM uint32_t B24 : 2;    /*!< [25..24] Bit24-25                                                         */
+            uint32_t           : 3;
+            __IOM uint32_t B20 : 1;    /*!< [20..20] Bit 20                                                           */
+            uint32_t           : 2;
+            __IOM uint32_t B17 : 1;    /*!< [17..17] Bit 17                                                           */
+            __IOM uint32_t B16 : 1;    /*!< [16..16] Bit 16                                                           */
+            uint32_t           : 6;
+            __IOM uint32_t B09 : 1;    /*!< [9..9] Bit 09                                                             */
+            uint32_t           : 9;
+#else
             uint32_t           : 9;
             __IOM uint32_t B09 : 1;    /*!< [9..9] Bit 09                                                             */
             uint32_t           : 6;
-            __IOM uint32_t B16 : 1;    /*!< [16..16] Bit 09                                                           */
+            __IOM uint32_t B16 : 1;    /*!< [16..16] Bit 16                                                           */
             __IOM uint32_t B17 : 1;    /*!< [17..17] Bit 17                                                           */
             uint32_t           : 2;
             __IOM uint32_t B20 : 1;    /*!< [20..20] Bit 20                                                           */
@@ -58,6 +90,7 @@ typedef struct                         /*!< (@ 0x87868800) R_DOTF Structure     
             uint32_t           : 2;
             __IOM uint32_t B28 : 2;    /*!< [29..28] Bit28-29                                                         */
             uint32_t           : 2;
+#endif
         } REG00_b;
     };
     __IM uint32_t RESERVED1[2];
@@ -72,5 +105,7 @@ typedef struct                         /*!< (@ 0x87868800) R_DOTF Structure     
         } REG03_b;
     };
 } R_DOTF0_Type;                        /*!< Size = 144 (0x90)                                                         */
+
+/** @} */ /* End of group Device_Peripheral_peripherals */
 
 #endif /* R_DOTF_REG_H */

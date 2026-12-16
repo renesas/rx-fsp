@@ -8,11 +8,19 @@
 #define R_DMA_REG_H
 
 /* =========================================================================================================================== */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
 /* ================                                           R_DMA                                           ================ */
 /* =========================================================================================================================== */
 
 /**
- * @brief DMA Controller Common (R_DMA)
+ * @brief DMA Controller (R_DMA)
  */
 
 typedef struct                         /*!< (@ 0x87007800) R_DMA Structure                                            */
@@ -68,18 +76,14 @@ typedef struct                         /*!< (@ 0x87007800) R_DMA Structure      
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint8_t            : 3;
-            __IOM uint8_t ERCH : 1;    /*!< [4..4] Clear Channel Select. Select whether to stop all DMAC
-                                        *   channels or only the channel where the error occurred when
-                                        *   an error occurs.                                                          */
-            uint8_t          : 3;
-            __IOM uint8_t PR : 1;      /*!< [0..0] Priority Control Select                                            */
+            __IOM uint8_t ERCH : 1;    /*!< [4..4] Clear Channel Select                                               */
+            uint8_t            : 3;
+            __IOM uint8_t PR   : 1;    /*!< [0..0] Priority Control Select                                            */
 #else
             __IOM uint8_t PR   : 1;    /*!< [0..0] Priority Control Select                                            */
             uint8_t            : 3;
-            __IOM uint8_t ERCH : 1;    /*!< [4..4] Clear Channel Select. Select whether to stop all DMAC
-                                        *   channels or only the channel where the error occurred when
-                                        *   an error occurs.                                                          */
-            uint8_t : 3;
+            __IOM uint8_t ERCH : 1;    /*!< [4..4] Clear Channel Select                                               */
+            uint8_t            : 3;
 #endif
         } DMCTL_b;
     };
@@ -94,34 +98,28 @@ typedef struct                         /*!< (@ 0x87007800) R_DMA Structure      
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            uint32_t              : 15;
-            __IOM uint32_t DMESTA : 1;  /*!< [16..16] DMAC Error Status Flag                                           */
-            uint32_t              : 3;
-            __IM uint32_t DMERRW  : 1;  /*!< [12..12] DMAC Error access Read/Write Attribute Flag. Indicates
-                                         *   the read/write attribute of the error access.                             */
+            uint32_t               : 15;
+            __IOM uint32_t DMESTA  : 1; /*!< [16..16] DMAC Error Status Flag                                           */
             uint32_t               : 3;
-            __IM uint32_t DMECHSAM : 1; /*!< [8..8] DMAC Error channel Security Attribution Monitor Flag.
-                                         *   Indicates the security attribution of a channel causing
-                                         *   the error.                                                                */
-            uint32_t            : 4;
-            __IM uint32_t DMECH : 4;    /*!< [3..0] DMAC Error channel Flag. Indicates the channel number
-                                         *   causing the error.                                                        */
-#else
-            __IM uint32_t DMECH : 4;    /*!< [3..0] DMAC Error channel Flag. Indicates the channel number
-                                         *   causing the error.                                                        */
+            __IM uint32_t DMERRW   : 1; /*!< [12..12] DMAC Error Access Read/Write Attribute Flag                      */
+            uint32_t               : 3;
+            __IM uint32_t DMECHSAM : 1; /*!< [8..8] DMAC Error Channel Security Attribution Monitor Flag               */
             uint32_t               : 4;
-            __IM uint32_t DMECHSAM : 1; /*!< [8..8] DMAC Error channel Security Attribution Monitor Flag.
-                                         *   Indicates the security attribution of a channel causing
-                                         *   the error.                                                                */
-            uint32_t             : 3;
-            __IM uint32_t DMERRW : 1;   /*!< [12..12] DMAC Error access Read/Write Attribute Flag. Indicates
-                                         *   the read/write attribute of the error access.                             */
-            uint32_t              : 3;
-            __IOM uint32_t DMESTA : 1;  /*!< [16..16] DMAC Error Status Flag                                           */
-            uint32_t              : 15;
+            __IM uint32_t DMECH    : 4; /*!< [3..0] DMAC Error Channel Flag                                            */
+#else
+            __IM uint32_t DMECH    : 4; /*!< [3..0] DMAC Error Channel Flag                                            */
+            uint32_t               : 4;
+            __IM uint32_t DMECHSAM : 1; /*!< [8..8] DMAC Error Channel Security Attribution Monitor Flag               */
+            uint32_t               : 3;
+            __IM uint32_t DMERRW   : 1; /*!< [12..12] DMAC Error Access Read/Write Attribute Flag                      */
+            uint32_t               : 3;
+            __IOM uint32_t DMESTA  : 1; /*!< [16..16] DMAC Error Status Flag                                           */
+            uint32_t               : 15;
 #endif
         } DMECHR_b;
     };
 } R_DMA_Type;                          /*!< Size = 68 (0x44)                                                          */
+
+/** @} */ /* End of group Device_Peripheral_peripherals */
 
 #endif /* R_DMA_REG_H */

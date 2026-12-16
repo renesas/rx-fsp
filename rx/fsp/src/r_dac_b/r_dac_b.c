@@ -18,8 +18,10 @@
 /** Driver ID (DACB in ASCII), used to identify Digital to Analog Converter (DAC_B) configuration  */
 #define DAC_B_OPEN                       (0x44414342)
 #define DAC_B_CHANNEL_COUNT              (BSP_FEATURE_DAC_B_CHANNELS_PER_UNIT * BSP_FEATURE_DAC_B_UNIT_COUNT)
-#define DAC_B_DADR_OFSSEL_0              (0x00E0U)
-#define DAC_B_DADR_OFSSEL_1              (0x01F8U)
+#define DAC_B_DADR_DAAMP_INITIAL         (0x00E0U)
+#if BSP_FEATURE_DAC_B_HAS_VOLTAGE_MODE_SELECTION
+ #define DAC_B_DADR_OFSSEL_1             (0x01F8U)
+#endif
 #define DAC_B_BUFFER_START_TIME_US       (6U)
 #define DAC_B_BUFFER_RECOVERY_TIME_US    (6U)
 
@@ -71,6 +73,7 @@ const dac_api_t g_dac_on_dac_b =
  *                                         3. Extended configuration structure is set to NULL
  * @retval FSP_ERR_IP_CHANNEL_NOT_PRESENT  Channel ID requested in p_cfg may not available on the devices.
  * @retval FSP_ERR_ALREADY_OPEN            The control structure is already opened.
+ * @retval FSP_ERR_UNSUPPORTED             The requested output configuration is not supported on the selected channel.
  *
  **********************************************************************************************************************/
 fsp_err_t R_DAC_B_Open (dac_ctrl_t * p_api_ctrl, dac_cfg_t const * const p_cfg)
@@ -84,6 +87,19 @@ fsp_err_t R_DAC_B_Open (dac_ctrl_t * p_api_ctrl, dac_cfg_t const * const p_cfg)
     FSP_ASSERT(NULL != p_cfg->p_extend);
     FSP_ERROR_RETURN(p_cfg->channel < (uint8_t) DAC_B_CHANNEL_COUNT, FSP_ERR_IP_CHANNEL_NOT_PRESENT);
     FSP_ERROR_RETURN(false == p_ctrl->channel_opened, FSP_ERR_ALREADY_OPEN);
+
+    dac_b_extended_cfg_t * p_extend = (dac_b_extended_cfg_t *) p_cfg->p_extend;
+    bool external_output_supported  =
+        (bool) (0U != (BSP_FEATURE_DAC_B_EXTERNAL_OUTPUT_CHANNEL_MASK & (1UL << p_cfg->channel)));
+
+    FSP_ERROR_RETURN(external_output_supported ||
+                     ((DAC_B_OUTPUT_INTERNAL == p_extend->internal_output_enabled) &&
+                      (!p_extend->output_amplifier_enabled)),
+                     FSP_ERR_UNSUPPORTED);
+#else
+    dac_b_extended_cfg_t * p_extend = (dac_b_extended_cfg_t *) p_cfg->p_extend;
+    bool external_output_supported  =
+        (bool) (0U != (BSP_FEATURE_DAC_B_EXTERNAL_OUTPUT_CHANNEL_MASK & (1UL << p_cfg->channel)));
 #endif
 
     uint8_t dac_unit = (uint8_t) (p_cfg->channel / BSP_FEATURE_DAC_B_CHANNELS_PER_UNIT);
@@ -92,8 +108,6 @@ fsp_err_t R_DAC_B_Open (dac_ctrl_t * p_api_ctrl, dac_cfg_t const * const p_cfg)
     /* Power on the DAC device. */
     R_BSP_MODULE_START(FSP_IP_DAC, dac_unit);
 
-    dac_b_extended_cfg_t * p_extend = (dac_b_extended_cfg_t *) p_cfg->p_extend;
-
     /* Stop the channel. */
     uint32_t dacr0 = p_ctrl->p_reg->DACR0;
     uint32_t dacr2 = p_ctrl->p_reg->DACR2;
@@ -101,14 +115,22 @@ fsp_err_t R_DAC_B_Open (dac_ctrl_t * p_api_ctrl, dac_cfg_t const * const p_cfg)
     dacr0 &=
         ~(R_DAC_B0_DACR0_DACEN_Msk | R_DAC_B0_DACR0_DAOUTDIS_Msk | R_DAC_B0_DACR0_DAOUTEN_Msk | R_DAC_B0_DACR0_DAE_Msk);
 #if BSP_FEATURE_DAC_B_OUTPUT_ENABLE
-    dacr0 &= ~R_DAC_B0_DACR0_DAOE_Msk;                                                     // Clear DAOE bit if the feature is supported
+    dacr0 &= ~R_DAC_B0_DACR0_DAOE_Msk; // Clear DAOE bit if the feature is supported
 #endif
     p_ctrl->p_reg->DACR0         = dacr0;
     p_ctrl->p_reg->DACR1_b.DPSEL = p_extend->data_format;
-    dacr0 |= ((uint32_t) p_extend->internal_output_enabled << R_DAC_B0_DACR0_DAOUTEN_Pos); // Set internal/external routing
+    if (external_output_supported)
+    {
+        dacr0 |= ((uint32_t) p_extend->internal_output_enabled << R_DAC_B0_DACR0_DAOUTEN_Pos); // Set internal/external routing
+    }
+    else
+    {
+        /* This channel routes conversion results to internal peripherals only. */
+        dacr0 |= R_DAC_B0_DACR0_DAOUTDIS_Msk;
+    }
 
 #if BSP_FEATURE_DAC_B_HAS_VOLTAGE_MODE_SELECTION
-    dacr2 &= ~R_DAC_B0_DACR2_OFSSEL_Msk;                                                   // Clear OFSSEL bit if the feature is supported
+    dacr2 &= ~R_DAC_B0_DACR2_OFSSEL_Msk; // Clear OFSSEL bit if the feature is supported
 
     dacr2 |= (p_extend->vrefh << R_DAC_B0_DACR2_OFSSEL_Pos);
 #endif
@@ -116,30 +138,35 @@ fsp_err_t R_DAC_B_Open (dac_ctrl_t * p_api_ctrl, dac_cfg_t const * const p_cfg)
 #if BSP_FEATURE_DAC_B_HAS_OUTPUT_AMPLIFIER
     dacr2 &= ~R_DAC_B0_DACR2_DAAMP_Msk; // Clear DAAMP bit if the feature is supported
 
-    /* Ensure DAOUTDIS is not set to 1 before enabling DAAMP */
-    if (p_extend->internal_output_enabled == DAC_B_OUTPUT_EXTERNAL)
+    /* Enable DAAMP only when the selected DAC routing uses the external output path. */
+    if (external_output_supported && (DAC_B_OUTPUT_EXTERNAL == p_extend->internal_output_enabled))
     {
         dacr2 |= ((uint32_t) p_extend->output_amplifier_enabled << R_DAC_B0_DACR2_DAAMP_Pos);
 
         if (p_extend->output_amplifier_enabled)
         {
-            dadr = (uint16_t) ((dacr2 & R_DAC_B0_DACR2_OFSSEL_Msk) ?
-                               DAC_B_DADR_OFSSEL_1 : DAC_B_DADR_OFSSEL_0);
+            dadr = DAC_B_DADR_DAAMP_INITIAL;
+ #if BSP_FEATURE_DAC_B_HAS_VOLTAGE_MODE_SELECTION
+            if (0U != (dacr2 & R_DAC_B0_DACR2_OFSSEL_Msk))
+            {
+                dadr = DAC_B_DADR_OFSSEL_1;
+            }
+ #endif
             dadr = (uint16_t) ((p_extend->data_format == DAC_DATA_FORMAT_FLUSH_LEFT) ?
                                (uint16_t) (dadr << 4U) : dadr);
         }
     }
 #endif
 #if BSP_FEATURE_DAC_B_OUTPUT_ENABLE
+    if (external_output_supported
  #if BSP_FEATURE_DAC_B_HAS_OUTPUT_AMPLIFIER
-    if ((!p_extend->output_amplifier_enabled) ||
-        (p_extend->internal_output_enabled != DAC_B_OUTPUT_EXTERNAL))
+        && ((!p_extend->output_amplifier_enabled) ||
+            (DAC_B_OUTPUT_EXTERNAL != p_extend->internal_output_enabled))
+ #endif
+        )
     {
- #endif
-    dacr0 |= (1U << R_DAC_B0_DACR0_DAOE_Pos); // Output Enable
- #if BSP_FEATURE_DAC_B_HAS_OUTPUT_AMPLIFIER
-}
- #endif
+        dacr0 |= (1U << R_DAC_B0_DACR0_DAOE_Pos); // Output Enable
+    }
 #endif
     p_ctrl->p_reg->DACR2 = dacr2;
     p_ctrl->p_reg->DADR  = dadr;

@@ -8,16 +8,24 @@
 #define R_DAC_B_REG_H
 
 /* =========================================================================================================================== */
-/* ================                                          R_DAC_B0                                           ================ */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
+/* ================                                         R_DAC_B0                                          ================ */
 /* =========================================================================================================================== */
 
 /**
- * @brief 12-bit D/A converter (R_DAC_B0)
+ * @brief 12-Bit D/A Converter (R_DAC_B0)
  */
 
-typedef struct                         /*!< (@ 0x87833000) R_DAC_B0 Structure                                           */
+typedef struct                         /*!< (@ 0x87833000) R_DAC_B0 Structure                                         */
 {
-    __IOM uint16_t DADR;               /*!< (@ 0x00000000) D/A Data Register 0                                        */
+    __IOM uint16_t DADR;               /*!< (@ 0x00000000) D/A Data Register                                          */
     __IM uint16_t  RESERVED;
 
     union
@@ -32,13 +40,13 @@ typedef struct                         /*!< (@ 0x87833000) R_DAC_B0 Structure   
             uint32_t                : 1;
             __IOM uint32_t DAOE     : 1; /*!< [28..28] D/A Output Enable                                                */
             uint32_t                : 12;
-            __IOM uint32_t DAE      : 1; /*!< [15..15] DA Batch Conversion Control                                      */
+            __IOM uint32_t DAE      : 1; /*!< [15..15] Collective D/A Conversion Enable                                 */
             uint32_t                : 14;
-            __IOM uint32_t DACEN    : 1; /*!< [0..0] DA Conversion Enable                                               */
+            __IOM uint32_t DACEN    : 1; /*!< [0..0] D/A Conversion Enable                                              */
 #else
-            __IOM uint32_t DACEN    : 1; /*!< [0..0] DA Conversion Enable                                               */
+            __IOM uint32_t DACEN    : 1; /*!< [0..0] D/A Conversion Enable                                              */
             uint32_t                : 14;
-            __IOM uint32_t DAE      : 1; /*!< [15..15] DA Batch Conversion Control                                      */
+            __IOM uint32_t DAE      : 1; /*!< [15..15] Collective D/A Conversion Enable                                 */
             uint32_t                : 12;
             __IOM uint32_t DAOE     : 1; /*!< [28..28] D/A Output Enable                                                */
             uint32_t                : 1;
@@ -73,18 +81,20 @@ typedef struct                         /*!< (@ 0x87833000) R_DAC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t DAAMP  : 1; /*!< [31..31] Amplifier Control                                                */
+            __IOM uint32_t DAAMP  : 1; /*!< [31..31] Output Buffer Amplifier Control                                  */
             uint32_t              : 22;
-            __IOM uint32_t OFSSEL : 1; /*!< [8..8] DAC-HM Operating Voltage Mode Selection                            */
+            __IOM uint32_t OFSSEL : 1; /*!< [8..8] Offset Calibration Value Select                                    */
             uint32_t              : 8;
 #else
             uint32_t              : 8;
-            __IOM uint32_t OFSSEL : 1; /*!< [8..8] DAC-HM Operating Voltage Mode Selection                            */
+            __IOM uint32_t OFSSEL : 1; /*!< [8..8] Offset Calibration Value Select                                    */
             uint32_t              : 22;
-            __IOM uint32_t DAAMP  : 1; /*!< [31..31] Amplifier Control                                                */
+            __IOM uint32_t DAAMP  : 1; /*!< [31..31] Output Buffer Amplifier Control                                  */
 #endif
         } DACR2_b;
     };
 } R_DAC_B0_Type;                       /*!< Size = 16 (0x10)                                                          */
+
+/** @} */ /* End of group Device_Peripheral_peripherals */
 
 #endif /* R_DAC_B_REG_H */

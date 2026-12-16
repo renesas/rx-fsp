@@ -8,44 +8,24 @@
 #define R_SPI_B_REG_H
 
 /* =========================================================================================================================== */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
 /* ================                                         R_SPI_B0                                          ================ */
 /* =========================================================================================================================== */
 
 /**
- * @brief Serial Peripheral Interface (SPI_B) (R_SPI_B0)
+ * @brief Serial Peripheral Interface 0 (R_SPI_B0)
  */
 
-typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure                                         */
+typedef struct                         /*!< (@ 0x8745C000) R_SPI_B0 Structure                                         */
 {
-    union
-    {
-        __IOM uint32_t SPDR;           /*!< (@ 0x00000000) RSPI Data Register                                         */
-
-        struct
-        {
-            union
-            {
-                __IOM uint16_t SPDR_HA_L;     /*!< (@ 0x00000000) RSPI Data Register                                  */
-
-                struct
-                {
-                    __IOM uint8_t SPDR_BY_LL; /*!< (@ 0x00000000) RSPI Data Register                                  */
-                    __IOM uint8_t SPDR_BY_LH; /*!< (@ 0x00000001) RSPI Data Register                                  */
-                };
-            };
-
-            union
-            {
-                __IOM uint16_t SPDR_HA_H;     /*!< (@ 0x00000002) RSPI Data Register                                  */
-
-                struct
-                {
-                    __IOM uint8_t SPDR_BY_HL; /*!< (@ 0x00000002) RSPI Data Register                                  */
-                    __IOM uint8_t SPDR_BY_HH; /*!< (@ 0x00000003) RSPI Data Register                                  */
-                };
-            };
-        };
-    };
+    __IOM uint32_t SPDR;               /*!< (@ 0x00000000) RSPI Data Register                                         */
 
     union
     {
@@ -105,7 +85,7 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
 #if defined(__BIG) && defined(__GNUC__)
             __IOM uint32_t SYNDIS  : 1; /*!< [31..31] Synchronizer Disable                                             */
             __IOM uint32_t MSTR    : 1; /*!< [30..30] RSPI Master/Slave Mode Select                                    */
-            __IOM uint32_t CMMD    : 2; /*!< [29..28] Communication Mode Select                                        */
+            __IOM uint32_t CMMD    : 2; /*!< [29..28] Communications Mode Select                                       */
             uint32_t               : 2;
             __IOM uint32_t FRFS    : 1; /*!< [25..25] Frame Format Select                                              */
             __IOM uint32_t SPMS    : 1; /*!< [24..24] RSPI Mode Select                                                 */
@@ -118,7 +98,7 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
             __IOM uint32_t SPEIE   : 1; /*!< [16..16] Error Interrupt Enable                                           */
             uint32_t               : 1;
             __IOM uint32_t MODFEN  : 1; /*!< [14..14] Mode Fault Error Detection Enable                                */
-            __IOM uint32_t SCKDDIS : 1; /*!< [13..13] RSPCK Delay Between Data Bytes Disable                           */
+            __IOM uint32_t SCKDDIS : 1; /*!< [13..13] RSPCK Delay Between Frames Disable                               */
             __IOM uint32_t SCKASE  : 1; /*!< [12..12] RSPCK Auto-Stop Function Enable                                  */
             __IOM uint32_t PTE     : 1; /*!< [11..11] Parity Self-Diagnosis                                            */
             uint32_t               : 1;
@@ -134,7 +114,7 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
             uint32_t               : 1;
             __IOM uint32_t PTE     : 1; /*!< [11..11] Parity Self-Diagnosis                                            */
             __IOM uint32_t SCKASE  : 1; /*!< [12..12] RSPCK Auto-Stop Function Enable                                  */
-            __IOM uint32_t SCKDDIS : 1; /*!< [13..13] RSPCK Delay Between Data Bytes Disable                           */
+            __IOM uint32_t SCKDDIS : 1; /*!< [13..13] RSPCK Delay Between Frames Disable                               */
             __IOM uint32_t MODFEN  : 1; /*!< [14..14] Mode Fault Error Detection Enable                                */
             uint32_t               : 1;
             __IOM uint32_t SPEIE   : 1; /*!< [16..16] Error Interrupt Enable                                           */
@@ -147,7 +127,7 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
             __IOM uint32_t SPMS    : 1; /*!< [24..24] RSPI Mode Select                                                 */
             __IOM uint32_t FRFS    : 1; /*!< [25..25] Frame Format Select                                              */
             uint32_t               : 2;
-            __IOM uint32_t CMMD    : 2; /*!< [29..28] Communication Mode Select                                        */
+            __IOM uint32_t CMMD    : 2; /*!< [29..28] Communications Mode Select                                       */
             __IOM uint32_t MSTR    : 1; /*!< [30..30] RSPI Master/Slave Mode Select                                    */
             __IOM uint32_t SYNDIS  : 1; /*!< [31..31] Synchronizer Disable                                             */
 #endif
@@ -164,17 +144,28 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
             __OM uint8_t START : 1;    /*!< [7..7] Reception Start                                                    */
             __OM uint8_t TERM  : 1;    /*!< [6..6] Reception Terminate                                                */
             uint8_t            : 1;
-            __IOM uint8_t RFC  : 5;    /*!< [4..0] Receive Frame Count Select                                         */
+            __IOM uint8_t RFC  : 5;    /*!< [4..0] Receive Frame Count Select The number of received frames
+                                        *   can be adjusted in receiveonly master mode.                               */
 #else
-            __IOM uint8_t RFC  : 5;    /*!< [4..0] Receive Frame Count Select                                         */
+            __IOM uint8_t RFC : 5;     /*!< [4..0] Receive Frame Count Select The number of received frames
+                                        *   can be adjusted in receiveonly master mode.                               */
             uint8_t            : 1;
             __OM uint8_t TERM  : 1;    /*!< [6..6] Reception Terminate                                                */
             __OM uint8_t START : 1;    /*!< [7..7] Reception Start                                                    */
 #endif
         } SPRMCR_b;
     };
-    __IOM uint8_t SPDRCSR;             /*!< (@ 0x0000000D) RSPI Receive Data Ready Detect Condition Setting
-                                        *                Register                                                     */
+
+    union
+    {
+        __IOM uint8_t SPDRCSR;         /*!< (@ 0x0000000D) RSPI Receive Data Ready Detect Condition Setting
+                                        *                  Register                                                   */
+
+        struct
+        {
+            __IOM uint8_t SPDRCSR : 8; /*!< [7..0] RSPI Receive Data Ready Detect Condition Setting                   */
+        } SPDRCSR_b;
+    };
 
     union
     {
@@ -209,21 +200,30 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint8_t             : 4;
-            __IOM uint8_t SSL3P : 1;   /*!< [3..3] SSL03 Signal Polarity Setting                                      */
-            __IOM uint8_t SSL2P : 1;   /*!< [2..2] SSL02 Signal Polarity Setting                                      */
-            __IOM uint8_t SSL1P : 1;   /*!< [1..1] SSL01 Signal Polarity Setting                                      */
-            __IOM uint8_t SSL0P : 1;   /*!< [0..0] SSL00 Signal Polarity Setting                                      */
+            __IOM uint8_t SSL3P : 1;   /*!< [3..3] SSL3 Signal Polarity Setting                                       */
+            __IOM uint8_t SSL2P : 1;   /*!< [2..2] SSL2 Signal Polarity Setting                                       */
+            __IOM uint8_t SSL1P : 1;   /*!< [1..1] SSL1 Signal Polarity Setting                                       */
+            __IOM uint8_t SSL0P : 1;   /*!< [0..0] SSL0 Signal Polarity Setting                                       */
 #else
-            __IOM uint8_t SSL0P : 1;   /*!< [0..0] SSL00 Signal Polarity Setting                                      */
-            __IOM uint8_t SSL1P : 1;   /*!< [1..1] SSL01 Signal Polarity Setting                                      */
-            __IOM uint8_t SSL2P : 1;   /*!< [2..2] SSL02 Signal Polarity Setting                                      */
-            __IOM uint8_t SSL3P : 1;   /*!< [3..3] SSL03 Signal Polarity Setting                                      */
+            __IOM uint8_t SSL0P : 1;   /*!< [0..0] SSL0 Signal Polarity Setting                                       */
+            __IOM uint8_t SSL1P : 1;   /*!< [1..1] SSL1 Signal Polarity Setting                                       */
+            __IOM uint8_t SSL2P : 1;   /*!< [2..2] SSL2 Signal Polarity Setting                                       */
+            __IOM uint8_t SSL3P : 1;   /*!< [3..3] SSL3 Signal Polarity Setting                                       */
             uint8_t             : 4;
 #endif
         } SSLP_b;
     };
-    __IOM uint8_t SPBR;                /*!< (@ 0x00000011) RSPI Bit Rate Register                                     */
-    __IM uint8_t  RESERVED2;
+
+    union
+    {
+        __IOM uint8_t SPBR;            /*!< (@ 0x00000011) RSPI Bit Rate Register                                     */
+
+        struct
+        {
+            __IOM uint8_t SPBR : 8;    /*!< [7..0] TRSPI Bit Rate                                                     */
+        } SPBR_b;
+    };
+    __IM uint8_t RESERVED2;
 
     union
     {
@@ -233,9 +233,9 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint8_t             : 5;
-            __IOM uint8_t SPSLN : 3;   /*!< [2..0] RSPI Sequence Length Specification                                 */
+            __IOM uint8_t SPSLN : 3;   /*!< [2..0] RSPI Sequence Length Setting                                       */
 #else
-            __IOM uint8_t SPSLN : 3;   /*!< [2..0] RSPI Sequence Length Specification                                 */
+            __IOM uint8_t SPSLN : 3;   /*!< [2..0] RSPI Sequence Length Setting                                       */
             uint8_t             : 5;
 #endif
         } SPSCR_b;
@@ -243,7 +243,7 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
 
     union
     {
-        __IOM uint32_t SPCMD0;         /*!< (@ 0x00000014) RSPI Command Register [0..7]                               */
+        __IOM uint32_t SPCMD0;         /*!< (@ 0x00000014) RSPI Command Register 0                                    */
 
         struct
         {
@@ -283,7 +283,7 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
 
     union
     {
-        __IOM uint32_t SPCMD1;         /*!< (@ 0x00000018) RSPI Command Register [0..7]                               */
+        __IOM uint32_t SPCMD1;         /*!< (@ 0x00000018) RSPI Command Register 1                                    */
 
         struct
         {
@@ -323,7 +323,7 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
 
     union
     {
-        __IOM uint32_t SPCMD2;         /*!< (@ 0x0000001C) RSPI Command Register [0..7]                               */
+        __IOM uint32_t SPCMD2;         /*!< (@ 0x0000001C) RSPI Command Register 2                                    */
 
         struct
         {
@@ -363,7 +363,7 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
 
     union
     {
-        __IOM uint32_t SPCMD3;         /*!< (@ 0x00000020) RSPI Command Register [0..7]                               */
+        __IOM uint32_t SPCMD3;         /*!< (@ 0x00000020) RSPI Command Register 3                                    */
 
         struct
         {
@@ -403,7 +403,7 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
 
     union
     {
-        __IOM uint32_t SPCMD4;         /*!< (@ 0x00000024) RSPI Command Register [0..7]                               */
+        __IOM uint32_t SPCMD4;         /*!< (@ 0x00000024) RSPI Command Register 4                                    */
 
         struct
         {
@@ -443,7 +443,7 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
 
     union
     {
-        __IOM uint32_t SPCMD5;         /*!< (@ 0x00000028) RSPI Command Register [0..7]                               */
+        __IOM uint32_t SPCMD5;         /*!< (@ 0x00000028) RSPI Command Register 5                                    */
 
         struct
         {
@@ -483,7 +483,7 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
 
     union
     {
-        __IOM uint32_t SPCMD6;         /*!< (@ 0x0000002C) RSPI Command Register [0..7]                               */
+        __IOM uint32_t SPCMD6;         /*!< (@ 0x0000002C) RSPI Command Register 6                                    */
 
         struct
         {
@@ -523,7 +523,7 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
 
     union
     {
-        __IOM uint32_t SPCMD7;         /*!< (@ 0x00000030) RSPI Command Register [0..7]                               */
+        __IOM uint32_t SPCMD7;         /*!< (@ 0x00000030) RSPI Command Register 7                                    */
 
         struct
         {
@@ -709,9 +709,9 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 31;
-            __IM uint32_t SPEPS : 1;   /*!< [0..0] SPE Poling Status                                                 */
+            __IM uint32_t SPEPS : 1;   /*!< [0..0] SPE Polling Status Flag                                            */
 #else
-            __IM uint32_t SPEPS : 1;   /*!< [0..0] SPE Poling Status                                                 */
+            __IM uint32_t SPEPS : 1;   /*!< [0..0] SPE Polling Status Flag                                            */
             uint32_t            : 31;
 #endif
         } SPPSR_b;
@@ -721,7 +721,7 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
 
     union
     {
-        __OM uint16_t SPSCLR;          /*!< (@ 0x0000006A) RSPI Status Clear Register                                 */
+        __IOM uint16_t SPSCLR;         /*!< (@ 0x0000006A) RSPI Status Clear Register                                 */
 
         struct
         {
@@ -753,7 +753,7 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
 
     union
     {
-        __OM uint8_t SPFCLR;           /*!< (@ 0x0000006C) RSPI FIFO Clear Register                                   */
+        __IOM uint8_t SPFCLR;          /*!< (@ 0x0000006C) RSPI FIFO Clear Register                                   */
 
         struct
         {
@@ -768,6 +768,8 @@ typedef struct                         /*!< (@ 0x000E2800) R_SPI_B0 Structure   
     };
     __IM uint8_t  RESERVED15;
     __IM uint16_t RESERVED16;
-} R_SPI_B0_Type;                       /*!< Size = 112 (0x70) */
+} R_SPI_B0_Type;                       /*!< Size = 112 (0x70)                                                         */
+
+/** @} */ /* End of group Device_Peripheral_peripherals */
 
 #endif /* R_SPI_B_REG_H */

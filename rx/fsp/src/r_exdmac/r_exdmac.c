@@ -552,7 +552,8 @@ static void r_exdmac_prv_disable (exdmac_instance_ctrl_t * p_ctrl)
 
         /* Configure SLI and SLIRQ bits */
         uint32_t selexdr_value = ((uint32_t) (sli_value & EXDMAC_PRV_SELEXDR_SLI_MASK)) |
-                                 (((uint32_t) slirq_value << R_ICU_SELEXDR_SLIRQ_Pos) & R_ICU_SELEXDR_SLIRQ_Msk);
+                                 (((uint32_t) slirq_value << R_ICU_SELEXDR_SELEXDR_SLIRQ_Pos) &
+                                  R_ICU_SELEXDR_SELEXDR_SLIRQ_Msk);
 
         /* Write EXDMAC trigger select register */
         R_ICU->SELEXDR[p_extend->channel].SELEXDR = selexdr_value;

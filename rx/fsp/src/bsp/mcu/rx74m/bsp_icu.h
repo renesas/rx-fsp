@@ -475,8 +475,8 @@ typedef enum e_icu_event_rx74m
     ICU_EVENT_FIXED_DMAC3_INT       = (0x7B),        // IELSR123
     ICU_EVENT_FIXED_DMAC74_INT      = (0x7C),        // IELSR124
     ICU_EVENT_FIXED_OST_OSTDI       = (0x7D),        // IELSR125
-    ICU_EVENT_FIXED_EXDMAC_EXDMAC0I = (0x7E),        // IELSR126
-    ICU_EVENT_FIXED_EXDMAC_EXDMAC1I = (0x7F),        // IELSR127
+    ICU_EVENT_FIXED_EXDMAC0_INT     = (0x7E),        // IELSR126
+    ICU_EVENT_FIXED_EXDMAC1_INT     = (0x7F),        // IELSR127
     ICU_EVENT_FIXED_ICU_IRQ16       = (0x80),        // IELSR128
     ICU_EVENT_FIXED_PERIX_SLIX128   = (0x80),        // IELSR128
     ICU_EVENT_FIXED_ICU_IRQ17       = (0x81),        // IELSR129
@@ -781,6 +781,7 @@ typedef enum e_icu_event_rx74m
 /** Which interrupts can have callbacks registered. */
 typedef enum e_bsp_grp_irq_rx74m
 {
+#if !defined(_RX_PZ_NONSECURE)
     BSP_GRP_IRQ_IL0 = ICU_EVENT_FIXED_ICU_GROUPIL0,
     BSP_GRP_IRQ_BL0 = ICU_EVENT_FIXED_ICU_GROUPBL0,
     BSP_GRP_IRQ_BL1 = ICU_EVENT_FIXED_ICU_GROUPBL1,
@@ -791,6 +792,18 @@ typedef enum e_bsp_grp_irq_rx74m
     BSP_GRP_IRQ_AL4 = ICU_EVENT_FIXED_ICU_GROUPAL4,
     BSP_GRP_IRQ_AL5 = ICU_EVENT_FIXED_ICU_GROUPAL5,
     BSP_GRP_IRQ_AL6 = ICU_EVENT_FIXED_ICU_GROUPAL6,
+#else
+    BSP_GRP_IRQ_IL0 = ICU_EVENT_FIXED_ICU_GROUPIL0_NS,
+    BSP_GRP_IRQ_BL0 = ICU_EVENT_FIXED_ICU_GROUPBL0_NS,
+    BSP_GRP_IRQ_BL1 = ICU_EVENT_FIXED_ICU_GROUPBL1_NS,
+    BSP_GRP_IRQ_AL0 = ICU_EVENT_FIXED_ICU_GROUPAL0_NS,
+    BSP_GRP_IRQ_AL1 = ICU_EVENT_FIXED_ICU_GROUPAL1_NS,
+    BSP_GRP_IRQ_AL2 = ICU_EVENT_FIXED_ICU_GROUPAL2_NS,
+    BSP_GRP_IRQ_AL3 = ICU_EVENT_FIXED_ICU_GROUPAL3_NS,
+    BSP_GRP_IRQ_AL4 = ICU_EVENT_FIXED_ICU_GROUPAL4_NS,
+    BSP_GRP_IRQ_AL5 = ICU_EVENT_FIXED_ICU_GROUPAL5_NS,
+    BSP_GRP_IRQ_AL6 = ICU_EVENT_FIXED_ICU_GROUPAL6_NS,
+#endif
 } bsp_grp_irq_t;
 
 /* Callback type. */
@@ -823,7 +836,10 @@ __STATIC_INLINE void bsp_set_selectable_irq_cfg (uint16_t * const               
 {
     for (uint32_t i = 0; i < size; i++)
     {
-        p_base_addr[i] = (uint16_t) p_selectable_irq_table[i];
+        if (ICU_EVENT_NONE != (icu_event_t) p_selectable_irq_table[i])
+        {
+            p_base_addr[i] = (uint16_t) p_selectable_irq_table[i];
+        }
     }
 }
 
@@ -850,14 +866,14 @@ __STATIC_INLINE uint8_t bsp_get_interrupt_priority (uint8_t irq)
             break;
         }
 
-        /* For ICU_GROUPSIL0 */
+        /* For ICU_GROUPIL0 */
         case ICU_EVENT_FIXED_ICU_GROUPIL0:
         {
             irq = 0x01;
             break;
         }
 
-        /* For ICU_GROUPIL0 */
+        /* For ICU_GROUPIL0_NS */
         case ICU_EVENT_FIXED_ICU_GROUPIL0_NS:
         {
             irq = 0x02;
@@ -892,14 +908,14 @@ __STATIC_INLINE uint8_t bsp_get_interrupt_priority (uint8_t irq)
             break;
         }
 
-        /* For CMTW0_CMI  */
+        /* For CMTW0_CMWI */
         case ICU_EVENT_FIXED_CMTW0_CMWI:
         {
             irq = 0x06;
             break;
         }
 
-        /* For CMTW1_CMI  */
+        /* For CMTW1_CMWI */
         case ICU_EVENT_FIXED_CMTW1_CMWI:
         {
             irq = 0x07;

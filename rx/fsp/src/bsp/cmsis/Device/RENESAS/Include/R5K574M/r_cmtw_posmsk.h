@@ -4,8 +4,16 @@
 * SPDX-License-Identifier: BSD-3-Clause
 */
 
-#ifndef R_CMTW_POMSK_H
-#define R_CMTW_POMSK_H
+#ifndef R_CMTW_POSMSK_H
+#define R_CMTW_POSMSK_H
+
+/* =========================================================================================================================== */
+/* ================                                Pos/Mask Peripheral Section                                ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup PosMask_peripherals
+ * @{
+ */
 
 /* =========================================================================================================================== */
 /* ================                                          R_CMTW0                                          ================ */
@@ -69,4 +77,6 @@
 #define R_CMTW0_CMWOCR1_CMWOCR1_Pos    (0UL)          /*!< CMWOCR1 (Bit 0)                                       */
 #define R_CMTW0_CMWOCR1_CMWOCR1_Msk    (0xffffffffUL) /*!< CMWOCR1 (Bitfield-Mask: 0xffffffff)                   */
 
-#endif /* R_CMTW_POMSK_H */
+/** @} */ /* End of group PosMask_peripherals */
+
+#endif /* R_CMTW_POSMSK_H */

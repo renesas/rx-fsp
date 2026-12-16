@@ -8,6 +8,14 @@
 #define R_CANFD_POSMSK_H
 
 /* =========================================================================================================================== */
+/* ================                                 Pos/Mask Cluster Section                                  ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup PosMask_clusters
+ * @{
+ */
+
+/* =========================================================================================================================== */
 /* ================                                           CFDC                                            ================ */
 /* =========================================================================================================================== */
 
@@ -373,7 +381,7 @@
  */
 
 /* =========================================================================================================================== */
-/* ================                                       R_CANFD                                        ================ */
+/* ================                                          R_CANFD                                          ================ */
 /* =========================================================================================================================== */
 
 /* =========================================================  GCFG  ========================================================== */
@@ -446,77 +454,7 @@
 #define R_CANFD_RMCR_NMB_Msk         (0x1fUL)       /*!< NMB (Bitfield-Mask: 0x1f)                             */
 /* =========================================================  RMNDR  ========================================================= */
 #define R_CANFD_RMNDR_NDF_Pos        (0UL)          /*!< NDF (Bit 0)                                           */
-#define R_CANFD_RMNDR_NDF_Msk        (0xffffffffUL) /*!< NDF (Bitfield-Mask: 0xffffffff)                       */
-/* =========================================================  RFCR  ========================================================== */
-#define R_CANFD_RFCR_RFITH_Pos       (13UL)         /*!< RFITH (Bit 13)                                        */
-#define R_CANFD_RFCR_RFITH_Msk       (0xe000UL)     /*!< RFITH (Bitfield-Mask: 0x07)                           */
-#define R_CANFD_RFCR_RFIM_Pos        (12UL)         /*!< RFIM (Bit 12)                                         */
-#define R_CANFD_RFCR_RFIM_Msk        (0x1000UL)     /*!< RFIM (Bitfield-Mask: 0x01)                            */
-#define R_CANFD_RFCR_FDS_Pos         (8UL)          /*!< FDS (Bit 8)                                           */
-#define R_CANFD_RFCR_FDS_Msk         (0x700UL)      /*!< FDS (Bitfield-Mask: 0x07)                             */
-#define R_CANFD_RFCR_PLS_Pos         (4UL)          /*!< PLS (Bit 4)                                           */
-#define R_CANFD_RFCR_PLS_Msk         (0x70UL)       /*!< PLS (Bitfield-Mask: 0x07)                             */
-#define R_CANFD_RFCR_RFIE_Pos        (1UL)          /*!< RFIE (Bit 1)                                          */
-#define R_CANFD_RFCR_RFIE_Msk        (0x2UL)        /*!< RFIE (Bitfield-Mask: 0x01)                            */
-#define R_CANFD_RFCR_RFE_Pos         (0UL)          /*!< RFE (Bit 0)                                           */
-#define R_CANFD_RFCR_RFE_Msk         (0x1UL)        /*!< RFE (Bitfield-Mask: 0x01)                             */
-/* =========================================================  RFPCR  ========================================================= */
-#define R_CANFD_RFPCR_RFPC_Pos       (0UL)          /*!< RFPC (Bit 0)                                          */
-#define R_CANFD_RFPCR_RFPC_Msk       (0xffUL)       /*!< RFPC (Bitfield-Mask: 0xff)                            */
-/* =========================================================  CFCR  ========================================================== */
-#define R_CANFD_CFCR_TINT_Pos        (24UL)         /*!< TINT (Bit 24)                                         */
-#define R_CANFD_CFCR_TINT_Msk        (0xff000000UL) /*!< TINT (Bitfield-Mask: 0xff)                            */
-#define R_CANFD_CFCR_FDS_Pos         (21UL)         /*!< FDS (Bit 21)                                          */
-#define R_CANFD_CFCR_FDS_Msk         (0xe00000UL)   /*!< FDS (Bitfield-Mask: 0x07)                             */
-#define R_CANFD_CFCR_LTM_Pos         (16UL)         /*!< LTM (Bit 16)                                          */
-#define R_CANFD_CFCR_LTM_Msk         (0x30000UL)    /*!< LTM (Bitfield-Mask: 0x03)                             */
-#define R_CANFD_CFCR_CFITH_Pos       (13UL)         /*!< CFITH (Bit 13)                                        */
-#define R_CANFD_CFCR_CFITH_Msk       (0xe000UL)     /*!< CFITH (Bitfield-Mask: 0x07)                           */
-#define R_CANFD_CFCR_CFIM_Pos        (12UL)         /*!< CFIM (Bit 12)                                         */
-#define R_CANFD_CFCR_CFIM_Msk        (0x1000UL)     /*!< CFIM (Bitfield-Mask: 0x01)                            */
-#define R_CANFD_CFCR_ITR_Pos         (11UL)         /*!< ITR (Bit 11)                                          */
-#define R_CANFD_CFCR_ITR_Msk         (0x800UL)      /*!< ITR (Bitfield-Mask: 0x01)                             */
-#define R_CANFD_CFCR_ITCS_Pos        (10UL)         /*!< ITCS (Bit 10)                                         */
-#define R_CANFD_CFCR_ITCS_Msk        (0x400UL)      /*!< ITCS (Bitfield-Mask: 0x01)                            */
-#define R_CANFD_CFCR_MODE_Pos        (8UL)          /*!< MODE (Bit 8)                                          */
-#define R_CANFD_CFCR_MODE_Msk        (0x100UL)      /*!< MODE (Bitfield-Mask: 0x01)                            */
-#define R_CANFD_CFCR_PLS_Pos         (4UL)          /*!< PLS (Bit 4)                                           */
-#define R_CANFD_CFCR_PLS_Msk         (0x70UL)       /*!< PLS (Bitfield-Mask: 0x07)                             */
-#define R_CANFD_CFCR_CFTIE_Pos       (2UL)          /*!< CFTIE (Bit 2)                                         */
-#define R_CANFD_CFCR_CFTIE_Msk       (0x4UL)        /*!< CFTIE (Bitfield-Mask: 0x01)                           */
-#define R_CANFD_CFCR_CFRIE_Pos       (1UL)          /*!< CFRIE (Bit 1)                                         */
-#define R_CANFD_CFCR_CFRIE_Msk       (0x2UL)        /*!< CFRIE (Bitfield-Mask: 0x01)                           */
-#define R_CANFD_CFCR_CFE_Pos         (0UL)          /*!< CFE (Bit 0)                                           */
-#define R_CANFD_CFCR_CFE_Msk         (0x1UL)        /*!< CFE (Bitfield-Mask: 0x01)                             */
-/* =========================================================  CFPCR  ========================================================= */
-#define R_CANFD_CFPCR_CFPC_Pos       (0UL)          /*!< CFPC (Bit 0)                                          */
-#define R_CANFD_CFPCR_CFPC_Msk       (0xffUL)       /*!< CFPC (Bitfield-Mask: 0xff)                            */
-/* =========================================================  FESR  ========================================================== */
-#define R_CANFD_FESR_CFEMP0_Pos      (8UL)          /*!< CFEMP0 (Bit 8)                                        */
-#define R_CANFD_FESR_CFEMP0_Msk      (0x100UL)      /*!< CFEMP0 (Bitfield-Mask: 0x01)                          */
-#define R_CANFD_FESR_RFEMP1_Pos      (1UL)          /*!< RFEMP1 (Bit 1)                                        */
-#define R_CANFD_FESR_RFEMP1_Msk      (0x2UL)        /*!< RFEMP1 (Bitfield-Mask: 0x01)                          */
-#define R_CANFD_FESR_RFEMP0_Pos      (0UL)          /*!< RFEMP0 (Bit 0)                                        */
-#define R_CANFD_FESR_RFEMP0_Msk      (0x1UL)        /*!< RFEMP0 (Bitfield-Mask: 0x01)                          */
-/* =========================================================  FFSR  ========================================================== */
-#define R_CANFD_FFSR_CFFUL0_Pos      (8UL)          /*!< CFFUL0 (Bit 8)                                        */
-#define R_CANFD_FFSR_CFFUL0_Msk      (0x100UL)      /*!< CFFUL0 (Bitfield-Mask: 0x01)                          */
-#define R_CANFD_FFSR_RFFUL1_Pos      (1UL)          /*!< RFFUL1 (Bit 1)                                        */
-#define R_CANFD_FFSR_RFFUL1_Msk      (0x2UL)        /*!< RFFUL1 (Bitfield-Mask: 0x01)                          */
-#define R_CANFD_FFSR_RFFUL0_Pos      (0UL)          /*!< RFFUL0 (Bit 0)                                        */
-#define R_CANFD_FFSR_RFFUL0_Msk      (0x1UL)        /*!< RFFUL0 (Bitfield-Mask: 0x01)                          */
-/* =========================================================  FMLSR  ========================================================= */
-#define R_CANFD_FMLSR_CFML0_Pos      (8UL)          /*!< CFML0 (Bit 8)                                         */
-#define R_CANFD_FMLSR_CFML0_Msk      (0x100UL)      /*!< CFML0 (Bitfield-Mask: 0x01)                           */
-#define R_CANFD_FMLSR_RFML1_Pos      (1UL)          /*!< RFML1 (Bit 1)                                         */
-#define R_CANFD_FMLSR_RFML1_Msk      (0x2UL)        /*!< RFML1 (Bitfield-Mask: 0x01)                           */
-#define R_CANFD_FMLSR_RFML0_Pos      (0UL)          /*!< RFML0 (Bit 0)                                         */
-#define R_CANFD_FMLSR_RFML0_Msk      (0x1UL)        /*!< RFML0 (Bitfield-Mask: 0x01)                           */
-/* =========================================================  RFISR  ========================================================= */
-#define R_CANFD_RFISR_RFIF1_Pos      (1UL)          /*!< RFIF1 (Bit 1)                                         */
-#define R_CANFD_RFISR_RFIF1_Msk      (0x2UL)        /*!< RFIF1 (Bitfield-Mask: 0x01)                           */
-#define R_CANFD_RFISR_RFIF0_Pos      (0UL)          /*!< RFIF0 (Bit 0)                                         */
-#define R_CANFD_RFISR_RFIF0_Msk      (0x1UL)        /*!< RFIF0 (Bitfield-Mask: 0x01)                           */
+#define R_CANFD_RMNDR_NDF_Msk        (0xffffUL)     /*!< NDF (Bitfield-Mask: 0xffff)                           */
 /* =========================================================  RMIER  ========================================================= */
 #define R_CANFD_RMIER_RMIE15_Pos     (15UL)         /*!< RMIE15 (Bit 15)                                       */
 #define R_CANFD_RMIER_RMIE15_Msk     (0x8000UL)     /*!< RMIE15 (Bitfield-Mask: 0x01)                          */
@@ -550,6 +488,19 @@
 #define R_CANFD_RMIER_RMIE1_Msk      (0x2UL)        /*!< RMIE1 (Bitfield-Mask: 0x01)                           */
 #define R_CANFD_RMIER_RMIE0_Pos      (0UL)          /*!< RMIE0 (Bit 0)                                         */
 #define R_CANFD_RMIER_RMIE0_Msk      (0x1UL)        /*!< RMIE0 (Bitfield-Mask: 0x01)                           */
+/* =========================================================  RFCR  ========================================================== */
+#define R_CANFD_RFCR_RFITH_Pos       (13UL)         /*!< RFITH (Bit 13)                                        */
+#define R_CANFD_RFCR_RFITH_Msk       (0xe000UL)     /*!< RFITH (Bitfield-Mask: 0x07)                           */
+#define R_CANFD_RFCR_RFIM_Pos        (12UL)         /*!< RFIM (Bit 12)                                         */
+#define R_CANFD_RFCR_RFIM_Msk        (0x1000UL)     /*!< RFIM (Bitfield-Mask: 0x01)                            */
+#define R_CANFD_RFCR_FDS_Pos         (8UL)          /*!< FDS (Bit 8)                                           */
+#define R_CANFD_RFCR_FDS_Msk         (0x700UL)      /*!< FDS (Bitfield-Mask: 0x07)                             */
+#define R_CANFD_RFCR_PLS_Pos         (4UL)          /*!< PLS (Bit 4)                                           */
+#define R_CANFD_RFCR_PLS_Msk         (0x70UL)       /*!< PLS (Bitfield-Mask: 0x07)                             */
+#define R_CANFD_RFCR_RFIE_Pos        (1UL)          /*!< RFIE (Bit 1)                                          */
+#define R_CANFD_RFCR_RFIE_Msk        (0x2UL)        /*!< RFIE (Bitfield-Mask: 0x01)                            */
+#define R_CANFD_RFCR_RFE_Pos         (0UL)          /*!< RFE (Bit 0)                                           */
+#define R_CANFD_RFCR_RFE_Msk         (0x1UL)        /*!< RFE (Bitfield-Mask: 0x01)                             */
 /* =========================================================  RFSR  ========================================================== */
 #define R_CANFD_RFSR_FLVL_Pos        (8UL)          /*!< FLVL (Bit 8)                                          */
 #define R_CANFD_RFSR_FLVL_Msk        (0x3f00UL)     /*!< FLVL (Bitfield-Mask: 0x3f)                            */
@@ -561,6 +512,34 @@
 #define R_CANFD_RFSR_FULL_Msk        (0x2UL)        /*!< FULL (Bitfield-Mask: 0x01)                            */
 #define R_CANFD_RFSR_EMPTY_Pos       (0UL)          /*!< EMPTY (Bit 0)                                         */
 #define R_CANFD_RFSR_EMPTY_Msk       (0x1UL)        /*!< EMPTY (Bitfield-Mask: 0x01)                           */
+/* =========================================================  RFPCR  ========================================================= */
+#define R_CANFD_RFPCR_RFPC_Pos       (0UL)          /*!< RFPC (Bit 0)                                          */
+#define R_CANFD_RFPCR_RFPC_Msk       (0xffUL)       /*!< RFPC (Bitfield-Mask: 0xff)                            */
+/* =========================================================  CFCR  ========================================================== */
+#define R_CANFD_CFCR_TINT_Pos        (24UL)         /*!< TINT (Bit 24)                                         */
+#define R_CANFD_CFCR_TINT_Msk        (0xff000000UL) /*!< TINT (Bitfield-Mask: 0xff)                            */
+#define R_CANFD_CFCR_FDS_Pos         (21UL)         /*!< FDS (Bit 21)                                          */
+#define R_CANFD_CFCR_FDS_Msk         (0xe00000UL)   /*!< FDS (Bitfield-Mask: 0x07)                             */
+#define R_CANFD_CFCR_LTM_Pos         (16UL)         /*!< LTM (Bit 16)                                          */
+#define R_CANFD_CFCR_LTM_Msk         (0x30000UL)    /*!< LTM (Bitfield-Mask: 0x03)                             */
+#define R_CANFD_CFCR_CFITH_Pos       (13UL)         /*!< CFITH (Bit 13)                                        */
+#define R_CANFD_CFCR_CFITH_Msk       (0xe000UL)     /*!< CFITH (Bitfield-Mask: 0x07)                           */
+#define R_CANFD_CFCR_CFIM_Pos        (12UL)         /*!< CFIM (Bit 12)                                         */
+#define R_CANFD_CFCR_CFIM_Msk        (0x1000UL)     /*!< CFIM (Bitfield-Mask: 0x01)                            */
+#define R_CANFD_CFCR_ITR_Pos         (11UL)         /*!< ITR (Bit 11)                                          */
+#define R_CANFD_CFCR_ITR_Msk         (0x800UL)      /*!< ITR (Bitfield-Mask: 0x01)                             */
+#define R_CANFD_CFCR_ITCS_Pos        (10UL)         /*!< ITCS (Bit 10)                                         */
+#define R_CANFD_CFCR_ITCS_Msk        (0x400UL)      /*!< ITCS (Bitfield-Mask: 0x01)                            */
+#define R_CANFD_CFCR_MODE_Pos        (8UL)          /*!< MODE (Bit 8)                                          */
+#define R_CANFD_CFCR_MODE_Msk        (0x100UL)      /*!< MODE (Bitfield-Mask: 0x01)                            */
+#define R_CANFD_CFCR_PLS_Pos         (4UL)          /*!< PLS (Bit 4)                                           */
+#define R_CANFD_CFCR_PLS_Msk         (0x70UL)       /*!< PLS (Bitfield-Mask: 0x07)                             */
+#define R_CANFD_CFCR_CFTIE_Pos       (2UL)          /*!< CFTIE (Bit 2)                                         */
+#define R_CANFD_CFCR_CFTIE_Msk       (0x4UL)        /*!< CFTIE (Bitfield-Mask: 0x01)                           */
+#define R_CANFD_CFCR_CFRIE_Pos       (1UL)          /*!< CFRIE (Bit 1)                                         */
+#define R_CANFD_CFCR_CFRIE_Msk       (0x2UL)        /*!< CFRIE (Bitfield-Mask: 0x01)                           */
+#define R_CANFD_CFCR_CFE_Pos         (0UL)          /*!< CFE (Bit 0)                                           */
+#define R_CANFD_CFCR_CFE_Msk         (0x1UL)        /*!< CFE (Bitfield-Mask: 0x01)                             */
 /* =========================================================  CFSR  ========================================================== */
 #define R_CANFD_CFSR_FLVL_Pos        (8UL)          /*!< FLVL (Bit 8)                                          */
 #define R_CANFD_CFSR_FLVL_Msk        (0x3f00UL)     /*!< FLVL (Bitfield-Mask: 0x3f)                            */
@@ -574,6 +553,35 @@
 #define R_CANFD_CFSR_FULL_Msk        (0x2UL)        /*!< FULL (Bitfield-Mask: 0x01)                            */
 #define R_CANFD_CFSR_EMPTY_Pos       (0UL)          /*!< EMPTY (Bit 0)                                         */
 #define R_CANFD_CFSR_EMPTY_Msk       (0x1UL)        /*!< EMPTY (Bitfield-Mask: 0x01)                           */
+/* =========================================================  CFPCR  ========================================================= */
+#define R_CANFD_CFPCR_CFPC_Pos       (0UL)          /*!< CFPC (Bit 0)                                          */
+#define R_CANFD_CFPCR_CFPC_Msk       (0xffUL)       /*!< CFPC (Bitfield-Mask: 0xff)                            */
+/* =========================================================  FESR  ========================================================== */
+#define R_CANFD_FESR_CFEMP0_Pos      (8UL)          /*!< CFEMP0 (Bit 8)                                        */
+#define R_CANFD_FESR_CFEMP0_Msk      (0x100UL)      /*!< CFEMP0 (Bitfield-Mask: 0x01)                          */
+#define R_CANFD_FESR_RFEMP1_Pos      (1UL)          /*!< RFEMP1 (Bit 1)                                        */
+#define R_CANFD_FESR_RFEMP1_Msk      (0x2UL)        /*!< RFEMP1 (Bitfield-Mask: 0x01)                          */
+#define R_CANFD_FESR_RFEMP0_Pos      (0UL)          /*!< RFEMP0 (Bit 0)                                        */
+#define R_CANFD_FESR_RFEMP0_Msk      (0x1UL)        /*!< RFEMP0 (Bitfield-Mask: 0x01)                          */
+/* =========================================================  FFSR  ========================================================== */
+#define R_CANFD_FFSR_CFFUL0_Pos      (8UL)          /*!< CFFUL0 (Bit 8)                                        */
+#define R_CANFD_FFSR_CFFUL0_Msk      (0x100UL)      /*!< CFFUL0 (Bitfield-Mask: 0x01)                          */
+#define R_CANFD_FFSR_RFFUL1_Pos      (1UL)          /*!< RFFUL1 (Bit 1)                                        */
+#define R_CANFD_FFSR_RFFUL1_Msk      (0x2UL)        /*!< RFFUL1 (Bitfield-Mask: 0x01)                          */
+#define R_CANFD_FFSR_RFFUL0_Pos      (0UL)          /*!< RFFUL0 (Bit 0)                                        */
+#define R_CANFD_FFSR_RFFUL0_Msk      (0x1UL)        /*!< RFFUL0 (Bitfield-Mask: 0x01)                          */
+/* =========================================================  FMLSR  ========================================================= */
+#define R_CANFD_FMLSR_CFML0_Pos      (8UL)          /*!< CFML0 (Bit 8)                                         */
+#define R_CANFD_FMLSR_CFML0_Msk      (0x100UL)      /*!< CFML0 (Bitfield-Mask: 0x01)                           */
+#define R_CANFD_FMLSR_RFML1_Pos      (1UL)          /*!< RFML1 (Bit 1)                                         */
+#define R_CANFD_FMLSR_RFML1_Msk      (0x2UL)        /*!< RFML1 (Bitfield-Mask: 0x01)                           */
+#define R_CANFD_FMLSR_RFML0_Pos      (0UL)          /*!< RFML0 (Bit 0)                                         */
+#define R_CANFD_FMLSR_RFML0_Msk      (0x1UL)        /*!< RFML0 (Bitfield-Mask: 0x01)                           */
+/* =========================================================  RFISR  ========================================================= */
+#define R_CANFD_RFISR_RFIF1_Pos      (1UL)          /*!< RFIF1 (Bit 1)                                         */
+#define R_CANFD_RFISR_RFIF1_Msk      (0x2UL)        /*!< RFIF1 (Bitfield-Mask: 0x01)                           */
+#define R_CANFD_RFISR_RFIF0_Pos      (0UL)          /*!< RFIF0 (Bit 0)                                         */
+#define R_CANFD_RFISR_RFIF0_Msk      (0x1UL)        /*!< RFIF0 (Bitfield-Mask: 0x01)                           */
 /* =========================================================  TMCR  ========================================================== */
 #define R_CANFD_TMCR_ONESHOT_Pos     (2UL)          /*!< ONESHOT (Bit 2)                                       */
 #define R_CANFD_TMCR_ONESHOT_Msk     (0x4UL)        /*!< ONESHOT (Bitfield-Mask: 0x01)                         */
@@ -635,6 +643,61 @@
 #define R_CANFD_TMIER_TMIE1_Msk      (0x2UL)        /*!< TMIE1 (Bitfield-Mask: 0x01)                           */
 #define R_CANFD_TMIER_TMIE0_Pos      (0UL)          /*!< TMIE0 (Bit 0)                                         */
 #define R_CANFD_TMIER_TMIE0_Msk      (0x1UL)        /*!< TMIE0 (Bitfield-Mask: 0x01)                           */
+/* =========================================================  TISR  ========================================================== */
+#define R_CANFD_TISR_THIF0_Pos       (4UL)          /*!< THIF0 (Bit 4)                                         */
+#define R_CANFD_TISR_THIF0_Msk       (0x10UL)       /*!< THIF0 (Bitfield-Mask: 0x01)                           */
+#define R_CANFD_TISR_CFTIF0_Pos      (3UL)          /*!< CFTIF0 (Bit 3)                                        */
+#define R_CANFD_TISR_CFTIF0_Msk      (0x8UL)        /*!< CFTIF0 (Bitfield-Mask: 0x01)                          */
+#define R_CANFD_TISR_TQIF0_Pos       (2UL)          /*!< TQIF0 (Bit 2)                                         */
+#define R_CANFD_TISR_TQIF0_Msk       (0x4UL)        /*!< TQIF0 (Bitfield-Mask: 0x01)                           */
+#define R_CANFD_TISR_TAIF0_Pos       (1UL)          /*!< TAIF0 (Bit 1)                                         */
+#define R_CANFD_TISR_TAIF0_Msk       (0x2UL)        /*!< TAIF0 (Bitfield-Mask: 0x01)                           */
+#define R_CANFD_TISR_TSIF0_Pos       (0UL)          /*!< TSIF0 (Bit 0)                                         */
+#define R_CANFD_TISR_TSIF0_Msk       (0x1UL)        /*!< TSIF0 (Bitfield-Mask: 0x01)                           */
+/* =========================================================  GTMCR  ========================================================= */
+#define R_CANFD_GTMCR_RTPS_Pos       (16UL)         /*!< RTPS (Bit 16)                                         */
+#define R_CANFD_GTMCR_RTPS_Msk       (0xf0000UL)    /*!< RTPS (Bitfield-Mask: 0x0f)                            */
+/* =========================================================  GTMER  ========================================================= */
+#define R_CANFD_GTMER_RTME_Pos       (2UL)          /*!< RTME (Bit 2)                                          */
+#define R_CANFD_GTMER_RTME_Msk       (0x4UL)        /*!< RTME (Bitfield-Mask: 0x01)                            */
+/* ========================================================  GFDCFG  ========================================================= */
+#define R_CANFD_GFDCFG_TSCPS_Pos     (8UL)          /*!< TSCPS (Bit 8)                                         */
+#define R_CANFD_GFDCFG_TSCPS_Msk     (0x300UL)      /*!< TSCPS (Bitfield-Mask: 0x03)                           */
+#define R_CANFD_GFDCFG_PXEDIS_Pos    (0UL)          /*!< PXEDIS (Bit 0)                                        */
+#define R_CANFD_GFDCFG_PXEDIS_Msk    (0x1UL)        /*!< PXEDIS (Bitfield-Mask: 0x01)                          */
+/* ========================================================  GTMLKR  ========================================================= */
+#define R_CANFD_GTMLKR_GTMLK_Pos     (0UL)          /*!< GTMLK (Bit 0)                                         */
+#define R_CANFD_GTMLKR_GTMLK_Msk     (0xffffUL)     /*!< GTMLK (Bitfield-Mask: 0xffff)                         */
+/* ========================================================  AFIGSR  ========================================================= */
+#define R_CANFD_AFIGSR_IGES_Pos      (0UL)          /*!< IGES (Bit 0)                                          */
+#define R_CANFD_AFIGSR_IGES_Msk      (0xfUL)        /*!< IGES (Bitfield-Mask: 0x0f)                            */
+/* ========================================================  AFIGER  ========================================================= */
+#define R_CANFD_AFIGER_KEY_Pos       (8UL)          /*!< KEY (Bit 8)                                           */
+#define R_CANFD_AFIGER_KEY_Msk       (0xff00UL)     /*!< KEY (Bitfield-Mask: 0xff)                             */
+#define R_CANFD_AFIGER_IGEE_Pos      (0UL)          /*!< IGEE (Bit 0)                                          */
+#define R_CANFD_AFIGER_IGEE_Msk      (0x1UL)        /*!< IGEE (Bitfield-Mask: 0x01)                            */
+/* =========================================================  DTCR  ========================================================== */
+#define R_CANFD_DTCR_CFDTE0_Pos      (8UL)          /*!< CFDTE0 (Bit 8)                                        */
+#define R_CANFD_DTCR_CFDTE0_Msk      (0x100UL)      /*!< CFDTE0 (Bitfield-Mask: 0x01)                          */
+#define R_CANFD_DTCR_RFDTE1_Pos      (1UL)          /*!< RFDTE1 (Bit 1)                                        */
+#define R_CANFD_DTCR_RFDTE1_Msk      (0x2UL)        /*!< RFDTE1 (Bitfield-Mask: 0x01)                          */
+#define R_CANFD_DTCR_RFDTE0_Pos      (0UL)          /*!< RFDTE0 (Bit 0)                                        */
+#define R_CANFD_DTCR_RFDTE0_Msk      (0x1UL)        /*!< RFDTE0 (Bitfield-Mask: 0x01)                          */
+/* =========================================================  DTSR  ========================================================== */
+#define R_CANFD_DTSR_CFDTS0_Pos      (8UL)          /*!< CFDTS0 (Bit 8)                                        */
+#define R_CANFD_DTSR_CFDTS0_Msk      (0x100UL)      /*!< CFDTS0 (Bitfield-Mask: 0x01)                          */
+#define R_CANFD_DTSR_RFDTS1_Pos      (1UL)          /*!< RFDTS1 (Bit 1)                                        */
+#define R_CANFD_DTSR_RFDTS1_Msk      (0x2UL)        /*!< RFDTS1 (Bitfield-Mask: 0x01)                          */
+#define R_CANFD_DTSR_RFDTS0_Pos      (0UL)          /*!< RFDTS0 (Bit 0)                                        */
+#define R_CANFD_DTSR_RFDTS0_Msk      (0x1UL)        /*!< RFDTS0 (Bitfield-Mask: 0x01)                          */
+/* =========================================================  GRCR  ========================================================== */
+#define R_CANFD_GRCR_KEY_Pos         (8UL)          /*!< KEY (Bit 8)                                           */
+#define R_CANFD_GRCR_KEY_Msk         (0xff00UL)     /*!< KEY (Bitfield-Mask: 0xff)                             */
+#define R_CANFD_GRCR_SRST_Pos        (0UL)          /*!< SRST (Bit 0)                                          */
+#define R_CANFD_GRCR_SRST_Msk        (0x1UL)        /*!< SRST (Bitfield-Mask: 0x01)                            */
+/* =========================================================  RTPAR  ========================================================= */
+#define R_CANFD_RTPAR_RTPAR_Pos      (0UL)          /*!< RTPAR (Bit 0)                                         */
+#define R_CANFD_RTPAR_RTPAR_Msk      (0xffffffffUL) /*!< RTPAR (Bitfield-Mask: 0xffffffff)                     */
 /* =========================================================  TQCR0  ========================================================= */
 #define R_CANFD_TQCR0_QDS_Pos        (8UL)          /*!< QDS (Bit 8)                                           */
 #define R_CANFD_TQCR0_QDS_Msk        (0x300UL)      /*!< QDS (Bitfield-Mask: 0x03)                             */
@@ -679,62 +742,48 @@
 /* =========================================================  THPCR  ========================================================= */
 #define R_CANFD_THPCR_THLPC_Pos      (0UL)          /*!< THLPC (Bit 0)                                         */
 #define R_CANFD_THPCR_THLPC_Msk      (0xffUL)       /*!< THLPC (Bitfield-Mask: 0xff)                           */
-/* =========================================================  TISR  ========================================================== */
-#define R_CANFD_TISR_THIF0_Pos       (4UL)          /*!< THIF0 (Bit 4)                                         */
-#define R_CANFD_TISR_THIF0_Msk       (0x10UL)       /*!< THIF0 (Bitfield-Mask: 0x01)                           */
-#define R_CANFD_TISR_CFTIF0_Pos      (3UL)          /*!< CFTIF0 (Bit 3)                                        */
-#define R_CANFD_TISR_CFTIF0_Msk      (0x8UL)        /*!< CFTIF0 (Bitfield-Mask: 0x01)                          */
-#define R_CANFD_TISR_TQIF0_Pos       (2UL)          /*!< TQIF0 (Bit 2)                                         */
-#define R_CANFD_TISR_TQIF0_Msk       (0x4UL)        /*!< TQIF0 (Bitfield-Mask: 0x01)                           */
-#define R_CANFD_TISR_TAIF0_Pos       (1UL)          /*!< TAIF0 (Bit 1)                                         */
-#define R_CANFD_TISR_TAIF0_Msk       (0x2UL)        /*!< TAIF0 (Bitfield-Mask: 0x01)                           */
-#define R_CANFD_TISR_TSIF0_Pos       (0UL)          /*!< TSIF0 (Bit 0)                                         */
-#define R_CANFD_TISR_TSIF0_Msk       (0x1UL)        /*!< TSIF0 (Bitfield-Mask: 0x01)                           */
-/* =========================================================  GTMCR  ========================================================= */
-#define R_CANFD_GTMCR_RTPS_Pos       (16UL)         /*!< RTPS (Bit 16)                                         */
-#define R_CANFD_GTMCR_RTPS_Msk       (0xf0000UL)    /*!< RTPS (Bitfield-Mask: 0x0f)                            */
-/* =========================================================  GTMER  ========================================================= */
-#define R_CANFD_GTMER_RTME_Pos       (2UL)          /*!< RTME (Bit 2)                                          */
-#define R_CANFD_GTMER_RTME_Msk       (0x4UL)        /*!< RTME (Bitfield-Mask: 0x01)                            */
-/* ========================================================  GFDCFG  ========================================================= */
-#define R_CANFD_GFDCFG_TSCPS_Pos     (8UL)          /*!< TSCPS (Bit 8)                                         */
-#define R_CANFD_GFDCFG_TSCPS_Msk     (0x300UL)      /*!< TSCPS (Bitfield-Mask: 0x03)                           */
-#define R_CANFD_GFDCFG_PXEDIS_Pos    (0UL)          /*!< PXEDIS (Bit 0)                                        */
-#define R_CANFD_GFDCFG_PXEDIS_Msk    (0x1UL)        /*!< PXEDIS (Bitfield-Mask: 0x01)                          */
-/* ========================================================  GTMLKR  ========================================================= */
-#define R_CANFD_GTMLKR_GTMLK_Pos     (0UL)          /*!< GTMLK (Bit 0)                                         */
-#define R_CANFD_GTMLKR_GTMLK_Msk     (0xffffUL)     /*!< GTMLK (Bitfield-Mask: 0xffff)                         */
-/* ========================================================  AFIGSR  ========================================================= */
-#define R_CANFD_AFIGSR_IGES_Pos      (0UL)          /*!< IGES (Bit 0)                                          */
-#define R_CANFD_AFIGSR_IGES_Msk      (0xfUL)        /*!< IGES (Bitfield-Mask: 0xf)                            */
-/* ========================================================  AFIGER  ========================================================= */
-#define R_CANFD_AFIGER_KEY_Pos       (8UL)          /*!< KEY (Bit 8)                                           */
-#define R_CANFD_AFIGER_KEY_Msk       (0xff00UL)     /*!< KEY (Bitfield-Mask: 0xff)                             */
-#define R_CANFD_AFIGER_IGEE_Pos      (0UL)          /*!< IGEE (Bit 0)                                          */
-#define R_CANFD_AFIGER_IGEE_Msk      (0x1UL)        /*!< IGEE (Bitfield-Mask: 0x01)                            */
-/* =========================================================  DTCR  ========================================================== */
-#define R_CANFD_DTCR_CFDTE0_Pos      (8UL)          /*!< CFDTE0 (Bit 8)                                        */
-#define R_CANFD_DTCR_CFDTE0_Msk      (0x100UL)      /*!< CFDTE0 (Bitfield-Mask: 0x01)                          */
-#define R_CANFD_DTCR_RFDTE1_Pos      (1UL)          /*!< RFDTE1 (Bit 1)                                        */
-#define R_CANFD_DTCR_RFDTE1_Msk      (0x2UL)        /*!< RFDTE1 (Bitfield-Mask: 0x01)                          */
-#define R_CANFD_DTCR_RFDTE0_Pos      (0UL)          /*!< RFDTE0 (Bit 0)                                        */
-#define R_CANFD_DTCR_RFDTE0_Msk      (0x1UL)        /*!< RFDTE0 (Bitfield-Mask: 0x01)                          */
-/* =========================================================  DTSR  ========================================================== */
-#define R_CANFD_DTSR_CFDTS0_Pos      (8UL)          /*!< CFDTS0 (Bit 8)                                        */
-#define R_CANFD_DTSR_CFDTS0_Msk      (0x100UL)      /*!< CFDTS0 (Bitfield-Mask: 0x01)                          */
-#define R_CANFD_DTSR_RFDTS1_Pos      (1UL)          /*!< RFDTS1 (Bit 1)                                        */
-#define R_CANFD_DTSR_RFDTS1_Msk      (0x2UL)        /*!< RFDTS1 (Bitfield-Mask: 0x01)                          */
-#define R_CANFD_DTSR_RFDTS0_Pos      (0UL)          /*!< RFDTS0 (Bit 0)                                        */
-#define R_CANFD_DTSR_RFDTS0_Msk      (0x1UL)        /*!< RFDTS0 (Bitfield-Mask: 0x01)                          */
-/* =========================================================  GRCR  ========================================================== */
-#define R_CANFD_GRCR_KEY_Pos         (8UL)          /*!< KEY (Bit 8)                                           */
-#define R_CANFD_GRCR_KEY_Msk         (0xff00UL)     /*!< KEY (Bitfield-Mask: 0xff)                             */
-#define R_CANFD_GRCR_SRST_Pos        (0UL)          /*!< SRST (Bit 0)                                          */
-#define R_CANFD_GRCR_SRST_Msk        (0x1UL)        /*!< SRST (Bitfield-Mask: 0x01)                            */
-/* =========================================================  RTPAR  ========================================================= */
-#define R_CANFD_RTPAR_RTPAR_Pos      (0UL)          /*!< RTPAR (Bit 0)                                         */
-#define R_CANFD_RTPAR_RTPAR_Msk      (0xffffffffUL) /*!< RTPAR (Bitfield-Mask: 0xffffffff)                     */
+
+/* =========================================================================================================================== */
+/* ================                                        R_CANFD_ECC                                        ================ */
+/* =========================================================================================================================== */
+
+/* =========================================================  ECCSR  ========================================================= */
+#define R_CANFD_ECC_ECCSR_EC2EAS_Pos    (17UL)      /*!< EC2EAS (Bit 17)                                       */
+#define R_CANFD_ECC_ECCSR_EC2EAS_Msk    (0x20000UL) /*!< EC2EAS (Bitfield-Mask: 0x01)                          */
+#define R_CANFD_ECC_ECCSR_EC1EAS_Pos    (16UL)      /*!< EC1EAS (Bit 16)                                       */
+#define R_CANFD_ECC_ECCSR_EC1EAS_Msk    (0x10000UL) /*!< EC1EAS (Bitfield-Mask: 0x01)                          */
+#define R_CANFD_ECC_ECCSR_ECEDWC_Pos    (14UL)      /*!< ECEDWC (Bit 14)                                       */
+#define R_CANFD_ECC_ECCSR_ECEDWC_Msk    (0xc000UL)  /*!< ECEDWC (Bitfield-Mask: 0x03)                          */
+#define R_CANFD_ECC_ECCSR_ECOVF_Pos     (11UL)      /*!< ECOVF (Bit 11)                                        */
+#define R_CANFD_ECC_ECCSR_ECOVF_Msk     (0x800UL)   /*!< ECOVF (Bitfield-Mask: 0x01)                           */
+#define R_CANFD_ECC_ECCSR_EC2EC_Pos     (10UL)      /*!< EC2EC (Bit 10)                                        */
+#define R_CANFD_ECC_ECCSR_EC2EC_Msk     (0x400UL)   /*!< EC2EC (Bitfield-Mask: 0x01)                           */
+#define R_CANFD_ECC_ECCSR_EC1EC_Pos     (9UL)       /*!< EC1EC (Bit 9)                                         */
+#define R_CANFD_ECC_ECCSR_EC1EC_Msk     (0x200UL)   /*!< EC1EC (Bitfield-Mask: 0x01)                           */
+#define R_CANFD_ECC_ECCSR_ECEDE_Pos     (6UL)       /*!< ECEDE (Bit 6)                                         */
+#define R_CANFD_ECC_ECCSR_ECEDE_Msk     (0x40UL)    /*!< ECEDE (Bitfield-Mask: 0x01)                           */
+#define R_CANFD_ECC_ECCSR_EC1ECD_Pos    (5UL)       /*!< EC1ECD (Bit 5)                                        */
+#define R_CANFD_ECC_ECCSR_EC1ECD_Msk    (0x20UL)    /*!< EC1ECD (Bitfield-Mask: 0x01)                          */
+#define R_CANFD_ECC_ECCSR_EC2EIE_Pos    (4UL)       /*!< EC2EIE (Bit 4)                                        */
+#define R_CANFD_ECC_ECCSR_EC2EIE_Msk    (0x10UL)    /*!< EC2EIE (Bitfield-Mask: 0x01)                          */
+#define R_CANFD_ECC_ECCSR_EC1EIE_Pos    (3UL)       /*!< EC1EIE (Bit 3)                                        */
+#define R_CANFD_ECC_ECCSR_EC1EIE_Msk    (0x8UL)     /*!< EC1EIE (Bitfield-Mask: 0x01)                          */
+#define R_CANFD_ECC_ECCSR_EC2EF_Pos     (2UL)       /*!< EC2EF (Bit 2)                                         */
+#define R_CANFD_ECC_ECCSR_EC2EF_Msk     (0x4UL)     /*!< EC2EF (Bitfield-Mask: 0x01)                           */
+#define R_CANFD_ECC_ECCSR_EC1EF_Pos     (1UL)       /*!< EC1EF (Bit 1)                                         */
+#define R_CANFD_ECC_ECCSR_EC1EF_Msk     (0x2UL)     /*!< EC1EF (Bitfield-Mask: 0x01)                           */
+#define R_CANFD_ECC_ECCSR_ECEF_Pos      (0UL)       /*!< ECEF (Bit 0)                                          */
+#define R_CANFD_ECC_ECCSR_ECEF_Msk      (0x1UL)     /*!< ECEF (Bitfield-Mask: 0x01)                            */
+/* =========================================================  ECTMR  ========================================================= */
+#define R_CANFD_ECC_ECTMR_ECTMWC_Pos    (14UL)      /*!< ECTMWC (Bit 14)                                       */
+#define R_CANFD_ECC_ECTMR_ECTMWC_Msk    (0xc000UL)  /*!< ECTMWC (Bitfield-Mask: 0x03)                          */
+#define R_CANFD_ECC_ECTMR_ECTME_Pos     (7UL)       /*!< ECTME (Bit 7)                                         */
+#define R_CANFD_ECC_ECTMR_ECTME_Msk     (0x80UL)    /*!< ECTME (Bitfield-Mask: 0x01)                           */
+#define R_CANFD_ECC_ECTMR_ECDIS_Pos     (1UL)       /*!< ECDIS (Bit 1)                                         */
+#define R_CANFD_ECC_ECTMR_ECDIS_Msk     (0x2UL)     /*!< ECDIS (Bitfield-Mask: 0x01)                           */
+/* =========================================================  ECTDR  ========================================================= */
+/* =========================================================  ECEAR  ========================================================= */
 
 /** @} */ /* End of group PosMask_peripherals */
 
-#endif
+#endif                                 /* R_CANFD_POSMSK_H */

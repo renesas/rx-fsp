@@ -8,11 +8,19 @@
 #define R_ADC_B_REG_H
 
 /* =========================================================================================================================== */
-/* ================                                          R_ADC_B0                                         ================ */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
+/* ================                                         R_ADC_B0                                          ================ */
 /* =========================================================================================================================== */
 
 /**
- * @brief Hybrid ADC (R_ADC_B0)
+ * @brief 16-Bit A/D Converter (R_ADC_B0)
  */
 
 typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure                                         */
@@ -41,11 +49,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 30;
-            __IM uint32_t SYLOCKSR : 1; /*!< [1..1] Synchronous lock status                                            */
+            __IM uint32_t SYLOCKSR : 1; /*!< [1..1] Sync Status                                                        */
             __IM uint32_t CLKSR    : 1; /*!< [0..0] ADCLK status                                                       */
 #else
             __IM uint32_t CLKSR    : 1; /*!< [0..0] ADCLK status                                                       */
-            __IM uint32_t SYLOCKSR : 1; /*!< [1..1] Synchronous lock status                                            */
+            __IM uint32_t SYLOCKSR : 1; /*!< [1..1] Sync Status                                                        */
             uint32_t               : 30;
 #endif
         } ADCLKSR_b;
@@ -79,7 +87,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                 : 7;
-            __IOM uint32_t ADSYEXTEN : 1; /*!< [24..24] External Signal (GPT) Synchronization Enable                     */
+            __IOM uint32_t ADSYEXTEN : 1; /*!< [24..24] External Signal (GPT Sync Signal) Synchronization Enable         */
             uint32_t                 : 5;
             __IOM uint32_t ADSYDIS2  : 1; /*!< [18..18] ADC2 Synchronous Operation Select                                */
             __IOM uint32_t ADSYDIS1  : 1; /*!< [17..17] ADC1 Synchronous Operation Select                                */
@@ -93,7 +101,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             __IOM uint32_t ADSYDIS1  : 1; /*!< [17..17] ADC1 Synchronous Operation Select                                */
             __IOM uint32_t ADSYDIS2  : 1; /*!< [18..18] ADC2 Synchronous Operation Select                                */
             uint32_t                 : 5;
-            __IOM uint32_t ADSYEXTEN : 1; /*!< [24..24] External Signal (GPT) Synchronization Enable                     */
+            __IOM uint32_t ADSYEXTEN : 1; /*!< [24..24] External Signal (GPT Sync Signal) Synchronization Enable         */
             uint32_t                 : 7;
 #endif
         } ADSYCR_b;
@@ -107,9 +115,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 31;
-            __IOM uint32_t ADUSLP0 : 1; /*!< [0..0] Sleep setting of A/D converter Unit 0                              */
+            __IOM uint32_t ADUSLP0 : 1; /*!< [0..0] ADC0 Sleep Setting                                                 */
 #else
-            __IOM uint32_t ADUSLP0 : 1; /*!< [0..0] Sleep setting of A/D converter Unit 0                              */
+            __IOM uint32_t ADUSLP0 : 1; /*!< [0..0] ADC0 Sleep Setting                                                 */
             uint32_t               : 31;
 #endif
         } ADUSLPCR0_b;
@@ -123,9 +131,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 31;
-            __IOM uint32_t ADUSLP1 : 1; /*!< [0..0] Sleep setting of A/D converter Unit 1                              */
+            __IOM uint32_t ADUSLP1 : 1; /*!< [0..0] ADC1 Sleep Setting                                                 */
 #else
-            __IOM uint32_t ADUSLP1 : 1; /*!< [0..0] Sleep setting of A/D converter Unit 1                              */
+            __IOM uint32_t ADUSLP1 : 1; /*!< [0..0] ADC1 Sleep Setting                                                 */
             uint32_t               : 31;
 #endif
         } ADUSLPCR1_b;
@@ -139,9 +147,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 31;
-            __IOM uint32_t ADUSLP2 : 1; /*!< [0..0] Sleep setting of A/D converter Unit 2                              */
+            __IOM uint32_t ADUSLP2 : 1; /*!< [0..0] ADC2 Sleep Setting                                                 */
 #else
-            __IOM uint32_t ADUSLP2 : 1; /*!< [0..0] Sleep setting of A/D converter Unit 2                              */
+            __IOM uint32_t ADUSLP2 : 1; /*!< [0..0] ADC2 Sleep Setting                                                 */
             uint32_t               : 31;
 #endif
         } ADUSLPCR2_b;
@@ -213,7 +221,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADMDR;          /*!< (@ 0x00000040) A/D Converter Mode Selection Register                      */
+        __IOM uint32_t ADMDR;          /*!< (@ 0x00000040) A/D Convertor Mode Selection Register                      */
 
         struct
         {
@@ -237,54 +245,42 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADGSPCR;        /*!< (@ 0x00000044) Group scan Priority Control Register                       */
+        __IOM uint32_t ADGSPCR;        /*!< (@ 0x00000044) A/D Group scan Priority Control Register                   */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            uint32_t            : 12;
-            __IOM uint32_t GRP2 : 1;   /*!< [19..19] A/D converter Unit 2 Low priority group continuous
-                                        *   scan setting                                                              */
-            __IOM uint32_t LGRRS2 : 1; /*!< [18..18] A/D converter Unit 2 Low priority group continuous
-                                        *   scan setting                                                              */
-            __IOM uint32_t RSCN2 : 1;  /*!< [17..17] A/D converter Unit 2 low priority group restart setting          */
-            __IOM uint32_t PGS2  : 1;  /*!< [16..16] A/D converter Unit 2 group priority operation setting            */
-            uint32_t             : 4;
-            __IOM uint32_t GRP1  : 1;  /*!< [11..11] A/D converter Unit 1 Low priority group continuous
-                                        *   scan setting                                                              */
-            __IOM uint32_t LGRRS1 : 1; /*!< [10..10] A/D converter Unit 1 Low priority group continuous
-                                        *   scan setting                                                              */
-            __IOM uint32_t RSCN1 : 1;  /*!< [9..9] A/D converter Unit 1 low priority group restart setting            */
-            __IOM uint32_t PGS1  : 1;  /*!< [8..8] A/D converter Unit 1 group priority operation setting              */
-            uint32_t             : 4;
-            __IOM uint32_t GRP0  : 1;  /*!< [3..3] A/D converter Unit 0 Low priority group continuous scan
-                                        *   setting                                                                   */
-            __IOM uint32_t LGRRS0 : 1; /*!< [2..2] A/D converter Unit 0 Low priority group continuous scan
-                                        *   setting                                                                   */
-            __IOM uint32_t RSCN0 : 1;  /*!< [1..1] A/D converter Unit 0 low priority group restart setting            */
-            __IOM uint32_t PGS0  : 1;  /*!< [0..0] A/D converter Unit 0 group priority operation setting              */
+            uint32_t              : 12;
+            __IOM uint32_t GRP2   : 1; /*!< [19..19] ADC2 Group Priority Control Setting 4                            */
+            __IOM uint32_t LGRRS2 : 1; /*!< [18..18] ADC2 Group Priority Control Setting 3                            */
+            __IOM uint32_t RSCN2  : 1; /*!< [17..17] ADC2 Group Priority Control Setting 2                            */
+            __IOM uint32_t PGS2   : 1; /*!< [16..16] ADC2 Group Priority Control Setting                              */
+            uint32_t              : 4;
+            __IOM uint32_t GRP1   : 1; /*!< [11..11] ADC1 Group Priority Control Setting 4                            */
+            __IOM uint32_t LGRRS1 : 1; /*!< [10..10] ADC1 Group Priority Control Setting 3                            */
+            __IOM uint32_t RSCN1  : 1; /*!< [9..9] ADC1 Group Priority Control Setting 2                              */
+            __IOM uint32_t PGS1   : 1; /*!< [8..8] ADC1 Group Priority Control Setting                                */
+            uint32_t              : 4;
+            __IOM uint32_t GRP0   : 1; /*!< [3..3] ADC0 Group Priority Control Setting 4                              */
+            __IOM uint32_t LGRRS0 : 1; /*!< [2..2] ADC0 Group Priority Control Setting 3                              */
+            __IOM uint32_t RSCN0  : 1; /*!< [1..1] ADC0 Group Priority Control Setting 2                              */
+            __IOM uint32_t PGS0   : 1; /*!< [0..0] ADC0 Group Priority Control Setting                                */
 #else
-            __IOM uint32_t PGS0   : 1; /*!< [0..0] A/D converter Unit 0 group priority operation setting              */
-            __IOM uint32_t RSCN0  : 1; /*!< [1..1] A/D converter Unit 0 low priority group restart setting            */
-            __IOM uint32_t LGRRS0 : 1; /*!< [2..2] A/D converter Unit 0 Low priority group continuous scan
-                                        *   setting                                                                   */
-            __IOM uint32_t GRP0 : 1;   /*!< [3..3] A/D converter Unit 0 Low priority group continuous scan
-                                        *   setting                                                                   */
+            __IOM uint32_t PGS0   : 1; /*!< [0..0] ADC0 Group Priority Control Setting                                */
+            __IOM uint32_t RSCN0  : 1; /*!< [1..1] ADC0 Group Priority Control Setting 2                              */
+            __IOM uint32_t LGRRS0 : 1; /*!< [2..2] ADC0 Group Priority Control Setting 3                              */
+            __IOM uint32_t GRP0   : 1; /*!< [3..3] ADC0 Group Priority Control Setting 4                              */
             uint32_t              : 4;
-            __IOM uint32_t PGS1   : 1; /*!< [8..8] A/D converter Unit 1 group priority operation setting              */
-            __IOM uint32_t RSCN1  : 1; /*!< [9..9] A/D converter Unit 1 low priority group restart setting            */
-            __IOM uint32_t LGRRS1 : 1; /*!< [10..10] A/D converter Unit 1 Low priority group continuous
-                                        *   scan setting                                                              */
-            __IOM uint32_t GRP1 : 1;   /*!< [11..11] A/D converter Unit 1 Low priority group continuous
-                                        *   scan setting                                                              */
+            __IOM uint32_t PGS1   : 1; /*!< [8..8] ADC1 Group Priority Control Setting                                */
+            __IOM uint32_t RSCN1  : 1; /*!< [9..9] ADC1 Group Priority Control Setting 2                              */
+            __IOM uint32_t LGRRS1 : 1; /*!< [10..10] ADC1 Group Priority Control Setting 3                            */
+            __IOM uint32_t GRP1   : 1; /*!< [11..11] ADC1 Group Priority Control Setting 4                            */
             uint32_t              : 4;
-            __IOM uint32_t PGS2   : 1; /*!< [16..16] A/D converter Unit 2 group priority operation setting            */
-            __IOM uint32_t RSCN2  : 1; /*!< [17..17] A/D converter Unit 2 low priority group restart setting          */
-            __IOM uint32_t LGRRS2 : 1; /*!< [18..18] A/D converter Unit 2 Low priority group continuous
-                                        *   scan setting                                                              */
-            __IOM uint32_t GRP2 : 1;   /*!< [19..19] A/D converter Unit 2 Low priority group continuous
-                                        *   scan setting                                                              */
-            uint32_t : 12;
+            __IOM uint32_t PGS2   : 1; /*!< [16..16] ADC2 Group Priority Control Setting                              */
+            __IOM uint32_t RSCN2  : 1; /*!< [17..17] ADC2 Group Priority Control Setting 2                            */
+            __IOM uint32_t LGRRS2 : 1; /*!< [18..18] ADC2 Group Priority Control Setting 3                            */
+            __IOM uint32_t GRP2   : 1; /*!< [19..19] ADC2 Group Priority Control Setting 4                            */
+            uint32_t              : 12;
 #endif
         } ADGSPCR_b;
     };
@@ -313,21 +309,21 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 6;
-            __IOM uint32_t SGADS3 : 2; /*!< [25..24] Scan Group 3 A/D Converter selection                             */
+            __IOM uint32_t SGADS3 : 2; /*!< [25..24] Scan Group 3 A/D Converter Selection                             */
             uint32_t              : 6;
-            __IOM uint32_t SGADS2 : 2; /*!< [17..16] Scan Group 2 A/D Converter selection                             */
+            __IOM uint32_t SGADS2 : 2; /*!< [17..16] Scan Group 2 A/D Converter Selection                             */
             uint32_t              : 6;
-            __IOM uint32_t SGADS1 : 2; /*!< [9..8] Scan Group 1 A/D Converter selection                               */
+            __IOM uint32_t SGADS1 : 2; /*!< [9..8] Scan Group 1 A/D Converter Selection                               */
             uint32_t              : 6;
-            __IOM uint32_t SGADS0 : 2; /*!< [1..0] Scan Group 0 A/D Converter selection                               */
+            __IOM uint32_t SGADS0 : 2; /*!< [1..0] Scan Group 0 A/D Converter Selection                               */
 #else
-            __IOM uint32_t SGADS0 : 2; /*!< [1..0] Scan Group 0 A/D Converter selection                               */
+            __IOM uint32_t SGADS0 : 2; /*!< [1..0] Scan Group 0 A/D Converter Selection                               */
             uint32_t              : 6;
-            __IOM uint32_t SGADS1 : 2; /*!< [9..8] Scan Group 1 A/D Converter selection                               */
+            __IOM uint32_t SGADS1 : 2; /*!< [9..8] Scan Group 1 A/D Converter Selection                               */
             uint32_t              : 6;
-            __IOM uint32_t SGADS2 : 2; /*!< [17..16] Scan Group 2 A/D Converter selection                             */
+            __IOM uint32_t SGADS2 : 2; /*!< [17..16] Scan Group 2 A/D Converter Selection                             */
             uint32_t              : 6;
-            __IOM uint32_t SGADS3 : 2; /*!< [25..24] Scan Group 3 A/D Converter selection                             */
+            __IOM uint32_t SGADS3 : 2; /*!< [25..24] Scan Group 3 A/D Converter Selection                             */
             uint32_t              : 6;
 #endif
         } ADSGCR0_b;
@@ -341,21 +337,21 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 6;
-            __IOM uint32_t SGADS7 : 2; /*!< [25..24] Scan Group 7 A/D Converter selection                             */
+            __IOM uint32_t SGADS7 : 2; /*!< [25..24] Scan Group 7 A/D Converter Selection                             */
             uint32_t              : 6;
-            __IOM uint32_t SGADS6 : 2; /*!< [17..16] Scan Group 6 A/D Converter selection                             */
+            __IOM uint32_t SGADS6 : 2; /*!< [17..16] Scan Group 6 A/D Converter Selection                             */
             uint32_t              : 6;
-            __IOM uint32_t SGADS5 : 2; /*!< [9..8] Scan Group 5 A/D Converter selection                               */
+            __IOM uint32_t SGADS5 : 2; /*!< [9..8] Scan Group 5 A/D Converter Selection                               */
             uint32_t              : 6;
-            __IOM uint32_t SGADS4 : 2; /*!< [1..0] Scan Group 4 A/D Converter selection                               */
+            __IOM uint32_t SGADS4 : 2; /*!< [1..0] Scan Group 4 A/D Converter Selection                               */
 #else
-            __IOM uint32_t SGADS4 : 2; /*!< [1..0] Scan Group 4 A/D Converter selection                               */
+            __IOM uint32_t SGADS4 : 2; /*!< [1..0] Scan Group 4 A/D Converter Selection                               */
             uint32_t              : 6;
-            __IOM uint32_t SGADS5 : 2; /*!< [9..8] Scan Group 5 A/D Converter selection                               */
+            __IOM uint32_t SGADS5 : 2; /*!< [9..8] Scan Group 5 A/D Converter Selection                               */
             uint32_t              : 6;
-            __IOM uint32_t SGADS6 : 2; /*!< [17..16] Scan Group 6 A/D Converter selection                             */
+            __IOM uint32_t SGADS6 : 2; /*!< [17..16] Scan Group 6 A/D Converter Selection                             */
             uint32_t              : 6;
-            __IOM uint32_t SGADS7 : 2; /*!< [25..24] Scan Group 7 A/D Converter selection                             */
+            __IOM uint32_t SGADS7 : 2; /*!< [25..24] Scan Group 7 A/D Converter Selection                             */
             uint32_t              : 6;
 #endif
         } ADSGCR1_b;
@@ -369,21 +365,21 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 6;
-            __IOM uint32_t SGADS11 : 2; /*!< [25..24] Scan Group 11 A/D Converter selection                            */
+            __IOM uint32_t SGADS11 : 2; /*!< [25..24] Scan Group 11 A/D Converter Selection                            */
             uint32_t               : 6;
-            __IOM uint32_t SGADS10 : 2; /*!< [17..16] Scan Group 10 A/D Converter selection                            */
+            __IOM uint32_t SGADS10 : 2; /*!< [17..16] Scan Group 10 A/D Converter Selection                            */
             uint32_t               : 6;
-            __IOM uint32_t SGADS9  : 2; /*!< [9..8] Scan Group 9 A/D Converter selection                               */
+            __IOM uint32_t SGADS9  : 2; /*!< [9..8] Scan Group 9 A/D Converter Selection                               */
             uint32_t               : 6;
-            __IOM uint32_t SGADS8  : 2; /*!< [1..0] Scan Group 8 A/D Converter selection                               */
+            __IOM uint32_t SGADS8  : 2; /*!< [1..0] Scan Group 8 A/D Converter Selection                               */
 #else
-            __IOM uint32_t SGADS8  : 2; /*!< [1..0] Scan Group 8 A/D Converter selection                               */
+            __IOM uint32_t SGADS8  : 2; /*!< [1..0] Scan Group 8 A/D Converter Selection                               */
             uint32_t               : 6;
-            __IOM uint32_t SGADS9  : 2; /*!< [9..8] Scan Group 9 A/D Converter selection                               */
+            __IOM uint32_t SGADS9  : 2; /*!< [9..8] Scan Group 9 A/D Converter Selection                               */
             uint32_t               : 6;
-            __IOM uint32_t SGADS10 : 2; /*!< [17..16] Scan Group 10 A/D Converter selection                            */
+            __IOM uint32_t SGADS10 : 2; /*!< [17..16] Scan Group 10 A/D Converter Selection                            */
             uint32_t               : 6;
-            __IOM uint32_t SGADS11 : 2; /*!< [25..24] Scan Group 11 A/D Converter selection                            */
+            __IOM uint32_t SGADS11 : 2; /*!< [25..24] Scan Group 11 A/D Converter Selection                            */
             uint32_t               : 6;
 #endif
         } ADSGCR2_b;
@@ -392,7 +388,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADINTCR;        /*!< (@ 0x0000005C) Scan end interrupt Enable Register                         */
+        __IOM uint32_t ADINTCR;        /*!< (@ 0x0000005C) Scan End Interrupt Enable Register                         */
 
         struct
         {
@@ -408,96 +404,93 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADSWNR0;        /*!< (@ 0x00000060) A/D conversion times per scan Register 0                   */
+        __IOM uint32_t ADSWNR0;        /*!< (@ 0x00000060) Hybrid Mode (Fixed Channel Continuous Scan Mode)
+                                        *                  Conversion Count per Scan Register 0                       */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                : 5;
-            __IOM uint32_t SWNOFIX0 : 3; /*!< [26..24] Specifies the non-fixed channel number in AD HM UNIT
-                                          *   units.                                                                    */
+            __IOM uint32_t SWNOFIX0 : 3; /*!< [26..24] ADC0 Non-Fixed Channel Count Setting                             */
             uint32_t                : 6;
-            __IOM uint32_t SWFIX0   : 2; /*!< [17..16] Specifies the fixed channel number in AD HM UNIT units.          */
+            __IOM uint32_t SWFIX0   : 2; /*!< [17..16] ADC0 Fixed Channel Count Setting                                 */
             uint32_t                : 4;
-            __IOM uint32_t BCSSTSL0 : 4; /*!< [11..8] Sampling state table selection bit for blank channel              */
+            __IOM uint32_t BCSSTSL0 : 4; /*!< [11..8] Sampling State Setting Table Selection for Vacant Channels        */
             uint32_t                : 5;
-            __IOM uint32_t SWNUM0   : 3; /*!< [2..0] Specifies the scan period of fixed channel scan mode
-                                          *   in AD HM UNIT units.                                                      */
+            __IOM uint32_t SWNUM0   : 3; /*!< [2..0] ADC0 Fixed Channel Mode Scan Cycle Setting (Number of
+                                          *   Conversions)                                                              */
 #else
-            __IOM uint32_t SWNUM0 : 3;   /*!< [2..0] Specifies the scan period of fixed channel scan mode
-                                          *   in AD HM UNIT units.                                                      */
+            __IOM uint32_t SWNUM0 : 3;   /*!< [2..0] ADC0 Fixed Channel Mode Scan Cycle Setting (Number of
+                                          *   Conversions)                                                              */
             uint32_t                : 5;
-            __IOM uint32_t BCSSTSL0 : 4; /*!< [11..8] Sampling state table selection bit for blank channel              */
+            __IOM uint32_t BCSSTSL0 : 4; /*!< [11..8] Sampling State Setting Table Selection for Vacant Channels        */
             uint32_t                : 4;
-            __IOM uint32_t SWFIX0   : 2; /*!< [17..16] Specifies the fixed channel number in AD HM UNIT units.          */
+            __IOM uint32_t SWFIX0   : 2; /*!< [17..16] ADC0 Fixed Channel Count Setting                                 */
             uint32_t                : 6;
-            __IOM uint32_t SWNOFIX0 : 3; /*!< [26..24] Specifies the non-fixed channel number in AD HM UNIT
-                                          *   units.                                                                    */
-            uint32_t : 5;
+            __IOM uint32_t SWNOFIX0 : 3; /*!< [26..24] ADC0 Non-Fixed Channel Count Setting                             */
+            uint32_t                : 5;
 #endif
         } ADSWNR0_b;
     };
 
     union
     {
-        __IOM uint32_t ADSWNR1;        /*!< (@ 0x00000064) A/D conversion times per scan Register 1                   */
+        __IOM uint32_t ADSWNR1;        /*!< (@ 0x00000064) Hybrid Mode (Fixed Channel Continuous Scan Mode)
+                                        *                  Conversion Count per Scan Register 1                       */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                : 5;
-            __IOM uint32_t SWNOFIX1 : 3; /*!< [26..24] Specifies the non-fixed channel number in AD HM UNIT
-                                          *   units.                                                                    */
+            __IOM uint32_t SWNOFIX1 : 3; /*!< [26..24] ADC1 Non-Fixed Channel Count Setting                             */
             uint32_t                : 6;
-            __IOM uint32_t SWFIX1   : 2; /*!< [17..16] Specifies the fixed channel number in AD HM UNIT units.          */
+            __IOM uint32_t SWFIX1   : 2; /*!< [17..16] ADC1 Fixed Channel Count Setting                                 */
             uint32_t                : 4;
-            __IOM uint32_t BCSSTSL1 : 4; /*!< [11..8] Sampling state table selection bit for blank channel              */
+            __IOM uint32_t BCSSTSL1 : 4; /*!< [11..8] Sampling State Setting Table Selection for Vacant Channels        */
             uint32_t                : 5;
-            __IOM uint32_t SWNUM1   : 3; /*!< [2..0] Specifies the scan period of fixed channel scan mode
-                                          *   in AD HM UNIT units.                                                      */
+            __IOM uint32_t SWNUM1   : 3; /*!< [2..0] ADC1 Fixed Channel Mode Scan Cycle Setting (Number of
+                                          *   Conversions)                                                              */
 #else
-            __IOM uint32_t SWNUM1 : 3;   /*!< [2..0] Specifies the scan period of fixed channel scan mode
-                                          *   in AD HM UNIT units.                                                      */
+            __IOM uint32_t SWNUM1 : 3;   /*!< [2..0] ADC1 Fixed Channel Mode Scan Cycle Setting (Number of
+                                          *   Conversions)                                                              */
             uint32_t                : 5;
-            __IOM uint32_t BCSSTSL1 : 4; /*!< [11..8] Sampling state table selection bit for blank channel              */
+            __IOM uint32_t BCSSTSL1 : 4; /*!< [11..8] Sampling State Setting Table Selection for Vacant Channels        */
             uint32_t                : 4;
-            __IOM uint32_t SWFIX1   : 2; /*!< [17..16] Specifies the fixed channel number in AD HM UNIT units.          */
+            __IOM uint32_t SWFIX1   : 2; /*!< [17..16] ADC1 Fixed Channel Count Setting                                 */
             uint32_t                : 6;
-            __IOM uint32_t SWNOFIX1 : 3; /*!< [26..24] Specifies the non-fixed channel number in AD HM UNIT
-                                          *   units.                                                                    */
-            uint32_t : 5;
+            __IOM uint32_t SWNOFIX1 : 3; /*!< [26..24] ADC1 Non-Fixed Channel Count Setting                             */
+            uint32_t                : 5;
 #endif
         } ADSWNR1_b;
     };
 
     union
     {
-        __IOM uint32_t ADSWNR2;        /*!< (@ 0x00000068) A/D conversion times per scan Register 2                   */
+        __IOM uint32_t ADSWNR2;        /*!< (@ 0x00000068) Hybrid Mode (Fixed Channel Continuous Scan Mode)
+                                        *                  Conversion Count per Scan Register 2                       */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                : 5;
-            __IOM uint32_t SWNOFIX2 : 3; /*!< [26..24] Specifies the non-fixed channel number in AD HM UNIT
-                                          *   units.                                                                    */
+            __IOM uint32_t SWNOFIX2 : 3; /*!< [26..24] ADC2 Non-Fixed Channel Count Setting                             */
             uint32_t                : 6;
-            __IOM uint32_t SWFIX2   : 2; /*!< [17..16] Specifies the fixed channel number in AD HM UNIT units.          */
+            __IOM uint32_t SWFIX2   : 2; /*!< [17..16] ADC2 Fixed Channel Count Setting                                 */
             uint32_t                : 4;
-            __IOM uint32_t BCSSTSL2 : 4; /*!< [11..8] Sampling state table selection bit for blank channel              */
+            __IOM uint32_t BCSSTSL2 : 4; /*!< [11..8] Sampling State Setting Table Selection for Vacant Channels        */
             uint32_t                : 5;
-            __IOM uint32_t SWNUM2   : 3; /*!< [2..0] Specifies the scan period of fixed channel scan mode
-                                          *   in AD HM UNIT units.                                                      */
+            __IOM uint32_t SWNUM2   : 3; /*!< [2..0] ADC2 Fixed Channel Mode Scan Cycle Setting (Number of
+                                          *   Conversions)                                                              */
 #else
-            __IOM uint32_t SWNUM2 : 3;   /*!< [2..0] Specifies the scan period of fixed channel scan mode
-                                          *   in AD HM UNIT units.                                                      */
+            __IOM uint32_t SWNUM2 : 3;   /*!< [2..0] ADC2 Fixed Channel Mode Scan Cycle Setting (Number of
+                                          *   Conversions)                                                              */
             uint32_t                : 5;
-            __IOM uint32_t BCSSTSL2 : 4; /*!< [11..8] Sampling state table selection bit for blank channel              */
+            __IOM uint32_t BCSSTSL2 : 4; /*!< [11..8] Sampling State Setting Table Selection for Vacant Channels        */
             uint32_t                : 4;
-            __IOM uint32_t SWFIX2   : 2; /*!< [17..16] Specifies the fixed channel number in AD HM UNIT units.          */
+            __IOM uint32_t SWFIX2   : 2; /*!< [17..16] ADC2 Fixed Channel Count Setting                                 */
             uint32_t                : 6;
-            __IOM uint32_t SWNOFIX2 : 3; /*!< [26..24] Specifies the non-fixed channel number in AD HM UNIT
-                                          *   units.                                                                    */
-            uint32_t : 5;
+            __IOM uint32_t SWNOFIX2 : 3; /*!< [26..24] ADC2 Non-Fixed Channel Count Setting                             */
+            uint32_t                : 5;
 #endif
         } ADSWNR2_b;
     };
@@ -505,54 +498,48 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADDECCR;        /*!< (@ 0x00000080) Oversampling mode Co-Channel continuous conversion
-                                        *                  mode Decimation Control Register                           */
+        __IOM uint32_t ADDECCR;        /*!< (@ 0x00000080) Oversampling Mode (Same Channel Continuous Scan
+                                        *                  Mode) Decimation Control Register                          */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 11;
-            __IOM uint32_t DCIM2 : 5;  /*!< [20..16] Unit 2 Delta Sigma channel continuous conversion mode output
-                                        *   thinning setting                                                          */
+            __IOM uint32_t DCIM2 : 5;  /*!< [20..16] ADC2 Output Decimation Constant                                  */
             uint32_t             : 3;
-            __IOM uint32_t DCIM1 : 5;  /*!< [12..8] Unit 1 Delta Sigma channel continuous conversion mode output
-                                        *   thinning setting                                                          */
+            __IOM uint32_t DCIM1 : 5;  /*!< [12..8] ADC1 Output Decimation Constant                                   */
             uint32_t             : 3;
-            __IOM uint32_t DCIM0 : 5;  /*!< [4..0] Unit 0 Delta Sigma channel continuous conversion mode output
-                                        *   thinning setting                                                          */
+            __IOM uint32_t DCIM0 : 5;  /*!< [4..0] ADC0 Output Decimation Constant                                    */
 #else
-            __IOM uint32_t DCIM0 : 5;  /*!< [4..0] Unit 0 Delta Sigma channel continuous conversion mode output
-                                        *   thinning setting                                                          */
+            __IOM uint32_t DCIM0 : 5;  /*!< [4..0] ADC0 Output Decimation Constant                                    */
             uint32_t             : 3;
-            __IOM uint32_t DCIM1 : 5;  /*!< [12..8] Unit 1 Delta Sigma channel continuous conversion mode output
-                                        *   thinning setting                                                          */
+            __IOM uint32_t DCIM1 : 5;  /*!< [12..8] ADC1 Output Decimation Constant                                   */
             uint32_t             : 3;
-            __IOM uint32_t DCIM2 : 5;  /*!< [20..16] Unit 2 Delta Sigma channel continuous conversion mode output
-                                        *   thinning setting                                                          */
-            uint32_t : 11;
+            __IOM uint32_t DCIM2 : 5;  /*!< [20..16] ADC2 Output Decimation Constant                                  */
+            uint32_t             : 11;
 #endif
         } ADDECCR_b;
     };
 
     union
     {
-        __IOM uint32_t ADACMDR;        /*!< (@ 0x00000084) A/D Converter accuracy mode register                       */
+        __IOM uint32_t ADACMDR;        /*!< (@ 0x00000084) A/D Converter Accuracy Mode Register                       */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                : 15;
-            __IOM uint32_t ADHACMD2 : 1; /*!< [16..16] A/D converter Unit 2 high accuracy mode setting                  */
+            __IOM uint32_t ADHACMD2 : 1; /*!< [16..16] ADC2 High Accuracy Mode                                          */
             uint32_t                : 7;
-            __IOM uint32_t ADHACMD1 : 1; /*!< [8..8] A/D converter Unit 1 high accuracy mode setting                    */
+            __IOM uint32_t ADHACMD1 : 1; /*!< [8..8] ADC1 High Accuracy Mode                                            */
             uint32_t                : 7;
-            __IOM uint32_t ADHACMD0 : 1; /*!< [0..0] A/D converter Unit 0 high accuracy mode setting                    */
+            __IOM uint32_t ADHACMD0 : 1; /*!< [0..0] ADC0 High Accuracy Mode                                            */
 #else
-            __IOM uint32_t ADHACMD0 : 1; /*!< [0..0] A/D converter Unit 0 high accuracy mode setting                    */
+            __IOM uint32_t ADHACMD0 : 1; /*!< [0..0] ADC0 High Accuracy Mode                                            */
             uint32_t                : 7;
-            __IOM uint32_t ADHACMD1 : 1; /*!< [8..8] A/D converter Unit 1 high accuracy mode setting                    */
+            __IOM uint32_t ADHACMD1 : 1; /*!< [8..8] ADC1 High Accuracy Mode                                            */
             uint32_t                : 7;
-            __IOM uint32_t ADHACMD2 : 1; /*!< [16..16] A/D converter Unit 2 high accuracy mode setting                  */
+            __IOM uint32_t ADHACMD2 : 1; /*!< [16..16] ADC2 High Accuracy Mode                                          */
             uint32_t                : 15;
 #endif
         } ADACMDR_b;
@@ -587,9 +574,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 23;
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
 #else
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
             uint32_t               : 23;
 #endif
         } ADTRGELC0_b;
@@ -602,11 +589,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
 #else
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
 #endif
         } ADTRGGPT0_b;
     };
@@ -640,9 +627,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 23;
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
 #else
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
             uint32_t               : 23;
 #endif
         } ADTRGELC1_b;
@@ -655,11 +642,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
 #else
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
 #endif
         } ADTRGGPT1_b;
     };
@@ -693,9 +680,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 23;
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
 #else
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
             uint32_t               : 23;
 #endif
         } ADTRGELC2_b;
@@ -708,11 +695,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
 #else
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
 #endif
         } ADTRGGPT2_b;
     };
@@ -746,9 +733,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 23;
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
 #else
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
             uint32_t               : 23;
 #endif
         } ADTRGELC3_b;
@@ -761,11 +748,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
 #else
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
 #endif
         } ADTRGGPT3_b;
     };
@@ -799,9 +786,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 23;
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
 #else
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
             uint32_t               : 23;
 #endif
         } ADTRGELC4_b;
@@ -814,11 +801,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
 #else
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
 #endif
         } ADTRGGPT4_b;
     };
@@ -852,9 +839,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 23;
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
 #else
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
             uint32_t               : 23;
 #endif
         } ADTRGELC5_b;
@@ -867,11 +854,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
 #else
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
 #endif
         } ADTRGGPT5_b;
     };
@@ -905,9 +892,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 23;
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
 #else
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
             uint32_t               : 23;
 #endif
         } ADTRGELC6_b;
@@ -920,11 +907,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
 #else
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
 #endif
         } ADTRGGPT6_b;
     };
@@ -958,9 +945,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 23;
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
 #else
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
             uint32_t               : 23;
 #endif
         } ADTRGELC7_b;
@@ -973,11 +960,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
 #else
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
 #endif
         } ADTRGGPT7_b;
     };
@@ -1011,9 +998,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 23;
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
 #else
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
             uint32_t               : 23;
 #endif
         } ADTRGELC8_b;
@@ -1026,11 +1013,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
 #else
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
 #endif
         } ADTRGGPT8_b;
     };
@@ -1064,9 +1051,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 23;
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
 #else
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
             uint32_t               : 23;
 #endif
         } ADTRGELC9_b;
@@ -1079,11 +1066,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
 #else
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
 #endif
         } ADTRGGPT9_b;
     };
@@ -1117,9 +1104,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 23;
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
 #else
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
             uint32_t               : 23;
 #endif
         } ADTRGELC10_b;
@@ -1132,11 +1119,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
 #else
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
 #endif
         } ADTRGGPT10_b;
     };
@@ -1170,9 +1157,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 23;
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
 #else
-            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger n Enable                                               */
+            __IOM uint32_t TRGELCm : 9; /*!< [8..0] ELC Trigger m Enable                                               */
             uint32_t               : 23;
 #endif
         } ADTRGELC11_b;
@@ -1185,11 +1172,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
 #else
-            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT channel m A/D Conversion Starting Request A Enable            */
-            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT channel m A/D Conversion Starting Request B Enable           */
+            __IOM uint32_t TRGGPTAm : 16; /*!< [15..0] GPT Channel m A/D Conversion Starting Request A Enable            */
+            __IOM uint32_t TRGGPTBm : 16; /*!< [31..16] GPT Channel m A/D Conversion Starting Request B Enable           */
 #endif
         } ADTRGGPT11_b;
     };
@@ -1197,19 +1184,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADTRGDLR0;      /*!< (@ 0x000001C0) A/D Conversion Start trigger delay Register 0              */
+        __IOM uint32_t ADTRGDLR0;      /*!< (@ 0x000001C0) A/D Conversion Start Trigger Delay Register 0              */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 8;
-            __IOM uint32_t TRGDLY1 : 8; /*!< [23..16] Scan Group 1 Trigger input delay value setting                   */
+            __IOM uint32_t TRGDLY1 : 8; /*!< [23..16] Scan Group 1                                                     */
             uint32_t               : 8;
-            __IOM uint32_t TRGDLY0 : 8; /*!< [7..0] Scan group 0 Trigger input delay value setting                     */
+            __IOM uint32_t TRGDLY0 : 8; /*!< [7..0] Scan Group 0                                                       */
 #else
-            __IOM uint32_t TRGDLY0 : 8; /*!< [7..0] Scan group 0 Trigger input delay value setting                     */
+            __IOM uint32_t TRGDLY0 : 8; /*!< [7..0] Scan Group 0                                                       */
             uint32_t               : 8;
-            __IOM uint32_t TRGDLY1 : 8; /*!< [23..16] Scan Group 1 Trigger input delay value setting                   */
+            __IOM uint32_t TRGDLY1 : 8; /*!< [23..16] Scan Group 1                                                     */
             uint32_t               : 8;
 #endif
         } ADTRGDLR0_b;
@@ -1217,19 +1204,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADTRGDLR1;      /*!< (@ 0x000001C4) A/D Conversion Start trigger delay Register 1              */
+        __IOM uint32_t ADTRGDLR1;      /*!< (@ 0x000001C4) A/D Conversion Start Trigger Delay Register 1              */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 8;
-            __IOM uint32_t TRGDLY3 : 8; /*!< [23..16] Scan group 3 Trigger input delay value setting                   */
+            __IOM uint32_t TRGDLY3 : 8; /*!< [23..16] Scan Group 3                                                     */
             uint32_t               : 8;
-            __IOM uint32_t TRGDLY2 : 8; /*!< [7..0] Scan group 2 trigger input delay value setting                     */
+            __IOM uint32_t TRGDLY2 : 8; /*!< [7..0] Scan Group 2                                                       */
 #else
-            __IOM uint32_t TRGDLY2 : 8; /*!< [7..0] Scan group 2 trigger input delay value setting                     */
+            __IOM uint32_t TRGDLY2 : 8; /*!< [7..0] Scan Group 2                                                       */
             uint32_t               : 8;
-            __IOM uint32_t TRGDLY3 : 8; /*!< [23..16] Scan group 3 Trigger input delay value setting                   */
+            __IOM uint32_t TRGDLY3 : 8; /*!< [23..16] Scan Group 3                                                     */
             uint32_t               : 8;
 #endif
         } ADTRGDLR1_b;
@@ -1237,19 +1224,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADTRGDLR2;      /*!< (@ 0x000001C8) A/D Conversion Start trigger delay Register 2              */
+        __IOM uint32_t ADTRGDLR2;      /*!< (@ 0x000001C8) A/D Conversion Start Trigger Delay Register 2              */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 8;
-            __IOM uint32_t TRGDLY5 : 8; /*!< [23..16] Scan group 5 Trigger input delay value setting                   */
+            __IOM uint32_t TRGDLY5 : 8; /*!< [23..16] Scan Group 5                                                     */
             uint32_t               : 8;
-            __IOM uint32_t TRGDLY4 : 8; /*!< [7..0] Scan group 4 Trigger input delay value setting                     */
+            __IOM uint32_t TRGDLY4 : 8; /*!< [7..0] Scan Group 4                                                       */
 #else
-            __IOM uint32_t TRGDLY4 : 8; /*!< [7..0] Scan group 4 Trigger input delay value setting                     */
+            __IOM uint32_t TRGDLY4 : 8; /*!< [7..0] Scan Group 4                                                       */
             uint32_t               : 8;
-            __IOM uint32_t TRGDLY5 : 8; /*!< [23..16] Scan group 5 Trigger input delay value setting                   */
+            __IOM uint32_t TRGDLY5 : 8; /*!< [23..16] Scan Group 5                                                     */
             uint32_t               : 8;
 #endif
         } ADTRGDLR2_b;
@@ -1257,19 +1244,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADTRGDLR3;      /*!< (@ 0x000001CC) A/D Conversion Start trigger delay Register 3              */
+        __IOM uint32_t ADTRGDLR3;      /*!< (@ 0x000001CC) A/D Conversion Start Trigger Delay Register 3              */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 8;
-            __IOM uint32_t TRGDLY7 : 8; /*!< [23..16] Scan group 7 Trigger input delay value setting                   */
+            __IOM uint32_t TRGDLY7 : 8; /*!< [23..16] Scan Group 7                                                     */
             uint32_t               : 8;
-            __IOM uint32_t TRGDLY6 : 8; /*!< [7..0] Scan group 6 Trigger input delay value setting                     */
+            __IOM uint32_t TRGDLY6 : 8; /*!< [7..0] Scan Group 6                                                       */
 #else
-            __IOM uint32_t TRGDLY6 : 8; /*!< [7..0] Scan group 6 Trigger input delay value setting                     */
+            __IOM uint32_t TRGDLY6 : 8; /*!< [7..0] Scan Group 6                                                       */
             uint32_t               : 8;
-            __IOM uint32_t TRGDLY7 : 8; /*!< [23..16] Scan group 7 Trigger input delay value setting                   */
+            __IOM uint32_t TRGDLY7 : 8; /*!< [23..16] Scan Group 7                                                     */
             uint32_t               : 8;
 #endif
         } ADTRGDLR3_b;
@@ -1277,19 +1264,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADTRGDLR4;      /*!< (@ 0x000001D0) A/D Conversion Start trigger delay Register 4              */
+        __IOM uint32_t ADTRGDLR4;      /*!< (@ 0x000001D0) A/D Conversion Start Trigger Delay Register 4              */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 8;
-            __IOM uint32_t TRGDLY9 : 8; /*!< [23..16] Scan group 9 Trigger input delay value setting                   */
+            __IOM uint32_t TRGDLY9 : 8; /*!< [23..16] Scan Group 9                                                     */
             uint32_t               : 8;
-            __IOM uint32_t TRGDLY8 : 8; /*!< [7..0] Scan group 8 Trigger input delay value setting                     */
+            __IOM uint32_t TRGDLY8 : 8; /*!< [7..0] Scan Group 8                                                       */
 #else
-            __IOM uint32_t TRGDLY8 : 8; /*!< [7..0] Scan group 8 Trigger input delay value setting                     */
+            __IOM uint32_t TRGDLY8 : 8; /*!< [7..0] Scan Group 8                                                       */
             uint32_t               : 8;
-            __IOM uint32_t TRGDLY9 : 8; /*!< [23..16] Scan group 9 Trigger input delay value setting                   */
+            __IOM uint32_t TRGDLY9 : 8; /*!< [23..16] Scan Group 9                                                     */
             uint32_t               : 8;
 #endif
         } ADTRGDLR4_b;
@@ -1297,19 +1284,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADTRGDLR5;      /*!< (@ 0x000001D4) A/D Conversion Start trigger delay Register 5              */
+        __IOM uint32_t ADTRGDLR5;      /*!< (@ 0x000001D4) A/D Conversion Start Trigger Delay Register 5              */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                : 8;
-            __IOM uint32_t TRGDLY11 : 8; /*!< [23..16] Scan group 11 Trigger input delay value setting                  */
+            __IOM uint32_t TRGDLY11 : 8; /*!< [23..16] Scan Group 11                                                    */
             uint32_t                : 8;
-            __IOM uint32_t TRGDLY10 : 8; /*!< [7..0] Scan group 10 Trigger input delay value setting                    */
+            __IOM uint32_t TRGDLY10 : 8; /*!< [7..0] Scan Group 10                                                      */
 #else
-            __IOM uint32_t TRGDLY10 : 8; /*!< [7..0] Scan group 10 Trigger input delay value setting                    */
+            __IOM uint32_t TRGDLY10 : 8; /*!< [7..0] Scan Group 10                                                      */
             uint32_t                : 8;
-            __IOM uint32_t TRGDLY11 : 8; /*!< [23..16] Scan group 11 Trigger input delay value setting                  */
+            __IOM uint32_t TRGDLY11 : 8; /*!< [23..16] Scan Group 11                                                    */
             uint32_t                : 8;
 #endif
         } ADTRGDLR5_b;
@@ -1327,24 +1314,22 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
             uint32_t              : 2;
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             __IOM uint32_t ADDISP : 1;  /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             uint32_t               : 3;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 13;
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
 #else
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
             uint32_t               : 13;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 3;
             __IOM uint32_t ADDISP  : 1; /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             uint32_t              : 2;
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
 #endif
@@ -1362,24 +1347,22 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
             uint32_t              : 2;
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             __IOM uint32_t ADDISP : 1;  /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             uint32_t               : 3;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 13;
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
 #else
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
             uint32_t               : 13;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 3;
             __IOM uint32_t ADDISP  : 1; /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             uint32_t              : 2;
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
 #endif
@@ -1397,24 +1380,22 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
             uint32_t              : 2;
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             __IOM uint32_t ADDISP : 1;  /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             uint32_t               : 3;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 13;
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
 #else
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
             uint32_t               : 13;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 3;
             __IOM uint32_t ADDISP  : 1; /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             uint32_t              : 2;
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
 #endif
@@ -1432,24 +1413,22 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
             uint32_t              : 2;
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             __IOM uint32_t ADDISP : 1;  /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             uint32_t               : 3;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 13;
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
 #else
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
             uint32_t               : 13;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 3;
             __IOM uint32_t ADDISP  : 1; /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             uint32_t              : 2;
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
 #endif
@@ -1467,24 +1446,22 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
             uint32_t              : 2;
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             __IOM uint32_t ADDISP : 1;  /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             uint32_t               : 3;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 13;
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
 #else
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
             uint32_t               : 13;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 3;
             __IOM uint32_t ADDISP  : 1; /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             uint32_t              : 2;
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
 #endif
@@ -1502,24 +1479,22 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
             uint32_t              : 2;
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             __IOM uint32_t ADDISP : 1;  /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             uint32_t               : 3;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 13;
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
 #else
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
             uint32_t               : 13;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 3;
             __IOM uint32_t ADDISP  : 1; /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             uint32_t              : 2;
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
 #endif
@@ -1537,24 +1512,22 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
             uint32_t              : 2;
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             __IOM uint32_t ADDISP : 1;  /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             uint32_t               : 3;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 13;
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
 #else
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
             uint32_t               : 13;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 3;
             __IOM uint32_t ADDISP  : 1; /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             uint32_t              : 2;
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
 #endif
@@ -1572,24 +1545,22 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
             uint32_t              : 2;
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             __IOM uint32_t ADDISP : 1;  /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             uint32_t               : 3;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 13;
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
 #else
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
             uint32_t               : 13;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 3;
             __IOM uint32_t ADDISP  : 1; /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             uint32_t              : 2;
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
 #endif
@@ -1607,24 +1578,22 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
             uint32_t              : 2;
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             __IOM uint32_t ADDISP : 1;  /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             uint32_t               : 3;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 13;
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
 #else
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
             uint32_t               : 13;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 3;
             __IOM uint32_t ADDISP  : 1; /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             uint32_t              : 2;
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
 #endif
@@ -1642,24 +1611,22 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
             uint32_t              : 2;
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             __IOM uint32_t ADDISP : 1;  /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             uint32_t               : 3;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 13;
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
 #else
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
             uint32_t               : 13;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 3;
             __IOM uint32_t ADDISP  : 1; /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             uint32_t              : 2;
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
 #endif
@@ -1677,24 +1644,22 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
             uint32_t              : 2;
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             __IOM uint32_t ADDISP : 1;  /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             uint32_t               : 3;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 13;
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
 #else
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
             uint32_t               : 13;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 3;
             __IOM uint32_t ADDISP  : 1; /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             uint32_t              : 2;
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
 #endif
@@ -1712,24 +1677,22 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
             uint32_t              : 2;
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             __IOM uint32_t ADDISP : 1;  /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             uint32_t               : 3;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 13;
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
 #else
-            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis mode selection                                      */
+            __IOM uint32_t DIAGVAL : 3; /*!< [2..0] Self-diagnosis Mode Selection                                      */
             uint32_t               : 13;
             __IOM uint32_t ADDISEN : 1; /*!< [16..16] Disconnection Detection Assist Enable                            */
             uint32_t               : 3;
             __IOM uint32_t ADDISP  : 1; /*!< [20..20] Disconnection Detection Assist Mode Selection (for
-                                         *   the even-numbered analog channel) (non-inverting input
-                                         *   channel)                                                                  */
+                                         *   the Even- Numbered Analog Channel)                                        */
             __IOM uint32_t ADDISN : 1;  /*!< [21..21] Disconnection Detection Assist Mode Selection (for
-                                         *   the odd-numbered analog channel)                                          */
+                                         *   the Odd- Numbered Analog Channel)                                         */
             uint32_t              : 2;
             __IOM uint32_t ADNDIS : 8;  /*!< [31..24] Disconnection Detection Assist Period                            */
 #endif
@@ -1739,19 +1702,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADSSTR0;        /*!< (@ 0x00000240) Sampling state table Register 0                            */
+        __IOM uint32_t ADSSTR0;        /*!< (@ 0x00000240) Sampling State Table Register 0                            */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 6;
-            __IOM uint32_t SST1 : 10;  /*!< [25..16] Sampling state table 1                                           */
+            __IOM uint32_t SST1 : 10;  /*!< [25..16] Sampling State Table 1                                           */
             uint32_t            : 6;
-            __IOM uint32_t SST0 : 10;  /*!< [9..0] Sampling state table 0                                             */
+            __IOM uint32_t SST0 : 10;  /*!< [9..0] Sampling State Table 0                                             */
 #else
-            __IOM uint32_t SST0 : 10;  /*!< [9..0] Sampling state table 0                                             */
+            __IOM uint32_t SST0 : 10;  /*!< [9..0] Sampling State Table 0                                             */
             uint32_t            : 6;
-            __IOM uint32_t SST1 : 10;  /*!< [25..16] Sampling state table 1                                           */
+            __IOM uint32_t SST1 : 10;  /*!< [25..16] Sampling State Table 1                                           */
             uint32_t            : 6;
 #endif
         } ADSSTR0_b;
@@ -1759,19 +1722,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADSSTR1;        /*!< (@ 0x00000244) Sampling state table Register 1                            */
+        __IOM uint32_t ADSSTR1;        /*!< (@ 0x00000244) Sampling State Table Register 1                            */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 6;
-            __IOM uint32_t SST3 : 10;  /*!< [25..16] Sampling state table 3                                           */
+            __IOM uint32_t SST3 : 10;  /*!< [25..16] Sampling State Table 3                                           */
             uint32_t            : 6;
-            __IOM uint32_t SST2 : 10;  /*!< [9..0] Sampling state table 2                                             */
+            __IOM uint32_t SST2 : 10;  /*!< [9..0] Sampling State Table 2                                             */
 #else
-            __IOM uint32_t SST2 : 10;  /*!< [9..0] Sampling state table 2                                             */
+            __IOM uint32_t SST2 : 10;  /*!< [9..0] Sampling State Table 2                                             */
             uint32_t            : 6;
-            __IOM uint32_t SST3 : 10;  /*!< [25..16] Sampling state table 3                                           */
+            __IOM uint32_t SST3 : 10;  /*!< [25..16] Sampling State Table 3                                           */
             uint32_t            : 6;
 #endif
         } ADSSTR1_b;
@@ -1779,19 +1742,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADSSTR2;        /*!< (@ 0x00000248) Sampling state table Register 2                            */
+        __IOM uint32_t ADSSTR2;        /*!< (@ 0x00000248) Sampling State Table Register 2                            */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 6;
-            __IOM uint32_t SST5 : 10;  /*!< [25..16] Sampling state table 5                                           */
+            __IOM uint32_t SST5 : 10;  /*!< [25..16] Sampling State Table 5                                           */
             uint32_t            : 6;
-            __IOM uint32_t SST4 : 10;  /*!< [9..0] Sampling state table 4                                             */
+            __IOM uint32_t SST4 : 10;  /*!< [9..0] Sampling State Table 4                                             */
 #else
-            __IOM uint32_t SST4 : 10;  /*!< [9..0] Sampling state table 4                                             */
+            __IOM uint32_t SST4 : 10;  /*!< [9..0] Sampling State Table 4                                             */
             uint32_t            : 6;
-            __IOM uint32_t SST5 : 10;  /*!< [25..16] Sampling state table 5                                           */
+            __IOM uint32_t SST5 : 10;  /*!< [25..16] Sampling State Table 5                                           */
             uint32_t            : 6;
 #endif
         } ADSSTR2_b;
@@ -1799,19 +1762,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADSSTR3;        /*!< (@ 0x0000024C) Sampling state table Register 3                            */
+        __IOM uint32_t ADSSTR3;        /*!< (@ 0x0000024C) Sampling State Table Register 3                            */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 6;
-            __IOM uint32_t SST7 : 10;  /*!< [25..16] Sampling state table 7                                           */
+            __IOM uint32_t SST7 : 10;  /*!< [25..16] Sampling State Table 7                                           */
             uint32_t            : 6;
-            __IOM uint32_t SST6 : 10;  /*!< [9..0] Sampling state table 6                                             */
+            __IOM uint32_t SST6 : 10;  /*!< [9..0] Sampling State Table 6                                             */
 #else
-            __IOM uint32_t SST6 : 10;  /*!< [9..0] Sampling state table 6                                             */
+            __IOM uint32_t SST6 : 10;  /*!< [9..0] Sampling State Table 6                                             */
             uint32_t            : 6;
-            __IOM uint32_t SST7 : 10;  /*!< [25..16] Sampling state table 7                                           */
+            __IOM uint32_t SST7 : 10;  /*!< [25..16] Sampling State Table 7                                           */
             uint32_t            : 6;
 #endif
         } ADSSTR3_b;
@@ -1819,19 +1782,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADSSTR4;        /*!< (@ 0x00000250) Sampling state table Register 4                            */
+        __IOM uint32_t ADSSTR4;        /*!< (@ 0x00000250) Sampling State Table Register 4                            */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 6;
-            __IOM uint32_t SST9 : 10;  /*!< [25..16] Sampling state table 9                                           */
+            __IOM uint32_t SST9 : 10;  /*!< [25..16] Sampling State Table 9                                           */
             uint32_t            : 6;
-            __IOM uint32_t SST8 : 10;  /*!< [9..0] Sampling state table 8                                             */
+            __IOM uint32_t SST8 : 10;  /*!< [9..0] Sampling State Table 8                                             */
 #else
-            __IOM uint32_t SST8 : 10;  /*!< [9..0] Sampling state table 8                                             */
+            __IOM uint32_t SST8 : 10;  /*!< [9..0] Sampling State Table 8                                             */
             uint32_t            : 6;
-            __IOM uint32_t SST9 : 10;  /*!< [25..16] Sampling state table 9                                           */
+            __IOM uint32_t SST9 : 10;  /*!< [25..16] Sampling State Table 9                                           */
             uint32_t            : 6;
 #endif
         } ADSSTR4_b;
@@ -1839,19 +1802,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADSSTR5;        /*!< (@ 0x00000254) Sampling state table Register 5                            */
+        __IOM uint32_t ADSSTR5;        /*!< (@ 0x00000254) Sampling State Table Register 5                            */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 6;
-            __IOM uint32_t SST11 : 10; /*!< [25..16] Sampling state table 11                                          */
+            __IOM uint32_t SST11 : 10; /*!< [25..16] Sampling State Table 11                                          */
             uint32_t             : 6;
-            __IOM uint32_t SST10 : 10; /*!< [9..0] Sampling state table 10                                            */
+            __IOM uint32_t SST10 : 10; /*!< [9..0] Sampling State Table 10                                            */
 #else
-            __IOM uint32_t SST10 : 10; /*!< [9..0] Sampling state table 10                                            */
+            __IOM uint32_t SST10 : 10; /*!< [9..0] Sampling State Table 10                                            */
             uint32_t             : 6;
-            __IOM uint32_t SST11 : 10; /*!< [25..16] Sampling state table 11                                          */
+            __IOM uint32_t SST11 : 10; /*!< [25..16] Sampling State Table 11                                          */
             uint32_t             : 6;
 #endif
         } ADSSTR5_b;
@@ -1859,19 +1822,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADSSTR6;        /*!< (@ 0x00000258) Sampling state table Register 6                            */
+        __IOM uint32_t ADSSTR6;        /*!< (@ 0x00000258) Sampling State Table Register 6                            */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 6;
-            __IOM uint32_t SST13 : 10; /*!< [25..16] Sampling state table 13                                          */
+            __IOM uint32_t SST13 : 10; /*!< [25..16] Sampling State Table 13                                          */
             uint32_t             : 6;
-            __IOM uint32_t SST12 : 10; /*!< [9..0] Sampling state table 12                                            */
+            __IOM uint32_t SST12 : 10; /*!< [9..0] Sampling State Table 12                                            */
 #else
-            __IOM uint32_t SST12 : 10; /*!< [9..0] Sampling state table 12                                            */
+            __IOM uint32_t SST12 : 10; /*!< [9..0] Sampling State Table 12                                            */
             uint32_t             : 6;
-            __IOM uint32_t SST13 : 10; /*!< [25..16] Sampling state table 13                                          */
+            __IOM uint32_t SST13 : 10; /*!< [25..16] Sampling State Table 13                                          */
             uint32_t             : 6;
 #endif
         } ADSSTR6_b;
@@ -1879,19 +1842,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADSSTR7;        /*!< (@ 0x0000025C) Sampling state table Register 7                            */
+        __IOM uint32_t ADSSTR7;        /*!< (@ 0x0000025C) Sampling State Table Register 7                            */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 6;
-            __IOM uint32_t SST15 : 10; /*!< [25..16] Sampling state table 15                                          */
+            __IOM uint32_t SST15 : 10; /*!< [25..16] Sampling State Table 15                                          */
             uint32_t             : 6;
-            __IOM uint32_t SST14 : 10; /*!< [9..0] Sampling state table 14                                            */
+            __IOM uint32_t SST14 : 10; /*!< [9..0] Sampling State Table 14                                            */
 #else
-            __IOM uint32_t SST14 : 10; /*!< [9..0] Sampling state table 14                                            */
+            __IOM uint32_t SST14 : 10; /*!< [9..0] Sampling State Table 14                                            */
             uint32_t             : 6;
-            __IOM uint32_t SST15 : 10; /*!< [25..16] Sampling state table 15                                          */
+            __IOM uint32_t SST15 : 10; /*!< [25..16] Sampling State Table 15                                          */
             uint32_t             : 6;
 #endif
         } ADSSTR7_b;
@@ -1899,53 +1862,45 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCNVSTR;       /*!< (@ 0x00000260) A/D Conversion state register                              */
+        __IOM uint32_t ADCNVSTR;       /*!< (@ 0x00000260) A/D Conversion State Register                              */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 10;
-            __IOM uint32_t CST2 : 6;   /*!< [21..16] A/D Converter Unit 2A/D successive approximation time
-                                        *   configuration Number of comparison states setting                         */
+            __IOM uint32_t CST2 : 6;   /*!< [21..16] A/D Converter Unit 2 (ADC2)                                      */
             uint32_t            : 2;
-            __IOM uint32_t CST1 : 6;   /*!< [13..8] A/D Converter Unit 1A/D successive approximation time
-                                        *   configuration Number of comparison states setting                         */
+            __IOM uint32_t CST1 : 6;   /*!< [13..8] A/D Converter Unit 1 (ADC1)                                       */
             uint32_t            : 2;
-            __IOM uint32_t CST0 : 6;   /*!< [5..0] A/D Converter Unit 0A/D successive approximation time
-                                        *   configuration Number of comparison states setting                         */
+            __IOM uint32_t CST0 : 6;   /*!< [5..0] A/D Converter Unit 0 (ADC0)                                        */
 #else
-            __IOM uint32_t CST0 : 6;   /*!< [5..0] A/D Converter Unit 0A/D successive approximation time
-                                        *   configuration Number of comparison states setting                         */
+            __IOM uint32_t CST0 : 6;   /*!< [5..0] A/D Converter Unit 0 (ADC0)                                        */
             uint32_t            : 2;
-            __IOM uint32_t CST1 : 6;   /*!< [13..8] A/D Converter Unit 1A/D successive approximation time
-                                        *   configuration Number of comparison states setting                         */
+            __IOM uint32_t CST1 : 6;   /*!< [13..8] A/D Converter Unit 1 (ADC1)                                       */
             uint32_t            : 2;
-            __IOM uint32_t CST2 : 6;   /*!< [21..16] A/D Converter Unit 2A/D successive approximation time
-                                        *   configuration Number of comparison states setting                         */
-            uint32_t : 10;
+            __IOM uint32_t CST2 : 6;   /*!< [21..16] A/D Converter Unit 2 (ADC2)                                      */
+            uint32_t            : 10;
 #endif
         } ADCNVSTR_b;
     };
 
     union
     {
-        __IOM uint32_t ADCALSTCR;      /*!< (@ 0x00000264) A/D Converter Calibration State Register                   */
+        __IOM uint32_t ADCALSTCR;      /*!< (@ 0x00000264) A/D Converter Self-Calibration State Register              */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                : 10;
-            __IOM uint32_t CALADCST : 6;  /*!< [21..16] Conversion state setting during A/D converter calibration
-                                           *   operation                                                                 */
+            __IOM uint32_t CALADCST : 6;  /*!< [21..16] A/D Converter Self-Calibration Successive Approximation
+                                           *   Time Configuration                                                        */
             uint32_t                : 6;
-            __IOM uint32_t CALADSST : 10; /*!< [9..0] Sampling state setting for A/D converter calibration
-                                           *   operation                                                                 */
+            __IOM uint32_t CALADSST : 10; /*!< [9..0] A/D Converter Self-Calibration Sampling Time Configuration         */
 #else
-            __IOM uint32_t CALADSST : 10; /*!< [9..0] Sampling state setting for A/D converter calibration
-                                           *   operation                                                                 */
+            __IOM uint32_t CALADSST : 10; /*!< [9..0] A/D Converter Self-Calibration Sampling Time Configuration         */
             uint32_t                : 6;
-            __IOM uint32_t CALADCST : 6;  /*!< [21..16] Conversion state setting during A/D converter calibration
-                                           *   operation                                                                 */
+            __IOM uint32_t CALADCST : 6;  /*!< [21..16] A/D Converter Self-Calibration Successive Approximation
+                                           *   Time Configuration                                                        */
             uint32_t : 10;
 #endif
         } ADCALSTCR_b;
@@ -1954,33 +1909,33 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADSHCR0;        /*!< (@ 0x00000280) Channel-dedicated Sample & Hold Circuit Control
+        __IOM uint32_t ADSHCR0;        /*!< (@ 0x00000280) Channel-Dedicated Sample-and-Hold Circuit Control
                                         *                  Register 0                                                 */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 13;
-            __IOM uint32_t SHMD2 : 1;  /*!< [18..18] Channel-dedicated Sample-and-hold Circuit Unit 2 Input
+            __IOM uint32_t SHMD2 : 1;  /*!< [18..18] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Input
                                         *   Mode Select                                                               */
-            __IOM uint32_t SHMD1 : 1;  /*!< [17..17] Channel-dedicated Sample-and-hold Circuit Unit 1 Input
-                                        *   Mode Select                                                               */
-            __IOM uint32_t SHMD0 : 1;  /*!< [16..16] Channel-dedicated Sample-and-hold Circuit Unit 0 Input
+            __IOM uint32_t SHMD1 : 1;  /*!< [17..17] Channel-Dedicated Sample-and-Hold Unit 1 Input Mode
+                                        *   Select                                                                    */
+            __IOM uint32_t SHMD0 : 1;  /*!< [16..16] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Input
                                         *   Mode Select                                                               */
             uint32_t             : 13;
-            __IOM uint32_t SHEN2 : 1;  /*!< [2..2] Channel-dedicated Sample-and-hold Circuit Unit 2 Select            */
-            __IOM uint32_t SHEN1 : 1;  /*!< [1..1] Channel-dedicated Sample-and-hold Circuit Unit 1 Select            */
-            __IOM uint32_t SHEN0 : 1;  /*!< [0..0] Channel-dedicated Sample-and-hold Circuit Unit 0 Select            */
+            __IOM uint32_t SHEN2 : 1;  /*!< [2..2] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Select            */
+            __IOM uint32_t SHEN1 : 1;  /*!< [1..1] Channel-Dedicated Sample-and-Hold Circuit Unit 1 Select            */
+            __IOM uint32_t SHEN0 : 1;  /*!< [0..0] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Select            */
 #else
-            __IOM uint32_t SHEN0 : 1;  /*!< [0..0] Channel-dedicated Sample-and-hold Circuit Unit 0 Select            */
-            __IOM uint32_t SHEN1 : 1;  /*!< [1..1] Channel-dedicated Sample-and-hold Circuit Unit 1 Select            */
-            __IOM uint32_t SHEN2 : 1;  /*!< [2..2] Channel-dedicated Sample-and-hold Circuit Unit 2 Select            */
+            __IOM uint32_t SHEN0 : 1;  /*!< [0..0] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Select            */
+            __IOM uint32_t SHEN1 : 1;  /*!< [1..1] Channel-Dedicated Sample-and-Hold Circuit Unit 1 Select            */
+            __IOM uint32_t SHEN2 : 1;  /*!< [2..2] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Select            */
             uint32_t             : 13;
-            __IOM uint32_t SHMD0 : 1;  /*!< [16..16] Channel-dedicated Sample-and-hold Circuit Unit 0 Input
+            __IOM uint32_t SHMD0 : 1;  /*!< [16..16] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Input
                                         *   Mode Select                                                               */
-            __IOM uint32_t SHMD1 : 1;  /*!< [17..17] Channel-dedicated Sample-and-hold Circuit Unit 1 Input
-                                        *   Mode Select                                                               */
-            __IOM uint32_t SHMD2 : 1;  /*!< [18..18] Channel-dedicated Sample-and-hold Circuit Unit 2 Input
+            __IOM uint32_t SHMD1 : 1;  /*!< [17..17] Channel-Dedicated Sample-and-Hold Unit 1 Input Mode
+                                        *   Select                                                                    */
+            __IOM uint32_t SHMD2 : 1;  /*!< [18..18] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Input
                                         *   Mode Select                                                               */
             uint32_t : 13;
 #endif
@@ -1989,50 +1944,42 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADSHDCR0;       /*!< (@ 0x00000284) Channel-dedicated Sample & Hold Circuit Diagnosis
+        __IOM uint32_t ADSHDCR0;       /*!< (@ 0x00000284) Channel-Dedicated Sample-and-Hold Circuit Diagnosis
                                         *                  Control Register 0                                         */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            uint32_t              : 27;
-            __IOM uint32_t SH0DIS : 1;   /*!< [4..4] A/D converter Unit 0 channel dedicated sample & hold
-                                          *   circuit Disconnection detection assist selection                          */
+            uint32_t                : 27;
+            __IOM uint32_t SH0DIS   : 1; /*!< [4..4] Disconnection Detection Assist Mode Selection                      */
             uint32_t                : 3;
-            __IOM uint32_t SH0DISEN : 1; /*!< [0..0] A/D converter Unit 0 channel dedicated sample & hold
-                                          *   circuit Disconnection detection assist enabled                            */
+            __IOM uint32_t SH0DISEN : 1; /*!< [0..0] Disconnection Detection Assist Enable                              */
 #else
-            __IOM uint32_t SH0DISEN : 1; /*!< [0..0] A/D converter Unit 0 channel dedicated sample & hold
-                                          *   circuit Disconnection detection assist enabled                            */
-            uint32_t              : 3;
-            __IOM uint32_t SH0DIS : 1;   /*!< [4..4] A/D converter Unit 0 channel dedicated sample & hold
-                                          *   circuit Disconnection detection assist selection                          */
-            uint32_t : 27;
+            __IOM uint32_t SH0DISEN : 1; /*!< [0..0] Disconnection Detection Assist Enable                              */
+            uint32_t                : 3;
+            __IOM uint32_t SH0DIS   : 1; /*!< [4..4] Disconnection Detection Assist Mode Selection                      */
+            uint32_t                : 27;
 #endif
         } ADSHDCR0_b;
     };
 
     union
     {
-        __IOM uint32_t ADSHSTR0;       /*!< (@ 0x00000288) Channel-dedicated Sample & Hold Circuit State
+        __IOM uint32_t ADSHSTR0;       /*!< (@ 0x00000288) Channel-Dedicated Sample-and-Hold Circuit State
                                         *                  Register 0                                                 */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 13;
-            __IOM uint32_t SHHST : 3;  /*!< [18..16] A/D converter Unit 0 Channel-dedicated Sample-and-hold
-                                        *   Circuit 0 to 2 Hold Time Setting                                          */
+            __IOM uint32_t SHHST : 3;  /*!< [18..16] Hold Mode Switching Time Setting                                 */
             uint32_t             : 8;
-            __IOM uint32_t SHSST : 8;  /*!< [7..0] A/D converter Unit 0 Channel-dedicated Sample-and-hold
-                                        *   Circuit 0 to 2 Sampling Time Setting                                      */
+            __IOM uint32_t SHSST : 8;  /*!< [7..0] Sampling Time Setting                                              */
 #else
-            __IOM uint32_t SHSST : 8;  /*!< [7..0] A/D converter Unit 0 Channel-dedicated Sample-and-hold
-                                        *   Circuit 0 to 2 Sampling Time Setting                                      */
+            __IOM uint32_t SHSST : 8;  /*!< [7..0] Sampling Time Setting                                              */
             uint32_t             : 8;
-            __IOM uint32_t SHHST : 3;  /*!< [18..16] A/D converter Unit 0 Channel-dedicated Sample-and-hold
-                                        *   Circuit 0 to 2 Hold Time Setting                                          */
-            uint32_t : 13;
+            __IOM uint32_t SHHST : 3;  /*!< [18..16] Hold Mode Switching Time Setting                                 */
+            uint32_t             : 13;
 #endif
         } ADSHSTR0_b;
     };
@@ -2040,24 +1987,24 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCALSHCR;      /*!< (@ 0x000002B0) Channel-dedicated Sample & Hold Circuit Calibration
+        __IOM uint32_t ADCALSHCR;      /*!< (@ 0x000002B0) Channel-Dedicated Sample-and-Hold Circuit Self-Calibration
                                         *                  State Register                                             */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                : 13;
-            __IOM uint32_t CALSHHST : 3; /*!< [18..16] Hold state setting for calibration operation of the
-                                          *   channel-specific sample and hold circuit                                  */
+            __IOM uint32_t CALSHHST : 3; /*!< [18..16] Channel-Dedicated Sample-and-Hold Circuit Self-Calibration
+                                          *   Hold Mode Switching Time Configuration                                    */
             uint32_t                : 8;
-            __IOM uint32_t CALSHSST : 8; /*!< [7..0] Sampling state setting for calibration operation of the
-                                          *   channel-specific sample & hold circuit                                    */
+            __IOM uint32_t CALSHSST : 8; /*!< [7..0] Channel-Dedicated Sample-and-Hold Circuit Self-Calibration
+                                          *   Sampling Time Configuration                                               */
 #else
-            __IOM uint32_t CALSHSST : 8; /*!< [7..0] Sampling state setting for calibration operation of the
-                                          *   channel-specific sample & hold circuit                                    */
+            __IOM uint32_t CALSHSST : 8; /*!< [7..0] Channel-Dedicated Sample-and-Hold Circuit Self-Calibration
+                                          *   Sampling Time Configuration                                               */
             uint32_t                : 8;
-            __IOM uint32_t CALSHHST : 3; /*!< [18..16] Hold state setting for calibration operation of the
-                                          *   channel-specific sample and hold circuit                                  */
+            __IOM uint32_t CALSHHST : 3; /*!< [18..16] Channel-Dedicated Sample-and-Hold Circuit Self-Calibration
+                                          *   Hold Mode Switching Time Configuration                                    */
             uint32_t : 13;
 #endif
         } ADCALSHCR_b;
@@ -2066,40 +2013,40 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADSHSBPCR;      /*!< (@ 0x00000310) Channel-dedicated Sample & Hold Circuit Single-ended
-                                        *                  Input mode Bypass Control Register                         */
+        __IOM uint32_t ADSHSBPCR;      /*!< (@ 0x00000310) Channel-Dedicated Sample-and-Hold Circuit Single-Ended
+                                        *                  Input Mode Bypass Control Register                         */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 13;
-            __IOM uint32_t SHSBN2 : 1; /*!< [18..18] Channel-specific sample & hold circuit Unit 2 Single-ended
-                                        *   input bypass selection (Odd analog channel)                               */
-            __IOM uint32_t SHSBN1 : 1; /*!< [17..17] Channel-specific sample & hold circuit Unit 1 Single-ended
-                                        *   input bypass selection (Odd analog channel)                               */
-            __IOM uint32_t SHSBN0 : 1; /*!< [16..16] Channel-specific sample & hold circuit Unit 0 Single-ended
-                                        *   input bypass selection (Odd analog channel)                               */
+            __IOM uint32_t SHSBN2 : 1; /*!< [18..18] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Single-Ended
+                                        *   Input Bypass Selection (for the Odd-Numbered Analog Channel)              */
+            __IOM uint32_t SHSBN1 : 1; /*!< [17..17] Channel-Dedicated Sample-and-Hold Circuit Unit 1 Single-Ended
+                                        *   Input Bypass Selection (for the Odd-Numbered Analog Channel)              */
+            __IOM uint32_t SHSBN0 : 1; /*!< [16..16] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Single-Ended
+                                        *   Input Bypass Selection (for the Odd-Numbered Analog Channel)              */
             uint32_t              : 13;
-            __IOM uint32_t SHSBP2 : 1; /*!< [2..2] Channel-specific sample & hold circuit Unit 2 Single-ended
-                                        *   input bypass selection (even-numbered analog channels)                    */
-            __IOM uint32_t SHSBP1 : 1; /*!< [1..1] Channel-specific sample & hold circuit Unit 1 Single-ended
-                                        *   input bypass selection (even-numbered analog channels)                    */
-            __IOM uint32_t SHSBP0 : 1; /*!< [0..0] Channel-specific sample & hold circuit Unit 0 Single-ended
-                                        *   input bypass selection (even-numbered analog channels)                    */
+            __IOM uint32_t SHSBP2 : 1; /*!< [2..2] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Single-Ended
+                                        *   Input Bypass Selection (for the Even-Numbered Analog Channel)             */
+            __IOM uint32_t SHSBP1 : 1; /*!< [1..1] Channel-Dedicated Sample-and-Hold Circuit Unit 1 Single-Ended
+                                        *   Input Bypass Selection (for the Even-Numbered Analog Channel)             */
+            __IOM uint32_t SHSBP0 : 1; /*!< [0..0] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Single-Ended
+                                        *   Input Bypass Selection (for the Even-Numbered Analog Channel)             */
 #else
-            __IOM uint32_t SHSBP0 : 1; /*!< [0..0] Channel-specific sample & hold circuit Unit 0 Single-ended
-                                        *   input bypass selection (even-numbered analog channels)                    */
-            __IOM uint32_t SHSBP1 : 1; /*!< [1..1] Channel-specific sample & hold circuit Unit 1 Single-ended
-                                        *   input bypass selection (even-numbered analog channels)                    */
-            __IOM uint32_t SHSBP2 : 1; /*!< [2..2] Channel-specific sample & hold circuit Unit 2 Single-ended
-                                        *   input bypass selection (even-numbered analog channels)                    */
+            __IOM uint32_t SHSBP0 : 1; /*!< [0..0] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Single-Ended
+                                        *   Input Bypass Selection (for the Even-Numbered Analog Channel)             */
+            __IOM uint32_t SHSBP1 : 1; /*!< [1..1] Channel-Dedicated Sample-and-Hold Circuit Unit 1 Single-Ended
+                                        *   Input Bypass Selection (for the Even-Numbered Analog Channel)             */
+            __IOM uint32_t SHSBP2 : 1; /*!< [2..2] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Single-Ended
+                                        *   Input Bypass Selection (for the Even-Numbered Analog Channel)             */
             uint32_t              : 13;
-            __IOM uint32_t SHSBN0 : 1; /*!< [16..16] Channel-specific sample & hold circuit Unit 0 Single-ended
-                                        *   input bypass selection (Odd analog channel)                               */
-            __IOM uint32_t SHSBN1 : 1; /*!< [17..17] Channel-specific sample & hold circuit Unit 1 Single-ended
-                                        *   input bypass selection (Odd analog channel)                               */
-            __IOM uint32_t SHSBN2 : 1; /*!< [18..18] Channel-specific sample & hold circuit Unit 2 Single-ended
-                                        *   input bypass selection (Odd analog channel)                               */
+            __IOM uint32_t SHSBN0 : 1; /*!< [16..16] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Single-Ended
+                                        *   Input Bypass Selection (for the Odd-Numbered Analog Channel)              */
+            __IOM uint32_t SHSBN1 : 1; /*!< [17..17] Channel-Dedicated Sample-and-Hold Circuit Unit 1 Single-Ended
+                                        *   Input Bypass Selection (for the Odd-Numbered Analog Channel)              */
+            __IOM uint32_t SHSBN2 : 1; /*!< [18..18] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Single-Ended
+                                        *   Input Bypass Selection (for the Odd-Numbered Analog Channel)              */
             uint32_t : 13;
 #endif
         } ADSHSBPCR_b;
@@ -2107,18 +2054,18 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADSHDBPCR;      /*!< (@ 0x00000314) Channel-dedicated Sample & Hold Circuit Differential
+        __IOM uint32_t ADSHDBPCR;      /*!< (@ 0x00000314) Channel-Dedicated Sample-and-Hold Circuit Differential
                                         *                  Input Mode Bypass Control Register                         */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 20;
-            __IOM uint32_t SHDBPn : 12; /*!< [11..0] Scan group n channel dedicated sample & hold circuit
-                                         *   Differential input bypass selection                                       */
+            __IOM uint32_t SHDBPn : 12; /*!< [11..0] Scan Group n Channel Dedicated Sample-and-Hold Circuit
+                                         *   Differential Input Bypass Selection                                       */
 #else
-            __IOM uint32_t SHDBPn : 12; /*!< [11..0] Scan group n channel dedicated sample & hold circuit
-                                         *   Differential input bypass selection                                       */
+            __IOM uint32_t SHDBPn : 12; /*!< [11..0] Scan Group n Channel Dedicated Sample-and-Hold Circuit
+                                         *   Differential Input Bypass Selection                                       */
             uint32_t : 20;
 #endif
         } ADSHDBPCR_b;
@@ -2126,60 +2073,60 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADSHSDCR0;      /*!< (@ 0x00000318) Channel-dedicated Sample & Hold Circuit Diagnosis
-                                        *                  Control Register0                                          */
+        __IOM uint32_t ADSHSDCR0;      /*!< (@ 0x00000318) Channel-Dedicated Sample-and-Hold Circuit Self-Diagnosis
+                                        *                  Control Register 0                                         */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG7 : 3; /*!< [30..28] Scan group 7 channel dedicated sample & hold circuit
-                                         *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG7 : 3; /*!< [30..28] Scan Group 7 Channel-Dedicated Sample-and-Hold Circuit
+                                         *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG6 : 3; /*!< [26..24] Scan group 6 channel dedicated sample & hold circuit
-                                         *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG6 : 3; /*!< [26..24] Scan Group 6 Channel-Dedicated Sample-and-Hold Circuit
+                                         *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG5 : 3; /*!< [22..20] Scan group 5 channel dedicated sample & hold circuit
-                                         *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG5 : 3; /*!< [22..20] Scan Group 5 Channel-Dedicated Sample-and-Hold Circuit
+                                         *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG4 : 3; /*!< [18..16] Scan group 4 channel dedicated sample & hold circuit
-                                         *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG4 : 3; /*!< [18..16] Scan Group 4 Channel-Dedicated Sample-and-Hold Circuit
+                                         *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG3 : 3; /*!< [14..12] Scan group 3 channel dedicated sample & hold circuit
-                                         *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG3 : 3; /*!< [14..12] Scan Group 3 Channel-Dedicated Sample-and-Hold Circuit
+                                         *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG2 : 3; /*!< [10..8] Scan group 2 channel dedicated sample & hold circuit
-                                         *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG2 : 3; /*!< [10..8] Scan Group 2 Channel-Dedicated Sample-and-Hold Circuit
+                                         *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG1 : 3; /*!< [6..4] Scan group 1 channel dedicated sample & hold circuit
-                                         *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG1 : 3; /*!< [6..4] Scan Group 1 Channel-Dedicated Sample-and-Hold Circuit
+                                         *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG0 : 3; /*!< [2..0] Scan group 0 channel dedicated sample & hold circuit
-                                         *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG0 : 3; /*!< [2..0] Scan Group 0 Channel-Dedicated Sample-and-Hold Circuit
+                                         *   Self-Diagnosis Voltage Select                                             */
 #else
-            __IOM uint32_t SHDIAG0 : 3; /*!< [2..0] Scan group 0 channel dedicated sample & hold circuit
-                                         *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG0 : 3; /*!< [2..0] Scan Group 0 Channel-Dedicated Sample-and-Hold Circuit
+                                         *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG1 : 3; /*!< [6..4] Scan group 1 channel dedicated sample & hold circuit
-                                         *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG1 : 3; /*!< [6..4] Scan Group 1 Channel-Dedicated Sample-and-Hold Circuit
+                                         *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG2 : 3; /*!< [10..8] Scan group 2 channel dedicated sample & hold circuit
-                                         *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG2 : 3; /*!< [10..8] Scan Group 2 Channel-Dedicated Sample-and-Hold Circuit
+                                         *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG3 : 3; /*!< [14..12] Scan group 3 channel dedicated sample & hold circuit
-                                         *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG3 : 3; /*!< [14..12] Scan Group 3 Channel-Dedicated Sample-and-Hold Circuit
+                                         *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG4 : 3; /*!< [18..16] Scan group 4 channel dedicated sample & hold circuit
-                                         *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG4 : 3; /*!< [18..16] Scan Group 4 Channel-Dedicated Sample-and-Hold Circuit
+                                         *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG5 : 3; /*!< [22..20] Scan group 5 channel dedicated sample & hold circuit
-                                         *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG5 : 3; /*!< [22..20] Scan Group 5 Channel-Dedicated Sample-and-Hold Circuit
+                                         *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG6 : 3; /*!< [26..24] Scan group 6 channel dedicated sample & hold circuit
-                                         *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG6 : 3; /*!< [26..24] Scan Group 6 Channel-Dedicated Sample-and-Hold Circuit
+                                         *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG7 : 3; /*!< [30..28] Scan group 7 channel dedicated sample & hold circuit
-                                         *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG7 : 3; /*!< [30..28] Scan Group 7 Channel-Dedicated Sample-and-Hold Circuit
+                                         *   Self-Diagnosis Voltage Select                                             */
             uint32_t : 1;
 #endif
         } ADSHSDCR0_b;
@@ -2187,36 +2134,36 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADSHSDCR1;      /*!< (@ 0x0000031C) Channel-dedicated Sample & Hold Circuit Diagnosis
-                                        *                  Control Register1                                          */
+        __IOM uint32_t ADSHSDCR1;      /*!< (@ 0x0000031C) Channel-Dedicated Sample-and-Hold Circuit Self-Diagnosis
+                                        *                  Control Register 1                                         */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                : 17;
-            __IOM uint32_t SHDIAG11 : 3; /*!< [14..12] Scan group 11 channel dedicated sample & hold circuit
-                                          *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG11 : 3; /*!< [14..12] Scan Group 11 Channel-Dedicated Sample-and-Hold Circuit
+                                          *   Self-Diagnosis Voltage Select                                             */
             uint32_t                : 1;
-            __IOM uint32_t SHDIAG10 : 3; /*!< [10..8] Scan group 10 channel dedicated sample & hold circuit
-                                          *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG10 : 3; /*!< [10..8] Scan Group 10 Channel-Dedicated Sample-and-Hold Circuit
+                                          *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG9 : 3;  /*!< [6..4] Scan group 9 channel dedicated sample & hold circuit
-                                          *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG9 : 3;  /*!< [6..4] Scan Group 9 Channel-Dedicated Sample-and-Hold Circuit
+                                          *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG8 : 3;  /*!< [2..0] Scan group 8 channel dedicated sample & hold circuit
-                                          *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG8 : 3;  /*!< [2..0] Scan Group 8 Channel-Dedicated Sample-and-Hold Circuit
+                                          *   Self-Diagnosis Voltage Select                                             */
 #else
-            __IOM uint32_t SHDIAG8 : 3;  /*!< [2..0] Scan group 8 channel dedicated sample & hold circuit
-                                          *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG8 : 3;  /*!< [2..0] Scan Group 8 Channel-Dedicated Sample-and-Hold Circuit
+                                          *   Self-Diagnosis Voltage Select                                             */
             uint32_t               : 1;
-            __IOM uint32_t SHDIAG9 : 3;  /*!< [6..4] Scan group 9 channel dedicated sample & hold circuit
-                                          *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG9 : 3;  /*!< [6..4] Scan Group 9 Channel-Dedicated Sample-and-Hold Circuit
+                                          *   Self-Diagnosis Voltage Select                                             */
             uint32_t                : 1;
-            __IOM uint32_t SHDIAG10 : 3; /*!< [10..8] Scan group 10 channel dedicated sample & hold circuit
-                                          *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG10 : 3; /*!< [10..8] Scan Group 10 Channel-Dedicated Sample-and-Hold Circuit
+                                          *   Self-Diagnosis Voltage Select                                             */
             uint32_t                : 1;
-            __IOM uint32_t SHDIAG11 : 3; /*!< [14..12] Scan group 11 channel dedicated sample & hold circuit
-                                          *   Self-diagnostic voltage selection                                         */
+            __IOM uint32_t SHDIAG11 : 3; /*!< [14..12] Scan Group 11 Channel-Dedicated Sample-and-Hold Circuit
+                                          *   Self-Diagnosis Voltage Select                                             */
             uint32_t : 17;
 #endif
         } ADSHSDCR1_b;
@@ -2241,7 +2188,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADDFSR0;        /*!< (@ 0x00000340) A/D Converter Digital Filter Selection Register
+        __IOM uint32_t ADDFSR0;        /*!< (@ 0x00000340) A/D Convertor Digital Filter Selection Register
                                         *                  0                                                          */
 
         struct
@@ -2278,7 +2225,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADDFSR1;        /*!< (@ 0x00000344) A/D Converter Digital Filter Selection Register
+        __IOM uint32_t ADDFSR1;        /*!< (@ 0x00000344) A/D Convertor Digital Filter Selection Register
                                         *                  1                                                          */
 
         struct
@@ -2315,7 +2262,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADDFSR2;        /*!< (@ 0x00000348) A/D Converter Digital Filter Selection Register
+        __IOM uint32_t ADDFSR2;        /*!< (@ 0x00000348) A/D Convertor Digital Filter Selection Register
                                         *                  2                                                          */
 
         struct
@@ -2359,9 +2306,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 16;
-            __IOM uint32_t UOFSET : 16; /*!< [15..0] User offset table 0 Offset setting                                */
+            __IOM uint32_t UOFSET : 16; /*!< [15..0] User Offset Table 0                                               */
 #else
-            __IOM uint32_t UOFSET : 16; /*!< [15..0] User offset table 0 Offset setting                                */
+            __IOM uint32_t UOFSET : 16; /*!< [15..0] User Offset Table 0                                               */
             uint32_t              : 16;
 #endif
         } ADUOFTR0_b;
@@ -2375,9 +2322,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 16;
-            __IOM uint32_t UOFSET : 16; /*!< [15..0] User offset table 1 Offset setting                                */
+            __IOM uint32_t UOFSET : 16; /*!< [15..0] User Offset Table 1                                               */
 #else
-            __IOM uint32_t UOFSET : 16; /*!< [15..0] User offset table 1 Offset setting                                */
+            __IOM uint32_t UOFSET : 16; /*!< [15..0] User Offset Table 1                                               */
             uint32_t              : 16;
 #endif
         } ADUOFTR1_b;
@@ -2391,9 +2338,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 16;
-            __IOM uint32_t UOFSET : 16; /*!< [15..0] User offset table 2 Offset setting                                */
+            __IOM uint32_t UOFSET : 16; /*!< [15..0] User Offset Table 2                                               */
 #else
-            __IOM uint32_t UOFSET : 16; /*!< [15..0] User offset table 2 Offset setting                                */
+            __IOM uint32_t UOFSET : 16; /*!< [15..0] User Offset Table 2                                               */
             uint32_t              : 16;
 #endif
         } ADUOFTR2_b;
@@ -2407,9 +2354,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 16;
-            __IOM uint32_t UOFSET : 16; /*!< [15..0] User offset table 3 Offset setting                                */
+            __IOM uint32_t UOFSET : 16; /*!< [15..0] User Offset Table 3                                               */
 #else
-            __IOM uint32_t UOFSET : 16; /*!< [15..0] User offset table 3 Offset setting                                */
+            __IOM uint32_t UOFSET : 16; /*!< [15..0] User Offset Table 3                                               */
             uint32_t              : 16;
 #endif
         } ADUOFTR3_b;
@@ -2423,9 +2370,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 16;
-            __IOM uint32_t UOFSET : 16; /*!< [15..0] User offset table 4 Offset setting                                */
+            __IOM uint32_t UOFSET : 16; /*!< [15..0] User Offset Table 4                                               */
 #else
-            __IOM uint32_t UOFSET : 16; /*!< [15..0] User offset table 4 Offset setting                                */
+            __IOM uint32_t UOFSET : 16; /*!< [15..0] User Offset Table 4                                               */
             uint32_t              : 16;
 #endif
         } ADUOFTR4_b;
@@ -2439,9 +2386,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 16;
-            __IOM uint32_t UOFSET : 16; /*!< [15..0] User offset table 5 Offset setting                                */
+            __IOM uint32_t UOFSET : 16; /*!< [15..0] User Offset Table 5                                               */
 #else
-            __IOM uint32_t UOFSET : 16; /*!< [15..0] User offset table 5 Offset setting                                */
+            __IOM uint32_t UOFSET : 16; /*!< [15..0] User Offset Table 5                                               */
             uint32_t              : 16;
 #endif
         } ADUOFTR5_b;
@@ -2455,9 +2402,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 16;
-            __IOM uint32_t UOFSET : 16; /*!< [15..0] User offset table 6 Offset setting                                */
+            __IOM uint32_t UOFSET : 16; /*!< [15..0] User Offset Table 6                                               */
 #else
-            __IOM uint32_t UOFSET : 16; /*!< [15..0] User offset table 6 Offset setting                                */
+            __IOM uint32_t UOFSET : 16; /*!< [15..0] User Offset Table 6                                               */
             uint32_t              : 16;
 #endif
         } ADUOFTR6_b;
@@ -2471,9 +2418,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 16;
-            __IOM uint32_t UOFSET : 16; /*!< [15..0] User offset table 7 Offset setting                                */
+            __IOM uint32_t UOFSET : 16; /*!< [15..0] User Offset Table 7                                               */
 #else
-            __IOM uint32_t UOFSET : 16; /*!< [15..0] User offset table 7 Offset setting                                */
+            __IOM uint32_t UOFSET : 16; /*!< [15..0] User Offset Table 7                                               */
             uint32_t              : 16;
 #endif
         } ADUOFTR7_b;
@@ -2646,11 +2593,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter clip table 0 Upper limit setting                         */
-            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter clip table 0 Lower limit setting                          */
+            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter Clip Table 0: Upper-side Limit Value                     */
+            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter Clip Table 0: Lower-side Limit Value                      */
 #else
-            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter clip table 0 Lower limit setting                          */
-            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter clip table 0 Upper limit setting                         */
+            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter Clip Table 0: Lower-side Limit Value                      */
+            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter Clip Table 0: Upper-side Limit Value                     */
 #endif
         } ADLIMTR0_b;
     };
@@ -2662,11 +2609,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter clip table 1 Upper limit setting                         */
-            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter clip table 1 Lower limit setting                          */
+            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter Clip Table 1: Upper-side Limit Value                     */
+            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter Clip Table 1: Lower-side Limit Value                      */
 #else
-            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter clip table 1 Lower limit setting                          */
-            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter clip table 1 Upper limit setting                         */
+            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter Clip Table 1: Lower-side Limit Value                      */
+            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter Clip Table 1: Upper-side Limit Value                     */
 #endif
         } ADLIMTR1_b;
     };
@@ -2678,11 +2625,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter clip table 2 Upper limit setting                         */
-            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter clip table 2 Lower limit setting                          */
+            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter Clip Table 2: Upper-side Limit Value                     */
+            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter Clip Table 2: Lower-side Limit Value                      */
 #else
-            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter clip table 2 Lower limit setting                          */
-            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter clip table 2 Upper limit setting                         */
+            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter Clip Table 2: Lower-side Limit Value                      */
+            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter Clip Table 2: Upper-side Limit Value                     */
 #endif
         } ADLIMTR2_b;
     };
@@ -2694,11 +2641,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter clip table 3 Upper limit setting                         */
-            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter clip table 3 Lower limit setting                          */
+            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter Clip Table 3: Upper-side Limit Value                     */
+            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter Clip Table 3: Lower-side Limit Value                      */
 #else
-            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter clip table 3 Lower limit setting                          */
-            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter clip table 3 Upper limit setting                         */
+            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter Clip Table 3: Lower-side Limit Value                      */
+            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter Clip Table 3: Upper-side Limit Value                     */
 #endif
         } ADLIMTR3_b;
     };
@@ -2710,11 +2657,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter clip table 4 Upper limit setting                         */
-            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter clip table 4 Lower limit setting                          */
+            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter Clip Table 4: Upper-side Limit Value                     */
+            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter Clip Table 4: Lower-side Limit Value                      */
 #else
-            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter clip table 4 Lower limit setting                          */
-            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter clip table 4 Upper limit setting                         */
+            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter Clip Table 4: Lower-side Limit Value                      */
+            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter Clip Table 4: Upper-side Limit Value                     */
 #endif
         } ADLIMTR4_b;
     };
@@ -2726,11 +2673,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter clip table 5 Upper limit setting                         */
-            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter clip table 5 Lower limit setting                          */
+            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter Clip Table 5: Upper-side Limit Value                     */
+            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter Clip Table 5: Lower-side Limit Value                      */
 #else
-            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter clip table 5 Lower limit setting                          */
-            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter clip table 5 Upper limit setting                         */
+            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter Clip Table 5: Lower-side Limit Value                      */
+            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter Clip Table 5: Upper-side Limit Value                     */
 #endif
         } ADLIMTR5_b;
     };
@@ -2742,11 +2689,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter clip table 6 Upper limit setting                         */
-            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter clip table 6 Lower limit setting                          */
+            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter Clip Table 6: Upper-side Limit Value                     */
+            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter Clip Table 6: Lower-side Limit Value                      */
 #else
-            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter clip table 6 Lower limit setting                          */
-            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter clip table 6 Upper limit setting                         */
+            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter Clip Table 6: Lower-side Limit Value                      */
+            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter Clip Table 6: Upper-side Limit Value                     */
 #endif
         } ADLIMTR6_b;
     };
@@ -2758,11 +2705,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter clip table 7 Upper limit setting                         */
-            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter clip table 7 Lower limit setting                          */
+            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter Clip Table 7: Upper-side Limit Value                     */
+            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter Clip Table 7: Lower-side Limit Value                      */
 #else
-            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter clip table 7 Lower limit setting                          */
-            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter clip table 7 Upper limit setting                         */
+            __IOM uint32_t LIML : 16;  /*!< [15..0] Limiter Clip Table 7: Lower-side Limit Value                      */
+            __IOM uint32_t LIMU : 16;  /*!< [31..16] Limiter Clip Table 7: Upper-side Limit Value                     */
 #endif
         } ADLIMTR7_b;
     };
@@ -2977,21 +2924,21 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 6;
-            __IOM uint32_t CMPMD3 : 2; /*!< [25..24] Compare Match 3 Comparison Mode Selection                        */
+            __IOM uint32_t CMPMD3 : 2; /*!< [25..24] Compare Match 3: Match Mode Selection                            */
             uint32_t              : 6;
-            __IOM uint32_t CMPMD2 : 2; /*!< [17..16] Compare Match 2 Comparison Mode Selection                        */
+            __IOM uint32_t CMPMD2 : 2; /*!< [17..16] Compare Match 2: Match Mode Selection                            */
             uint32_t              : 6;
-            __IOM uint32_t CMPMD1 : 2; /*!< [9..8] Compare Match 1 Comparison Mode Selection                          */
+            __IOM uint32_t CMPMD1 : 2; /*!< [9..8] Compare Match 1: Match Mode Selection                              */
             uint32_t              : 6;
-            __IOM uint32_t CMPMD0 : 2; /*!< [1..0] Compare Match 0 Comparison Mode Selection                          */
+            __IOM uint32_t CMPMD0 : 2; /*!< [1..0] Compare Match 0: Match Mode Selection                              */
 #else
-            __IOM uint32_t CMPMD0 : 2; /*!< [1..0] Compare Match 0 Comparison Mode Selection                          */
+            __IOM uint32_t CMPMD0 : 2; /*!< [1..0] Compare Match 0: Match Mode Selection                              */
             uint32_t              : 6;
-            __IOM uint32_t CMPMD1 : 2; /*!< [9..8] Compare Match 1 Comparison Mode Selection                          */
+            __IOM uint32_t CMPMD1 : 2; /*!< [9..8] Compare Match 1: Match Mode Selection                              */
             uint32_t              : 6;
-            __IOM uint32_t CMPMD2 : 2; /*!< [17..16] Compare Match 2 Comparison Mode Selection                        */
+            __IOM uint32_t CMPMD2 : 2; /*!< [17..16] Compare Match 2: Match Mode Selection                            */
             uint32_t              : 6;
-            __IOM uint32_t CMPMD3 : 2; /*!< [25..24] Compare Match 3 Comparison Mode Selection                        */
+            __IOM uint32_t CMPMD3 : 2; /*!< [25..24] Compare Match 3: Match Mode Selection                            */
             uint32_t              : 6;
 #endif
         } ADCMPMDR0_b;
@@ -3005,21 +2952,21 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 6;
-            __IOM uint32_t CMPMD7 : 2; /*!< [25..24] Compare Match 7 Comparison Mode Selection                        */
+            __IOM uint32_t CMPMD7 : 2; /*!< [25..24] Compare Match 7: Match Mode Selection                            */
             uint32_t              : 6;
-            __IOM uint32_t CMPMD6 : 2; /*!< [17..16] Compare Match 6 Comparison Mode Selection                        */
+            __IOM uint32_t CMPMD6 : 2; /*!< [17..16] Compare Match 6: Match Mode Selection                            */
             uint32_t              : 6;
-            __IOM uint32_t CMPMD5 : 2; /*!< [9..8] Compare Match 5 Comparison Mode Selection                          */
+            __IOM uint32_t CMPMD5 : 2; /*!< [9..8] Compare Match 5: Match Mode Selection                              */
             uint32_t              : 6;
-            __IOM uint32_t CMPMD4 : 2; /*!< [1..0] Compare Match 4 Comparison Mode Selection                          */
+            __IOM uint32_t CMPMD4 : 2; /*!< [1..0] Compare Match 4: Match Mode Selection                              */
 #else
-            __IOM uint32_t CMPMD4 : 2; /*!< [1..0] Compare Match 4 Comparison Mode Selection                          */
+            __IOM uint32_t CMPMD4 : 2; /*!< [1..0] Compare Match 4: Match Mode Selection                              */
             uint32_t              : 6;
-            __IOM uint32_t CMPMD5 : 2; /*!< [9..8] Compare Match 5 Comparison Mode Selection                          */
+            __IOM uint32_t CMPMD5 : 2; /*!< [9..8] Compare Match 5: Match Mode Selection                              */
             uint32_t              : 6;
-            __IOM uint32_t CMPMD6 : 2; /*!< [17..16] Compare Match 6 Comparison Mode Selection                        */
+            __IOM uint32_t CMPMD6 : 2; /*!< [17..16] Compare Match 6: Match Mode Selection                            */
             uint32_t              : 6;
-            __IOM uint32_t CMPMD7 : 2; /*!< [25..24] Compare Match 7 Comparison Mode Selection                        */
+            __IOM uint32_t CMPMD7 : 2; /*!< [25..24] Compare Match 7: Match Mode Selection                            */
             uint32_t              : 6;
 #endif
         } ADCMPMDR1_b;
@@ -3033,11 +2980,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-side level                          */
-            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-side level                            */
+            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-Side Level                          */
+            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-Side Level                            */
 #else
-            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-side level                            */
-            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-side level                          */
+            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-Side Level                            */
+            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-Side Level                          */
 #endif
         } ADCMPTBR0_b;
     };
@@ -3049,11 +2996,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-side level                          */
-            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-side level                            */
+            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-Side Level                          */
+            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-Side Level                            */
 #else
-            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-side level                            */
-            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-side level                          */
+            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-Side Level                            */
+            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-Side Level                          */
 #endif
         } ADCMPTBR1_b;
     };
@@ -3065,11 +3012,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-side level                          */
-            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-side level                            */
+            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-Side Level                          */
+            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-Side Level                            */
 #else
-            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-side level                            */
-            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-side level                          */
+            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-Side Level                            */
+            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-Side Level                          */
 #endif
         } ADCMPTBR2_b;
     };
@@ -3081,11 +3028,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-side level                          */
-            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-side level                            */
+            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-Side Level                          */
+            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-Side Level                            */
 #else
-            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-side level                            */
-            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-side level                          */
+            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-Side Level                            */
+            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-Side Level                          */
 #endif
         } ADCMPTBR3_b;
     };
@@ -3097,11 +3044,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-side level                          */
-            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-side level                            */
+            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-Side Level                          */
+            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-Side Level                            */
 #else
-            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-side level                            */
-            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-side level                          */
+            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-Side Level                            */
+            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-Side Level                          */
 #endif
         } ADCMPTBR4_b;
     };
@@ -3113,11 +3060,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-side level                          */
-            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-side level                            */
+            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-Side Level                          */
+            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-Side Level                            */
 #else
-            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-side level                            */
-            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-side level                          */
+            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-Side Level                            */
+            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-Side Level                          */
 #endif
         } ADCMPTBR5_b;
     };
@@ -3129,11 +3076,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-side level                          */
-            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-side level                            */
+            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-Side Level                          */
+            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-Side Level                            */
 #else
-            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-side level                            */
-            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-side level                          */
+            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-Side Level                            */
+            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-Side Level                          */
 #endif
         } ADCMPTBR6_b;
     };
@@ -3145,11 +3092,11 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-side level                          */
-            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-side level                            */
+            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-Side Level                          */
+            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-Side Level                            */
 #else
-            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-side level                            */
-            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-side level                          */
+            __IOM uint32_t CMPTBL : 16; /*!< [15..0] Compare Match Table n : Low-Side Level                            */
+            __IOM uint32_t CMPTBH : 16; /*!< [31..16] Compare Match Table n : High-Side Level                          */
 #endif
         } ADCMPTBR7_b;
     };
@@ -3221,7 +3168,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADFIFOINTCR;    /*!< (@ 0x000004C4) FIFO interrupt enable Register                             */
+        __IOM uint32_t ADFIFOINTCR;    /*!< (@ 0x000004C4) FIFO Interrupt Enable Register                             */
 
         struct
         {
@@ -3380,7 +3327,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR0;        /*!< (@ 0x00000600) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR0;        /*!< (@ 0x00000600) A/D Conversion Channel Configuration Register
                                         *                  0                                                          */
 
         struct
@@ -3462,7 +3409,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -3472,7 +3419,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC0_b;
@@ -3480,7 +3427,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR1;        /*!< (@ 0x00000610) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR1;        /*!< (@ 0x00000610) A/D Conversion Channel Configuration Register
                                         *                  1                                                          */
 
         struct
@@ -3562,7 +3509,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -3572,7 +3519,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC1_b;
@@ -3580,7 +3527,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR2;        /*!< (@ 0x00000620) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR2;        /*!< (@ 0x00000620) A/D Conversion Channel Configuration Register
                                         *                  2                                                          */
 
         struct
@@ -3662,7 +3609,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -3672,7 +3619,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC2_b;
@@ -3680,7 +3627,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR3;        /*!< (@ 0x00000630) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR3;        /*!< (@ 0x00000630) A/D Conversion Channel Configuration Register
                                         *                  3                                                          */
 
         struct
@@ -3762,7 +3709,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -3772,7 +3719,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC3_b;
@@ -3780,7 +3727,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR4;        /*!< (@ 0x00000640) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR4;        /*!< (@ 0x00000640) A/D Conversion Channel Configuration Register
                                         *                  4                                                          */
 
         struct
@@ -3862,7 +3809,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -3872,7 +3819,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC4_b;
@@ -3880,7 +3827,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR5;        /*!< (@ 0x00000650) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR5;        /*!< (@ 0x00000650) A/D Conversion Channel Configuration Register
                                         *                  5                                                          */
 
         struct
@@ -3962,7 +3909,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -3972,7 +3919,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC5_b;
@@ -3980,7 +3927,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR6;        /*!< (@ 0x00000660) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR6;        /*!< (@ 0x00000660) A/D Conversion Channel Configuration Register
                                         *                  6                                                          */
 
         struct
@@ -4062,7 +4009,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -4072,7 +4019,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC6_b;
@@ -4080,7 +4027,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR7;        /*!< (@ 0x00000670) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR7;        /*!< (@ 0x00000670) A/D Conversion Channel Configuration Register
                                         *                  7                                                          */
 
         struct
@@ -4162,7 +4109,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -4172,7 +4119,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC7_b;
@@ -4180,7 +4127,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR8;        /*!< (@ 0x00000680) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR8;        /*!< (@ 0x00000680) A/D Conversion Channel Configuration Register
                                         *                  8                                                          */
 
         struct
@@ -4262,7 +4209,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -4272,7 +4219,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC8_b;
@@ -4280,7 +4227,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR9;        /*!< (@ 0x00000690) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR9;        /*!< (@ 0x00000690) A/D Conversion Channel Configuration Register
                                         *                  9                                                          */
 
         struct
@@ -4362,7 +4309,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -4372,7 +4319,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC9_b;
@@ -4380,7 +4327,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR10;       /*!< (@ 0x000006A0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR10;       /*!< (@ 0x000006A0) A/D Conversion Channel Configuration Register
                                         *                  10                                                         */
 
         struct
@@ -4462,7 +4409,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -4472,7 +4419,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC10_b;
@@ -4480,7 +4427,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR11;       /*!< (@ 0x000006B0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR11;       /*!< (@ 0x000006B0) A/D Conversion Channel Configuration Register
                                         *                  11                                                         */
 
         struct
@@ -4562,7 +4509,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -4572,7 +4519,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC11_b;
@@ -4580,7 +4527,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR12;       /*!< (@ 0x000006C0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR12;       /*!< (@ 0x000006C0) A/D Conversion Channel Configuration Register
                                         *                  12                                                         */
 
         struct
@@ -4662,7 +4609,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -4672,7 +4619,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC12_b;
@@ -4680,7 +4627,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR13;       /*!< (@ 0x000006D0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR13;       /*!< (@ 0x000006D0) A/D Conversion Channel Configuration Register
                                         *                  13                                                         */
 
         struct
@@ -4762,7 +4709,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -4772,7 +4719,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC13_b;
@@ -4780,7 +4727,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR14;       /*!< (@ 0x000006E0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR14;       /*!< (@ 0x000006E0) A/D Conversion Channel Configuration Register
                                         *                  14                                                         */
 
         struct
@@ -4862,7 +4809,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -4872,7 +4819,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC14_b;
@@ -4880,7 +4827,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR15;       /*!< (@ 0x000006F0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR15;       /*!< (@ 0x000006F0) A/D Conversion Channel Configuration Register
                                         *                  15                                                         */
 
         struct
@@ -4962,7 +4909,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -4972,7 +4919,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC15_b;
@@ -4980,7 +4927,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR16;       /*!< (@ 0x00000700) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR16;       /*!< (@ 0x00000700) A/D Conversion Channel Configuration Register
                                         *                  16                                                         */
 
         struct
@@ -5062,7 +5009,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -5072,7 +5019,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC16_b;
@@ -5080,7 +5027,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR17;       /*!< (@ 0x00000710) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR17;       /*!< (@ 0x00000710) A/D Conversion Channel Configuration Register
                                         *                  17                                                         */
 
         struct
@@ -5162,7 +5109,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -5172,7 +5119,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC17_b;
@@ -5180,7 +5127,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR18;       /*!< (@ 0x00000720) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR18;       /*!< (@ 0x00000720) A/D Conversion Channel Configuration Register
                                         *                  18                                                         */
 
         struct
@@ -5262,7 +5209,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -5272,7 +5219,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC18_b;
@@ -5280,7 +5227,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR19;       /*!< (@ 0x00000730) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR19;       /*!< (@ 0x00000730) A/D Conversion Channel Configuration Register
                                         *                  19                                                         */
 
         struct
@@ -5362,7 +5309,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -5372,7 +5319,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC19_b;
@@ -5380,7 +5327,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR20;       /*!< (@ 0x00000740) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR20;       /*!< (@ 0x00000740) A/D Conversion Channel Configuration Register
                                         *                  20                                                         */
 
         struct
@@ -5462,7 +5409,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -5472,7 +5419,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC20_b;
@@ -5480,7 +5427,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR21;       /*!< (@ 0x00000750) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR21;       /*!< (@ 0x00000750) A/D Conversion Channel Configuration Register
                                         *                  21                                                         */
 
         struct
@@ -5562,7 +5509,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -5572,7 +5519,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC21_b;
@@ -5580,7 +5527,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR22;       /*!< (@ 0x00000760) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR22;       /*!< (@ 0x00000760) A/D Conversion Channel Configuration Register
                                         *                  22                                                         */
 
         struct
@@ -5662,7 +5609,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -5672,7 +5619,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC22_b;
@@ -5680,7 +5627,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR23;       /*!< (@ 0x00000770) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR23;       /*!< (@ 0x00000770) A/D Conversion Channel Configuration Register
                                         *                  23                                                         */
 
         struct
@@ -5762,7 +5709,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -5772,7 +5719,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC23_b;
@@ -5780,7 +5727,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR24;       /*!< (@ 0x00000780) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR24;       /*!< (@ 0x00000780) A/D Conversion Channel Configuration Register
                                         *                  24                                                         */
 
         struct
@@ -5862,7 +5809,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -5872,7 +5819,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC24_b;
@@ -5880,7 +5827,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR25;       /*!< (@ 0x00000790) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR25;       /*!< (@ 0x00000790) A/D Conversion Channel Configuration Register
                                         *                  25                                                         */
 
         struct
@@ -5962,7 +5909,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -5972,7 +5919,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC25_b;
@@ -5980,7 +5927,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR26;       /*!< (@ 0x000007A0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR26;       /*!< (@ 0x000007A0) A/D Conversion Channel Configuration Register
                                         *                  26                                                         */
 
         struct
@@ -6062,7 +6009,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -6072,7 +6019,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC26_b;
@@ -6080,7 +6027,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR27;       /*!< (@ 0x000007B0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR27;       /*!< (@ 0x000007B0) A/D Conversion Channel Configuration Register
                                         *                  27                                                         */
 
         struct
@@ -6162,7 +6109,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -6172,7 +6119,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC27_b;
@@ -6180,7 +6127,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR28;       /*!< (@ 0x000007C0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR28;       /*!< (@ 0x000007C0) A/D Conversion Channel Configuration Register
                                         *                  28                                                         */
 
         struct
@@ -6262,7 +6209,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -6272,7 +6219,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC28_b;
@@ -6280,7 +6227,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR29;       /*!< (@ 0x000007D0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR29;       /*!< (@ 0x000007D0) A/D Conversion Channel Configuration Register
                                         *                  29                                                         */
 
         struct
@@ -6362,7 +6309,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -6372,7 +6319,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC29_b;
@@ -6380,7 +6327,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR30;       /*!< (@ 0x000007E0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR30;       /*!< (@ 0x000007E0) A/D Conversion Channel Configuration Register
                                         *                  30                                                         */
 
         struct
@@ -6462,7 +6409,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -6472,7 +6419,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC30_b;
@@ -6480,7 +6427,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR31;       /*!< (@ 0x000007F0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR31;       /*!< (@ 0x000007F0) A/D Conversion Channel Configuration Register
                                         *                  31                                                         */
 
         struct
@@ -6562,7 +6509,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -6572,7 +6519,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC31_b;
@@ -6580,7 +6527,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR32;       /*!< (@ 0x00000800) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR32;       /*!< (@ 0x00000800) A/D Conversion Channel Configuration Register
                                         *                  32                                                         */
 
         struct
@@ -6662,7 +6609,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -6672,7 +6619,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC32_b;
@@ -6680,7 +6627,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR33;       /*!< (@ 0x00000810) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR33;       /*!< (@ 0x00000810) A/D Conversion Channel Configuration Register
                                         *                  33                                                         */
 
         struct
@@ -6762,7 +6709,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -6772,7 +6719,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC33_b;
@@ -6780,7 +6727,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR34;       /*!< (@ 0x00000820) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR34;       /*!< (@ 0x00000820) A/D Conversion Channel Configuration Register
                                         *                  34                                                         */
 
         struct
@@ -6862,7 +6809,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -6872,7 +6819,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC34_b;
@@ -6880,7 +6827,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR35;       /*!< (@ 0x00000830) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR35;       /*!< (@ 0x00000830) A/D Conversion Channel Configuration Register
                                         *                  35                                                         */
 
         struct
@@ -6962,7 +6909,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -6972,7 +6919,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC35_b;
@@ -6980,7 +6927,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR36;       /*!< (@ 0x00000840) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR36;       /*!< (@ 0x00000840) A/D Conversion Channel Configuration Register
                                         *                  36                                                         */
 
         struct
@@ -7062,7 +7009,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -7072,7 +7019,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC36_b;
@@ -7080,7 +7027,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR37;       /*!< (@ 0x00000850) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR37;       /*!< (@ 0x00000850) A/D Conversion Channel Configuration Register
                                         *                  37                                                         */
 
         struct
@@ -7162,7 +7109,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -7172,7 +7119,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC37_b;
@@ -7180,7 +7127,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR38;       /*!< (@ 0x00000860) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR38;       /*!< (@ 0x00000860) A/D Conversion Channel Configuration Register
                                         *                  38                                                         */
 
         struct
@@ -7262,7 +7209,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -7272,7 +7219,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC38_b;
@@ -7280,7 +7227,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR39;       /*!< (@ 0x00000870) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR39;       /*!< (@ 0x00000870) A/D Conversion Channel Configuration Register
                                         *                  39                                                         */
 
         struct
@@ -7362,7 +7309,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -7372,7 +7319,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC39_b;
@@ -7380,7 +7327,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR40;       /*!< (@ 0x00000880) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR40;       /*!< (@ 0x00000880) A/D Conversion Channel Configuration Register
                                         *                  40                                                         */
 
         struct
@@ -7462,7 +7409,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -7472,7 +7419,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC40_b;
@@ -7480,7 +7427,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR41;       /*!< (@ 0x00000890) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR41;       /*!< (@ 0x00000890) A/D Conversion Channel Configuration Register
                                         *                  41                                                         */
 
         struct
@@ -7562,7 +7509,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -7572,7 +7519,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC41_b;
@@ -7580,7 +7527,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR42;       /*!< (@ 0x000008A0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR42;       /*!< (@ 0x000008A0) A/D Conversion Channel Configuration Register
                                         *                  42                                                         */
 
         struct
@@ -7662,7 +7609,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -7672,7 +7619,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC42_b;
@@ -7680,7 +7627,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR43;       /*!< (@ 0x000008B0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR43;       /*!< (@ 0x000008B0) A/D Conversion Channel Configuration Register
                                         *                  43                                                         */
 
         struct
@@ -7762,7 +7709,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -7772,7 +7719,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC43_b;
@@ -7780,7 +7727,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR44;       /*!< (@ 0x000008C0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR44;       /*!< (@ 0x000008C0) A/D Conversion Channel Configuration Register
                                         *                  44                                                         */
 
         struct
@@ -7862,7 +7809,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -7872,7 +7819,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC44_b;
@@ -7880,7 +7827,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR45;       /*!< (@ 0x000008D0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR45;       /*!< (@ 0x000008D0) A/D Conversion Channel Configuration Register
                                         *                  45                                                         */
 
         struct
@@ -7962,7 +7909,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -7972,7 +7919,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC45_b;
@@ -7980,7 +7927,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR46;       /*!< (@ 0x000008E0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR46;       /*!< (@ 0x000008E0) A/D Conversion Channel Configuration Register
                                         *                  46                                                         */
 
         struct
@@ -8062,7 +8009,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -8072,7 +8019,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC46_b;
@@ -8080,7 +8027,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR47;       /*!< (@ 0x000008F0) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR47;       /*!< (@ 0x000008F0) A/D Conversion Channel Configuration Register
                                         *                  47                                                         */
 
         struct
@@ -8162,7 +8109,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -8172,7 +8119,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC47_b;
@@ -8180,7 +8127,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR48;       /*!< (@ 0x00000900) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR48;       /*!< (@ 0x00000900) A/D Conversion Channel Configuration Register
                                         *                  48                                                         */
 
         struct
@@ -8262,7 +8209,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -8272,7 +8219,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC48_b;
@@ -8280,7 +8227,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCHCR49;       /*!< (@ 0x00000910) A/D conversion channel configuration Register
+        __IOM uint32_t ADCHCR49;       /*!< (@ 0x00000910) A/D Conversion Channel Configuration Register
                                         *                  49                                                         */
 
         struct
@@ -8362,7 +8309,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 2;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 12;
@@ -8372,7 +8319,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
             uint32_t               : 12;
             __IOM uint32_t ADPRC   : 2; /*!< [17..16] A/D Conversion Data Format Selection                             */
             uint32_t               : 2;
-            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion data Signed/Un-signed selection                   */
+            __IOM uint32_t SIGNSEL : 1; /*!< [20..20] A/D Conversion Data Signed/Un-signed Selection                   */
             uint32_t               : 11;
 #endif
         } ADDOPCRC49_b;
@@ -8381,53 +8328,56 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCALSTR;       /*!< (@ 0x00000C00) A/D Converter Calibation Start Register                    */
+        __OM uint32_t ADCALSTR;        /*!< (@ 0x00000C00) A/D Converter Self-Calibration Start Register              */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            uint32_t               : 13;
-            __OM uint32_t ADCALST2 : 3; /*!< [18..16] A/D converter Unit 2 Self-Calibration Start Control              */
+            uint32_t               : 14;
+            __OM uint32_t ADCALST2 : 2; /*!< [17..16] A/D Converter Unit 2 (ADC2) Self-Calibration Start
+                                         *   Control                                                                   */
+            uint32_t               : 6;
+            __OM uint32_t ADCALST1 : 2; /*!< [9..8] A/D Converter Unit 1 (ADC1) Self-Calibration Start Control         */
             uint32_t               : 5;
-            __OM uint32_t ADCALST1 : 3; /*!< [10..8] A/D converter Unit 1 Self-Calibration Start Control               */
-            uint32_t               : 5;
-            __OM uint32_t ADCALST0 : 3; /*!< [2..0] A/D converter Unit 0 Self-Calibration Start Control                */
+            __OM uint32_t ADCALST0 : 3; /*!< [2..0] A/D Converter Unit 0 (ADC0) Self-Calibration Start Control         */
 #else
-            __OM uint32_t ADCALST0 : 3; /*!< [2..0] A/D converter Unit 0 Self-Calibration Start Control                */
+            __OM uint32_t ADCALST0 : 3; /*!< [2..0] A/D Converter Unit 0 (ADC0) Self-Calibration Start Control         */
             uint32_t               : 5;
-            __OM uint32_t ADCALST1 : 3; /*!< [10..8] A/D converter Unit 1 Self-Calibration Start Control               */
-            uint32_t               : 5;
-            __OM uint32_t ADCALST2 : 3; /*!< [18..16] A/D converter Unit 2 Self-Calibration Start Control              */
-            uint32_t               : 13;
+            __OM uint32_t ADCALST1 : 2; /*!< [9..8] A/D Converter Unit 1 (ADC1) Self-Calibration Start Control         */
+            uint32_t               : 6;
+            __OM uint32_t ADCALST2 : 2; /*!< [17..16] A/D Converter Unit 2 (ADC2) Self-Calibration Start
+                                         *   Control                                                                   */
+            uint32_t : 14;
 #endif
         } ADCALSTR_b;
     };
 
     union
     {
-        __IOM uint32_t ADSHCSCR;       /*!< (@ 0x00000C04) S&H Constant Sampling Control Register                     */
+        __IOM uint32_t ADSHCSCR;       /*!< (@ 0x00000C04) Channel-Dedicated Sample-and-Hold Circuit Constant
+                                        *                  Sampling Control Register                                  */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 15;
-            __IOM uint32_t SHCSST2 : 1; /*!< [16..16] S&H constant sampling control bit for A/D Converter
-                                         *   Unit 2                                                                    */
+            __IOM uint32_t SHCSST2 : 1; /*!< [16..16] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Continuous
+                                         *   Sampling Enabled                                                          */
             uint32_t               : 7;
-            __IOM uint32_t SHCSST1 : 1; /*!< [8..8] S&H constant sampling control bit for A/D Converter Unit
-                                         *   1                                                                         */
+            __IOM uint32_t SHCSST1 : 1; /*!< [8..8] Channel-Dedicated Sample-and-Hold Circuit Unit 1 Continuous
+                                         *   Sampling Enabled                                                          */
             uint32_t               : 7;
-            __IOM uint32_t SHCSST0 : 1; /*!< [0..0] S&H constant sampling control bit for A/D Converter Unit
-                                         *   0                                                                         */
+            __IOM uint32_t SHCSST0 : 1; /*!< [0..0] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Continuous
+                                         *   Sampling Enabled                                                          */
 #else
-            __IOM uint32_t SHCSST0 : 1; /*!< [0..0] S&H constant sampling control bit for A/D Converter Unit
-                                         *   0                                                                         */
+            __IOM uint32_t SHCSST0 : 1; /*!< [0..0] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Continuous
+                                         *   Sampling Enabled                                                          */
             uint32_t               : 7;
-            __IOM uint32_t SHCSST1 : 1; /*!< [8..8] S&H constant sampling control bit for A/D Converter Unit
-                                         *   1                                                                         */
+            __IOM uint32_t SHCSST1 : 1; /*!< [8..8] Channel-Dedicated Sample-and-Hold Circuit Unit 1 Continuous
+                                         *   Sampling Enabled                                                          */
             uint32_t               : 7;
-            __IOM uint32_t SHCSST2 : 1; /*!< [16..16] S&H constant sampling control bit for A/D Converter
-                                         *   Unit 2                                                                    */
+            __IOM uint32_t SHCSST2 : 1; /*!< [16..16] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Continuous
+                                         *   Sampling Enabled                                                          */
             uint32_t : 15;
 #endif
         } ADSHCSCR_b;
@@ -8441,9 +8391,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                : 20;
-            __IOM uint32_t STTRGENn : 12; /*!< [11..0] Scan group n A/D conversion start trigger enable                  */
+            __IOM uint32_t STTRGENn : 12; /*!< [11..0] Scan Group n A/D Conversion Start Trigger Enable                  */
 #else
-            __IOM uint32_t STTRGENn : 12; /*!< [11..0] Scan group n A/D conversion start trigger enable                  */
+            __IOM uint32_t STTRGENn : 12; /*!< [11..0] Scan Group n A/D Conversion Start Trigger Enable                  */
             uint32_t                : 20;
 #endif
         } ADTRGENR_b;
@@ -8458,9 +8408,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 20;
-            __OM uint32_t ADSYSTn : 12; /*!< [11..0] Scan group n A/D conversion simultaneous start                    */
+            __OM uint32_t ADSYSTn : 12; /*!< [11..0] Scan Group n A/D Conversion Start                                 */
 #else
-            __OM uint32_t ADSYSTn : 12; /*!< [11..0] Scan group n A/D conversion simultaneous start                    */
+            __OM uint32_t ADSYSTn : 12; /*!< [11..0] Scan Group n A/D Conversion Start                                 */
             uint32_t              : 20;
 #endif
         } ADSYSTR_b;
@@ -8469,7 +8419,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __OM uint32_t ADSTR[12];       /*!< (@ 0x00000C20) A/D Conversion Software Start Register 0                   */
+        __OM uint32_t ADSTR[12];       /*!< (@ 0x00000C20) A/D Conversion Software Start Register [0..11]             */
 
         struct
         {
@@ -8511,27 +8461,27 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADSR;            /*!< (@ 0x00000C80) A/D conversion status Register                             */
+        __IM uint32_t ADSR;            /*!< (@ 0x00000C80) A/D Conversion Status Register                             */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 13;
-            __IM uint32_t CALACT2 : 1; /*!< [18..18] A/D Converter Unit 2 Calibration Status                          */
-            __IM uint32_t CALACT1 : 1; /*!< [17..17] A/D Converter Unit 1 Calibration Status                          */
-            __IM uint32_t CALACT0 : 1; /*!< [16..16] A/D Converter Unit 0 Calibration Status                          */
+            __IM uint32_t CALACT2 : 1; /*!< [18..18] A/D Converter Unit 2 (ADC2): Calibration Status                  */
+            __IM uint32_t CALACT1 : 1; /*!< [17..17] A/D Converter Unit 1 (ADC1): Calibration Status                  */
+            __IM uint32_t CALACT0 : 1; /*!< [16..16] A/D Converter Unit 0 (ADC0): Calibration Status                  */
             uint32_t              : 13;
-            __IM uint32_t ADACT2  : 1; /*!< [2..2] A/D Converter Unit 2 A/D Conversion Status                         */
-            __IM uint32_t ADACT1  : 1; /*!< [1..1] A/D Converter Unit 1 A/D Conversion Status                         */
-            __IM uint32_t ADACT0  : 1; /*!< [0..0] A/D Converter Unit 0 A/D Conversion Status                         */
+            __IM uint32_t ADACT2  : 1; /*!< [2..2] A/D Converter Unit 2 (ADC2) A/D Conversion Status                  */
+            __IM uint32_t ADACT1  : 1; /*!< [1..1] A/D Converter Unit 1 (ADC1) A/D Conversion Status                  */
+            __IM uint32_t ADACT0  : 1; /*!< [0..0] A/D Converter Unit 0 (ADC0) A/D Conversion Status                  */
 #else
-            __IM uint32_t ADACT0  : 1; /*!< [0..0] A/D Converter Unit 0 A/D Conversion Status                         */
-            __IM uint32_t ADACT1  : 1; /*!< [1..1] A/D Converter Unit 1 A/D Conversion Status                         */
-            __IM uint32_t ADACT2  : 1; /*!< [2..2] A/D Converter Unit 2 A/D Conversion Status                         */
+            __IM uint32_t ADACT0  : 1; /*!< [0..0] A/D Converter Unit 0 (ADC0) A/D Conversion Status                  */
+            __IM uint32_t ADACT1  : 1; /*!< [1..1] A/D Converter Unit 1 (ADC1) A/D Conversion Status                  */
+            __IM uint32_t ADACT2  : 1; /*!< [2..2] A/D Converter Unit 2 (ADC2) A/D Conversion Status                  */
             uint32_t              : 13;
-            __IM uint32_t CALACT0 : 1; /*!< [16..16] A/D Converter Unit 0 Calibration Status                          */
-            __IM uint32_t CALACT1 : 1; /*!< [17..17] A/D Converter Unit 1 Calibration Status                          */
-            __IM uint32_t CALACT2 : 1; /*!< [18..18] A/D Converter Unit 2 Calibration Status                          */
+            __IM uint32_t CALACT0 : 1; /*!< [16..16] A/D Converter Unit 0 (ADC0): Calibration Status                  */
+            __IM uint32_t CALACT1 : 1; /*!< [17..17] A/D Converter Unit 1 (ADC1): Calibration Status                  */
+            __IM uint32_t CALACT2 : 1; /*!< [18..18] A/D Converter Unit 2 (ADC2): Calibration Status                  */
             uint32_t              : 13;
 #endif
         } ADSR_b;
@@ -8539,15 +8489,15 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADGRSR;          /*!< (@ 0x00000C84) Scan group status Register                                 */
+        __IM uint32_t ADGRSR;          /*!< (@ 0x00000C84) Scan Group Status Register                                 */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 20;
-            __IM uint32_t ACTGRn : 12; /*!< [11..0] Scan group n Status                                               */
+            __IM uint32_t ACTGRn : 12; /*!< [11..0] Scan Group n Status                                               */
 #else
-            __IM uint32_t ACTGRn : 12; /*!< [11..0] Scan group n Status                                               */
+            __IM uint32_t ACTGRn : 12; /*!< [11..0] Scan Group n Status                                               */
             uint32_t             : 20;
 #endif
         } ADGRSR_b;
@@ -8555,19 +8505,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADERSR;          /*!< (@ 0x00000C88) A/D conversion error status Register                       */
+        __IM uint32_t ADERSR;          /*!< (@ 0x00000C88) A/D Conversion Error Status Register                       */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 29;
-            __IM uint32_t ADERF2 : 1;  /*!< [2..2] A/D Converter Unit 2 Error Flag                                    */
-            __IM uint32_t ADERF1 : 1;  /*!< [1..1] A/D Converter Unit 1 Error Flag                                    */
-            __IM uint32_t ADERF0 : 1;  /*!< [0..0] A/D Converter Unit 0 Error Flag                                    */
+            __IM uint32_t ADERF2 : 1;  /*!< [2..2] A/D Converter Unit 2 (ADC2) Error Flag                             */
+            __IM uint32_t ADERF1 : 1;  /*!< [1..1] A/D Converter Unit 1 (ADC1) Error Flag                             */
+            __IM uint32_t ADERF0 : 1;  /*!< [0..0] A/D Converter Unit 0 (ADC0) Error Flag                             */
 #else
-            __IM uint32_t ADERF0 : 1;  /*!< [0..0] A/D Converter Unit 0 Error Flag                                    */
-            __IM uint32_t ADERF1 : 1;  /*!< [1..1] A/D Converter Unit 1 Error Flag                                    */
-            __IM uint32_t ADERF2 : 1;  /*!< [2..2] A/D Converter Unit 2 Error Flag                                    */
+            __IM uint32_t ADERF0 : 1;  /*!< [0..0] A/D Converter Unit 0 (ADC0) Error Flag                             */
+            __IM uint32_t ADERF1 : 1;  /*!< [1..1] A/D Converter Unit 1 (ADC1) Error Flag                             */
+            __IM uint32_t ADERF2 : 1;  /*!< [2..2] A/D Converter Unit 2 (ADC2) Error Flag                             */
             uint32_t             : 29;
 #endif
         } ADERSR_b;
@@ -8575,7 +8525,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADERSCR;        /*!< (@ 0x00000C8C) A/D conversion error status clear Register                 */
+        __OM uint32_t ADERSCR;         /*!< (@ 0x00000C8C) A/D Conversion Error Status Clear Register                 */
 
         struct
         {
@@ -8596,19 +8546,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADCALENDSR;      /*!< (@ 0x00000C98) A/D Converter Calibration end status Register              */
+        __IM uint32_t ADCALENDSR;      /*!< (@ 0x00000C98) A/D Convertor Calibration End Status Register              */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 29;
-            __IM uint32_t CALENDF2 : 1; /*!< [2..2] A/D Converter Unit 2 Calibration End flag                          */
-            __IM uint32_t CALENDF1 : 1; /*!< [1..1] A/D Converter Unit 1 Calibration End flag                          */
-            __IM uint32_t CALENDF0 : 1; /*!< [0..0] A/D Converter Unit 0 Calibration End flag                          */
+            __IM uint32_t CALENDF2 : 1; /*!< [2..2] A/D Converter Unit 2 Calibration End Flag                          */
+            __IM uint32_t CALENDF1 : 1; /*!< [1..1] A/D Converter Unit 1 Calibration End Flag                          */
+            __IM uint32_t CALENDF0 : 1; /*!< [0..0] A/D Converter Unit 0 Calibration End Flag                          */
 #else
-            __IM uint32_t CALENDF0 : 1; /*!< [0..0] A/D Converter Unit 0 Calibration End flag                          */
-            __IM uint32_t CALENDF1 : 1; /*!< [1..1] A/D Converter Unit 1 Calibration End flag                          */
-            __IM uint32_t CALENDF2 : 1; /*!< [2..2] A/D Converter Unit 2 Calibration End flag                          */
+            __IM uint32_t CALENDF0 : 1; /*!< [0..0] A/D Converter Unit 0 Calibration End Flag                          */
+            __IM uint32_t CALENDF1 : 1; /*!< [1..1] A/D Converter Unit 1 Calibration End Flag                          */
+            __IM uint32_t CALENDF2 : 1; /*!< [2..2] A/D Converter Unit 2 Calibration End Flag                          */
             uint32_t               : 29;
 #endif
         } ADCALENDSR_b;
@@ -8616,7 +8566,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCALENDSCR;    /*!< (@ 0x00000C9C) A/D Converter Calibration end status clear Register        */
+        __OM uint32_t ADCALENDSCR;     /*!< (@ 0x00000C9C) A/D Convertor Calibration End Status Clear Register        */
 
         struct
         {
@@ -8642,13 +8592,13 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 29;
-            __IM uint32_t ADOVFEF2 : 1; /*!< [2..2] A/D Converter Unit 2 Overflow Error Flag                           */
-            __IM uint32_t ADOVFEF1 : 1; /*!< [1..1] A/D Converter Unit 1 Overflow Error Flag                           */
-            __IM uint32_t ADOVFEF0 : 1; /*!< [0..0] A/D Converter Unit 0 Overflow Error Flag                           */
+            __IM uint32_t ADOVFEF2 : 1; /*!< [2..2] A/D Converter Unit 2 (ADC2) Overflow Error Flag                    */
+            __IM uint32_t ADOVFEF1 : 1; /*!< [1..1] A/D Converter Unit 1 (ADC1) Overflow Error Flag                    */
+            __IM uint32_t ADOVFEF0 : 1; /*!< [0..0] A/D Converter Unit 0 (ADC0) Overflow Error Flag                    */
 #else
-            __IM uint32_t ADOVFEF0 : 1; /*!< [0..0] A/D Converter Unit 0 Overflow Error Flag                           */
-            __IM uint32_t ADOVFEF1 : 1; /*!< [1..1] A/D Converter Unit 1 Overflow Error Flag                           */
-            __IM uint32_t ADOVFEF2 : 1; /*!< [2..2] A/D Converter Unit 2 Overflow Error Flag                           */
+            __IM uint32_t ADOVFEF0 : 1; /*!< [0..0] A/D Converter Unit 0 (ADC0) Overflow Error Flag                    */
+            __IM uint32_t ADOVFEF1 : 1; /*!< [1..1] A/D Converter Unit 1 (ADC1) Overflow Error Flag                    */
+            __IM uint32_t ADOVFEF2 : 1; /*!< [2..2] A/D Converter Unit 2 (ADC2) Overflow Error Flag                    */
             uint32_t               : 29;
 #endif
         } ADOVFERSR_b;
@@ -8656,7 +8606,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADOVFCHSR0;       /*!< (@ 0x00000CA4) A/D Conversion Overflow channel status Register
+        __IM uint32_t ADOVFCHSR0;       /*!< (@ 0x00000CA4) A/D Conversion Overflow Channel Status Register
                                          *                  0                                                          */
 
         struct
@@ -8667,7 +8617,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADOVFCHSR1;      /*!< (@ 0x00000CA8) A/D Conversion Overflow channel status Register
+        __IM uint32_t ADOVFCHSR1;      /*!< (@ 0x00000CA8) A/D Conversion Overflow Channel Status Register
                                         *                  1                                                          */
 
         struct
@@ -8692,41 +8642,41 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 13;
-            __IM uint32_t OVFEXF18 : 1; /*!< [18..18] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit2: Overflow Flag                                                      */
-            __IM uint32_t OVFEXF17 : 1; /*!< [17..17] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit1: Overflow Flag                                                      */
-            __IM uint32_t OVFEXF16 : 1; /*!< [16..16] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit0: Overflow Flag                                                      */
+            __IM uint32_t OVFEXF18 : 1; /*!< [18..18] Channel-dedicated Sample-and-hold Circuit Unit 2 Self-diagnosis
+                                         *   Channel: Overflow Flag                                                    */
+            __IM uint32_t OVFEXF17 : 1; /*!< [17..17] Channel-dedicated Sample-and-hold Circuit Unit 1 Self-diagnosis
+                                         *   Channel: Overflow Flag                                                    */
+            __IM uint32_t OVFEXF16 : 1; /*!< [16..16] Channel-dedicated Sample-and-hold Circuit Unit 0 Self-diagnosis
+                                         *   Channel: Overflow Flag                                                    */
             uint32_t              : 6;
             __IM uint32_t OVFEXF9 : 1;  /*!< [9..9] D/A Converter 1 Channel: Overflow Flag                             */
             __IM uint32_t OVFEXF8 : 1;  /*!< [8..8] D/A Converter 0 Channel: Overflow Flag                             */
             uint32_t              : 1;
-            __IM uint32_t OVFEXF6 : 1;  /*!< [6..6] VBATT 1/3 voltage monitor output Channel: Overflow Flag            */
+            __IM uint32_t OVFEXF6 : 1;  /*!< [6..6] VBATT 1/6 Voltage Channel: Overflow Flag                           */
             __IM uint32_t OVFEXF5 : 1;  /*!< [5..5] Internal Reference Voltage Channel: Overflow Flag                  */
             __IM uint32_t OVFEXF4 : 1;  /*!< [4..4] Temperature Sensor Channel: Overflow Flag                          */
             uint32_t              : 1;
-            __IM uint32_t OVFEXF2 : 1;  /*!< [2..2] Self-diagnosis Channel for A/D unit 2: Overflow Flag               */
-            __IM uint32_t OVFEXF1 : 1;  /*!< [1..1] Self-diagnosis Channel for A/D unit 1: Overflow Flag               */
-            __IM uint32_t OVFEXF0 : 1;  /*!< [0..0] Self-diagnosis Channel for A/D unit 0: Overflow Flag               */
+            __IM uint32_t OVFEXF2 : 1;  /*!< [2..2] ADC2 Self-diagnosis Channel: Overflow Flag                         */
+            __IM uint32_t OVFEXF1 : 1;  /*!< [1..1] ADC1 Self-diagnosis Channel: Overflow Flag                         */
+            __IM uint32_t OVFEXF0 : 1;  /*!< [0..0] ADC0 Self-diagnosis Channel: Overflow Flag                         */
 #else
-            __IM uint32_t OVFEXF0  : 1; /*!< [0..0] Self-diagnosis Channel for A/D unit 0: Overflow Flag               */
-            __IM uint32_t OVFEXF1  : 1; /*!< [1..1] Self-diagnosis Channel for A/D unit 1: Overflow Flag               */
-            __IM uint32_t OVFEXF2  : 1; /*!< [2..2] Self-diagnosis Channel for A/D unit 2: Overflow Flag               */
+            __IM uint32_t OVFEXF0  : 1; /*!< [0..0] ADC0 Self-diagnosis Channel: Overflow Flag                         */
+            __IM uint32_t OVFEXF1  : 1; /*!< [1..1] ADC1 Self-diagnosis Channel: Overflow Flag                         */
+            __IM uint32_t OVFEXF2  : 1; /*!< [2..2] ADC2 Self-diagnosis Channel: Overflow Flag                         */
             uint32_t               : 1;
             __IM uint32_t OVFEXF4  : 1; /*!< [4..4] Temperature Sensor Channel: Overflow Flag                          */
             __IM uint32_t OVFEXF5  : 1; /*!< [5..5] Internal Reference Voltage Channel: Overflow Flag                  */
-            __IM uint32_t OVFEXF6  : 1; /*!< [6..6] VBATT 1/3 voltage monitor output Channel: Overflow Flag            */
+            __IM uint32_t OVFEXF6  : 1; /*!< [6..6] VBATT 1/6 Voltage Channel: Overflow Flag                           */
             uint32_t               : 1;
             __IM uint32_t OVFEXF8  : 1; /*!< [8..8] D/A Converter 0 Channel: Overflow Flag                             */
             __IM uint32_t OVFEXF9  : 1; /*!< [9..9] D/A Converter 1 Channel: Overflow Flag                             */
             uint32_t               : 6;
-            __IM uint32_t OVFEXF16 : 1; /*!< [16..16] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit0: Overflow Flag                                                      */
-            __IM uint32_t OVFEXF17 : 1; /*!< [17..17] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit1: Overflow Flag                                                      */
-            __IM uint32_t OVFEXF18 : 1; /*!< [18..18] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit2: Overflow Flag                                                      */
+            __IM uint32_t OVFEXF16 : 1; /*!< [16..16] Channel-dedicated Sample-and-hold Circuit Unit 0 Self-diagnosis
+                                         *   Channel: Overflow Flag                                                    */
+            __IM uint32_t OVFEXF17 : 1; /*!< [17..17] Channel-dedicated Sample-and-hold Circuit Unit 1 Self-diagnosis
+                                         *   Channel: Overflow Flag                                                    */
+            __IM uint32_t OVFEXF18 : 1; /*!< [18..18] Channel-dedicated Sample-and-hold Circuit Unit 2 Self-diagnosis
+                                         *   Channel: Overflow Flag                                                    */
             uint32_t : 13;
 #endif
         } ADOVFEXSR_b;
@@ -8772,9 +8722,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 28;
-            __OM uint32_t OVFCHCn : 4; /*!< [3..0] Analog Channel n Overflow Flag Clear                               */
+            __OM uint32_t OVFCHCn : 4; /*!< [3..0] Analog Channel n: Overflow Flag Clear                              */
 #else
-            __OM uint32_t OVFCHCn : 4; /*!< [3..0] Analog Channel n Overflow Flag Clear                               */
+            __OM uint32_t OVFCHCn : 4; /*!< [3..0] Analog Channel n: Overflow Flag Clear                              */
             uint32_t              : 28;
 #endif
         } ADOVFCHSCR1_b;
@@ -8790,49 +8740,41 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 13;
-            __OM uint32_t OVFEXC18 : 1; /*!< [18..18] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit2: Overflow Flag Clear                                                */
-            __OM uint32_t OVFEXC17 : 1; /*!< [17..17] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit1: Overflow Flag Clear                                                */
-            __OM uint32_t OVFEXC16 : 1; /*!< [16..16] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit0: Overflow Flag Clear                                                */
+            __OM uint32_t OVFEXC18 : 1; /*!< [18..18] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Self-Diagnosis
+                                         *   Channel: Overflow Flag Clear                                              */
+            __OM uint32_t OVFEXC17 : 1; /*!< [17..17] Channel-Dedicated Sample-and-Hold Circuit Unit 1 Self-Diagnosis
+                                         *   Channel: Overflow Flag Clear                                              */
+            __OM uint32_t OVFEXC16 : 1; /*!< [16..16] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Self-Diagnosis
+                                         *   Channel: Overflow Flag Clear                                              */
             uint32_t              : 6;
             __OM uint32_t OVFEXC9 : 1;  /*!< [9..9] D/A Converter 1 Channel: Overflow Flag Clear                       */
             __OM uint32_t OVFEXC8 : 1;  /*!< [8..8] D/A Converter 0 Channel: Overflow Flag Clear                       */
             uint32_t              : 1;
-            __OM uint32_t OVFEXC6 : 1;  /*!< [6..6] VBATT 1/3 voltage monitor output Channel: Overflow Flag
-                                         *   Clear                                                                     */
+            __OM uint32_t OVFEXC6 : 1;  /*!< [6..6] VBATT 1/6 Voltage Channel: Overflow Flag Clear                     */
             __OM uint32_t OVFEXC5 : 1;  /*!< [5..5] Internal Reference Voltage Channel: Overflow Flag Clear            */
             __OM uint32_t OVFEXC4 : 1;  /*!< [4..4] Temperature Sensor Channel: Overflow Flag Clear                    */
             uint32_t              : 1;
-            __OM uint32_t OVFEXC2 : 1;  /*!< [2..2] Self-diagnosis Channel for A/D unit 2: Overflow Flag
-                                         *   Clear                                                                     */
-            __OM uint32_t OVFEXC1 : 1;  /*!< [1..1] Self-diagnosis Channel for A/D unit 1: Overflow Flag
-                                         *   Clear                                                                     */
-            __OM uint32_t OVFEXC0 : 1;  /*!< [0..0] Self-diagnosis Channel for A/D unit 0: Overflow Flag
-                                         *   Clear                                                                     */
+            __OM uint32_t OVFEXC2 : 1;  /*!< [2..2] ADC2 Self-Diagnosis Channel: Overflow Flag Clear                   */
+            __OM uint32_t OVFEXC1 : 1;  /*!< [1..1] ADC1 Self-Diagnosis Channel: Overflow Flag Clear                   */
+            __OM uint32_t OVFEXC0 : 1;  /*!< [0..0] ADC0 Self-Diagnosis Channel: Overflow Flag Clear                   */
 #else
-            __OM uint32_t OVFEXC0 : 1;  /*!< [0..0] Self-diagnosis Channel for A/D unit 0: Overflow Flag
-                                         *   Clear                                                                     */
-            __OM uint32_t OVFEXC1 : 1;  /*!< [1..1] Self-diagnosis Channel for A/D unit 1: Overflow Flag
-                                         *   Clear                                                                     */
-            __OM uint32_t OVFEXC2 : 1;  /*!< [2..2] Self-diagnosis Channel for A/D unit 2: Overflow Flag
-                                         *   Clear                                                                     */
-            uint32_t              : 1;
-            __OM uint32_t OVFEXC4 : 1;  /*!< [4..4] Temperature Sensor Channel: Overflow Flag Clear                    */
-            __OM uint32_t OVFEXC5 : 1;  /*!< [5..5] Internal Reference Voltage Channel: Overflow Flag Clear            */
-            __OM uint32_t OVFEXC6 : 1;  /*!< [6..6] VBATT 1/3 voltage monitor output Channel: Overflow Flag
-                                         *   Clear                                                                     */
+            __OM uint32_t OVFEXC0  : 1; /*!< [0..0] ADC0 Self-Diagnosis Channel: Overflow Flag Clear                   */
+            __OM uint32_t OVFEXC1  : 1; /*!< [1..1] ADC1 Self-Diagnosis Channel: Overflow Flag Clear                   */
+            __OM uint32_t OVFEXC2  : 1; /*!< [2..2] ADC2 Self-Diagnosis Channel: Overflow Flag Clear                   */
+            uint32_t               : 1;
+            __OM uint32_t OVFEXC4  : 1; /*!< [4..4] Temperature Sensor Channel: Overflow Flag Clear                    */
+            __OM uint32_t OVFEXC5  : 1; /*!< [5..5] Internal Reference Voltage Channel: Overflow Flag Clear            */
+            __OM uint32_t OVFEXC6  : 1; /*!< [6..6] VBATT 1/6 Voltage Channel: Overflow Flag Clear                     */
             uint32_t               : 1;
             __OM uint32_t OVFEXC8  : 1; /*!< [8..8] D/A Converter 0 Channel: Overflow Flag Clear                       */
             __OM uint32_t OVFEXC9  : 1; /*!< [9..9] D/A Converter 1 Channel: Overflow Flag Clear                       */
             uint32_t               : 6;
-            __OM uint32_t OVFEXC16 : 1; /*!< [16..16] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit0: Overflow Flag Clear                                                */
-            __OM uint32_t OVFEXC17 : 1; /*!< [17..17] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit1: Overflow Flag Clear                                                */
-            __OM uint32_t OVFEXC18 : 1; /*!< [18..18] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit2: Overflow Flag Clear                                                */
+            __OM uint32_t OVFEXC16 : 1; /*!< [16..16] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Self-Diagnosis
+                                         *   Channel: Overflow Flag Clear                                              */
+            __OM uint32_t OVFEXC17 : 1; /*!< [17..17] Channel-Dedicated Sample-and-Hold Circuit Unit 1 Self-Diagnosis
+                                         *   Channel: Overflow Flag Clear                                              */
+            __OM uint32_t OVFEXC18 : 1; /*!< [18..18] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Self-Diagnosis
+                                         *   Channel: Overflow Flag Clear                                              */
             uint32_t : 13;
 #endif
         } ADOVFEXSCR_b;
@@ -8841,19 +8783,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFOSR0;       /*!< (@ 0x00000CD0) FIFO status Register 0                                     */
+        __IM uint32_t ADFIFOSR0;       /*!< (@ 0x00000CD0) FIFO Status Register 0                                     */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 11;
-            __IM uint32_t FIFOST1 : 5; /*!< [20..16] Number of vacant stages in FIFO for Scan Group 1                 */
+            __IM uint32_t FIFOST1 : 5; /*!< [20..16] Number of Vacant Stages in FIFO for Scan Group 1                 */
             uint32_t              : 11;
-            __IM uint32_t FIFOST0 : 5; /*!< [4..0] Number of vacant stages in FIFO for Scan Group 0                   */
+            __IM uint32_t FIFOST0 : 5; /*!< [4..0] Number of Vacant Stages in FIFO for Scan Group 0                   */
 #else
-            __IM uint32_t FIFOST0 : 5; /*!< [4..0] Number of vacant stages in FIFO for Scan Group 0                   */
+            __IM uint32_t FIFOST0 : 5; /*!< [4..0] Number of Vacant Stages in FIFO for Scan Group 0                   */
             uint32_t              : 11;
-            __IM uint32_t FIFOST1 : 5; /*!< [20..16] Number of vacant stages in FIFO for Scan Group 1                 */
+            __IM uint32_t FIFOST1 : 5; /*!< [20..16] Number of Vacant Stages in FIFO for Scan Group 1                 */
             uint32_t              : 11;
 #endif
         } ADFIFOSR0_b;
@@ -8861,19 +8803,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFOSR1;       /*!< (@ 0x00000CD4) FIFO status Register 1                                     */
+        __IM uint32_t ADFIFOSR1;       /*!< (@ 0x00000CD4) FIFO Status Register 1                                     */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 11;
-            __IM uint32_t FIFOST3 : 5; /*!< [20..16] Number of vacant stages in FIFO for Scan Group 3                 */
+            __IM uint32_t FIFOST3 : 5; /*!< [20..16] Number of Vacant Stages in FIFO for Scan Group 3                 */
             uint32_t              : 11;
-            __IM uint32_t FIFOST2 : 5; /*!< [4..0] Number of vacant stages in FIFO for Scan Group 2                   */
+            __IM uint32_t FIFOST2 : 5; /*!< [4..0] Number of Vacant Stages in FIFO for Scan Group 2                   */
 #else
-            __IM uint32_t FIFOST2 : 5; /*!< [4..0] Number of vacant stages in FIFO for Scan Group 2                   */
+            __IM uint32_t FIFOST2 : 5; /*!< [4..0] Number of Vacant Stages in FIFO for Scan Group 2                   */
             uint32_t              : 11;
-            __IM uint32_t FIFOST3 : 5; /*!< [20..16] Number of vacant stages in FIFO for Scan Group 3                 */
+            __IM uint32_t FIFOST3 : 5; /*!< [20..16] Number of Vacant Stages in FIFO for Scan Group 3                 */
             uint32_t              : 11;
 #endif
         } ADFIFOSR1_b;
@@ -8881,19 +8823,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFOSR2;       /*!< (@ 0x00000CD8) FIFO status Register 2                                     */
+        __IM uint32_t ADFIFOSR2;       /*!< (@ 0x00000CD8) FIFO Status Register 2                                     */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 11;
-            __IM uint32_t FIFOST5 : 5; /*!< [20..16] Number of vacant stages in FIFO for Scan Group 5                 */
+            __IM uint32_t FIFOST5 : 5; /*!< [20..16] Number of Vacant Stages in FIFO for Scan Group 5                 */
             uint32_t              : 11;
-            __IM uint32_t FIFOST4 : 5; /*!< [4..0] Number of vacant stages in FIFO for Scan Group 4                   */
+            __IM uint32_t FIFOST4 : 5; /*!< [4..0] Number of Vacant Stages in FIFO for Scan Group 4                   */
 #else
-            __IM uint32_t FIFOST4 : 5; /*!< [4..0] Number of vacant stages in FIFO for Scan Group 4                   */
+            __IM uint32_t FIFOST4 : 5; /*!< [4..0] Number of Vacant Stages in FIFO for Scan Group 4                   */
             uint32_t              : 11;
-            __IM uint32_t FIFOST5 : 5; /*!< [20..16] Number of vacant stages in FIFO for Scan Group 5                 */
+            __IM uint32_t FIFOST5 : 5; /*!< [20..16] Number of Vacant Stages in FIFO for Scan Group 5                 */
             uint32_t              : 11;
 #endif
         } ADFIFOSR2_b;
@@ -8901,19 +8843,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFOSR3;       /*!< (@ 0x00000CDC) FIFO status Register 3                                     */
+        __IM uint32_t ADFIFOSR3;       /*!< (@ 0x00000CDC) FIFO Status Register 3                                     */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 11;
-            __IM uint32_t FIFOST7 : 5; /*!< [20..16] Number of vacant stages in FIFO for Scan Group 7                 */
+            __IM uint32_t FIFOST7 : 5; /*!< [20..16] Number of Vacant Stages in FIFO for Scan Group 7                 */
             uint32_t              : 11;
-            __IM uint32_t FIFOST6 : 5; /*!< [4..0] Number of vacant stages in FIFO for Scan Group 6                   */
+            __IM uint32_t FIFOST6 : 5; /*!< [4..0] Number of Vacant Stages in FIFO for Scan Group 6                   */
 #else
-            __IM uint32_t FIFOST6 : 5; /*!< [4..0] Number of vacant stages in FIFO for Scan Group 6                   */
+            __IM uint32_t FIFOST6 : 5; /*!< [4..0] Number of Vacant Stages in FIFO for Scan Group 6                   */
             uint32_t              : 11;
-            __IM uint32_t FIFOST7 : 5; /*!< [20..16] Number of vacant stages in FIFO for Scan Group 7                 */
+            __IM uint32_t FIFOST7 : 5; /*!< [20..16] Number of Vacant Stages in FIFO for Scan Group 7                 */
             uint32_t              : 11;
 #endif
         } ADFIFOSR3_b;
@@ -8921,19 +8863,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFOSR4;       /*!< (@ 0x00000CE0) FIFO status Register 4                                     */
+        __IM uint32_t ADFIFOSR4;       /*!< (@ 0x00000CE0) FIFO Status Register 4                                     */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 11;
-            __IM uint32_t FIFOST9 : 5; /*!< [20..16] Number of vacant stages in FIFO for Scan Group 9                 */
+            __IM uint32_t FIFOST9 : 5; /*!< [20..16] Number of Vacant Stages in FIFO for Scan Group 9                 */
             uint32_t              : 11;
-            __IM uint32_t FIFOST8 : 5; /*!< [4..0] Number of vacant stages in FIFO for Scan Group 8                   */
+            __IM uint32_t FIFOST8 : 5; /*!< [4..0] Number of Vacant Stages in FIFO for Scan Group 8                   */
 #else
-            __IM uint32_t FIFOST8 : 5; /*!< [4..0] Number of vacant stages in FIFO for Scan Group 8                   */
+            __IM uint32_t FIFOST8 : 5; /*!< [4..0] Number of Vacant Stages in FIFO for Scan Group 8                   */
             uint32_t              : 11;
-            __IM uint32_t FIFOST9 : 5; /*!< [20..16] Number of vacant stages in FIFO for Scan Group 9                 */
+            __IM uint32_t FIFOST9 : 5; /*!< [20..16] Number of Vacant Stages in FIFO for Scan Group 9                 */
             uint32_t              : 11;
 #endif
         } ADFIFOSR4_b;
@@ -8941,19 +8883,19 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFOSR5;       /*!< (@ 0x00000CE4) FIFO status Register 5                                     */
+        __IM uint32_t ADFIFOSR5;       /*!< (@ 0x00000CE4) FIFO Status Register 5                                     */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 11;
-            __IM uint32_t FIFOST11 : 5; /*!< [20..16] Number of vacant stages in FIFO for Scan Group 11                */
+            __IM uint32_t FIFOST11 : 5; /*!< [20..16] Number of Vacant Stages in FIFO for Scan Group 11                */
             uint32_t               : 11;
-            __IM uint32_t FIFOST10 : 5; /*!< [4..0] Number of vacant stages in FIFO for Scan Group 10                  */
+            __IM uint32_t FIFOST10 : 5; /*!< [4..0] Number of Vacant Stages in FIFO for Scan Group 10                  */
 #else
-            __IM uint32_t FIFOST10 : 5; /*!< [4..0] Number of vacant stages in FIFO for Scan Group 10                  */
+            __IM uint32_t FIFOST10 : 5; /*!< [4..0] Number of Vacant Stages in FIFO for Scan Group 10                  */
             uint32_t               : 11;
-            __IM uint32_t FIFOST11 : 5; /*!< [20..16] Number of vacant stages in FIFO for Scan Group 11                */
+            __IM uint32_t FIFOST11 : 5; /*!< [20..16] Number of Vacant Stages in FIFO for Scan Group 11                */
             uint32_t               : 11;
 #endif
         } ADFIFOSR5_b;
@@ -8962,7 +8904,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADFIFODCR;      /*!< (@ 0x00000CF0) FIFO Data Clear Register                                   */
+        __OM uint32_t ADFIFODCR;       /*!< (@ 0x00000CF0) FIFO Data Clear Register                                   */
 
         struct
         {
@@ -9035,15 +8977,15 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADCMPTBSCR;     /*!< (@ 0x00000D04) Comare Match Table Status Clear Register                   */
+        __OM uint32_t ADCMPTBSCR;      /*!< (@ 0x00000D04) Comare Match Table Status Clear Register                   */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 24;
-            __OM uint32_t CMPTBCn : 8; /*!< [7..0] Compare Match Table n Clear Match Flag                             */
+            __OM uint32_t CMPTBCn : 8; /*!< [7..0] Compare Match Table n Match Flag Clear                             */
 #else
-            __OM uint32_t CMPTBCn : 8; /*!< [7..0] Compare Match Table n Clear Match Flag                             */
+            __OM uint32_t CMPTBCn : 8; /*!< [7..0] Compare Match Table n Match Flag Clear                             */
             uint32_t              : 24;
 #endif
         } ADCMPTBSCR_b;
@@ -9084,49 +9026,41 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 13;
-            __IM uint32_t CMPEXF18 : 1; /*!< [18..18] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit2: Compare Match Flag                                                 */
-            __IM uint32_t CMPEXF17 : 1; /*!< [17..17] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit1: Compare Match Flag                                                 */
-            __IM uint32_t CMPEXF16 : 1; /*!< [16..16] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit0: Compare Match Flag                                                 */
+            __IM uint32_t CMPEXF18 : 1; /*!< [18..18] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Self-Diagnosis
+                                         *   Channel: Compare Match Flag                                               */
+            __IM uint32_t CMPEXF17 : 1; /*!< [17..17] Channel-Dedicated Sample-and-Hold Circuit Unit 1 Self-Diagnosis
+                                         *   Channel: Compare Match Flag                                               */
+            __IM uint32_t CMPEXF16 : 1; /*!< [16..16] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Self-Diagnosis
+                                         *   Channel: Compare Match Flag                                               */
             uint32_t              : 6;
             __IM uint32_t CMPEXF9 : 1;  /*!< [9..9] D/A Converter 1 Channel: Compare Match Flag                        */
             __IM uint32_t CMPEXF8 : 1;  /*!< [8..8] D/A Converter 0 Channel: Compare Match Flag                        */
             uint32_t              : 1;
-            __IM uint32_t CMPEXF6 : 1;  /*!< [6..6] VBATT 1/3 voltage monitor output Channel: Compare Match
-                                         *   Flag                                                                      */
+            __IM uint32_t CMPEXF6 : 1;  /*!< [6..6] VBATT 1/6 Voltage Channel: Compare Match Flag                      */
             __IM uint32_t CMPEXF5 : 1;  /*!< [5..5] Internal Reference Voltage Channel: Compare Match Flag             */
             __IM uint32_t CMPEXF4 : 1;  /*!< [4..4] Temperature Sensor Channel: Compare Match Flag                     */
             uint32_t              : 1;
-            __IM uint32_t CMPEXF2 : 1;  /*!< [2..2] Self-diagnosis Channel for A/D unit 2: Compare Match
-                                         *   Flag                                                                      */
-            __IM uint32_t CMPEXF1 : 1;  /*!< [1..1] Self-diagnosis Channel for A/D unit 1: Compare Match
-                                         *   Flag                                                                      */
-            __IM uint32_t CMPEXF0 : 1;  /*!< [0..0] Self-diagnosis Channel for A/D unit 0: Compare Match
-                                         *   Flag                                                                      */
+            __IM uint32_t CMPEXF2 : 1;  /*!< [2..2] ADC2 Self-Diagnosis Channel: Compare Match Flag                    */
+            __IM uint32_t CMPEXF1 : 1;  /*!< [1..1] ADC1 Self-Diagnosis Channel: Compare Match Flag                    */
+            __IM uint32_t CMPEXF0 : 1;  /*!< [0..0] ADC0 Self-Diagnosis Channel: Compare Match Flag                    */
 #else
-            __IM uint32_t CMPEXF0 : 1;  /*!< [0..0] Self-diagnosis Channel for A/D unit 0: Compare Match
-                                         *   Flag                                                                      */
-            __IM uint32_t CMPEXF1 : 1;  /*!< [1..1] Self-diagnosis Channel for A/D unit 1: Compare Match
-                                         *   Flag                                                                      */
-            __IM uint32_t CMPEXF2 : 1;  /*!< [2..2] Self-diagnosis Channel for A/D unit 2: Compare Match
-                                         *   Flag                                                                      */
-            uint32_t              : 1;
-            __IM uint32_t CMPEXF4 : 1;  /*!< [4..4] Temperature Sensor Channel: Compare Match Flag                     */
-            __IM uint32_t CMPEXF5 : 1;  /*!< [5..5] Internal Reference Voltage Channel: Compare Match Flag             */
-            __IM uint32_t CMPEXF6 : 1;  /*!< [6..6] VBATT 1/3 voltage monitor output Channel: Compare Match
-                                         *   Flag                                                                      */
+            __IM uint32_t CMPEXF0  : 1; /*!< [0..0] ADC0 Self-Diagnosis Channel: Compare Match Flag                    */
+            __IM uint32_t CMPEXF1  : 1; /*!< [1..1] ADC1 Self-Diagnosis Channel: Compare Match Flag                    */
+            __IM uint32_t CMPEXF2  : 1; /*!< [2..2] ADC2 Self-Diagnosis Channel: Compare Match Flag                    */
+            uint32_t               : 1;
+            __IM uint32_t CMPEXF4  : 1; /*!< [4..4] Temperature Sensor Channel: Compare Match Flag                     */
+            __IM uint32_t CMPEXF5  : 1; /*!< [5..5] Internal Reference Voltage Channel: Compare Match Flag             */
+            __IM uint32_t CMPEXF6  : 1; /*!< [6..6] VBATT 1/6 Voltage Channel: Compare Match Flag                      */
             uint32_t               : 1;
             __IM uint32_t CMPEXF8  : 1; /*!< [8..8] D/A Converter 0 Channel: Compare Match Flag                        */
             __IM uint32_t CMPEXF9  : 1; /*!< [9..9] D/A Converter 1 Channel: Compare Match Flag                        */
             uint32_t               : 6;
-            __IM uint32_t CMPEXF16 : 1; /*!< [16..16] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit0: Compare Match Flag                                                 */
-            __IM uint32_t CMPEXF17 : 1; /*!< [17..17] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit1: Compare Match Flag                                                 */
-            __IM uint32_t CMPEXF18 : 1; /*!< [18..18] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit2: Compare Match Flag                                                 */
+            __IM uint32_t CMPEXF16 : 1; /*!< [16..16] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Self-Diagnosis
+                                         *   Channel: Compare Match Flag                                               */
+            __IM uint32_t CMPEXF17 : 1; /*!< [17..17] Channel-Dedicated Sample-and-Hold Circuit Unit 1 Self-Diagnosis
+                                         *   Channel: Compare Match Flag                                               */
+            __IM uint32_t CMPEXF18 : 1; /*!< [18..18] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Self-Diagnosis
+                                         *   Channel: Compare Match Flag                                               */
             uint32_t : 13;
 #endif
         } ADCMPEXSR_b;
@@ -9138,7 +9072,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
         struct
         {
-            __OM uint32_t CMPCHCn : 32; /*!< [31..0] Analog Channel n Compare Match Flag Clear bit                     */
+            __OM uint32_t CMPCHCn : 32; /*!< [31..0] Analog Channel n Compare Match Flag Clear                         */
         } ADCMPCHSCR0_b;
     };
 
@@ -9150,9 +9084,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 28;
-            __OM uint32_t CMPCHCn : 4; /*!< [3..0] Analog Channel n Compare Match Flag Clear bit                      */
+            __OM uint32_t CMPCHCn : 4; /*!< [3..0] Analog Channel n Compare Match Flag Clear                          */
 #else
-            __OM uint32_t CMPCHCn : 4; /*!< [3..0] Analog Channel n Compare Match Flag Clear bit                      */
+            __OM uint32_t CMPCHCn : 4; /*!< [3..0] Analog Channel n Compare Match Flag Clear                          */
             uint32_t              : 28;
 #endif
         } ADCMPCHSCR1_b;
@@ -9167,51 +9101,43 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 13;
-            __OM uint32_t CMPEXC18 : 1; /*!< [18..18] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit2: Compare Match Flag Clear                                           */
-            __OM uint32_t CMPEXC17 : 1; /*!< [17..17] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit1: Compare Match Flag Clear                                           */
-            __OM uint32_t CMPEXC16 : 1; /*!< [16..16] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit0: Compare Match Flag Clear                                           */
+            __OM uint32_t CMPEXC18 : 1; /*!< [18..18] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Self-Diagnosis
+                                         *   Channel: Compare Match Flag Clear                                         */
+            __OM uint32_t CMPEXC17 : 1; /*!< [17..17] Channel-Dedicated Sample-and-Hold Circuit Unit 1 Self-Diagnosis
+                                         *   Channel: Compare Match Flag Clear                                         */
+            __OM uint32_t CMPEXC16 : 1; /*!< [16..16] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Self-Diagnosis
+                                         *   Channel: Compare Match Flag Clear                                         */
             uint32_t              : 6;
             __OM uint32_t CMPEXC9 : 1;  /*!< [9..9] D/A Converter 1 Channel: Compare Match Flag Clear                  */
             __OM uint32_t CMPEXC8 : 1;  /*!< [8..8] D/A Converter 0 Channel: Compare Match Flag Clear                  */
             uint32_t              : 1;
-            __OM uint32_t CMPEXC6 : 1;  /*!< [6..6] VBATT 1/3 voltage monitor output Channel: Compare Match
-                                         *   Flag Clear                                                                */
+            __OM uint32_t CMPEXC6 : 1;  /*!< [6..6] VBATT 1/6 Voltage Channel: Compare Match Flag Clear                */
             __OM uint32_t CMPEXC5 : 1;  /*!< [5..5] Internal Reference Voltage Channel: Compare Match Flag
                                          *   Clear                                                                     */
             __OM uint32_t CMPEXC4 : 1;  /*!< [4..4] Temperature Sensor Channel: Compare Match Flag Clear               */
             uint32_t              : 1;
-            __OM uint32_t CMPEXC2 : 1;  /*!< [2..2] Self-diagnosis Channel for A/D unit 2: Compare Match
-                                         *   Flag Clear                                                                */
-            __OM uint32_t CMPEXC1 : 1;  /*!< [1..1] Self-diagnosis Channel for A/D unit 1: Compare Match
-                                         *   Flag Clear                                                                */
-            __OM uint32_t CMPEXC0 : 1;  /*!< [0..0] Self-diagnosis Channel for A/D unit 0: Compare Match
-                                         *   Flag Clear                                                                */
+            __OM uint32_t CMPEXC2 : 1;  /*!< [2..2] ADC2 Self-Diagnosis Channel: Compare Match Flag Clear              */
+            __OM uint32_t CMPEXC1 : 1;  /*!< [1..1] ADC1 Self-Diagnosis Channel: Compare Match Flag Clear              */
+            __OM uint32_t CMPEXC0 : 1;  /*!< [0..0] ADC0 Self-Diagnosis Channel: Compare Match Flag Clear              */
 #else
-            __OM uint32_t CMPEXC0 : 1;  /*!< [0..0] Self-diagnosis Channel for A/D unit 0: Compare Match
-                                         *   Flag Clear                                                                */
-            __OM uint32_t CMPEXC1 : 1;  /*!< [1..1] Self-diagnosis Channel for A/D unit 1: Compare Match
-                                         *   Flag Clear                                                                */
-            __OM uint32_t CMPEXC2 : 1;  /*!< [2..2] Self-diagnosis Channel for A/D unit 2: Compare Match
-                                         *   Flag Clear                                                                */
+            __OM uint32_t CMPEXC0 : 1;  /*!< [0..0] ADC0 Self-Diagnosis Channel: Compare Match Flag Clear              */
+            __OM uint32_t CMPEXC1 : 1;  /*!< [1..1] ADC1 Self-Diagnosis Channel: Compare Match Flag Clear              */
+            __OM uint32_t CMPEXC2 : 1;  /*!< [2..2] ADC2 Self-Diagnosis Channel: Compare Match Flag Clear              */
             uint32_t              : 1;
             __OM uint32_t CMPEXC4 : 1;  /*!< [4..4] Temperature Sensor Channel: Compare Match Flag Clear               */
             __OM uint32_t CMPEXC5 : 1;  /*!< [5..5] Internal Reference Voltage Channel: Compare Match Flag
                                          *   Clear                                                                     */
-            __OM uint32_t CMPEXC6 : 1;  /*!< [6..6] VBATT 1/3 voltage monitor output Channel: Compare Match
-                                         *   Flag Clear                                                                */
+            __OM uint32_t CMPEXC6  : 1; /*!< [6..6] VBATT 1/6 Voltage Channel: Compare Match Flag Clear                */
             uint32_t               : 1;
             __OM uint32_t CMPEXC8  : 1; /*!< [8..8] D/A Converter 0 Channel: Compare Match Flag Clear                  */
             __OM uint32_t CMPEXC9  : 1; /*!< [9..9] D/A Converter 1 Channel: Compare Match Flag Clear                  */
             uint32_t               : 6;
-            __OM uint32_t CMPEXC16 : 1; /*!< [16..16] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit0: Compare Match Flag Clear                                           */
-            __OM uint32_t CMPEXC17 : 1; /*!< [17..17] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit1: Compare Match Flag Clear                                           */
-            __OM uint32_t CMPEXC18 : 1; /*!< [18..18] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit2: Compare Match Flag Clear                                           */
+            __OM uint32_t CMPEXC16 : 1; /*!< [16..16] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Self-Diagnosis
+                                         *   Channel: Compare Match Flag Clear                                         */
+            __OM uint32_t CMPEXC17 : 1; /*!< [17..17] Channel-Dedicated Sample-and-Hold Circuit Unit 1 Self-Diagnosis
+                                         *   Channel: Compare Match Flag Clear                                         */
+            __OM uint32_t CMPEXC18 : 1; /*!< [18..18] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Self-Diagnosis
+                                         *   Channel: Compare Match Flag Clear                                         */
             uint32_t : 13;
 #endif
         } ADCMPEXSCR_b;
@@ -9225,9 +9151,9 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 20;
-            __IM uint32_t LIMGRFn : 12; /*!< [11..0] Scan group n limiter clip flag                                    */
+            __IM uint32_t LIMGRFn : 12; /*!< [11..0] Scan Group n Limiter Clip Flag                                    */
 #else
-            __IM uint32_t LIMGRFn : 12; /*!< [11..0] Scan group n limiter clip flag                                    */
+            __IM uint32_t LIMGRFn : 12; /*!< [11..0] Scan Group n Limiter Clip Flag                                    */
             uint32_t              : 20;
 #endif
         } ADLIMGRSR_b;
@@ -9268,43 +9194,41 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 13;
-            __IM uint32_t LIMEXF18 : 1; /*!< [18..18] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit2: Limiter Clip Flag                                                  */
-            __IM uint32_t LIMEXF17 : 1; /*!< [17..17] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit1: Limiter Clip Flag                                                  */
-            __IM uint32_t LIMEXF16 : 1; /*!< [16..16] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit0: Limiter Clip Flag                                                  */
+            __IM uint32_t LIMEXF18 : 1; /*!< [18..18] Channel-dedicated Sample-and-hold Circuit Unit 2 Selfdiagnosis
+                                         *   Channel: Limiter Clip Flag                                                */
+            __IM uint32_t LIMEXF17 : 1; /*!< [17..17] Channel-dedicated Sample-and-hold Circuit Unit 1 Selfdiagnosis
+                                         *   Channel: Limiter Clip Flag                                                */
+            __IM uint32_t LIMEXF16 : 1; /*!< [16..16] Channel-dedicated Sample-and-hold Circuit Unit 0 Selfdiagnosis
+                                         *   Channel: Limiter Clip Flag                                                */
             uint32_t              : 6;
             __IM uint32_t LIMEXF9 : 1;  /*!< [9..9] D/A Converter 1 Channel: Limiter Clip Flag                         */
             __IM uint32_t LIMEXF8 : 1;  /*!< [8..8] D/A Converter 0 Channel: Limiter Clip Flag                         */
             uint32_t              : 1;
-            __IM uint32_t LIMEXF6 : 1;  /*!< [6..6] VBATT 1/3 voltage monitor output Channel: Limiter Clip
-                                         *   Flag                                                                      */
+            __IM uint32_t LIMEXF6 : 1;  /*!< [6..6] VBATT1/6 Voltage Channel: Limiter Clip Flag                        */
             __IM uint32_t LIMEXF5 : 1;  /*!< [5..5] Internal Reference Voltage Channel: Limiter Clip Flag              */
             __IM uint32_t LIMEXF4 : 1;  /*!< [4..4] Temperature Sensor Channel: Limiter Clip Flag                      */
             uint32_t              : 1;
-            __IM uint32_t LIMEXF2 : 1;  /*!< [2..2] Self-diagnosis Channel for A/D unit 2: Limiter Clip Flag           */
-            __IM uint32_t LIMEXF1 : 1;  /*!< [1..1] Self-diagnosis Channel for A/D unit 1: Limiter Clip Flag           */
-            __IM uint32_t LIMEXF0 : 1;  /*!< [0..0] Self-diagnosis Channel for A/D unit 0: Limiter Clip Flag           */
+            __IM uint32_t LIMEXF2 : 1;  /*!< [2..2] ADC2 Self-Diagnosis Channel: Limiter Clip Flag                     */
+            __IM uint32_t LIMEXF1 : 1;  /*!< [1..1] ADC1 Self-Diagnosis Channel: Limiter Clip Flag                     */
+            __IM uint32_t LIMEXF0 : 1;  /*!< [0..0] ADC0 Self-Diagnosis Channel: Limiter Clip Flag                     */
 #else
-            __IM uint32_t LIMEXF0 : 1;  /*!< [0..0] Self-diagnosis Channel for A/D unit 0: Limiter Clip Flag           */
-            __IM uint32_t LIMEXF1 : 1;  /*!< [1..1] Self-diagnosis Channel for A/D unit 1: Limiter Clip Flag           */
-            __IM uint32_t LIMEXF2 : 1;  /*!< [2..2] Self-diagnosis Channel for A/D unit 2: Limiter Clip Flag           */
-            uint32_t              : 1;
-            __IM uint32_t LIMEXF4 : 1;  /*!< [4..4] Temperature Sensor Channel: Limiter Clip Flag                      */
-            __IM uint32_t LIMEXF5 : 1;  /*!< [5..5] Internal Reference Voltage Channel: Limiter Clip Flag              */
-            __IM uint32_t LIMEXF6 : 1;  /*!< [6..6] VBATT 1/3 voltage monitor output Channel: Limiter Clip
-                                         *   Flag                                                                      */
+            __IM uint32_t LIMEXF0  : 1; /*!< [0..0] ADC0 Self-Diagnosis Channel: Limiter Clip Flag                     */
+            __IM uint32_t LIMEXF1  : 1; /*!< [1..1] ADC1 Self-Diagnosis Channel: Limiter Clip Flag                     */
+            __IM uint32_t LIMEXF2  : 1; /*!< [2..2] ADC2 Self-Diagnosis Channel: Limiter Clip Flag                     */
+            uint32_t               : 1;
+            __IM uint32_t LIMEXF4  : 1; /*!< [4..4] Temperature Sensor Channel: Limiter Clip Flag                      */
+            __IM uint32_t LIMEXF5  : 1; /*!< [5..5] Internal Reference Voltage Channel: Limiter Clip Flag              */
+            __IM uint32_t LIMEXF6  : 1; /*!< [6..6] VBATT1/6 Voltage Channel: Limiter Clip Flag                        */
             uint32_t               : 1;
             __IM uint32_t LIMEXF8  : 1; /*!< [8..8] D/A Converter 0 Channel: Limiter Clip Flag                         */
             __IM uint32_t LIMEXF9  : 1; /*!< [9..9] D/A Converter 1 Channel: Limiter Clip Flag                         */
             uint32_t               : 6;
-            __IM uint32_t LIMEXF16 : 1; /*!< [16..16] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit0: Limiter Clip Flag                                                  */
-            __IM uint32_t LIMEXF17 : 1; /*!< [17..17] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit1: Limiter Clip Flag                                                  */
-            __IM uint32_t LIMEXF18 : 1; /*!< [18..18] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit2: Limiter Clip Flag                                                  */
+            __IM uint32_t LIMEXF16 : 1; /*!< [16..16] Channel-dedicated Sample-and-hold Circuit Unit 0 Selfdiagnosis
+                                         *   Channel: Limiter Clip Flag                                                */
+            __IM uint32_t LIMEXF17 : 1; /*!< [17..17] Channel-dedicated Sample-and-hold Circuit Unit 1 Selfdiagnosis
+                                         *   Channel: Limiter Clip Flag                                                */
+            __IM uint32_t LIMEXF18 : 1; /*!< [18..18] Channel-dedicated Sample-and-hold Circuit Unit 2 Selfdiagnosis
+                                         *   Channel: Limiter Clip Flag                                                */
             uint32_t : 13;
 #endif
         } ADLIMEXSR_b;
@@ -9312,15 +9236,15 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADLIMGRSCR;     /*!< (@ 0x00000D3C) Limiter Clip Scan Group Status Clear Register              */
+        __OM uint32_t ADLIMGRSCR;      /*!< (@ 0x00000D3C) Limiter Clip Scan Group Status Clear Register              */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 20;
-            __OM uint32_t LIMGRCn : 12; /*!< [11..0] Scan group 11 Limiter clip status clear                           */
+            __OM uint32_t LIMGRCn : 12; /*!< [11..0] Scan Group n Limiter Clip Flag Clear                              */
 #else
-            __OM uint32_t LIMGRCn : 12; /*!< [11..0] Scan group 11 Limiter clip status clear                           */
+            __OM uint32_t LIMGRCn : 12; /*!< [11..0] Scan Group n Limiter Clip Flag Clear                              */
             uint32_t              : 20;
 #endif
         } ADLIMGRSCR_b;
@@ -9361,51 +9285,43 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 13;
-            __OM uint32_t LIMEXC18 : 1; /*!< [18..18] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit2: Limiter Clip Flag Clear                                            */
-            __OM uint32_t LIMEXC17 : 1; /*!< [17..17] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit1: Limiter Clip Flag Clear                                            */
-            __OM uint32_t LIMEXC16 : 1; /*!< [16..16] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit0: Limiter Clip Flag Clear                                            */
+            __OM uint32_t LIMEXC18 : 1; /*!< [18..18] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Self-Diagnosis
+                                         *   Channel: Limiter Clip Flag Clear                                          */
+            __OM uint32_t LIMEXC17 : 1; /*!< [17..17] Channel-Dedicated Sample-and-Hold Circuit Unit 1 Self-Diagnosis
+                                         *   Channel: Limiter Clip Flag Clear                                          */
+            __OM uint32_t LIMEXC16 : 1; /*!< [16..16] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Self-Diagnosis
+                                         *   Channel: Limiter Clip Flag Clear                                          */
             uint32_t              : 6;
             __OM uint32_t LIMEXC9 : 1;  /*!< [9..9] D/A Converter 1 Channel: Limiter Clip Flag Clear                   */
             __OM uint32_t LIMEXC8 : 1;  /*!< [8..8] D/A Converter 0 Channel: Limiter Clip Flag Clear                   */
             uint32_t              : 1;
-            __OM uint32_t LIMEXC6 : 1;  /*!< [6..6] VBATT 1/3 voltage monitor output Channel: Limiter Clip
-                                         *   Flag Clear                                                                */
+            __OM uint32_t LIMEXC6 : 1;  /*!< [6..6] VBATT1/6 Voltage Channel: Limiter Clip Flag Clear                  */
             __OM uint32_t LIMEXC5 : 1;  /*!< [5..5] Internal Reference Voltage Channel: Limiter Clip Flag
                                          *   Clear                                                                     */
             __OM uint32_t LIMEXC4 : 1;  /*!< [4..4] Temperature Sensor Channel: Limiter Clip Flag Clear                */
             uint32_t              : 1;
-            __OM uint32_t LIMEXC2 : 1;  /*!< [2..2] Self-diagnosis Channel for A/D unit 2: Limiter Clip Flag
-                                         *   Clear                                                                     */
-            __OM uint32_t LIMEXC1 : 1;  /*!< [1..1] Self-diagnosis Channel for A/D unit 1: Limiter Clip Flag
-                                         *   Clear                                                                     */
-            __OM uint32_t LIMEXC0 : 1;  /*!< [0..0] Self-diagnosis Channel for A/D unit 0: Limiter Clip Flag
-                                         *   Clear                                                                     */
+            __OM uint32_t LIMEXC2 : 1;  /*!< [2..2] ADC2 Self-Diagnosis Channel: Limiter Clip Flag Clear               */
+            __OM uint32_t LIMEXC1 : 1;  /*!< [1..1] ADC1 Self-Diagnosis Channel: Limiter Clip Flag Clear               */
+            __OM uint32_t LIMEXC0 : 1;  /*!< [0..0] ADC0 Self-Diagnosis Channel: Limiter Clip Flag Clear               */
 #else
-            __OM uint32_t LIMEXC0 : 1;  /*!< [0..0] Self-diagnosis Channel for A/D unit 0: Limiter Clip Flag
-                                         *   Clear                                                                     */
-            __OM uint32_t LIMEXC1 : 1;  /*!< [1..1] Self-diagnosis Channel for A/D unit 1: Limiter Clip Flag
-                                         *   Clear                                                                     */
-            __OM uint32_t LIMEXC2 : 1;  /*!< [2..2] Self-diagnosis Channel for A/D unit 2: Limiter Clip Flag
-                                         *   Clear                                                                     */
+            __OM uint32_t LIMEXC0 : 1;  /*!< [0..0] ADC0 Self-Diagnosis Channel: Limiter Clip Flag Clear               */
+            __OM uint32_t LIMEXC1 : 1;  /*!< [1..1] ADC1 Self-Diagnosis Channel: Limiter Clip Flag Clear               */
+            __OM uint32_t LIMEXC2 : 1;  /*!< [2..2] ADC2 Self-Diagnosis Channel: Limiter Clip Flag Clear               */
             uint32_t              : 1;
             __OM uint32_t LIMEXC4 : 1;  /*!< [4..4] Temperature Sensor Channel: Limiter Clip Flag Clear                */
             __OM uint32_t LIMEXC5 : 1;  /*!< [5..5] Internal Reference Voltage Channel: Limiter Clip Flag
                                          *   Clear                                                                     */
-            __OM uint32_t LIMEXC6 : 1;  /*!< [6..6] VBATT 1/3 voltage monitor output Channel: Limiter Clip
-                                         *   Flag Clear                                                                */
+            __OM uint32_t LIMEXC6  : 1; /*!< [6..6] VBATT1/6 Voltage Channel: Limiter Clip Flag Clear                  */
             uint32_t               : 1;
             __OM uint32_t LIMEXC8  : 1; /*!< [8..8] D/A Converter 0 Channel: Limiter Clip Flag Clear                   */
             __OM uint32_t LIMEXC9  : 1; /*!< [9..9] D/A Converter 1 Channel: Limiter Clip Flag Clear                   */
             uint32_t               : 6;
-            __OM uint32_t LIMEXC16 : 1; /*!< [16..16] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit0: Limiter Clip Flag Clear                                            */
-            __OM uint32_t LIMEXC17 : 1; /*!< [17..17] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit1: Limiter Clip Flag Clear                                            */
-            __OM uint32_t LIMEXC18 : 1; /*!< [18..18] Self-diagnosis Channel for Sample-and-hold curcuit
-                                         *   unit2: Limiter Clip Flag Clear                                            */
+            __OM uint32_t LIMEXC16 : 1; /*!< [16..16] Channel-Dedicated Sample-and-Hold Circuit Unit 0 Self-Diagnosis
+                                         *   Channel: Limiter Clip Flag Clear                                          */
+            __OM uint32_t LIMEXC17 : 1; /*!< [17..17] Channel-Dedicated Sample-and-Hold Circuit Unit 1 Self-Diagnosis
+                                         *   Channel: Limiter Clip Flag Clear                                          */
+            __OM uint32_t LIMEXC18 : 1; /*!< [18..18] Channel-Dedicated Sample-and-Hold Circuit Unit 2 Self-Diagnosis
+                                         *   Channel: Limiter Clip Flag Clear                                          */
             uint32_t : 13;
 #endif
         } ADLIMEXSCR_b;
@@ -9413,15 +9329,15 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADSCANENDSR;     /*!< (@ 0x00000D50) Scan end status Register                                   */
+        __IM uint32_t ADSCANENDSR;     /*!< (@ 0x00000D50) Scan End Status Register                                   */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 20;
-            __IM uint32_t SCENDFn : 12; /*!< [11..0] Scan group n Scan End Flag                                        */
+            __IM uint32_t SCENDFn : 12; /*!< [11..0] Scan Group n Scan End Flag                                        */
 #else
-            __IM uint32_t SCENDFn : 12; /*!< [11..0] Scan group n Scan End Flag                                        */
+            __IM uint32_t SCENDFn : 12; /*!< [11..0] Scan Group n Scan End Flag                                        */
             uint32_t              : 20;
 #endif
         } ADSCANENDSR_b;
@@ -9429,7 +9345,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IOM uint32_t ADSCANENDSCR;   /*!< (@ 0x00000D54) Scan end status clear Register                             */
+        __OM uint32_t ADSCANENDSCR;    /*!< (@ 0x00000D54) Scan End Status Clear Register                             */
 
         struct
         {
@@ -9446,18 +9362,18 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADDR[36];        /*!< (@ 0x00002000) A/D Data Register 0                                        */
+        __IM uint32_t ADDR[36];        /*!< (@ 0x00002000) A/D Data Register [0..35]                                  */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IM uint32_t ERR  : 1;    /*!< [31..31] A/D conversion data error status                                 */
+            __IM uint32_t ERR  : 1;    /*!< [31..31] A/D Conversion Data Error Status                                 */
             uint32_t           : 15;
-            __IM uint32_t DATA : 16;   /*!< [15..0] A/D conversion data                                               */
+            __IM uint32_t DATA : 16;   /*!< [15..0] A/D Conversion Data                                               */
 #else
-            __IM uint32_t DATA : 16;   /*!< [15..0] A/D conversion data                                               */
+            __IM uint32_t DATA : 16;   /*!< [15..0] A/D Conversion Data                                               */
             uint32_t           : 15;
-            __IM uint32_t ERR  : 1;    /*!< [31..31] A/D conversion data error status                                 */
+            __IM uint32_t ERR  : 1;    /*!< [31..31] A/D Conversion Data Error Status                                 */
 #endif
         } ADDR_b[36];
     };
@@ -9472,13 +9388,13 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 #if defined(__BIG) && defined(__GNUC__)
             __IM uint32_t ERR    : 1;  /*!< [31..31] A/D Conversion Error Status                                      */
             uint32_t             : 4;
-            __IM uint32_t DIAGSR : 3;  /*!< [26..24] Self-diagnosis Status                                            */
+            __IM uint32_t DIAGSR : 3;  /*!< [26..24] Self-Diagnosis Status                                            */
             uint32_t             : 8;
-            __IM uint32_t DATA   : 16; /*!< [15..0] A/D conversion data                                               */
+            __IM uint32_t DATA   : 16; /*!< [15..0] A/D Conversion Data                                               */
 #else
-            __IM uint32_t DATA   : 16; /*!< [15..0] A/D conversion data                                               */
+            __IM uint32_t DATA   : 16; /*!< [15..0] A/D Conversion Data                                               */
             uint32_t             : 8;
-            __IM uint32_t DIAGSR : 3;  /*!< [26..24] Self-diagnosis Status                                            */
+            __IM uint32_t DIAGSR : 3;  /*!< [26..24] Self-Diagnosis Status                                            */
             uint32_t             : 4;
             __IM uint32_t ERR    : 1;  /*!< [31..31] A/D Conversion Error Status                                      */
 #endif
@@ -9488,7 +9404,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFODR0;       /*!< (@ 0x00002200) FIFO data Register 0                                       */
+        __IM uint32_t ADFIFODR0;       /*!< (@ 0x00002200) FIFO Data Register 0                                       */
 
         struct
         {
@@ -9508,7 +9424,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFODR1;       /*!< (@ 0x00002204) FIFO data Register 1                                       */
+        __IM uint32_t ADFIFODR1;       /*!< (@ 0x00002204) FIFO Data Register 1                                       */
 
         struct
         {
@@ -9528,7 +9444,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFODR2;       /*!< (@ 0x00002208) FIFO data Register 2                                       */
+        __IM uint32_t ADFIFODR2;       /*!< (@ 0x00002208) FIFO Data Register 2                                       */
 
         struct
         {
@@ -9548,7 +9464,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFODR3;       /*!< (@ 0x0000220C) FIFO data Register 3                                       */
+        __IM uint32_t ADFIFODR3;       /*!< (@ 0x0000220C) FIFO Data Register 3                                       */
 
         struct
         {
@@ -9568,7 +9484,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFODR4;       /*!< (@ 0x00002210) FIFO data Register 4                                       */
+        __IM uint32_t ADFIFODR4;       /*!< (@ 0x00002210) FIFO Data Register 4                                       */
 
         struct
         {
@@ -9588,7 +9504,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFODR5;       /*!< (@ 0x00002214) FIFO data Register 5                                       */
+        __IM uint32_t ADFIFODR5;       /*!< (@ 0x00002214) FIFO Data Register 5                                       */
 
         struct
         {
@@ -9608,7 +9524,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFODR6;       /*!< (@ 0x00002218) FIFO data Register 6                                       */
+        __IM uint32_t ADFIFODR6;       /*!< (@ 0x00002218) FIFO Data Register 6                                       */
 
         struct
         {
@@ -9628,7 +9544,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFODR7;       /*!< (@ 0x0000221C) FIFO data Register 7                                       */
+        __IM uint32_t ADFIFODR7;       /*!< (@ 0x0000221C) FIFO Data Register 7                                       */
 
         struct
         {
@@ -9648,7 +9564,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFODR8;       /*!< (@ 0x00002220) FIFO data Register 8                                       */
+        __IM uint32_t ADFIFODR8;       /*!< (@ 0x00002220) FIFO Data Register 8                                       */
 
         struct
         {
@@ -9668,7 +9584,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFODR9;       /*!< (@ 0x00002224) FIFO data Register 9                                       */
+        __IM uint32_t ADFIFODR9;       /*!< (@ 0x00002224) FIFO Data Register 9                                       */
 
         struct
         {
@@ -9688,7 +9604,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFODR10;      /*!< (@ 0x00002228) FIFO data Register 10                                      */
+        __IM uint32_t ADFIFODR10;      /*!< (@ 0x00002228) FIFO Data Register 10                                      */
 
         struct
         {
@@ -9708,7 +9624,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
 
     union
     {
-        __IM uint32_t ADFIFODR11;      /*!< (@ 0x0000222C) FIFO data Register 11                                      */
+        __IM uint32_t ADFIFODR11;      /*!< (@ 0x0000222C) FIFO Data Register 11                                      */
 
         struct
         {
@@ -9726,5 +9642,7 @@ typedef struct                         /*!< (@ 0x87438000) R_ADC_B0 Structure   
         } ADFIFODR11_b;
     };
 } R_ADC_B0_Type;                       /*!< Size = 8752 (0x2230)                                                      */
+
+/** @} */ /* End of group Device_Peripheral_peripherals */
 
 #endif /* R_ADC_B_REG_H */

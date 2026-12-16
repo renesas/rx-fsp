@@ -8,6 +8,14 @@
 #define R_PDC_REG_H
 
 /* =========================================================================================================================== */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
 /* ================                                           R_PDC                                           ================ */
 /* =========================================================================================================================== */
 
@@ -34,7 +42,7 @@ typedef struct                         /*!< (@ 0x87841000) R_PDC Structure      
             __IOM uint32_t OVIE   : 1; /*!< [6..6] Overrun Interrupt Enable                                           */
             __IOM uint32_t FEIE   : 1; /*!< [5..5] Frame End Interrupt Enable                                         */
             __IOM uint32_t DFIE   : 1; /*!< [4..4] Receive Data Ready Interrupt Enable                                */
-            __OM uint32_t  PRST   : 1; /*!< [3..3] PDC Reset                                                          */
+            __IOM uint32_t PRST   : 1; /*!< [3..3] PDC Reset                                                          */
             __IOM uint32_t HPS    : 1; /*!< [2..2] HSYNC Signal Polarity Select                                       */
             __IOM uint32_t VPS    : 1; /*!< [1..1] VSYNC Signal Polarity Select                                       */
             __IOM uint32_t PCKE   : 1; /*!< [0..0] PIXCLK Input Enable                                                */
@@ -42,7 +50,7 @@ typedef struct                         /*!< (@ 0x87841000) R_PDC Structure      
             __IOM uint32_t PCKE   : 1; /*!< [0..0] PIXCLK Input Enable                                                */
             __IOM uint32_t VPS    : 1; /*!< [1..1] VSYNC Signal Polarity Select                                       */
             __IOM uint32_t HPS    : 1; /*!< [2..2] HSYNC Signal Polarity Select                                       */
-            __OM uint32_t  PRST   : 1; /*!< [3..3] PDC Reset                                                          */
+            __IOM uint32_t PRST   : 1; /*!< [3..3] PDC Reset                                                          */
             __IOM uint32_t DFIE   : 1; /*!< [4..4] Receive Data Ready Interrupt Enable                                */
             __IOM uint32_t FEIE   : 1; /*!< [5..5] Frame End Interrupt Enable                                         */
             __IOM uint32_t OVIE   : 1; /*!< [6..6] Overrun Interrupt Enable                                           */
@@ -172,5 +180,7 @@ typedef struct                         /*!< (@ 0x87841000) R_PDC Structure      
         } HCR_b;
     };
 } R_PDC_Type;                          /*!< Size = 28 (0x1c)                                                          */
+
+/** @} */ /* End of group Device_Peripheral_peripherals */
 
 #endif /* R_PDC_REG_H */

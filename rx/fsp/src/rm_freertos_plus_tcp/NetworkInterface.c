@@ -56,12 +56,10 @@
 #endif
 
 /* Minimum Ethernet frame size (without CRC). */
-#define MINIMUM_ETHERNET_FRAME_SIZE               (60U)
-#define MAXIMUM_ETHERNET_FRAME_SIZE               (1514U)
+#define MINIMUM_ETHERNET_FRAME_SIZE          (60U)
+#define MAXIMUM_ETHERNET_FRAME_SIZE          (1514U)
 
-#define ETHER_EDMAC_INTERRUPT_FACTOR_RECEPTION    (0x01070000)
-
-#define UNSIGNED_SHORT_RANDOM_NUMBER_MASK         (0xFFFFUL)
+#define UNSIGNED_SHORT_RANDOM_NUMBER_MASK    (0xFFFFUL)
 
 /***********************************************************************************************************************
  * Exported global variables (to be accessed by other files)
@@ -374,21 +372,16 @@ static BaseType_t prvNetworkInterfaceInput (NetworkInterface_t * pxInterface) {
                                                        (void *) pxBufferDescriptor->pucEthernetBuffer,
                                                        &xBytesReceived);
 
-        if (FSP_SUCCESS != err)
-        {
-            xBytesReceived = 0;
-        }
-
-        pxBufferDescriptor->xDataLength = (size_t) xBytesReceived;
-        pxBufferDescriptor->pxInterface = pxInterface;
-        pxBufferDescriptor->pxEndPoint  =
-            FreeRTOS_MatchingEndpoint(pxInterface, pxBufferDescriptor->pucEthernetBuffer);
-
         /* When driver received any data. */
-        if ((FSP_SUCCESS == err) || (FSP_ERR_ETHER_ERROR_NO_DATA == err))
+        if (FSP_SUCCESS == err)
         {
+            pxBufferDescriptor->xDataLength = (size_t) xBytesReceived;
+            pxBufferDescriptor->pxInterface = pxInterface;
+            pxBufferDescriptor->pxEndPoint  =
+                FreeRTOS_MatchingEndpoint(pxInterface, pxBufferDescriptor->pucEthernetBuffer);
+
             if ((pxBufferDescriptor->pxEndPoint != NULL) &&
-                (eConsiderFrameForProcessing(pxBufferDescriptor->pucEthernetBuffer) == eProcessBuffer))
+                (ipCONSIDER_FRAME_FOR_PROCESSING(pxBufferDescriptor->pucEthernetBuffer) == eProcessBuffer))
             {
                 /* The event about to be sent to the TCP/IP is an Rx event. */
                 xRxEvent.eEventType = eNetworkRxEvent;
@@ -412,7 +405,10 @@ static BaseType_t prvNetworkInterfaceInput (NetworkInterface_t * pxInterface) {
         {
             /* The buffer could not be sent to the IP task so the buffer must be released. */
             vReleaseNetworkBufferAndDescriptor(pxBufferDescriptor);
-            iptraceETHERNET_RX_EVENT_LOST();
+            if (FSP_ERR_ETHER_ERROR_NO_DATA != err)
+            {
+                iptraceETHERNET_RX_EVENT_LOST();
+            }
         }
     }
 

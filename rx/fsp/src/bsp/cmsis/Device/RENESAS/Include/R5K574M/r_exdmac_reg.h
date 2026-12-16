@@ -8,6 +8,14 @@
 #define R_EXDMAC_REG_H
 
 /* =========================================================================================================================== */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
 /* ================                                         R_EXDMAC0                                         ================ */
 /* =========================================================================================================================== */
 
@@ -28,11 +36,11 @@ typedef struct                         /*!< (@ 0x8701A000) R_EXDMAC0 Structure  
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 6;
-            __IOM uint32_t EDMCRAH : 10; /*!< [25..16] Upper bits of transfer count                                     */
-            __IOM uint32_t EDMCRAL : 16; /*!< [15..0] Lower bits of transfer count                                      */
+            __IOM uint32_t EDMCRAH : 10; /*!< [25..16] Upper Bits of Transfer Count                                     */
+            __IOM uint32_t EDMCRAL : 16; /*!< [15..0] Lower Bits of Transfer Count                                      */
 #else
-            __IOM uint32_t EDMCRAL : 16; /*!< [15..0] Lower bits of transfer count                                      */
-            __IOM uint32_t EDMCRAH : 10; /*!< [25..16] Upper bits of transfer count                                     */
+            __IOM uint32_t EDMCRAL : 16; /*!< [15..0] Lower Bits of Transfer Count                                      */
+            __IOM uint32_t EDMCRAH : 10; /*!< [25..16] Upper Bits of Transfer Count                                     */
             uint32_t               : 6;
 #endif
         } EDMCRA_b;
@@ -45,15 +53,11 @@ typedef struct                         /*!< (@ 0x8701A000) R_EXDMAC0 Structure  
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t EDMCRBH : 16; /*!< [31..16] Specifies the number of blocks, repeat or repeat-block
-                                          *   transfer operations.                                                      */
-            __IOM uint32_t EDMCRBL : 16; /*!< [15..0] Functions as the number of blocks, repeat or repeat-block
-                                          *   transfer counter.                                                         */
+            __IOM uint32_t EDMCRBH : 16; /*!< [31..16] Upper Bits of Block Transfer Count                               */
+            __IOM uint32_t EDMCRBL : 16; /*!< [15..0] Lower Bits of Block Transfer Count                                */
 #else
-            __IOM uint32_t EDMCRBL : 16; /*!< [15..0] Functions as the number of blocks, repeat or repeat-block
-                                          *   transfer counter.                                                         */
-            __IOM uint32_t EDMCRBH : 16; /*!< [31..16] Specifies the number of blocks, repeat or repeat-block
-                                          *   transfer operations.                                                      */
+            __IOM uint32_t EDMCRBL : 16; /*!< [15..0] Lower Bits of Block Transfer Count                                */
+            __IOM uint32_t EDMCRBH : 16; /*!< [31..16] Upper Bits of Block Transfer Count                               */
 #endif
         } EDMCRB_b;
     };
@@ -69,13 +73,13 @@ typedef struct                         /*!< (@ 0x8701A000) R_EXDMAC0 Structure  
             __IOM uint16_t DTS  : 2;   /*!< [13..12] Repeat Area Select                                               */
             uint16_t            : 1;
             __IOM uint16_t TKP  : 1;   /*!< [10..10] Transfer Keeping                                                 */
-            __IOM uint16_t SZ   : 2;   /*!< [9..8] Transfer Data Size Select                                          */
+            __IOM uint16_t SZ   : 2;   /*!< [9..8] Data Transfer Size                                                 */
             uint16_t            : 6;
             __IOM uint16_t DCTG : 2;   /*!< [1..0] Transfer Request Source Select                                     */
 #else
             __IOM uint16_t DCTG : 2;   /*!< [1..0] Transfer Request Source Select                                     */
             uint16_t            : 6;
-            __IOM uint16_t SZ   : 2;   /*!< [9..8] Transfer Data Size Select                                          */
+            __IOM uint16_t SZ   : 2;   /*!< [9..8] Data Transfer Size                                                 */
             __IOM uint16_t TKP  : 1;   /*!< [10..10] Transfer Keeping                                                 */
             uint16_t            : 1;
             __IOM uint16_t DTS  : 2;   /*!< [13..12] Repeat Area Select                                               */
@@ -120,23 +124,19 @@ typedef struct                         /*!< (@ 0x8701A000) R_EXDMAC0 Structure  
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint16_t SM   : 2;   /*!< [15..14] Source Address Update Mode                                       */
-            __IOM uint16_t SADR : 1;   /*!< [13..13] Source Address Update Select After Reload                        */
-            __IOM uint16_t SARA : 5;   /*!< [12..8] Source Address Extended Repeat Area Specifies the extended
-                                        *   repeat area on the source address.                                        */
-            __IOM uint16_t DM   : 2;   /*!< [7..6] Destination Address Update Mode                                    */
-            __IOM uint16_t DADR : 1;   /*!< [5..5] Destination Address Update Select After Reload                     */
-            __IOM uint16_t DARA : 5;   /*!< [4..0] Destination Address Extended Repeat Area Specifies the
-                                        *   extended repeat area on the destination address.                          */
+            __IOM uint16_t SM   : 2;   /*!< [15..14] Source Address Update Mode Select                                */
+            __IOM uint16_t SADR : 1;   /*!< [13..13] Source Address Update Setting after Reload                       */
+            __IOM uint16_t SARA : 5;   /*!< [12..8] Source Address Extended Repeat Area Setting                       */
+            __IOM uint16_t DM   : 2;   /*!< [7..6] Destination Address Update Mode Select                             */
+            __IOM uint16_t DADR : 1;   /*!< [5..5] Destination Address Update Setting after Reload                    */
+            __IOM uint16_t DARA : 5;   /*!< [4..0] Destination Address Extended Repeat Area Setting                   */
 #else
-            __IOM uint16_t DARA : 5;   /*!< [4..0] Destination Address Extended Repeat Area Specifies the
-                                        *   extended repeat area on the destination address.                          */
-            __IOM uint16_t DADR : 1;   /*!< [5..5] Destination Address Update Select After Reload                     */
-            __IOM uint16_t DM   : 2;   /*!< [7..6] Destination Address Update Mode                                    */
-            __IOM uint16_t SARA : 5;   /*!< [12..8] Source Address Extended Repeat Area Specifies the extended
-                                        *   repeat area on the source address.                                        */
-            __IOM uint16_t SADR : 1;   /*!< [13..13] Source Address Update Select After Reload                        */
-            __IOM uint16_t SM   : 2;   /*!< [15..14] Source Address Update Mode                                       */
+            __IOM uint16_t DARA : 5;   /*!< [4..0] Destination Address Extended Repeat Area Setting                   */
+            __IOM uint16_t DADR : 1;   /*!< [5..5] Destination Address Update Setting after Reload                    */
+            __IOM uint16_t DM   : 2;   /*!< [7..6] Destination Address Update Mode Select                             */
+            __IOM uint16_t SARA : 5;   /*!< [12..8] Source Address Extended Repeat Area Setting                       */
+            __IOM uint16_t SADR : 1;   /*!< [13..13] Source Address Update Setting after Reload                       */
+            __IOM uint16_t SM   : 2;   /*!< [15..14] Source Address Update Mode Select                                */
 #endif
         } EDMAMD_b;
     };
@@ -167,13 +167,13 @@ typedef struct                         /*!< (@ 0x8701A000) R_EXDMAC0 Structure  
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint8_t             : 3;
-            __IOM uint8_t CLRS  : 1;   /*!< [4..4] DMA Software Start Bit Auto Clear Select                           */
+            __IOM uint8_t CLRS  : 1;   /*!< [4..4] DMA Software Start Bit Auto Clear Setting                          */
             uint8_t             : 3;
             __IOM uint8_t SWREQ : 1;   /*!< [0..0] DMA Software Start                                                 */
 #else
             __IOM uint8_t SWREQ : 1;   /*!< [0..0] DMA Software Start                                                 */
             uint8_t             : 3;
-            __IOM uint8_t CLRS  : 1;   /*!< [4..4] DMA Software Start Bit Auto Clear Select                           */
+            __IOM uint8_t CLRS  : 1;   /*!< [4..4] DMA Software Start Bit Auto Clear Setting                          */
             uint8_t             : 3;
 #endif
         } EDMREQ_b;
@@ -186,7 +186,7 @@ typedef struct                         /*!< (@ 0x8701A000) R_EXDMAC0 Structure  
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IM uint8_t ACT   : 1;    /*!< [7..7] DMA Active Flag                                                    */
+            __IM uint8_t ACT   : 1;    /*!< [7..7] EXDMA Active Flag                                                  */
             uint8_t            : 2;
             __IOM uint8_t DTIF : 1;    /*!< [4..4] Transfer End Interrupt Flag                                        */
             uint8_t            : 3;
@@ -196,7 +196,7 @@ typedef struct                         /*!< (@ 0x8701A000) R_EXDMAC0 Structure  
             uint8_t            : 3;
             __IOM uint8_t DTIF : 1;    /*!< [4..4] Transfer End Interrupt Flag                                        */
             uint8_t            : 2;
-            __IM uint8_t ACT   : 1;    /*!< [7..7] DMA Active Flag                                                    */
+            __IM uint8_t ACT   : 1;    /*!< [7..7] EXDMA Active Flag                                                  */
 #endif
         } EDMSTS_b;
     };
@@ -211,35 +211,27 @@ typedef struct                         /*!< (@ 0x8701A000) R_EXDMAC0 Structure  
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t EDMSBSH : 16; /*!< [31..16] Specifies the repeat-area size in repeat block transfer
-                                          *   mode.                                                                     */
-            __IOM uint32_t EDMSBSL : 16; /*!< [15..0] Functions as data transfer counter in repeat block transfer
-                                          *   mode.                                                                     */
+            __IOM uint32_t EDMSBSH : 16; /*!< [31..16] Upper Bits of Source Buffer Size                                 */
+            __IOM uint32_t EDMSBSL : 16; /*!< [15..0] Lower Bits of Source Buffer Size                                  */
 #else
-            __IOM uint32_t EDMSBSL : 16; /*!< [15..0] Functions as data transfer counter in repeat block transfer
-                                          *   mode.                                                                     */
-            __IOM uint32_t EDMSBSH : 16; /*!< [31..16] Specifies the repeat-area size in repeat block transfer
-                                          *   mode.                                                                     */
+            __IOM uint32_t EDMSBSL : 16; /*!< [15..0] Lower Bits of Source Buffer Size                                  */
+            __IOM uint32_t EDMSBSH : 16; /*!< [31..16] Upper Bits of Source Buffer Size                                 */
 #endif
         } EDMSBS_b;
     };
 
     union
     {
-        __IOM uint32_t EDMDBS;         /*!< (@ 0x0000002C) EXDMA Source Buffer Size Register                          */
+        __IOM uint32_t EDMDBS;         /*!< (@ 0x0000002C) EXDMA Destination Buffer Size Register                     */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IOM uint32_t EDMDBSH : 16; /*!< [31..16] Specifies the repeat-area size in repeat block transfer
-                                          *   mode.                                                                     */
-            __IOM uint32_t EDMDBSL : 16; /*!< [15..0] Functions as data transfer counter in repeat block transfer
-                                          *   mode.                                                                     */
+            __IOM uint32_t EDMDBSH : 16; /*!< [31..16] Upper Bits of Destination Buffer Size                            */
+            __IOM uint32_t EDMDBSL : 16; /*!< [15..0] Lower Bits of Destination Buffer Size                             */
 #else
-            __IOM uint32_t EDMDBSL : 16; /*!< [15..0] Functions as data transfer counter in repeat block transfer
-                                          *   mode.                                                                     */
-            __IOM uint32_t EDMDBSH : 16; /*!< [31..16] Specifies the repeat-area size in repeat block transfer
-                                          *   mode.                                                                     */
+            __IOM uint32_t EDMDBSL : 16; /*!< [15..0] Lower Bits of Destination Buffer Size                             */
+            __IOM uint32_t EDMDBSH : 16; /*!< [31..16] Upper Bits of Destination Buffer Size                            */
 #endif
         } EDMDBS_b;
     };
@@ -266,7 +258,7 @@ typedef struct                         /*!< (@ 0x8701A000) R_EXDMAC0 Structure  
 
     union
     {
-        __IOM uint8_t EDMPRF;          /*!< (@ 0x0000003E) EXDMAC Peripheral Request Flag Register                    */
+        __IOM uint8_t EDMPRF;          /*!< (@ 0x0000003E) EXDMAC Peripheral Module Request Flag Register             */
 
         struct
         {
@@ -281,5 +273,7 @@ typedef struct                         /*!< (@ 0x8701A000) R_EXDMAC0 Structure  
     };
     __IM uint8_t RESERVED7;
 } R_EXDMAC0_Type;                      /*!< Size = 64 (0x40)                                                          */
+
+/** @} */ /* End of group Device_Peripheral_peripherals */
 
 #endif /* R_EXDMAC_REG_H */

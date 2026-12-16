@@ -882,6 +882,16 @@ static fsp_err_t r_sdhi_open_param_check (sdhi_instance_ctrl_t * p_ctrl, sdmmc_c
     /* Access interrupt is required. */
     FSP_ERROR_RETURN(p_cfg->access_irq >= 0, FSP_ERR_IRQ_BSP_DISABLED);
 
+    if (NULL != p_cfg->p_extend)
+    {
+        sdhi_extended_cfg_t const * p_extend = (sdhi_extended_cfg_t const *) p_cfg->p_extend;
+        uint32_t clock_div = (uint32_t) p_extend->clock_div;
+        FSP_ERROR_RETURN(((uint32_t) SDHI_CLOCK_DIV_AUTO == clock_div) ||
+                         (SDHI_CLOCK_DIV_1 == clock_div) ||
+                         ((clock_div <= SDHI_CLOCK_DIV_512) && (0 == (clock_div & (clock_div - 1U)))),
+                         FSP_ERR_INVALID_ARGUMENT);
+    }
+
     return FSP_SUCCESS;
 }
 
@@ -1226,7 +1236,7 @@ static fsp_err_t r_sdhi_hw_cfg (sdhi_instance_ctrl_t * const p_ctrl)
     p_ctrl->p_reg->SDDMAEN = 0x00U;                        // Not in DMA mode initially.
     p_ctrl->p_reg->SDIFMD  = 0x00U;                        // CRC check is valid.
 #if SDHI_PRV_EXT_SWAP_ENABLE
-    p_ctrl->p_reg->SDSWAP = R_SDHI_SDSWAP_BRSWP_Msk | R_SDHI_SDSWAP_BWSWP_Msk;
+    p_ctrl->p_reg->SDSWAP = R_SDHI0_SDSWAP_BRSWP_Msk | R_SDHI0_SDSWAP_BWSWP_Msk;
 #else
     p_ctrl->p_reg->SDSWAP = 0x00U;
 #endif
@@ -1610,6 +1620,15 @@ static fsp_err_t r_sdhi_clock_optimize (sdhi_instance_ctrl_t * const p_ctrl,
  #else
         FSP_PARAMETER_NOT_USED(p_csd_reg);
  #endif
+    }
+
+    sdhi_extended_cfg_t const * p_extend = (sdhi_extended_cfg_t const *) p_ctrl->p_cfg->p_extend;
+    if ((NULL != p_extend) && (SDHI_CLOCK_DIV_AUTO != p_extend->clock_div))
+    {
+        uint32_t frequency = R_FSP_SystemClockHzGet(BSP_FEATURE_SDHI_CLOCK);
+        uint32_t divisor   = (SDHI_CLOCK_DIV_1 == p_extend->clock_div) ? 1U :
+                             ((SDHI_CLOCK_DIV_2 == p_extend->clock_div) ? 2U : ((uint32_t) p_extend->clock_div << 2));
+        max_clock_rate = frequency / divisor;
     }
 
     err = r_sdhi_max_clock_rate_set(p_ctrl, max_clock_rate);

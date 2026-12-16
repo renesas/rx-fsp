@@ -8,18 +8,26 @@
 #define R_SDHI_REG_H
 
 /* =========================================================================================================================== */
-/* ================                                          R_SDHI                                           ================ */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
+/* ================                                          R_SDHI0                                          ================ */
 /* =========================================================================================================================== */
 
 /**
- * @brief SD/MMC Host Interface (R_SDHI)
+ * @brief SD/MMC Host Interface (R_SDHI0)
  */
 
-typedef struct                         /*!< (@ 0x87852000) R_SDHI Structure                                           */
+typedef struct                         /*!< (@ 0x87852000) R_SDHI0 Structure                                          */
 {
     union
     {
-        __IOM uint32_t SDCMD;          /*!< (@ 0x00000000) Command Type Register                                      */
+        __IOM uint32_t SDCMD;          /*!< (@ 0x00000000) Command Register                                           */
 
         struct
         {
@@ -45,7 +53,7 @@ typedef struct                         /*!< (@ 0x87852000) R_SDHI Structure     
         } SDCMD_b;
     };
     __IM uint32_t  RESERVED;
-    __IOM uint32_t SDARG;              /*!< (@ 0x00000008) SD Command Argument Register                               */
+    __IOM uint32_t SDARG;              /*!< (@ 0x00000008) Argument Register                                          */
     __IM uint32_t  RESERVED1;
 
     union
@@ -56,36 +64,36 @@ typedef struct                         /*!< (@ 0x87852000) R_SDHI Structure     
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                  : 23;
-            __IOM uint32_t SDBLKCNTEN : 1; /*!< [8..8] Block Count Register Value Select                              */
+            __IOM uint32_t SDBLKCNTEN : 1; /*!< [8..8] Block Count Register Value Select                                  */
             uint32_t                  : 7;
-            __IOM uint32_t STP        : 1; /*!< [0..0] Transfer Stop                                                  */
+            __IOM uint32_t STP        : 1; /*!< [0..0] Transfer Stop                                                      */
 #else
-            __IOM uint32_t STP        : 1; /*!< [0..0] Transfer Stop                                                  */
+            __IOM uint32_t STP        : 1; /*!< [0..0] Transfer Stop                                                      */
             uint32_t                  : 7;
-            __IOM uint32_t SDBLKCNTEN : 1; /*!< [8..8] Block Count Register Value Select                              */
+            __IOM uint32_t SDBLKCNTEN : 1; /*!< [8..8] Block Count Register Value Select                                  */
             uint32_t                  : 23;
 #endif
         } SDSTOP_b;
     };
     __IOM uint32_t SDBLKCNT;           /*!< (@ 0x00000014) Block Count Register                                       */
-    __IM uint32_t  SDRSP10;            /*!< (@ 0x00000018) SD Card Response Register 10                               */
+    __IM uint32_t  SDRSP10;            /*!< (@ 0x00000018) Response Register 10                                       */
     __IM uint32_t  RESERVED2;
-    __IM uint32_t  SDRSP32;            /*!< (@ 0x00000020) SD Card Response Register 32                               */
+    __IM uint32_t  SDRSP32;            /*!< (@ 0x00000020) Response Register 32                                       */
     __IM uint32_t  RESERVED3;
-    __IM uint32_t  SDRSP54;            /*!< (@ 0x00000028) SD Card Response Register 54                               */
+    __IM uint32_t  SDRSP54;            /*!< (@ 0x00000028) Response Register 54                                       */
     __IM uint32_t  RESERVED4;
 
     union
     {
-        __IM uint32_t SDRSP76;         /*!< (@ 0x00000030) SD Card Response Register 76                               */
+        __IM uint32_t SDRSP76;         /*!< (@ 0x00000030) Response Register 76                                       */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 8;
-            __IM uint32_t SDRSP76 : 24; /*!< [23..0] These bits store the response from the SD card/MMC.              */
+            __IM uint32_t SDRSP76 : 24; /*!< [23..0] These bits store the response from the SD card/MMC.               */
 #else
-            __IM uint32_t SDRSP76 : 24; /*!< [23..0] These bits store the response from the SD card/MMC.              */
+            __IM uint32_t SDRSP76 : 24; /*!< [23..0] These bits store the response from the SD card/MMC.               */
             uint32_t              : 8;
 #endif
         } SDRSP76_b;
@@ -94,7 +102,7 @@ typedef struct                         /*!< (@ 0x87852000) R_SDHI Structure     
 
     union
     {
-        __IOM uint32_t SDSTS1;         /*!< (@ 0x00000038) SD Card Interrupt Flag Register 1                          */
+        __IOM uint32_t SDSTS1;         /*!< (@ 0x00000038) SD Status Register 1                                       */
 
         struct
         {
@@ -108,13 +116,13 @@ typedef struct                         /*!< (@ 0x87852000) R_SDHI Structure     
             __IM uint32_t  SDCDMON : 1; /*!< [5..5] SD0_CD Pin Monitor Flag                                            */
             __IOM uint32_t SDCDIN  : 1; /*!< [4..4] SD0_CD Insertion Flag                                              */
             __IOM uint32_t SDCDRM  : 1; /*!< [3..3] SD0_CD Removal Flag                                                */
-            __IOM uint32_t ACEND   : 1; /*!< [2..2] Access End Detection Flag                                         */
+            __IOM uint32_t ACEND   : 1; /*!< [2..2] Access End Detection Flag                                          */
             uint32_t               : 1;
-            __IOM uint32_t RSPEND  : 1; /*!< [0..0] Response End Detection Flag                                       */
+            __IOM uint32_t RSPEND  : 1; /*!< [0..0] Response End Detection Flag                                        */
 #else
-            __IOM uint32_t RSPEND  : 1; /*!< [0..0] Response End Detection Flag                                       */
+            __IOM uint32_t RSPEND  : 1; /*!< [0..0] Response End Detection Flag                                        */
             uint32_t               : 1;
-            __IOM uint32_t ACEND   : 1; /*!< [2..2] Access End Detection Flag                                         */
+            __IOM uint32_t ACEND   : 1; /*!< [2..2] Access End Detection Flag                                          */
             __IOM uint32_t SDCDRM  : 1; /*!< [3..3] SD0_CD Removal Flag                                                */
             __IOM uint32_t SDCDIN  : 1; /*!< [4..4] SD0_CD Insertion Flag                                              */
             __IM uint32_t  SDCDMON : 1; /*!< [5..5] SD0_CD Pin Monitor Flag                                            */
@@ -130,41 +138,41 @@ typedef struct                         /*!< (@ 0x87852000) R_SDHI Structure     
 
     union
     {
-        __IOM uint32_t SDSTS2;         /*!< (@ 0x0000003C) SD Card Interrupt Flag Register 2                          */
+        __IOM uint32_t SDSTS2;         /*!< (@ 0x0000003C) SD Status Register 2                                       */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                 : 16;
-            __IOM uint32_t ILA       : 1; /*!< [15..15] Illegal Access Error Detection Flag                             */
-            __IM uint32_t  CBSY      : 1; /*!< [14..14] Command Sequence Status Flag                                    */
-            __IM uint32_t  SDCLKCREN : 1; /*!< [13..13] SDCLKCR Write Enable Flag                                      */
+            __IOM uint32_t ILA       : 1; /*!< [15..15] Illegal Access Error Detection Flag                              */
+            __IM uint32_t  CBSY      : 1; /*!< [14..14] Command Sequence Status Flag                                     */
+            __IM uint32_t  SDCLKCREN : 1; /*!< [13..13] SDCLKCR Write Enable Flag                                        */
             uint32_t                 : 3;
-            __IOM uint32_t BWE       : 1; /*!< [9..9] SDBUFR Write Enable Flag                                         */
-            __IOM uint32_t BRE       : 1; /*!< [8..8] SDBUFR Read Enable Flag                                          */
-            __IM uint32_t  SDD0MON   : 1; /*!< [7..7] SD0_DAT0 Pin Status Flag                                         */
-            __IOM uint32_t RSPTO     : 1; /*!< [6..6] Response Timeout                                                  */
-            __IOM uint32_t ILR       : 1; /*!< [5..5] SDBUFR Illegal Read Access Detection Flag                        */
-            __IOM uint32_t ILW       : 1; /*!< [4..4] SDBUFR Illegal Write Access Detection Flag                       */
-            __IOM uint32_t DTO       : 1; /*!< [3..3] Data Timeout Detection Flag                                       */
-            __IOM uint32_t ENDE      : 1; /*!< [2..2] End Bit Error Detection Flag                                      */
-            __IOM uint32_t CRCE      : 1; /*!< [1..1] CRC Error Detection Flag                                          */
-            __IOM uint32_t CMDE      : 1; /*!< [0..0] Command Error Detection Flag                                      */
+            __IOM uint32_t BWE       : 1; /*!< [9..9] SDBUFR Write Enable Flag                                           */
+            __IOM uint32_t BRE       : 1; /*!< [8..8] SDBUFR Read Enable Flag                                            */
+            __IM uint32_t  SDD0MON   : 1; /*!< [7..7] SD0_DAT0 Pin Status Flag                                           */
+            __IOM uint32_t RSPTO     : 1; /*!< [6..6] Response Timeout Detection Flag                                    */
+            __IOM uint32_t ILR       : 1; /*!< [5..5] SDBUFR Illegal Read Access Detection Flag                          */
+            __IOM uint32_t ILW       : 1; /*!< [4..4] SDBUFR Illegal Write Access Detection Flag                         */
+            __IOM uint32_t DTO       : 1; /*!< [3..3] Data Timeout Detection Flag                                        */
+            __IOM uint32_t ENDE      : 1; /*!< [2..2] End Bit Error Detection Flag                                       */
+            __IOM uint32_t CRCE      : 1; /*!< [1..1] CRC Error Detection Flag                                           */
+            __IOM uint32_t CMDE      : 1; /*!< [0..0] Command Error Detection Flag                                       */
 #else
-            __IOM uint32_t CMDE      : 1; /*!< [0..0] Command Error Detection Flag                                      */
-            __IOM uint32_t CRCE      : 1; /*!< [1..1] CRC Error Detection Flag                                          */
-            __IOM uint32_t ENDE      : 1; /*!< [2..2] End Bit Error Detection Flag                                      */
-            __IOM uint32_t DTO       : 1; /*!< [3..3] Data Timeout Detection Flag                                       */
-            __IOM uint32_t ILW       : 1; /*!< [4..4] SDBUFR Illegal Write Access Detection Flag                       */
-            __IOM uint32_t ILR       : 1; /*!< [5..5] SDBUFR Illegal Read Access Detection Flag                        */
-            __IOM uint32_t RSPTO     : 1; /*!< [6..6] Response Timeout                                                  */
-            __IM uint32_t  SDD0MON   : 1; /*!< [7..7] SD0_DAT0 Pin Status Flag                                         */
-            __IOM uint32_t BRE       : 1; /*!< [8..8] SDBUFR Read Enable Flag                                          */
-            __IOM uint32_t BWE       : 1; /*!< [9..9] SDBUFR Write Enable Flag                                         */
+            __IOM uint32_t CMDE      : 1; /*!< [0..0] Command Error Detection Flag                                       */
+            __IOM uint32_t CRCE      : 1; /*!< [1..1] CRC Error Detection Flag                                           */
+            __IOM uint32_t ENDE      : 1; /*!< [2..2] End Bit Error Detection Flag                                       */
+            __IOM uint32_t DTO       : 1; /*!< [3..3] Data Timeout Detection Flag                                        */
+            __IOM uint32_t ILW       : 1; /*!< [4..4] SDBUFR Illegal Write Access Detection Flag                         */
+            __IOM uint32_t ILR       : 1; /*!< [5..5] SDBUFR Illegal Read Access Detection Flag                          */
+            __IOM uint32_t RSPTO     : 1; /*!< [6..6] Response Timeout Detection Flag                                    */
+            __IM uint32_t  SDD0MON   : 1; /*!< [7..7] SD0_DAT0 Pin Status Flag                                           */
+            __IOM uint32_t BRE       : 1; /*!< [8..8] SDBUFR Read Enable Flag                                            */
+            __IOM uint32_t BWE       : 1; /*!< [9..9] SDBUFR Write Enable Flag                                           */
             uint32_t                 : 3;
-            __IM uint32_t  SDCLKCREN : 1; /*!< [13..13] SDCLKCR Write Enable Flag                                      */
-            __IM uint32_t  CBSY      : 1; /*!< [14..14] Command Sequence Status Flag                                    */
-            __IOM uint32_t ILA       : 1; /*!< [15..15] Illegal Access Error Detection Flag                             */
+            __IM uint32_t  SDCLKCREN : 1; /*!< [13..13] SDCLKCR Write Enable Flag                                        */
+            __IM uint32_t  CBSY      : 1; /*!< [14..14] Command Sequence Status Flag                                     */
+            __IOM uint32_t ILA       : 1; /*!< [15..15] Illegal Access Error Detection Flag                              */
             uint32_t                 : 16;
 #endif
         } SDSTS2_b;
@@ -172,7 +180,7 @@ typedef struct                         /*!< (@ 0x87852000) R_SDHI Structure     
 
     union
     {
-        __IOM uint32_t SDIMSK1;        /*!< (@ 0x00000040) SD Interrupt Mask Register 1                                */
+        __IOM uint32_t SDIMSK1;        /*!< (@ 0x00000040) SD Interrupt Mask Register 1                               */
 
         struct
         {
@@ -183,13 +191,13 @@ typedef struct                         /*!< (@ 0x87852000) R_SDHI Structure     
             uint32_t               : 3;
             __IOM uint32_t SDCDINM : 1; /*!< [4..4] SD0_CD Insertion Interrupt Request Mask                            */
             __IOM uint32_t SDCDRMM : 1; /*!< [3..3] SD0_CD Removal Interrupt Request Mask                              */
-            __IOM uint32_t ACENDM  : 1; /*!< [2..2] Access End Interrupt Request Mask                                 */
+            __IOM uint32_t ACENDM  : 1; /*!< [2..2] Access End Interrupt Request Mask                                  */
             uint32_t               : 1;
-            __IOM uint32_t RSPENDM : 1; /*!< [0..0] Response End Interrupt Request Mask                               */
+            __IOM uint32_t RSPENDM : 1; /*!< [0..0] Response End Interrupt Request Mask                                */
 #else
-            __IOM uint32_t RSPENDM : 1; /*!< [0..0] Response End Interrupt Request Mask                               */
+            __IOM uint32_t RSPENDM : 1; /*!< [0..0] Response End Interrupt Request Mask                                */
             uint32_t               : 1;
-            __IOM uint32_t ACENDM  : 1; /*!< [2..2] Access End Interrupt Request Mask                                 */
+            __IOM uint32_t ACENDM  : 1; /*!< [2..2] Access End Interrupt Request Mask                                  */
             __IOM uint32_t SDCDRMM : 1; /*!< [3..3] SD0_CD Removal Interrupt Request Mask                              */
             __IOM uint32_t SDCDINM : 1; /*!< [4..4] SD0_CD Insertion Interrupt Request Mask                            */
             uint32_t               : 3;
@@ -202,37 +210,37 @@ typedef struct                         /*!< (@ 0x87852000) R_SDHI Structure     
 
     union
     {
-        __IOM uint32_t SDIMSK2;        /*!< (@ 0x00000044) SD Interrupt Mask Register 2                                */
+        __IOM uint32_t SDIMSK2;        /*!< (@ 0x00000044) SD Interrupt Mask Register 2                               */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 16;
-            __IOM uint32_t ILAM   : 1; /*!< [15..15] Illegal Access Error Interrupt Request Mask                     */
+            __IOM uint32_t ILAM   : 1; /*!< [15..15] Illegal Access Error Interrupt Request Mask                      */
             uint32_t              : 5;
-            __IOM uint32_t BWEM   : 1; /*!< [9..9] BWE Interrupt Request Mask                                        */
-            __IOM uint32_t BREM   : 1; /*!< [8..8] BRE Interrupt Request Mask                                        */
+            __IOM uint32_t BWEM   : 1; /*!< [9..9] BWE Interrupt Request Mask                                         */
+            __IOM uint32_t BREM   : 1; /*!< [8..8] BRE Interrupt Request Mask                                         */
             uint32_t              : 1;
-            __IOM uint32_t RSPTOM : 1; /*!< [6..6] Response Timeout Interrupt Request Mask                           */
-            __IOM uint32_t ILRM   : 1; /*!< [5..5] SDBUFR Register Illegal Read Interrupt Request Mask              */
-            __IOM uint32_t ILWM   : 1; /*!< [4..4] SDBUFR Register Illegal Write Interrupt Request Mask             */
-            __IOM uint32_t DTOM   : 1; /*!< [3..3] Data Timeout Interrupt Request Mask                               */
-            __IOM uint32_t ENDEM  : 1; /*!< [2..2] End Bit Error Interrupt Request Mask                              */
-            __IOM uint32_t CRCEM  : 1; /*!< [1..1] CRC Error Interrupt Request Mask                                  */
-            __IOM uint32_t CMDEM  : 1; /*!< [0..0] Command Error Interrupt Request Mask                              */
+            __IOM uint32_t RSPTOM : 1; /*!< [6..6] Response Timeout Interrupt Request Mask                            */
+            __IOM uint32_t ILRM   : 1; /*!< [5..5] SDBUFR Register Illegal Read Interrupt Request Mask                */
+            __IOM uint32_t ILWM   : 1; /*!< [4..4] SDBUFR Register Illegal Write Interrupt Request Mask               */
+            __IOM uint32_t DTTOM  : 1; /*!< [3..3] Data Timeout Interrupt Request Mask                                */
+            __IOM uint32_t ENDEM  : 1; /*!< [2..2] End Bit Error Interrupt Request Mask                               */
+            __IOM uint32_t CRCEM  : 1; /*!< [1..1] CRC Error Interrupt Request Mask                                   */
+            __IOM uint32_t CMDEM  : 1; /*!< [0..0] Command Error Interrupt Request Mask                               */
 #else
-            __IOM uint32_t CMDEM  : 1; /*!< [0..0] Command Error Interrupt Request Mask                              */
-            __IOM uint32_t CRCEM  : 1; /*!< [1..1] CRC Error Interrupt Request Mask                                  */
-            __IOM uint32_t ENDEM  : 1; /*!< [2..2] End Bit Error Interrupt Request Mask                              */
-            __IOM uint32_t DTOM   : 1; /*!< [3..3] Data Timeout Interrupt Request Mask                               */
-            __IOM uint32_t ILWM   : 1; /*!< [4..4] SDBUFR Register Illegal Write Interrupt Request Mask             */
-            __IOM uint32_t ILRM   : 1; /*!< [5..5] SDBUFR Register Illegal Read Interrupt Request Mask              */
-            __IOM uint32_t RSPTOM : 1; /*!< [6..6] Response Timeout Interrupt Request Mask                           */
+            __IOM uint32_t CMDEM  : 1; /*!< [0..0] Command Error Interrupt Request Mask                               */
+            __IOM uint32_t CRCEM  : 1; /*!< [1..1] CRC Error Interrupt Request Mask                                   */
+            __IOM uint32_t ENDEM  : 1; /*!< [2..2] End Bit Error Interrupt Request Mask                               */
+            __IOM uint32_t DTTOM  : 1; /*!< [3..3] Data Timeout Interrupt Request Mask                                */
+            __IOM uint32_t ILWM   : 1; /*!< [4..4] SDBUFR Register Illegal Write Interrupt Request Mask               */
+            __IOM uint32_t ILRM   : 1; /*!< [5..5] SDBUFR Register Illegal Read Interrupt Request Mask                */
+            __IOM uint32_t RSPTOM : 1; /*!< [6..6] Response Timeout Interrupt Request Mask                            */
             uint32_t              : 1;
-            __IOM uint32_t BREM   : 1; /*!< [8..8] BRE Interrupt Request Mask                                        */
-            __IOM uint32_t BWEM   : 1; /*!< [9..9] BWE Interrupt Request Mask                                        */
+            __IOM uint32_t BREM   : 1; /*!< [8..8] BRE Interrupt Request Mask                                         */
+            __IOM uint32_t BWEM   : 1; /*!< [9..9] BWE Interrupt Request Mask                                         */
             uint32_t              : 5;
-            __IOM uint32_t ILAM   : 1; /*!< [15..15] Illegal Access Error Interrupt Request Mask                     */
+            __IOM uint32_t ILAM   : 1; /*!< [15..15] Illegal Access Error Interrupt Request Mask                      */
             uint32_t              : 16;
 #endif
         } SDIMSK2_b;
@@ -240,19 +248,19 @@ typedef struct                         /*!< (@ 0x87852000) R_SDHI Structure     
 
     union
     {
-        __IOM uint32_t SDCLKCR;        /*!< (@ 0x00000048) SD Clock Control Register                                  */
+        __IOM uint32_t SDCLKCR;        /*!< (@ 0x00000048) SDHI Clock Control Register                                */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                 : 22;
-            __IOM uint32_t CLKCTRLEN : 1; /*!< [9..9] SD/MMC Clock Output Automatic Control Select                      */
-            __IOM uint32_t CLKEN     : 1; /*!< [8..8] SD0_CLK Clock Output Control                                      */
-            __IOM uint32_t CLKSEL    : 8; /*!< [7..0] SDHI Clock Frequency Select                                       */
+            __IOM uint32_t CLKCTRLEN : 1; /*!< [9..9] SDHI Clock Output Automatic Control Select                         */
+            __IOM uint32_t CLKEN     : 1; /*!< [8..8] SDHI Clock Output Control                                          */
+            __IOM uint32_t CLKSEL    : 8; /*!< [7..0] SDHI Clock Frequency Select                                        */
 #else
-            __IOM uint32_t CLKSEL    : 8; /*!< [7..0] SDHI Clock Frequency Select                                       */
-            __IOM uint32_t CLKEN     : 1; /*!< [8..8] SD0_CLK Clock Output Control                                      */
-            __IOM uint32_t CLKCTRLEN : 1; /*!< [9..9] SD/MMC Clock Output Automatic Control Select                      */
+            __IOM uint32_t CLKSEL    : 8; /*!< [7..0] SDHI Clock Frequency Select                                        */
+            __IOM uint32_t CLKEN     : 1; /*!< [8..8] SDHI Clock Output Control                                          */
+            __IOM uint32_t CLKCTRLEN : 1; /*!< [9..9] SDHI Clock Output Automatic Control Select                         */
             uint32_t                 : 22;
 #endif
         } SDCLKCR_b;
@@ -260,7 +268,7 @@ typedef struct                         /*!< (@ 0x87852000) R_SDHI Structure     
 
     union
     {
-        __IOM uint32_t SDSIZE;         /*!< (@ 0x0000004C) Transfer Data Length Register                              */
+        __IOM uint32_t SDSIZE;         /*!< (@ 0x0000004C) Transfer Data Size Register                                */
 
         struct
         {
@@ -276,27 +284,27 @@ typedef struct                         /*!< (@ 0x87852000) R_SDHI Structure     
 
     union
     {
-        __IOM uint32_t SDOPT;          /*!< (@ 0x00000050) SD Card Access Control Option Register                     */
+        __IOM uint32_t SDOPT;          /*!< (@ 0x00000050) Card Access Option Register                                */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                : 16;
-            __IOM uint32_t WIDTH    : 1; /*!< [15..15] Bus Width                                                       */
+            __IOM uint32_t WIDTH    : 1; /*!< [15..15] SD Bus Width Select                                              */
             uint32_t                : 1;
-            __IOM uint32_t WIDTH8   : 1; /*!< [13..13] Bus Width                                                       */
+            __IOM uint32_t WIDTH8   : 1; /*!< [13..13] MMC Bus Width Select                                             */
             uint32_t                : 4;
-            __IOM uint32_t TOUTMASK : 1; /*!< [8..8] Timeout MASK                                                      */
-            __IOM uint32_t TOP      : 4; /*!< [7..4] Timeout Counter                                                   */
-            __IOM uint32_t CTOP     : 4; /*!< [3..0] Card Detection Time Counter                                       */
+            __IOM uint32_t TOUTMASK : 1; /*!< [8..8] Timeout MASK                                                       */
+            __IOM uint32_t TOP      : 4; /*!< [7..4] Timeout Counter                                                    */
+            __IOM uint32_t CTOP     : 4; /*!< [3..0] Card Detection Time Counter                                        */
 #else
-            __IOM uint32_t CTOP     : 4; /*!< [3..0] Card Detection Time Counter                                       */
-            __IOM uint32_t TOP      : 4; /*!< [7..4] Timeout Counter                                                   */
-            __IOM uint32_t TOUTMASK : 1; /*!< [8..8] Timeout MASK                                                      */
+            __IOM uint32_t CTOP     : 4; /*!< [3..0] Card Detection Time Counter                                        */
+            __IOM uint32_t TOP      : 4; /*!< [7..4] Timeout Counter                                                    */
+            __IOM uint32_t TOUTMASK : 1; /*!< [8..8] Timeout MASK                                                       */
             uint32_t                : 4;
-            __IOM uint32_t WIDTH8   : 1; /*!< [13..13] Bus Width                                                       */
+            __IOM uint32_t WIDTH8   : 1; /*!< [13..13] MMC Bus Width Select                                             */
             uint32_t                : 1;
-            __IOM uint32_t WIDTH    : 1; /*!< [15..15] Bus Width                                                       */
+            __IOM uint32_t WIDTH    : 1; /*!< [15..15] SD Bus Width Select                                              */
             uint32_t                : 16;
 #endif
         } SDOPT_b;
@@ -311,31 +319,31 @@ typedef struct                         /*!< (@ 0x87852000) R_SDHI Structure     
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 17;
-            __IM uint32_t CRCTK    : 3; /*!< [14..12] CRC Status Token                                                */
-            __IM uint32_t CRCTKE   : 1; /*!< [11..11] CRC Status Token Error Flag                                     */
-            __IM uint32_t RDCRCE   : 1; /*!< [10..10] Read Data CRC Error Flag                                        */
-            __IM uint32_t RSPCRCE1 : 1; /*!< [9..9] Response CRC Error Flag 1                                         */
-            __IM uint32_t RSPCRCE0 : 1; /*!< [8..8] Response CRC Error Flag 0                                         */
+            __IM uint32_t CRCTK    : 3; /*!< [14..12] CRC Status Token                                                 */
+            __IM uint32_t CRCTKE   : 1; /*!< [11..11] CRC Status Token Error Flag                                      */
+            __IM uint32_t RDCRCE   : 1; /*!< [10..10] Read Data CRC Error Flag                                         */
+            __IM uint32_t RSPCRCE1 : 1; /*!< [9..9] Response CRC Error Flag 1                                          */
+            __IM uint32_t RSPCRCE0 : 1; /*!< [8..8] Response CRC Error Flag 0                                          */
             uint32_t               : 2;
-            __IM uint32_t CRCLENE  : 1; /*!< [5..5] CRC Status Token Length Error Flag                                */
-            __IM uint32_t RDLENE   : 1; /*!< [4..4] Read Data Length Error Flag                                       */
-            __IM uint32_t RSPLENE1 : 1; /*!< [3..3] Response Length Error Flag 1                                      */
-            __IM uint32_t RSPLENE0 : 1; /*!< [2..2] Response Length Error Flag 0                                      */
-            __IM uint32_t CMDE1    : 1; /*!< [1..1] Command Error Flag 1                                              */
-            __IM uint32_t CMDE0    : 1; /*!< [0..0] Command Error Flag 0                                              */
+            __IM uint32_t CRCLENE  : 1; /*!< [5..5] CRC Status Token Length Error Flag                                 */
+            __IM uint32_t RDLENE   : 1; /*!< [4..4] Read Data Length Error Flag                                        */
+            __IM uint32_t RSPLENE1 : 1; /*!< [3..3] Response Length Error Flag 1                                       */
+            __IM uint32_t RSPLENE0 : 1; /*!< [2..2] Response Length Error Flag 0                                       */
+            __IM uint32_t CMDE1    : 1; /*!< [1..1] Command Error Flag 1                                               */
+            __IM uint32_t CMDE0    : 1; /*!< [0..0] Command Error Flag 0                                               */
 #else
-            __IM uint32_t CMDE0    : 1; /*!< [0..0] Command Error Flag 0                                              */
-            __IM uint32_t CMDE1    : 1; /*!< [1..1] Command Error Flag 1                                              */
-            __IM uint32_t RSPLENE0 : 1; /*!< [2..2] Response Length Error Flag 0                                      */
-            __IM uint32_t RSPLENE1 : 1; /*!< [3..3] Response Length Error Flag 1                                      */
-            __IM uint32_t RDLENE   : 1; /*!< [4..4] Read Data Length Error Flag                                       */
-            __IM uint32_t CRCLENE  : 1; /*!< [5..5] CRC Status Token Length Error Flag                                */
+            __IM uint32_t CMDE0    : 1; /*!< [0..0] Command Error Flag 0                                               */
+            __IM uint32_t CMDE1    : 1; /*!< [1..1] Command Error Flag 1                                               */
+            __IM uint32_t RSPLENE0 : 1; /*!< [2..2] Response Length Error Flag 0                                       */
+            __IM uint32_t RSPLENE1 : 1; /*!< [3..3] Response Length Error Flag 1                                       */
+            __IM uint32_t RDLENE   : 1; /*!< [4..4] Read Data Length Error Flag                                        */
+            __IM uint32_t CRCLENE  : 1; /*!< [5..5] CRC Status Token Length Error Flag                                 */
             uint32_t               : 2;
-            __IM uint32_t RSPCRCE0 : 1; /*!< [8..8] Response CRC Error Flag 0                                         */
-            __IM uint32_t RSPCRCE1 : 1; /*!< [9..9] Response CRC Error Flag 1                                         */
-            __IM uint32_t RDCRCE   : 1; /*!< [10..10] Read Data CRC Error Flag                                        */
-            __IM uint32_t CRCTKE   : 1; /*!< [11..11] CRC Status Token Error Flag                                     */
-            __IM uint32_t CRCTK    : 3; /*!< [14..12] CRC Status Token                                                */
+            __IM uint32_t RSPCRCE0 : 1; /*!< [8..8] Response CRC Error Flag 0                                          */
+            __IM uint32_t RSPCRCE1 : 1; /*!< [9..9] Response CRC Error Flag 1                                          */
+            __IM uint32_t RDCRCE   : 1; /*!< [10..10] Read Data CRC Error Flag                                         */
+            __IM uint32_t CRCTKE   : 1; /*!< [11..11] CRC Status Token Error Flag                                      */
+            __IM uint32_t CRCTK    : 3; /*!< [14..12] CRC Status Token                                                 */
             uint32_t               : 17;
 #endif
         } SDERSTS1_b;
@@ -349,21 +357,21 @@ typedef struct                         /*!< (@ 0x87852000) R_SDHI Structure     
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t               : 25;
-            __IM uint32_t CRCBSYTO : 1; /*!< [6..6] CRC Status Token Busy Timeout Flag                                */
-            __IM uint32_t CRCTO    : 1; /*!< [5..5] CRC Status Token Timeout Flag                                     */
-            __IM uint32_t RDTO     : 1; /*!< [4..4] Read Data Timeout Flag                                            */
-            __IM uint32_t BSYTO1   : 1; /*!< [3..3] Busy Timeout Flag 1                                               */
-            __IM uint32_t BSYTO0   : 1; /*!< [2..2] Busy Timeout Flag 0                                               */
-            __IM uint32_t RSPTO1   : 1; /*!< [1..1] Response Timeout Flag 1                                           */
-            __IM uint32_t RSPTO0   : 1; /*!< [0..0] Response Timeout Flag 0                                           */
+            __IM uint32_t CRCBSYTO : 1; /*!< [6..6] CRC Status Token Busy Timeout Flag                                 */
+            __IM uint32_t CRCTO    : 1; /*!< [5..5] CRC Status Token Timeout Flag                                      */
+            __IM uint32_t RDTO     : 1; /*!< [4..4] Read Data Timeout Flag                                             */
+            __IM uint32_t BSYTO1   : 1; /*!< [3..3] Busy Timeout Flag 1                                                */
+            __IM uint32_t BSYTO0   : 1; /*!< [2..2] Busy Timeout Flag 0                                                */
+            __IM uint32_t RSPTO1   : 1; /*!< [1..1] Response Timeout Flag 1                                            */
+            __IM uint32_t RSPTO0   : 1; /*!< [0..0] Response Timeout Flag 0                                            */
 #else
-            __IM uint32_t RSPTO0   : 1; /*!< [0..0] Response Timeout Flag 0                                           */
-            __IM uint32_t RSPTO1   : 1; /*!< [1..1] Response Timeout Flag 1                                           */
-            __IM uint32_t BSYTO0   : 1; /*!< [2..2] Busy Timeout Flag 0                                               */
-            __IM uint32_t BSYTO1   : 1; /*!< [3..3] Busy Timeout Flag 1                                               */
-            __IM uint32_t RDTO     : 1; /*!< [4..4] Read Data Timeout Flag                                            */
-            __IM uint32_t CRCTO    : 1; /*!< [5..5] CRC Status Token Timeout Flag                                     */
-            __IM uint32_t CRCBSYTO : 1; /*!< [6..6] CRC Status Token Busy Timeout Flag                                */
+            __IM uint32_t RSPTO0   : 1; /*!< [0..0] Response Timeout Flag 0                                            */
+            __IM uint32_t RSPTO1   : 1; /*!< [1..1] Response Timeout Flag 1                                            */
+            __IM uint32_t BSYTO0   : 1; /*!< [2..2] Busy Timeout Flag 0                                                */
+            __IM uint32_t BSYTO1   : 1; /*!< [3..3] Busy Timeout Flag 1                                                */
+            __IM uint32_t RDTO     : 1; /*!< [4..4] Read Data Timeout Flag                                             */
+            __IM uint32_t CRCTO    : 1; /*!< [5..5] CRC Status Token Timeout Flag                                      */
+            __IM uint32_t CRCBSYTO : 1; /*!< [6..6] CRC Status Token Busy Timeout Flag                                 */
             uint32_t               : 25;
 #endif
         } SDERSTS2_b;
@@ -444,7 +452,7 @@ typedef struct                         /*!< (@ 0x87852000) R_SDHI Structure     
 
     union
     {
-        __IOM uint32_t SDDMAEN;        /*!< (@ 0x000001B0) DMA Transfer Enable Register                               */
+        __IOM uint32_t SDDMAEN;        /*!< (@ 0x000001B0) DMA Transfer Enable Reg                                    */
 
         struct
         {
@@ -517,5 +525,7 @@ typedef struct                         /*!< (@ 0x87852000) R_SDHI Structure     
         } SDSWAP_b;
     };
 } R_SDHI0_Type;                        /*!< Size = 484 (0x1e4)                                                        */
+
+/** @} */ /* End of group Device_Peripheral_peripherals */
 
 #endif /* R_SDHI_REG_H */

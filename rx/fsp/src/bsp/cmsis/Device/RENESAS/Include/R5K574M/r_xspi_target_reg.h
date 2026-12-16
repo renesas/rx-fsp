@@ -4,8 +4,16 @@
 * SPDX-License-Identifier: BSD-3-Clause
 */
 
-#ifndef R_XPSI_TARGET_REG_H
-#define R_XPSI_TARGET_REG_H
+#ifndef R_XSPI_TARGET_REG_H
+#define R_XSPI_TARGET_REG_H
+
+/* =========================================================================================================================== */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
 
 /* =========================================================================================================================== */
 /* ================                                      R_XSPI_TARGET0                                       ================ */
@@ -474,4 +482,6 @@ typedef struct                         /*!< (@ 0x87867000) R_XSPI_TARGET0 Struct
     };
 } R_XSPI_TARGET0_Type;                 /*!< Size = 1024 (0x400)                                                       */
 
-#endif /* R_XPSI_TARGET_REG_H */
+/** @} */ /* End of group Device_Peripheral_peripherals */
+
+#endif /* R_XSPI_TARGET_REG_H */

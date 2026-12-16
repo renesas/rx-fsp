@@ -96,11 +96,75 @@ typedef enum e_poeg_gtetrg_noise_filter
     POEG_GTETRG_NOISE_FILTER_CLK_SOURCE_DIV_128 = 7U, ///< Apply noise filter with sample clock equal to Clock source/128
 } poeg_gtetrg_noise_filter_t;
 
+/** Pin Input State. */
+typedef enum e_poeg_pin_input_state
+{
+    POEG_STATE_PIN_INPUT_STATE_LOW           = 0, ///< Pin input is low
+    POEG_STATE_PIN_INPUT_STATE_HIGH          = 1, ///< Pin input is high
+} poeg_pin_input_state_t;
+
+/** ELC event detection flag */
+typedef enum e_poeg_elc_event_state
+{
+    POEG_ELC_EVENT_0_STATE    = (1U << 0), ///< ELC event 0 detected
+    POEG_ELC_EVENT_1_STATE    = (1U << 1), ///< ELC event 1 detected
+    POEG_ELC_EVENT_2_STATE    = (1U << 2), ///< ELC event 2 detected
+    POEG_ELC_EVENT_3_STATE    = (1U << 3), ///< ELC event 3 detected
+    POEG_ELC_EVENT_4_STATE    = (1U << 4), ///< ELC event 4 detected
+    POEG_ELC_EVENT_5_STATE    = (1U << 5), ///< ELC event 5 detected
+    POEG_ELC_EVENT_6_STATE    = (1U << 6), ///< ELC event 6 detected
+    POEG_ELC_EVENT_7_STATE    = (1U << 7), ///< ELC event 7 detected
+} poeg_elc_event_state_t;
+
+/** CPU break detection flag */
+typedef enum e_poeg_cpu_break_state
+{
+    POEG_CPU_BREAK_STATE_NOT_DETECTED = 0U, ///< CPU break is not detected
+    POEG_CPU_BREAK_STATE_DETECTED  = 1U, ///< CPU break is detected
+} poeg_cpu_break_state_t;
+
+/** Simultaneously-Active-State Detection Notification Signal */
+typedef enum e_poeg_sad_notification_signal_state
+{
+    POEG_SAD_NOTIFICATION_SIGNAL_STATE_NOT_DETECTED = 0U, ///< SAD notification signal is not detected
+    POEG_SAD_NOTIFICATION_SIGNAL_STATE_DETECTED     = 1U, ///< SAD notification signal is detected
+} poeg_sad_notification_signal_state_t;
+
+/** Non-Flag-Based method status */
+typedef enum e_poeg_non_flag_based_state
+{
+    POEG_NON_FLAG_BASED_STATE_NOT_DETECTED = 0U, ///< Non-flag-based method is not detected
+    POEG_NON_FLAG_BASED_STATE_DETECTED     = 1U, ///< Non-flag-based method is detected
+} poeg_non_flag_based_state_t;
+
+/** Software-Requested Output Disabling */
+typedef enum e_poeg_software_stop_disable_request_state
+{
+    POEG_SOFTWARE_STOP_DISABLE_STATE_NOT_REQUEST = 0U, ///< Disables the output disabling request issued by software
+    POEG_SOFTWARE_STOP_DISABLE_STATE_REQUEST     = 1U, ///< Enables the output disabling request issued by software
+} poeg_software_stop_disable_request_state_t;
+
+/** Pin Input status */
+typedef struct st_poeg_pin_input_status
+{
+    poeg_pin_input_state_t poeg_state;  ///< POEG pin input state
+    poeg_pin_input_state_t gtetrg_state; ///< GTETRG pin input state
+
+} poeg_pin_input_status_t;
+
 /** POEG status */
 typedef struct st_poeg_status
 {
     poeg_state_t state;                ///< Current state of POEG
+    poeg_pin_input_status_t pin_input_state; ///< Current state of pin inputs
+    poeg_elc_event_state_t elc_event_state; ///< ELC event detection state
+    poeg_cpu_break_state_t cpu_break_state; ///< CPU break detection state
+    poeg_non_flag_based_state_t non_flag_based_method_state; ///< Non-Flag-Based method state
+    poeg_software_stop_disable_request_state_t sofware_stop_disable_request; ///< State of output disabling request issued by software
+    bool sad_notification_detected; ///< SAD notification detected by this POEG group
+    bool simultaneous_active_detected; ///< Simultaneous active condition detected by the selected SAD detector
 } poeg_status_t;
+
 
 /** Callback function parameter data. */
 typedef struct st_poeg_callback_args

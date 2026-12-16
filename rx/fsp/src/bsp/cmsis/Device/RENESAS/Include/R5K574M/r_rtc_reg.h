@@ -11,6 +11,10 @@
 /* ================                              Device Specific Cluster Section                              ================ */
 /* =========================================================================================================================== */
 
+/** @addtogroup Device_Peripheral_clusters
+ * @{
+ */
+
 /**
  * @brief R_RTC_RTCCR [RTCCR] (Time Capture Control Register)
  */
@@ -27,11 +31,11 @@ typedef struct
             uint8_t            : 1;
             __IOM uint8_t TCNF : 2;    /*!< [5..4] Time Capture Noise Filter Control                                  */
             uint8_t            : 1;
-            __IOM uint8_t TCST : 1;    /*!< [2..2] Time Capture Status                                                */
+            __IOM uint8_t TCST : 1;    /*!< [2..2] Time Capture Status Flag                                           */
             __IOM uint8_t TCCT : 2;    /*!< [1..0] Time Capture Control                                               */
 #else
             __IOM uint8_t TCCT : 2;    /*!< [1..0] Time Capture Control                                               */
-            __IOM uint8_t TCST : 1;    /*!< [2..2] Time Capture Status                                                */
+            __IOM uint8_t TCST : 1;    /*!< [2..2] Time Capture Status Flag                                           */
             uint8_t            : 1;
             __IOM uint8_t TCNF : 2;    /*!< [5..4] Time Capture Noise Filter Control                                  */
             uint8_t            : 1;
@@ -53,17 +57,11 @@ typedef struct
     {
         union
         {
-            __IM uint8_t BCNT0;        /*!< (@ 0x00000002) BCNT0 Capture Register                                     */
+            __IM uint8_t BCNT0;          /*!< (@ 0x00000002) BCNT0 Capture Register                                     */
 
             struct
             {
-#if defined(__BIG) && defined(__GNUC__)
-                __IM uint8_t BCNTCP : 8; /*!< [7..0] The BCNT0CP register is a read-only register that captures
-                                          *   the BCNT0 value when a time capture event is detected.                    */
-#else
-                __IM uint8_t BCNTCP : 8; /*!< [7..0] The BCNT0CP register is a read-only register that captures
-                                          *   the BCNT0 value when a time capture event is detected.                    */
-#endif
+                __IM uint8_t BCNTCP : 8; /*!< [7..0] Binary Counter Capture (BCNT0)                                     */
             } BCNT0_b;
         };
 
@@ -75,16 +73,12 @@ typedef struct
             {
 #if defined(__BIG) && defined(__GNUC__)
                 uint8_t            : 1;
-                __IM uint8_t SEC10 : 3; /*!< [6..4] 10-Second Capture Capture value for the tens place of
-                                         *   seconds                                                                   */
-                __IM uint8_t SEC1 : 4;  /*!< [3..0] 1-Second Capture Capture value for the ones place of
-                                         *   seconds                                                                   */
+                __IM uint8_t SEC10 : 3; /*!< [6..4] 10-Second Capture                                                  */
+                __IM uint8_t SEC1  : 4; /*!< [3..0] 1-Second Capture                                                   */
 #else
-                __IM uint8_t SEC1 : 4;  /*!< [3..0] 1-Second Capture Capture value for the ones place of
-                                         *   seconds                                                                   */
-                __IM uint8_t SEC10 : 3; /*!< [6..4] 10-Second Capture Capture value for the tens place of
-                                         *   seconds                                                                   */
-                uint8_t : 1;
+                __IM uint8_t SEC1  : 4; /*!< [3..0] 1-Second Capture                                                   */
+                __IM uint8_t SEC10 : 3; /*!< [6..4] 10-Second Capture                                                  */
+                uint8_t            : 1;
 #endif
             } RSEC_b;
         };
@@ -95,17 +89,11 @@ typedef struct
     {
         union
         {
-            __IM uint8_t BCNT1;        /*!< (@ 0x00000004) BCNT1 Capture Register                                     */
+            __IM uint8_t BCNT1;          /*!< (@ 0x00000004) BCNT1 Capture Register                                     */
 
             struct
             {
-#if defined(__BIG) && defined(__GNUC__)
-                __IM uint8_t BCNTCP : 8; /*!< [7..0] The BCNT1CP register is a read-only register that captures
-                                          *   the BCNT1 value when a time capture event is detected.                    */
-#else
-                __IM uint8_t BCNTCP : 8; /*!< [7..0] The BCNT1CP register is a read-only register that captures
-                                          *   the BCNT1 value when a time capture event is detected.                    */
-#endif
+                __IM uint8_t BCNTCP : 8; /*!< [7..0] Binary Counter Capture (BCNT1)                                     */
             } BCNT1_b;
         };
 
@@ -117,16 +105,12 @@ typedef struct
             {
 #if defined(__BIG) && defined(__GNUC__)
                 uint8_t            : 1;
-                __IM uint8_t MIN10 : 3; /*!< [6..4] 10-Minute Capture Capture value for the tens place of
-                                         *   minutes                                                                   */
-                __IM uint8_t MIN1 : 4;  /*!< [3..0] 1-Minute Capture Capture value for the ones place of
-                                         *   minutes                                                                   */
+                __IM uint8_t MIN10 : 3; /*!< [6..4] 10-Minute Capture                                                  */
+                __IM uint8_t MIN1  : 4; /*!< [3..0] 1-Minute Capture                                                   */
 #else
-                __IM uint8_t MIN1 : 4;  /*!< [3..0] 1-Minute Capture Capture value for the ones place of
-                                         *   minutes                                                                   */
-                __IM uint8_t MIN10 : 3; /*!< [6..4] 10-Minute Capture Capture value for the tens place of
-                                         *   minutes                                                                   */
-                uint8_t : 1;
+                __IM uint8_t MIN1  : 4; /*!< [3..0] 1-Minute Capture                                                   */
+                __IM uint8_t MIN10 : 3; /*!< [6..4] 10-Minute Capture                                                  */
+                uint8_t            : 1;
 #endif
             } RMIN_b;
         };
@@ -137,17 +121,11 @@ typedef struct
     {
         union
         {
-            __IM uint8_t BCNT2;        /*!< (@ 0x00000006) BCNT2 Capture Register                                     */
+            __IM uint8_t BCNT2;          /*!< (@ 0x00000006) BCNT2 Capture Register                                     */
 
             struct
             {
-#if defined(__BIG) && defined(__GNUC__)
-                __IM uint8_t BCNTCP : 8; /*!< [7..0] The BCNT2CP register is a read-only register that captures
-                                          *   the BCNT2 value when a time capture event is detected.                    */
-#else
-                __IM uint8_t BCNTCP : 8; /*!< [7..0] The BCNT2CP register is a read-only register that captures
-                                          *   the BCNT2 value when a time capture event is detected.                    */
-#endif
+                __IM uint8_t BCNTCP : 8; /*!< [7..0] Binary Counter Capture (BCNT2)                                     */
             } BCNT2_b;
         };
 
@@ -160,17 +138,13 @@ typedef struct
 #if defined(__BIG) && defined(__GNUC__)
                 uint8_t           : 1;
                 __IM uint8_t PM   : 1; /*!< [6..6] PM                                                                 */
-                __IM uint8_t HR10 : 2; /*!< [5..4] 10-Minute Capture Capture value for the tens place of
-                                        *   hours                                                                     */
-                __IM uint8_t HR1 : 4;  /*!< [3..0] 1-Minute Capture Capture value for the ones place of
-                                        *   hours                                                                     */
+                __IM uint8_t HR10 : 2; /*!< [5..4] 10-Hour Capture                                                    */
+                __IM uint8_t HR1  : 4; /*!< [3..0] 1-Hour Capture                                                     */
 #else
-                __IM uint8_t HR1 : 4;  /*!< [3..0] 1-Minute Capture Capture value for the ones place of
-                                        *   hours                                                                     */
-                __IM uint8_t HR10 : 2; /*!< [5..4] 10-Minute Capture Capture value for the tens place of
-                                        *   hours                                                                     */
-                __IM uint8_t PM : 1;   /*!< [6..6] PM                                                                 */
-                uint8_t         : 1;
+                __IM uint8_t HR1  : 4; /*!< [3..0] 1-Hour Capture                                                     */
+                __IM uint8_t HR10 : 2; /*!< [5..4] 10-Hour Capture                                                    */
+                __IM uint8_t PM   : 1; /*!< [6..6] PM                                                                 */
+                uint8_t           : 1;
 #endif
             } RHR_b;
         };
@@ -181,17 +155,11 @@ typedef struct
     {
         union
         {
-            __IM uint8_t BCNT3;        /*!< (@ 0x0000000A) BCNT3 Capture Register                                     */
+            __IM uint8_t BCNT3;          /*!< (@ 0x0000000A) BCNT3 Capture Register                                     */
 
             struct
             {
-#if defined(__BIG) && defined(__GNUC__)
-                __IM uint8_t BCNTCP : 8; /*!< [7..0] The BCNT3CP register is a read-only register that captures
-                                          *   the BCNT3 value when a time capture event is detected.                    */
-#else
-                __IM uint8_t BCNTCP : 8; /*!< [7..0] The BCNT3CP register is a read-only register that captures
-                                          *   the BCNT3 value when a time capture event is detected.                    */
-#endif
+                __IM uint8_t BCNTCP : 8; /*!< [7..0] Binary Counter Capture (BCNT3)                                     */
             } BCNT3_b;
         };
 
@@ -203,11 +171,11 @@ typedef struct
             {
 #if defined(__BIG) && defined(__GNUC__)
                 uint8_t             : 2;
-                __IM uint8_t DATE10 : 2; /*!< [5..4] 10-Day Capture Capture value for the tens place of days            */
-                __IM uint8_t DATE1  : 4; /*!< [3..0] 1-Day Capture Capture value for the ones place of days             */
+                __IM uint8_t DATE10 : 2; /*!< [5..4] 10-Day Capture                                                     */
+                __IM uint8_t DATE1  : 4; /*!< [3..0] 1-Day Capture                                                      */
 #else
-                __IM uint8_t DATE1  : 4; /*!< [3..0] 1-Day Capture Capture value for the ones place of days             */
-                __IM uint8_t DATE10 : 2; /*!< [5..4] 10-Day Capture Capture value for the tens place of days            */
+                __IM uint8_t DATE1  : 4; /*!< [3..0] 1-Day Capture                                                      */
+                __IM uint8_t DATE10 : 2; /*!< [5..4] 10-Day Capture                                                     */
                 uint8_t             : 2;
 #endif
             } RDAY_b;
@@ -223,23 +191,27 @@ typedef struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint8_t            : 3;
-            __IM uint8_t MON10 : 1;    /*!< [4..4] 10-Month Capture Capture value for the tens place of
-                                        *   months                                                                    */
-            __IM uint8_t MON1 : 4;     /*!< [3..0] 1-Month Capture Capture value for the ones place of months         */
+            __IM uint8_t MON10 : 1;    /*!< [4..4] 10-Month Capture                                                   */
+            __IM uint8_t MON1  : 4;    /*!< [3..0] 1-Month Capture                                                    */
 #else
-            __IM uint8_t MON1  : 4;    /*!< [3..0] 1-Month Capture Capture value for the ones place of months         */
-            __IM uint8_t MON10 : 1;    /*!< [4..4] 10-Month Capture Capture value for the tens place of
-                                        *   months                                                                    */
-            uint8_t : 3;
+            __IM uint8_t MON1  : 4;    /*!< [3..0] 1-Month Capture                                                    */
+            __IM uint8_t MON10 : 1;    /*!< [4..4] 10-Month Capture                                                   */
+            uint8_t            : 3;
 #endif
         } RMON_b;
     };
     __IM uint8_t RESERVED5[3];
 } R_RTC_CP_Type;                       /*!< Size = 16 (0x10)                                                          */
 
+/** @} */ /* End of group Device_Peripheral_clusters */
+
 /* =========================================================================================================================== */
 /* ================                            Device Specific Peripheral Section                             ================ */
 /* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
 
 /* =========================================================================================================================== */
 /* ================                                           R_RTC                                           ================ */
@@ -259,21 +231,21 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint8_t            : 1;
-            __IM uint8_t F1HZ  : 1;    /*!< [6..6] 1-Hz Flag                                                          */
-            __IM uint8_t F2HZ  : 1;    /*!< [5..5] 2-Hz Flag                                                          */
-            __IM uint8_t F4HZ  : 1;    /*!< [4..4] 4-Hz Flag                                                          */
-            __IM uint8_t F8HZ  : 1;    /*!< [3..3] 8-Hz Flag                                                          */
-            __IM uint8_t F16HZ : 1;    /*!< [2..2] 16-Hz Flag                                                         */
-            __IM uint8_t F32HZ : 1;    /*!< [1..1] 32-Hz Flag                                                         */
-            __IM uint8_t F64HZ : 1;    /*!< [0..0] 64-Hz Flag                                                         */
+            __IM uint8_t F1HZ  : 1;    /*!< [6..6] 1 Hz                                                               */
+            __IM uint8_t F2HZ  : 1;    /*!< [5..5] 2 Hz                                                               */
+            __IM uint8_t F4HZ  : 1;    /*!< [4..4] 4 Hz                                                               */
+            __IM uint8_t F8HZ  : 1;    /*!< [3..3] 8 Hz                                                               */
+            __IM uint8_t F16HZ : 1;    /*!< [2..2] 16 Hz                                                              */
+            __IM uint8_t F32HZ : 1;    /*!< [1..1] 32 Hz                                                              */
+            __IM uint8_t F64HZ : 1;    /*!< [0..0] 64 Hz                                                              */
 #else
-            __IM uint8_t F64HZ : 1;    /*!< [0..0] 64-Hz Flag                                                         */
-            __IM uint8_t F32HZ : 1;    /*!< [1..1] 32-Hz Flag                                                         */
-            __IM uint8_t F16HZ : 1;    /*!< [2..2] 16-Hz Flag                                                         */
-            __IM uint8_t F8HZ  : 1;    /*!< [3..3] 8-Hz Flag                                                          */
-            __IM uint8_t F4HZ  : 1;    /*!< [4..4] 4-Hz Flag                                                          */
-            __IM uint8_t F2HZ  : 1;    /*!< [5..5] 2-Hz Flag                                                          */
-            __IM uint8_t F1HZ  : 1;    /*!< [6..6] 1-Hz Flag                                                          */
+            __IM uint8_t F64HZ : 1;    /*!< [0..0] 64 Hz                                                              */
+            __IM uint8_t F32HZ : 1;    /*!< [1..1] 32 Hz                                                              */
+            __IM uint8_t F16HZ : 1;    /*!< [2..2] 16 Hz                                                              */
+            __IM uint8_t F8HZ  : 1;    /*!< [3..3] 8 Hz                                                               */
+            __IM uint8_t F4HZ  : 1;    /*!< [4..4] 4 Hz                                                               */
+            __IM uint8_t F2HZ  : 1;    /*!< [5..5] 2 Hz                                                               */
+            __IM uint8_t F1HZ  : 1;    /*!< [6..6] 1 Hz                                                               */
             uint8_t            : 1;
 #endif
         } R64CNT_b;
@@ -290,13 +262,11 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
             {
 #if defined(__BIG) && defined(__GNUC__)
                 uint8_t             : 1;
-                __IOM uint8_t SEC10 : 3; /*!< [6..4] 10-Second Count Counts from 0 to 5 for 60-second counting.         */
-                __IOM uint8_t SEC1  : 4; /*!< [3..0] 1-Second Count Counts from 0 to 9 every second. When
-                                          *   a carry is generated, 1 is added to the tens place.                       */
+                __IOM uint8_t SEC10 : 3; /*!< [6..4] 10-Second Count                                                    */
+                __IOM uint8_t SEC1  : 4; /*!< [3..0] 1-Second Count                                                     */
 #else
-                __IOM uint8_t SEC1 : 4;  /*!< [3..0] 1-Second Count Counts from 0 to 9 every second. When
-                                          *   a carry is generated, 1 is added to the tens place.                       */
-                __IOM uint8_t SEC10 : 3; /*!< [6..4] 10-Second Count Counts from 0 to 5 for 60-second counting.         */
+                __IOM uint8_t SEC1  : 4; /*!< [3..0] 1-Second Count                                                     */
+                __IOM uint8_t SEC10 : 3; /*!< [6..4] 10-Second Count                                                    */
                 uint8_t             : 1;
 #endif
             } RSECCNT_b;
@@ -304,17 +274,11 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
 
         union
         {
-            __IOM uint8_t BCNT0;       /*!< (@ 0x00000002) Binary Counter 0                                           */
+            __IOM uint8_t BCNT0;        /*!< (@ 0x00000002) Binary Counter 0                                           */
 
             struct
             {
-#if defined(__BIG) && defined(__GNUC__)
-                __IOM uint8_t BCNT : 8; /*!< [7..0] The BCNT0 counter is a readable/writable 32-bit binary
-                                         *   counter b7 to b0.                                                         */
-#else
-                __IOM uint8_t BCNT : 8; /*!< [7..0] The BCNT0 counter is a readable/writable 32-bit binary
-                                         *   counter b7 to b0.                                                         */
-#endif
+                __IOM uint8_t BCNT : 8; /*!< [7..0] 32-bit binary counter b7 to b0                                     */
             } BCNT0_b;
         };
     };
@@ -330,13 +294,11 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
             {
 #if defined(__BIG) && defined(__GNUC__)
                 uint8_t             : 1;
-                __IOM uint8_t MIN10 : 3; /*!< [6..4] 10-Minute Count Counts from 0 to 5 for 60-minute counting.         */
-                __IOM uint8_t MIN1  : 4; /*!< [3..0] 1-Minute Count Counts from 0 to 9 every minute. When
-                                          *   a carry is generated, 1 is added to the tens place.                       */
+                __IOM uint8_t MIN10 : 3; /*!< [6..4] 10-Minute Count                                                    */
+                __IOM uint8_t MIN1  : 4; /*!< [3..0] 1-Minute Count                                                     */
 #else
-                __IOM uint8_t MIN1 : 4;  /*!< [3..0] 1-Minute Count Counts from 0 to 9 every minute. When
-                                          *   a carry is generated, 1 is added to the tens place.                       */
-                __IOM uint8_t MIN10 : 3; /*!< [6..4] 10-Minute Count Counts from 0 to 5 for 60-minute counting.         */
+                __IOM uint8_t MIN1  : 4; /*!< [3..0] 1-Minute Count                                                     */
+                __IOM uint8_t MIN10 : 3; /*!< [6..4] 10-Minute Count                                                    */
                 uint8_t             : 1;
 #endif
             } RMINCNT_b;
@@ -344,17 +306,11 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
 
         union
         {
-            __IOM uint8_t BCNT1;       /*!< (@ 0x00000004) Binary Counter 1                                           */
+            __IOM uint8_t BCNT1;        /*!< (@ 0x00000004) Binary Counter 1                                           */
 
             struct
             {
-#if defined(__BIG) && defined(__GNUC__)
-                __IOM uint8_t BCNT : 8; /*!< [7..0] The BCNT1 counter is a readable/writable 32-bit binary
-                                         *   counter b15 to b8.                                                        */
-#else
-                __IOM uint8_t BCNT : 8; /*!< [7..0] The BCNT1 counter is a readable/writable 32-bit binary
-                                         *   counter b15 to b8.                                                        */
-#endif
+                __IOM uint8_t BCNT : 8; /*!< [7..0] 32-bit binary counter b15 to b8                                    */
             } BCNT1_b;
         };
     };
@@ -370,35 +326,25 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
             {
 #if defined(__BIG) && defined(__GNUC__)
                 uint8_t            : 1;
-                __IOM uint8_t PM   : 1; /*!< [6..6] Time Counter Setting for a.m./p.m.                                 */
-                __IOM uint8_t HR10 : 2; /*!< [5..4] 10-Hour Count Counts from 0 to 2 once per carry from
-                                         *   the ones place.                                                           */
-                __IOM uint8_t HR1 : 4;  /*!< [3..0] 1-Hour Count Counts from 0 to 9 once per hour. When a
-                                         *   carry is generated, 1 is added to the tens place.                         */
+                __IOM uint8_t PM   : 1; /*!< [6..6] PM Time Counter Setting for a.m./p.m.                              */
+                __IOM uint8_t HR10 : 2; /*!< [5..4] 10-Hour Count                                                      */
+                __IOM uint8_t HR1  : 4; /*!< [3..0] 1-Hour Count                                                       */
 #else
-                __IOM uint8_t HR1 : 4;  /*!< [3..0] 1-Hour Count Counts from 0 to 9 once per hour. When a
-                                         *   carry is generated, 1 is added to the tens place.                         */
-                __IOM uint8_t HR10 : 2; /*!< [5..4] 10-Hour Count Counts from 0 to 2 once per carry from
-                                         *   the ones place.                                                           */
-                __IOM uint8_t PM : 1;   /*!< [6..6] Time Counter Setting for a.m./p.m.                                 */
-                uint8_t          : 1;
+                __IOM uint8_t HR1  : 4; /*!< [3..0] 1-Hour Count                                                       */
+                __IOM uint8_t HR10 : 2; /*!< [5..4] 10-Hour Count                                                      */
+                __IOM uint8_t PM   : 1; /*!< [6..6] PM Time Counter Setting for a.m./p.m.                              */
+                uint8_t            : 1;
 #endif
             } RHRCNT_b;
         };
 
         union
         {
-            __IOM uint8_t BCNT2;       /*!< (@ 0x00000006) Binary Counter 2                                           */
+            __IOM uint8_t BCNT2;        /*!< (@ 0x00000006) Binary Counter 2                                           */
 
             struct
             {
-#if defined(__BIG) && defined(__GNUC__)
-                __IOM uint8_t BCNT : 8; /*!< [7..0] The BCNT2 counter is a readable/writable 32-bit binary
-                                         *   counter b23 to b16.                                                       */
-#else
-                __IOM uint8_t BCNT : 8; /*!< [7..0] The BCNT2 counter is a readable/writable 32-bit binary
-                                         *   counter b23 to b16.                                                       */
-#endif
+                __IOM uint8_t BCNT : 8; /*!< [7..0] 32-bit binary counter b23 to b16                                   */
             } BCNT2_b;
         };
     };
@@ -424,17 +370,11 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
 
         union
         {
-            __IOM uint8_t BCNT3;       /*!< (@ 0x00000008) Binary Counter 3                                           */
+            __IOM uint8_t BCNT3;        /*!< (@ 0x00000008) Binary Counter 3                                           */
 
             struct
             {
-#if defined(__BIG) && defined(__GNUC__)
-                __IOM uint8_t BCNT : 8; /*!< [7..0] The BCNT3 counter is a readable/writable 32-bit binary
-                                         *   counter b31 to b24.                                                       */
-#else
-                __IOM uint8_t BCNT : 8; /*!< [7..0] The BCNT3 counter is a readable/writable 32-bit binary
-                                         *   counter b31 to b24.                                                       */
-#endif
+                __IOM uint8_t BCNT : 8; /*!< [7..0] 32-bit binary counter b31 to b24                                   */
             } BCNT3_b;
         };
     };
@@ -448,16 +388,12 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint8_t              : 2;
-            __IOM uint8_t DATE10 : 2;  /*!< [5..4] 10-Day Count Counts from 0 to 3 once per carry from the
-                                        *   ones place.                                                               */
-            __IOM uint8_t DATE1 : 4;   /*!< [3..0] 1-Day Count Counts from 0 to 9 once per day. When a carry
-                                        *   is generated, 1 is added to the tens place.                               */
+            __IOM uint8_t DATE10 : 2;  /*!< [5..4] 10-Day Count                                                       */
+            __IOM uint8_t DATE1  : 4;  /*!< [3..0] 1-Day Count                                                        */
 #else
-            __IOM uint8_t DATE1 : 4;   /*!< [3..0] 1-Day Count Counts from 0 to 9 once per day. When a carry
-                                        *   is generated, 1 is added to the tens place.                               */
-            __IOM uint8_t DATE10 : 2;  /*!< [5..4] 10-Day Count Counts from 0 to 3 once per carry from the
-                                        *   ones place.                                                               */
-            uint8_t : 2;
+            __IOM uint8_t DATE1  : 4;  /*!< [3..0] 1-Day Count                                                        */
+            __IOM uint8_t DATE10 : 2;  /*!< [5..4] 10-Day Count                                                       */
+            uint8_t              : 2;
 #endif
         } RDAYCNT_b;
     };
@@ -471,16 +407,12 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint8_t             : 3;
-            __IOM uint8_t MON10 : 1;   /*!< [4..4] 10-Month Count Counts from 0 to 1 once per carry from
-                                        *   the ones place.                                                           */
-            __IOM uint8_t MON1 : 4;    /*!< [3..0] 1-Month Count Counts from 0 to 9 once per month. When
-                                        *   a carry is generated, 1 is added to the tens place.                       */
+            __IOM uint8_t MON10 : 1;   /*!< [4..4] 10-Month Count                                                     */
+            __IOM uint8_t MON1  : 4;   /*!< [3..0] 1-Month Count                                                      */
 #else
-            __IOM uint8_t MON1 : 4;    /*!< [3..0] 1-Month Count Counts from 0 to 9 once per month. When
-                                        *   a carry is generated, 1 is added to the tens place.                       */
-            __IOM uint8_t MON10 : 1;   /*!< [4..4] 10-Month Count Counts from 0 to 1 once per carry from
-                                        *   the ones place.                                                           */
-            uint8_t : 3;
+            __IOM uint8_t MON1  : 4;   /*!< [3..0] 1-Month Count                                                      */
+            __IOM uint8_t MON10 : 1;   /*!< [4..4] 10-Month Count                                                     */
+            uint8_t             : 3;
 #endif
         } RMONCNT_b;
     };
@@ -494,18 +426,12 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint16_t            : 8;
-            __IOM uint16_t YR10 : 4;   /*!< [7..4] 10-Year Count Counts from 0 to 9 once per carry from
-                                        *   ones place. When a carry is generated in the tens place,
-                                        *   1 is added to the hundreds place.                                         */
-            __IOM uint16_t YR1 : 4;    /*!< [3..0] 1-Year Count Counts from 0 to 9 once per year. When a
-                                        *   carry is generated, 1 is added to the tens place.                         */
+            __IOM uint16_t YR10 : 4;   /*!< [7..4] 10-Year Count                                                      */
+            __IOM uint16_t YR1  : 4;   /*!< [3..0] 1-Year Count                                                       */
 #else
-            __IOM uint16_t YR1 : 4;    /*!< [3..0] 1-Year Count Counts from 0 to 9 once per year. When a
-                                        *   carry is generated, 1 is added to the tens place.                         */
-            __IOM uint16_t YR10 : 4;   /*!< [7..4] 10-Year Count Counts from 0 to 9 once per carry from
-                                        *   ones place. When a carry is generated in the tens place,
-                                        *   1 is added to the hundreds place.                                         */
-            uint16_t : 8;
+            __IOM uint16_t YR1  : 4;   /*!< [3..0] 1-Year Count                                                       */
+            __IOM uint16_t YR10 : 4;   /*!< [7..4] 10-Year Count                                                      */
+            uint16_t            : 8;
 #endif
         } RYRCNT_b;
     };
@@ -520,11 +446,11 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
             {
 #if defined(__BIG) && defined(__GNUC__)
                 __IOM uint8_t ENB   : 1; /*!< [7..7] ENB                                                                */
-                __IOM uint8_t SEC10 : 3; /*!< [6..4] 10 Seconds Value for the tens place of seconds                     */
-                __IOM uint8_t SEC1  : 4; /*!< [3..0] 1 Second Value for the ones place of seconds                       */
+                __IOM uint8_t SEC10 : 3; /*!< [6..4] 10 Seconds                                                         */
+                __IOM uint8_t SEC1  : 4; /*!< [3..0] 1 Second                                                           */
 #else
-                __IOM uint8_t SEC1  : 4; /*!< [3..0] 1 Second Value for the ones place of seconds                       */
-                __IOM uint8_t SEC10 : 3; /*!< [6..4] 10 Seconds Value for the tens place of seconds                     */
+                __IOM uint8_t SEC1  : 4; /*!< [3..0] 1 Second                                                           */
+                __IOM uint8_t SEC10 : 3; /*!< [6..4] 10 Seconds                                                         */
                 __IOM uint8_t ENB   : 1; /*!< [7..7] ENB                                                                */
 #endif
             } RSECAR_b;
@@ -532,17 +458,12 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
 
         union
         {
-            __IOM uint8_t BCNT0AR;     /*!< (@ 0x00000010) Binary Counter 0 Alarm Register                            */
+            __IOM uint8_t BCNT0AR;        /*!< (@ 0x00000010) Binary Counter 0 Alarm Register                            */
 
             struct
             {
-#if defined(__BIG) && defined(__GNUC__)
-                __IOM uint8_t BCNTAR : 8; /*!< [7..0] The BCNT0AR register is a readable/writable alarm register
-                                           *   corresponding to 32-bit binary counter b7 to b0.                          */
-#else
-                __IOM uint8_t BCNTAR : 8; /*!< [7..0] The BCNT0AR register is a readable/writable alarm register
-                                           *   corresponding to 32-bit binary counter b7 to b0.                          */
-#endif
+                __IOM uint8_t BCNTAR : 8; /*!< [7..0] alarm register corresponding to 32-bit binary counter
+                                           *   b7 to b0                                                                  */
             } BCNT0AR_b;
         };
     };
@@ -558,11 +479,11 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
             {
 #if defined(__BIG) && defined(__GNUC__)
                 __IOM uint8_t ENB   : 1; /*!< [7..7] ENB                                                                */
-                __IOM uint8_t MIN10 : 3; /*!< [6..4] 10 Minutes Value for the tens place of minutes                     */
-                __IOM uint8_t MIN1  : 4; /*!< [3..0] 1 Minute Value for the ones place of minutes                       */
+                __IOM uint8_t MIN10 : 3; /*!< [6..4] 10 Minutes                                                         */
+                __IOM uint8_t MIN1  : 4; /*!< [3..0] 1 Minute                                                           */
 #else
-                __IOM uint8_t MIN1  : 4; /*!< [3..0] 1 Minute Value for the ones place of minutes                       */
-                __IOM uint8_t MIN10 : 3; /*!< [6..4] 10 Minutes Value for the tens place of minutes                     */
+                __IOM uint8_t MIN1  : 4; /*!< [3..0] 1 Minute                                                           */
+                __IOM uint8_t MIN10 : 3; /*!< [6..4] 10 Minutes                                                         */
                 __IOM uint8_t ENB   : 1; /*!< [7..7] ENB                                                                */
 #endif
             } RMINAR_b;
@@ -570,17 +491,12 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
 
         union
         {
-            __IOM uint8_t BCNT1AR;     /*!< (@ 0x00000012) Binary Counter 1 Alarm Register                            */
+            __IOM uint8_t BCNT1AR;        /*!< (@ 0x00000012) Binary Counter 1 Alarm Register                            */
 
             struct
             {
-#if defined(__BIG) && defined(__GNUC__)
-                __IOM uint8_t BCNTAR : 8; /*!< [7..0] The BCNT1AR register is a readable/writable alarm register
-                                           *   corresponding to 32-bit binary counter b15 to b8.                         */
-#else
-                __IOM uint8_t BCNTAR : 8; /*!< [7..0] The BCNT1AR register is a readable/writable alarm register
-                                           *   corresponding to 32-bit binary counter b15 to b8.                         */
-#endif
+                __IOM uint8_t BCNTAR : 8; /*!< [7..0] alarm register corresponding to 32-bit binary counter
+                                           *   b15 to b8                                                                 */
             } BCNT1AR_b;
         };
     };
@@ -596,13 +512,13 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
             {
 #if defined(__BIG) && defined(__GNUC__)
                 __IOM uint8_t ENB  : 1; /*!< [7..7] ENB                                                                */
-                __IOM uint8_t PM   : 1; /*!< [6..6] Time Alarm Setting for a.m./p.m.                                   */
-                __IOM uint8_t HR10 : 2; /*!< [5..4] 10-Hour Count Value for the tens place of hours                    */
-                __IOM uint8_t HR1  : 4; /*!< [3..0] 1-Hour Count Value for the ones place of hours                     */
+                __IOM uint8_t PM   : 1; /*!< [6..6] PM                                                                 */
+                __IOM uint8_t HR10 : 2; /*!< [5..4] 10 Hours                                                           */
+                __IOM uint8_t HR1  : 4; /*!< [3..0] 1 Hour                                                             */
 #else
-                __IOM uint8_t HR1  : 4; /*!< [3..0] 1-Hour Count Value for the ones place of hours                     */
-                __IOM uint8_t HR10 : 2; /*!< [5..4] 10-Hour Count Value for the tens place of hours                    */
-                __IOM uint8_t PM   : 1; /*!< [6..6] Time Alarm Setting for a.m./p.m.                                   */
+                __IOM uint8_t HR1  : 4; /*!< [3..0] 1 Hour                                                             */
+                __IOM uint8_t HR10 : 2; /*!< [5..4] 10 Hours                                                           */
+                __IOM uint8_t PM   : 1; /*!< [6..6] PM                                                                 */
                 __IOM uint8_t ENB  : 1; /*!< [7..7] ENB                                                                */
 #endif
             } RHRAR_b;
@@ -610,17 +526,12 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
 
         union
         {
-            __IOM uint8_t BCNT2AR;     /*!< (@ 0x00000014) Binary Counter 2 Alarm Register                            */
+            __IOM uint8_t BCNT2AR;        /*!< (@ 0x00000014) Binary Counter 2 Alarm Register                            */
 
             struct
             {
-#if defined(__BIG) && defined(__GNUC__)
-                __IOM uint8_t BCNTAR : 8; /*!< [7..0] The BCNT2AR register is a readable/writable alarm register
-                                           *   corresponding to 32-bit binary counter b23 to b16.                        */
-#else
-                __IOM uint8_t BCNTAR : 8; /*!< [7..0] The BCNT2AR register is a readable/writable alarm register
-                                           *   corresponding to 32-bit binary counter b23 to b16.                        */
-#endif
+                __IOM uint8_t BCNTAR : 8; /*!< [7..0] alarm register corresponding to 32-bit binary counter
+                                           *   b23 to b16                                                                */
             } BCNT2AR_b;
         };
     };
@@ -637,9 +548,9 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
 #if defined(__BIG) && defined(__GNUC__)
                 __IOM uint8_t ENB  : 1; /*!< [7..7] ENB                                                                */
                 uint8_t            : 4;
-                __IOM uint8_t DAYW : 3; /*!< [2..0] Day-of-Week Counting                                               */
+                __IOM uint8_t DAYW : 3; /*!< [2..0] Day-of-Week Setting                                                */
 #else
-                __IOM uint8_t DAYW : 3; /*!< [2..0] Day-of-Week Counting                                               */
+                __IOM uint8_t DAYW : 3; /*!< [2..0] Day-of-Week Setting                                                */
                 uint8_t            : 4;
                 __IOM uint8_t ENB  : 1; /*!< [7..7] ENB                                                                */
 #endif
@@ -648,17 +559,12 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
 
         union
         {
-            __IOM uint8_t BCNT3AR;     /*!< (@ 0x00000016) Binary Counter 3 Alarm Register                            */
+            __IOM uint8_t BCNT3AR;        /*!< (@ 0x00000016) Binary Counter 3 Alarm Register                            */
 
             struct
             {
-#if defined(__BIG) && defined(__GNUC__)
-                __IOM uint8_t BCNTAR : 8; /*!< [7..0] The BCNT3AR register is a readable/writable alarm register
-                                           *   corresponding to 32-bit binary counter b31 to b24.                        */
-#else
-                __IOM uint8_t BCNTAR : 8; /*!< [7..0] The BCNT3AR register is a readable/writable alarm register
-                                           *   corresponding to 32-bit binary counter b31 to b24.                        */
-#endif
+                __IOM uint8_t BCNTAR : 8; /*!< [7..0] alarm register corresponding to 32-bit binary counter
+                                           *   b31 to b24                                                                */
             } BCNT3AR_b;
         };
     };
@@ -675,11 +581,11 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
 #if defined(__BIG) && defined(__GNUC__)
                 __IOM uint8_t ENB    : 1; /*!< [7..7] ENB                                                                */
                 uint8_t              : 1;
-                __IOM uint8_t DATE10 : 2; /*!< [5..4] 10 Days Value for the tens place of days                           */
-                __IOM uint8_t DATE1  : 4; /*!< [3..0] 1 Day Value for the ones place of days                             */
+                __IOM uint8_t DATE10 : 2; /*!< [5..4] 10 Days                                                            */
+                __IOM uint8_t DATE1  : 4; /*!< [3..0] 1 Day                                                              */
 #else
-                __IOM uint8_t DATE1  : 4; /*!< [3..0] 1 Day Value for the ones place of days                             */
-                __IOM uint8_t DATE10 : 2; /*!< [5..4] 10 Days Value for the tens place of days                           */
+                __IOM uint8_t DATE1  : 4; /*!< [3..0] 1 Day                                                              */
+                __IOM uint8_t DATE10 : 2; /*!< [5..4] 10 Days                                                            */
                 uint8_t              : 1;
                 __IOM uint8_t ENB    : 1; /*!< [7..7] ENB                                                                */
 #endif
@@ -692,15 +598,8 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
 
             struct
             {
-#if defined(__BIG) && defined(__GNUC__)
-                __IOM uint8_t ENB : 8; /*!< [7..0] The BCNT0AER register is a readable/writable register
-                                        *   for setting the alarm enable corresponding to 32-bit binary
-                                        *   counter b7 to b0.                                                         */
-#else
-                __IOM uint8_t ENB : 8; /*!< [7..0] The BCNT0AER register is a readable/writable register
-                                        *   for setting the alarm enable corresponding to 32-bit binary
-                                        *   counter b7 to b0.                                                         */
-#endif
+                __IOM uint8_t ENB : 8; /*!< [7..0] the alarm enable corresponding to 32-bit binary counter
+                                        *   b7 to b0                                                                  */
             } BCNT0AER_b;
         };
     };
@@ -717,11 +616,11 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
 #if defined(__BIG) && defined(__GNUC__)
                 __IOM uint8_t ENB   : 1; /*!< [7..7] ENB                                                                */
                 uint8_t             : 2;
-                __IOM uint8_t MON10 : 1; /*!< [4..4] 10 Months Value for the tens place of months                       */
-                __IOM uint8_t MON1  : 4; /*!< [3..0] 1 Month Value for the ones place of months                         */
+                __IOM uint8_t MON10 : 1; /*!< [4..4] 10 Months                                                          */
+                __IOM uint8_t MON1  : 4; /*!< [3..0] 1 Month                                                            */
 #else
-                __IOM uint8_t MON1  : 4; /*!< [3..0] 1 Month Value for the ones place of months                         */
-                __IOM uint8_t MON10 : 1; /*!< [4..4] 10 Months Value for the tens place of months                       */
+                __IOM uint8_t MON1  : 4; /*!< [3..0] 1 Month                                                            */
+                __IOM uint8_t MON10 : 1; /*!< [4..4] 10 Months                                                          */
                 uint8_t             : 2;
                 __IOM uint8_t ENB   : 1; /*!< [7..7] ENB                                                                */
 #endif
@@ -734,15 +633,8 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
 
             struct
             {
-#if defined(__BIG) && defined(__GNUC__)
-                __IOM uint8_t ENB : 8; /*!< [7..0] The BCNT1AER register is a readable/writable register
-                                        *   for setting the alarm enable corresponding to 32-bit binary
-                                        *   counter b15 to b8.                                                        */
-#else
-                __IOM uint8_t ENB : 8; /*!< [7..0] The BCNT1AER register is a readable/writable register
-                                        *   for setting the alarm enable corresponding to 32-bit binary
-                                        *   counter b15 to b8.                                                        */
-#endif
+                __IOM uint8_t ENB : 8; /*!< [7..0] the alarm enable corresponding to 32-bit binary counter
+                                        *   b15 to b8                                                                 */
             } BCNT1AER_b;
         };
     };
@@ -758,11 +650,11 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
             {
 #if defined(__BIG) && defined(__GNUC__)
                 uint16_t            : 8;
-                __IOM uint16_t YR10 : 4; /*!< [7..4] 10 Years Value for the tens place of years                         */
-                __IOM uint16_t YR1  : 4; /*!< [3..0] 1 Year Value for the ones place of years                           */
+                __IOM uint16_t YR10 : 4; /*!< [7..4] 10 Years                                                           */
+                __IOM uint16_t YR1  : 4; /*!< [3..0] 1 Year                                                             */
 #else
-                __IOM uint16_t YR1  : 4; /*!< [3..0] 1 Year Value for the ones place of years                           */
-                __IOM uint16_t YR10 : 4; /*!< [7..4] 10 Years Value for the tens place of years                         */
+                __IOM uint16_t YR1  : 4; /*!< [3..0] 1 Year                                                             */
+                __IOM uint16_t YR10 : 4; /*!< [7..4] 10 Years                                                           */
                 uint16_t            : 8;
 #endif
             } RYRAR_b;
@@ -776,13 +668,11 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
             {
 #if defined(__BIG) && defined(__GNUC__)
                 uint16_t           : 8;
-                __IOM uint16_t ENB : 8; /*!< [7..0] The BCNT2AER register is a readable/writable register
-                                         *   for setting the alarm enable corresponding to 32-bit binary
-                                         *   counter b23 to b16.                                                       */
+                __IOM uint16_t ENB : 8; /*!< [7..0] the alarm enable corresponding to 32-bit binary counter
+                                         *   b23 to b16                                                                */
 #else
-                __IOM uint16_t ENB : 8; /*!< [7..0] The BCNT2AER register is a readable/writable register
-                                         *   for setting the alarm enable corresponding to 32-bit binary
-                                         *   counter b23 to b16.                                                       */
+                __IOM uint16_t ENB : 8; /*!< [7..0] the alarm enable corresponding to 32-bit binary counter
+                                         *   b23 to b16                                                                */
                 uint16_t : 8;
 #endif
             } BCNT2AER_b;
@@ -813,15 +703,8 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
 
             struct
             {
-#if defined(__BIG) && defined(__GNUC__)
-                __IOM uint8_t ENB : 8; /*!< [7..0] The BCNT3AER register is a readable/writable register
-                                        *   for setting the alarm enable corresponding to 32-bit binary
-                                        *   counter b31 to b24.                                                       */
-#else
-                __IOM uint8_t ENB : 8; /*!< [7..0] The BCNT3AER register is a readable/writable register
-                                        *   for setting the alarm enable corresponding to 32-bit binary
-                                        *   counter b31 to b24.                                                       */
-#endif
+                __IOM uint8_t ENB : 8; /*!< [7..0] the alarm enable corresponding to 32-bit binary counter
+                                        *   b31 to b24                                                                */
             } BCNT3AER_b;
         };
     };
@@ -906,16 +789,10 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint16_t           : 15;
-            __IOM uint16_t RFC : 1;    /*!< [0..0] Frequency Divide Ratio Setting Set the divide ratio of
-                                        *   the LOCO clock to generate the reference clock of 128 Hz.
-                                        *   If the setting value in the RFC[16:0] bits is n, the prescaler
-                                        *   divides the LOCO clock by n + 1.                                          */
+            __IOM uint16_t RFC : 1;    /*!< [0..0] Frequency Divide Ratio Setting                                     */
 #else
-            __IOM uint16_t RFC : 1;    /*!< [0..0] Frequency Divide Ratio Setting Set the divide ratio of
-                                        *   the LOCO clock to generate the reference clock of 128 Hz.
-                                        *   If the setting value in the RFC[16:0] bits is n, the prescaler
-                                        *   divides the LOCO clock by n + 1.                                          */
-            uint16_t : 15;
+            __IOM uint16_t RFC : 1;    /*!< [0..0] Frequency Divide Ratio Setting                                     */
+            uint16_t           : 15;
 #endif
         } RFRH_b;
     };
@@ -926,17 +803,7 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
 
         struct
         {
-#if defined(__BIG) && defined(__GNUC__)
-            __IOM uint16_t RFC : 16;   /*!< [15..0] Frequency Divide Ratio Setting Set the divide ratio
-                                        *   of the LOCO clock to generate the reference clock of 128
-                                        *   Hz. If the setting value in the RFC[16:0] bits is n, the
-                                        *   prescaler divides the LOCO clock by n + 1.                                */
-#else
-            __IOM uint16_t RFC : 16;   /*!< [15..0] Frequency Divide Ratio Setting Set the divide ratio
-                                        *   of the LOCO clock to generate the reference clock of 128
-                                        *   Hz. If the setting value in the RFC[16:0] bits is n, the
-                                        *   prescaler divides the LOCO clock by n + 1.                                */
-#endif
+            __IOM uint16_t RFC : 16;   /*!< [15..0] Frequency Divide Ratio Setting                                    */
         } RFRL_b;
     };
 
@@ -948,11 +815,9 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
         {
 #if defined(__BIG) && defined(__GNUC__)
             __IOM uint8_t PMADJ : 2;   /*!< [7..6] Plus-Minus                                                         */
-            __IOM uint8_t ADJ   : 6;   /*!< [5..0] Adjustment Value These bits specify the adjustment value
-                                        *   from the prescaler.                                                       */
+            __IOM uint8_t ADJ   : 6;   /*!< [5..0] Adjustment Value                                                   */
 #else
-            __IOM uint8_t ADJ : 6;     /*!< [5..0] Adjustment Value These bits specify the adjustment value
-                                        *   from the prescaler.                                                       */
+            __IOM uint8_t ADJ   : 6;   /*!< [5..0] Adjustment Value                                                   */
             __IOM uint8_t PMADJ : 2;   /*!< [7..6] Plus-Minus                                                         */
 #endif
         } RADJ_b;
@@ -963,5 +828,7 @@ typedef struct                         /*!< (@ 0x87802000) R_RTC Structure      
     __IM uint16_t          RESERVED21[5];
     __IOM R_RTC_CP_Type    CP[3];      /*!< (@ 0x00000050) Capture registers                                          */
 } R_RTC_Type;                          /*!< Size = 128 (0x80)                                                         */
+
+/** @} */ /* End of group Device_Peripheral_peripherals */
 
 #endif /* R_RTC_REG_H */

@@ -20,46 +20,46 @@
 /* =========================================================================================================================== */
 
 /* ==========================================================  IR  =========================================================== */
-#define R_ICU_IR_IR_Pos    (0UL)       /*!< IR (Bit 0)                                            */
-#define R_ICU_IR_IR_Msk    (0x1UL)     /*!< IR (Bitfield-Mask: 0x01)                              */
+#define R_ICU_IR_IR_IR_Pos    (0UL)    /*!< IR (Bit 0)                                            */
+#define R_ICU_IR_IR_IR_Msk    (0x1UL)  /*!< IR (Bitfield-Mask: 0x01)                              */
 
 /* =========================================================================================================================== */
 /* ================                                            IER                                            ================ */
 /* =========================================================================================================================== */
 
 /* ==========================================================  IER  ========================================================== */
-#define R_ICU_IER_IEN0_Pos    (0UL)    /*!< IEN0 (Bit 0)                                          */
-#define R_ICU_IER_IEN0_Msk    (0x1UL)  /*!< IEN0 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_IER_IEN1_Pos    (1UL)    /*!< IEN1 (Bit 1)                                          */
-#define R_ICU_IER_IEN1_Msk    (0x2UL)  /*!< IEN1 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_IER_IEN2_Pos    (2UL)    /*!< IEN2 (Bit 2)                                          */
-#define R_ICU_IER_IEN2_Msk    (0x4UL)  /*!< IEN2 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_IER_IEN3_Pos    (3UL)    /*!< IEN3 (Bit 3)                                          */
-#define R_ICU_IER_IEN3_Msk    (0x8UL)  /*!< IEN3 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_IER_IEN4_Pos    (4UL)    /*!< IEN4 (Bit 4)                                          */
-#define R_ICU_IER_IEN4_Msk    (0x10UL) /*!< IEN4 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_IER_IEN5_Pos    (5UL)    /*!< IEN5 (Bit 5)                                          */
-#define R_ICU_IER_IEN5_Msk    (0x20UL) /*!< IEN5 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_IER_IEN6_Pos    (6UL)    /*!< IEN6 (Bit 6)                                          */
-#define R_ICU_IER_IEN6_Msk    (0x40UL) /*!< IEN6 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_IER_IEN7_Pos    (7UL)    /*!< IEN7 (Bit 7)                                          */
-#define R_ICU_IER_IEN7_Msk    (0x80UL) /*!< IEN7 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_IER_IER_IEN7_Pos    (7UL)    /*!< IEN7 (Bit 7)                                          */
+#define R_ICU_IER_IER_IEN7_Msk    (0x80UL) /*!< IEN7 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_IER_IER_IEN6_Pos    (6UL)    /*!< IEN6 (Bit 6)                                          */
+#define R_ICU_IER_IER_IEN6_Msk    (0x40UL) /*!< IEN6 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_IER_IER_IEN5_Pos    (5UL)    /*!< IEN5 (Bit 5)                                          */
+#define R_ICU_IER_IER_IEN5_Msk    (0x20UL) /*!< IEN5 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_IER_IER_IEN4_Pos    (4UL)    /*!< IEN4 (Bit 4)                                          */
+#define R_ICU_IER_IER_IEN4_Msk    (0x10UL) /*!< IEN4 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_IER_IER_IEN3_Pos    (3UL)    /*!< IEN3 (Bit 3)                                          */
+#define R_ICU_IER_IER_IEN3_Msk    (0x8UL)  /*!< IEN3 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_IER_IER_IEN2_Pos    (2UL)    /*!< IEN2 (Bit 2)                                          */
+#define R_ICU_IER_IER_IEN2_Msk    (0x4UL)  /*!< IEN2 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_IER_IER_IEN1_Pos    (1UL)    /*!< IEN1 (Bit 1)                                          */
+#define R_ICU_IER_IER_IEN1_Msk    (0x2UL)  /*!< IEN1 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_IER_IER_IEN0_Pos    (0UL)    /*!< IEN0 (Bit 0)                                          */
+#define R_ICU_IER_IER_IEN0_Msk    (0x1UL)  /*!< IEN0 (Bitfield-Mask: 0x01)                            */
 
 /* =========================================================================================================================== */
 /* ================                                            IPR                                            ================ */
 /* =========================================================================================================================== */
 
 /* ==========================================================  IPR  ========================================================== */
-#define R_ICU_IPR_IPR_Pos    (0UL)     /*!< IPR (Bit 0)                                           */
-#define R_ICU_IPR_IPR_Msk    (0x1fUL)  /*!< IPR (Bitfield-Mask: 0x1f)                             */
+#define R_ICU_IPR_IPR_IPR_Pos    (0UL)    /*!< IPR (Bit 0)                                           */
+#define R_ICU_IPR_IPR_IPR_Msk    (0x1fUL) /*!< IPR (Bitfield-Mask: 0x1f)                             */
 
 /* =========================================================================================================================== */
 /* ================                                           DTCER                                           ================ */
 /* =========================================================================================================================== */
 
 /* =========================================================  DTCER  ========================================================= */
-#define R_ICU_DTCER_DTCE_Pos    (0UL)   /*!< DTCE (Bit 0)                                          */
-#define R_ICU_DTCER_DTCE_Msk    (0x1UL) /*!< DTCE (Bitfield-Mask: 0x01)                            */
+#define R_ICU_DTCER_DTCER_DTCE_Pos    (0UL)   /*!< DTCE (Bit 0)                                          */
+#define R_ICU_DTCER_DTCER_DTCE_Msk    (0x1UL) /*!< DTCE (Bitfield-Mask: 0x01)                            */
 
 /* =========================================================================================================================== */
 /* ================                                           DMRSR                                           ================ */
@@ -72,58 +72,58 @@
 /* =========================================================================================================================== */
 
 /* =========================================================  IRQCR  ========================================================= */
-#define R_ICU_IRQCR_IRQMD_Pos      (0UL)    /*!< IRQMD (Bit 0)                                         */
-#define R_ICU_IRQCR_IRQMD_Msk      (0x3UL)  /*!< IRQMD (Bitfield-Mask: 0x03)                           */
-#define R_ICU_IRQCR_FLTMD_Pos      (2UL)    /*!< FLTMD (Bit 2)                                         */
-#define R_ICU_IRQCR_FLTMD_Msk      (0x4UL)  /*!< FLTMD (Bitfield-Mask: 0x01)                           */
-#define R_ICU_IRQCR_FCLKSEL_Pos    (4UL)    /*!< FCLKSEL (Bit 4)                                       */
-#define R_ICU_IRQCR_FCLKSEL_Msk    (0x70UL) /*!< FCLKSEL (Bitfield-Mask: 0x07)                         */
-#define R_ICU_IRQCR_FLTEN_Pos      (7UL)    /*!< FLTEN (Bit 7)                                         */
-#define R_ICU_IRQCR_FLTEN_Msk      (0x80UL) /*!< FLTEN (Bitfield-Mask: 0x01)                           */
+#define R_ICU_IRQCR_IRQCR_FLTEN_Pos      (7UL)    /*!< FLTEN (Bit 7)                                         */
+#define R_ICU_IRQCR_IRQCR_FLTEN_Msk      (0x80UL) /*!< FLTEN (Bitfield-Mask: 0x01)                           */
+#define R_ICU_IRQCR_IRQCR_FCLKSEL_Pos    (4UL)    /*!< FCLKSEL (Bit 4)                                       */
+#define R_ICU_IRQCR_IRQCR_FCLKSEL_Msk    (0x70UL) /*!< FCLKSEL (Bitfield-Mask: 0x07)                         */
+#define R_ICU_IRQCR_IRQCR_FLTMD_Pos      (2UL)    /*!< FLTMD (Bit 2)                                         */
+#define R_ICU_IRQCR_IRQCR_FLTMD_Msk      (0x4UL)  /*!< FLTMD (Bitfield-Mask: 0x01)                           */
+#define R_ICU_IRQCR_IRQCR_IRQMD_Pos      (0UL)    /*!< IRQMD (Bit 0)                                         */
+#define R_ICU_IRQCR_IRQCR_IRQMD_Msk      (0x3UL)  /*!< IRQMD (Bitfield-Mask: 0x03)                           */
 
 /* =========================================================================================================================== */
 /* ================                                           PIXR                                            ================ */
 /* =========================================================================================================================== */
 
 /* =========================================================  PIXR  ========================================================== */
-#define R_ICU_PIXR_PIR0_Pos    (0UL)    /*!< PIR0 (Bit 0)                                          */
-#define R_ICU_PIXR_PIR0_Msk    (0x1UL)  /*!< PIR0 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_PIXR_PIR1_Pos    (1UL)    /*!< PIR1 (Bit 1)                                          */
-#define R_ICU_PIXR_PIR1_Msk    (0x2UL)  /*!< PIR1 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_PIXR_PIR2_Pos    (2UL)    /*!< PIR2 (Bit 2)                                          */
-#define R_ICU_PIXR_PIR2_Msk    (0x4UL)  /*!< PIR2 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_PIXR_PIR3_Pos    (3UL)    /*!< PIR3 (Bit 3)                                          */
-#define R_ICU_PIXR_PIR3_Msk    (0x8UL)  /*!< PIR3 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_PIXR_PIR4_Pos    (4UL)    /*!< PIR4 (Bit 4)                                          */
-#define R_ICU_PIXR_PIR4_Msk    (0x10UL) /*!< PIR4 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_PIXR_PIR5_Pos    (5UL)    /*!< PIR5 (Bit 5)                                          */
-#define R_ICU_PIXR_PIR5_Msk    (0x20UL) /*!< PIR5 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_PIXR_PIR6_Pos    (6UL)    /*!< PIR6 (Bit 6)                                          */
-#define R_ICU_PIXR_PIR6_Msk    (0x40UL) /*!< PIR6 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_PIXR_PIR7_Pos    (7UL)    /*!< PIR7 (Bit 7)                                          */
-#define R_ICU_PIXR_PIR7_Msk    (0x80UL) /*!< PIR7 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_PIXR_PIXR_PIR7_Pos    (7UL)    /*!< PIR7 (Bit 7)                                          */
+#define R_ICU_PIXR_PIXR_PIR7_Msk    (0x80UL) /*!< PIR7 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_PIXR_PIXR_PIR6_Pos    (6UL)    /*!< PIR6 (Bit 6)                                          */
+#define R_ICU_PIXR_PIXR_PIR6_Msk    (0x40UL) /*!< PIR6 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_PIXR_PIXR_PIR5_Pos    (5UL)    /*!< PIR5 (Bit 5)                                          */
+#define R_ICU_PIXR_PIXR_PIR5_Msk    (0x20UL) /*!< PIR5 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_PIXR_PIXR_PIR4_Pos    (4UL)    /*!< PIR4 (Bit 4)                                          */
+#define R_ICU_PIXR_PIXR_PIR4_Msk    (0x10UL) /*!< PIR4 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_PIXR_PIXR_PIR3_Pos    (3UL)    /*!< PIR3 (Bit 3)                                          */
+#define R_ICU_PIXR_PIXR_PIR3_Msk    (0x8UL)  /*!< PIR3 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_PIXR_PIXR_PIR2_Pos    (2UL)    /*!< PIR2 (Bit 2)                                          */
+#define R_ICU_PIXR_PIXR_PIR2_Msk    (0x4UL)  /*!< PIR2 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_PIXR_PIXR_PIR1_Pos    (1UL)    /*!< PIR1 (Bit 1)                                          */
+#define R_ICU_PIXR_PIXR_PIR1_Msk    (0x2UL)  /*!< PIR1 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_PIXR_PIXR_PIR0_Pos    (0UL)    /*!< PIR0 (Bit 0)                                          */
+#define R_ICU_PIXR_PIXR_PIR0_Msk    (0x1UL)  /*!< PIR0 (Bitfield-Mask: 0x01)                            */
 
 /* =========================================================================================================================== */
 /* ================                                            PIR                                            ================ */
 /* =========================================================================================================================== */
 
 /* ==========================================================  PIR  ========================================================== */
-#define R_ICU_PIR_PIR0_Pos    (0UL)    /*!< PIR0 (Bit 0)                                          */
-#define R_ICU_PIR_PIR0_Msk    (0x1UL)  /*!< PIR0 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_PIR_PIR1_Pos    (1UL)    /*!< PIR1 (Bit 1)                                          */
-#define R_ICU_PIR_PIR1_Msk    (0x2UL)  /*!< PIR1 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_PIR_PIR2_Pos    (2UL)    /*!< PIR2 (Bit 2)                                          */
-#define R_ICU_PIR_PIR2_Msk    (0x4UL)  /*!< PIR2 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_PIR_PIR3_Pos    (3UL)    /*!< PIR3 (Bit 3)                                          */
-#define R_ICU_PIR_PIR3_Msk    (0x8UL)  /*!< PIR3 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_PIR_PIR4_Pos    (4UL)    /*!< PIR4 (Bit 4)                                          */
-#define R_ICU_PIR_PIR4_Msk    (0x10UL) /*!< PIR4 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_PIR_PIR5_Pos    (5UL)    /*!< PIR5 (Bit 5)                                          */
-#define R_ICU_PIR_PIR5_Msk    (0x20UL) /*!< PIR5 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_PIR_PIR6_Pos    (6UL)    /*!< PIR6 (Bit 6)                                          */
-#define R_ICU_PIR_PIR6_Msk    (0x40UL) /*!< PIR6 (Bitfield-Mask: 0x01)                            */
-#define R_ICU_PIR_PIR7_Pos    (7UL)    /*!< PIR7 (Bit 7)                                          */
-#define R_ICU_PIR_PIR7_Msk    (0x80UL) /*!< PIR7 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_PIR_PIR_PIR7_Pos    (7UL)    /*!< PIR7 (Bit 7)                                          */
+#define R_ICU_PIR_PIR_PIR7_Msk    (0x80UL) /*!< PIR7 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_PIR_PIR_PIR6_Pos    (6UL)    /*!< PIR6 (Bit 6)                                          */
+#define R_ICU_PIR_PIR_PIR6_Msk    (0x40UL) /*!< PIR6 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_PIR_PIR_PIR5_Pos    (5UL)    /*!< PIR5 (Bit 5)                                          */
+#define R_ICU_PIR_PIR_PIR5_Msk    (0x20UL) /*!< PIR5 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_PIR_PIR_PIR4_Pos    (4UL)    /*!< PIR4 (Bit 4)                                          */
+#define R_ICU_PIR_PIR_PIR4_Msk    (0x10UL) /*!< PIR4 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_PIR_PIR_PIR3_Pos    (3UL)    /*!< PIR3 (Bit 3)                                          */
+#define R_ICU_PIR_PIR_PIR3_Msk    (0x8UL)  /*!< PIR3 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_PIR_PIR_PIR2_Pos    (2UL)    /*!< PIR2 (Bit 2)                                          */
+#define R_ICU_PIR_PIR_PIR2_Msk    (0x4UL)  /*!< PIR2 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_PIR_PIR_PIR1_Pos    (1UL)    /*!< PIR1 (Bit 1)                                          */
+#define R_ICU_PIR_PIR_PIR1_Msk    (0x2UL)  /*!< PIR1 (Bitfield-Mask: 0x01)                            */
+#define R_ICU_PIR_PIR_PIR0_Pos    (0UL)    /*!< PIR0 (Bit 0)                                          */
+#define R_ICU_PIR_PIR_PIR0_Msk    (0x1UL)  /*!< PIR0 (Bitfield-Mask: 0x01)                            */
 
 /* =========================================================================================================================== */
 /* ================                                           SLIXR                                           ================ */
@@ -142,10 +142,10 @@
 /* =========================================================================================================================== */
 
 /* ========================================================  SELEXDR  ======================================================== */
-#define R_ICU_SELEXDR_SLI_Pos      (0UL)        /*!< SLI (Bit 0)                                           */
-#define R_ICU_SELEXDR_SLI_Msk      (0xffffUL)   /*!< SLI (Bitfield-Mask: 0xffff)                           */
-#define R_ICU_SELEXDR_SLIRQ_Pos    (16UL)       /*!< SLIRQ (Bit 16)                                        */
-#define R_ICU_SELEXDR_SLIRQ_Msk    (0x1f0000UL) /*!< SLIRQ (Bitfield-Mask: 0x1f)                           */
+#define R_ICU_SELEXDR_SELEXDR_SLIRQ_Pos    (16UL)       /*!< SLIRQ (Bit 16)                                        */
+#define R_ICU_SELEXDR_SELEXDR_SLIRQ_Msk    (0x1f0000UL) /*!< SLIRQ (Bitfield-Mask: 0x1f)                           */
+#define R_ICU_SELEXDR_SELEXDR_SLI_Pos      (0UL)        /*!< SLI (Bit 0)                                           */
+#define R_ICU_SELEXDR_SELEXDR_SLI_Msk      (0xffffUL)   /*!< SLI (Bitfield-Mask: 0xffff)                           */
 
 /** @} */ /* End of group PosMask_clusters */
 

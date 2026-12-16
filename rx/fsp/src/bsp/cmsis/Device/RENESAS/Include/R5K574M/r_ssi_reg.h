@@ -8,6 +8,14 @@
 #define R_SSI_REG_H
 
 /* =========================================================================================================================== */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
 /* ================                                          R_SSI0                                           ================ */
 /* =========================================================================================================================== */
 
@@ -25,12 +33,12 @@ typedef struct                         /*!< (@ 0x8785D000) R_SSI0 Structure     
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 1;
-            __IOM uint32_t CKS   : 1;  /*!< [30..30] Master Mode Audio Clock Select                                   */
+            __IOM uint32_t CKS   : 1;  /*!< [30..30] Master Clock Select                                              */
             __IOM uint32_t TUIEN : 1;  /*!< [29..29] Transmit Underflow Interrupt Enable                              */
             __IOM uint32_t TOIEN : 1;  /*!< [28..28] Transmit Overflow Interrupt Enable                               */
             __IOM uint32_t RUIEN : 1;  /*!< [27..27] Receive Underflow Interrupt Enable                               */
             __IOM uint32_t ROIEN : 1;  /*!< [26..26] Receive Overflow Interrupt Enable                                */
-            __IOM uint32_t IIEN  : 1;  /*!< [25..25] Idle Mode Interrupt Enable                                       */
+            __IOM uint32_t IIEN  : 1;  /*!< [25..25] Idle State Interrupt Enable                                      */
             uint32_t             : 1;
             __IOM uint32_t FRM   : 2;  /*!< [23..22] Frame Word Length Select                                         */
             __IOM uint32_t DWL   : 3;  /*!< [21..19] Data Word Length Select                                          */
@@ -66,12 +74,12 @@ typedef struct                         /*!< (@ 0x8785D000) R_SSI0 Structure     
             __IOM uint32_t DWL   : 3;  /*!< [21..19] Data Word Length Select                                          */
             __IOM uint32_t FRM   : 2;  /*!< [23..22] Frame Word Length Select                                         */
             uint32_t             : 1;
-            __IOM uint32_t IIEN  : 1;  /*!< [25..25] Idle Mode Interrupt Enable                                       */
+            __IOM uint32_t IIEN  : 1;  /*!< [25..25] Idle State Interrupt Enable                                      */
             __IOM uint32_t ROIEN : 1;  /*!< [26..26] Receive Overflow Interrupt Enable                                */
             __IOM uint32_t RUIEN : 1;  /*!< [27..27] Receive Underflow Interrupt Enable                               */
             __IOM uint32_t TOIEN : 1;  /*!< [28..28] Transmit Overflow Interrupt Enable                               */
             __IOM uint32_t TUIEN : 1;  /*!< [29..29] Transmit Underflow Interrupt Enable                              */
-            __IOM uint32_t CKS   : 1;  /*!< [30..30] Master Mode Audio Clock Select                                   */
+            __IOM uint32_t CKS   : 1;  /*!< [30..30] Master Clock Select                                              */
             uint32_t             : 1;
 #endif
         } SSICR_b;
@@ -167,15 +175,15 @@ typedef struct                         /*!< (@ 0x8785D000) R_SSI0 Structure     
     union
     {
         __OM uint32_t SSIFTDR;         /*!< (@ 0x00000018) Transmit FIFO Data Register                                */
-        __OM uint16_t SSIFTDR16;       /*!< (@ 0x00000018) Transmit FIFO Data Register                                */
-        __OM uint8_t  SSIFTDR8;        /*!< (@ 0x00000018) Transmit FIFO Data Register                                */
+        __OM uint16_t SSIFTDR_H;       /*!< (@ 0x00000018) Transmit FIFO Data Register                                */
+        __OM uint8_t  SSIFTDR_HH;      /*!< (@ 0x00000018) Transmit FIFO Data Register                                */
     };
 
     union
     {
         __IM uint32_t SSIFRDR;         /*!< (@ 0x0000001C) Receive FIFO Data Register                                 */
-        __IM uint16_t SSIFRDR16;       /*!< (@ 0x0000001C) Receive FIFO Data Register                                 */
-        __IM uint8_t  SSIFRDR8;        /*!< (@ 0x0000001C) Receive FIFO Data Register                                 */
+        __IM uint16_t SSIFRDR_H;       /*!< (@ 0x0000001C) Receive FIFO Data Register                                 */
+        __IM uint8_t  SSIFRDR_HH;      /*!< (@ 0x0000001C) Receive FIFO Data Register                                 */
     };
 
     union
@@ -208,21 +216,19 @@ typedef struct                         /*!< (@ 0x8785D000) R_SSI0 Structure     
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t            : 19;
-            __IOM uint32_t TDES : 5;   /*!< [12..8] Transmit Data Empty Condition Setting Specifies the
-                                        *   condition for setting the TDE flag to 1.                                  */
+            __IOM uint32_t TDES : 5;   /*!< [12..8] Transmit Data Empty Condition Setting                             */
             uint32_t            : 3;
-            __IOM uint32_t RDFS : 5;   /*!< [4..0] Receive Data Full Condition Setting Specifies the condition
-                                        *   for setting the RDF flag to 1.                                            */
+            __IOM uint32_t RDFS : 5;   /*!< [4..0] Receive Data Full Condition Setting                                */
 #else
-            __IOM uint32_t RDFS : 5;   /*!< [4..0] Receive Data Full Condition Setting Specifies the condition
-                                        *   for setting the RDF flag to 1.                                            */
+            __IOM uint32_t RDFS : 5;   /*!< [4..0] Receive Data Full Condition Setting                                */
             uint32_t            : 3;
-            __IOM uint32_t TDES : 5;   /*!< [12..8] Transmit Data Empty Condition Setting Specifies the
-                                        *   condition for setting the TDE flag to 1.                                  */
-            uint32_t : 19;
+            __IOM uint32_t TDES : 5;   /*!< [12..8] Transmit Data Empty Condition Setting                             */
+            uint32_t            : 19;
 #endif
         } SSISCR_b;
     };
 } R_SSI0_Type;                         /*!< Size = 40 (0x28)                                                          */
+
+/** @} */ /* End of group Device_Peripheral_peripherals */
 
 #endif /* R_SSI_REG_H */

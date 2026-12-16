@@ -44,11 +44,17 @@ FSP_HEADER
 #define GLOBAL_TIME_INSTANCE                (0)
 #define GLOBAL_TIME_REDUNDANT_INSTANCE      (1)
 
-/* Free running timer for packet timestamping. */
-#define LOCAL_CLOCK_TIMER                   (0)
+#if BSP_FEATURE_ESWM_GPTP_TIMER_NUM == 1
 
-/* Timer that is synchronized by gPTP. */
-#define SYNCRHONIZED_CLOCK_TIMER            (1)
+#define LOCAL_CLOCK_TIMER                   (0)            /* Free running timer for packet timestamping. */
+#define SYNCRHONIZED_CLOCK_TIMER            (0)            /* Timer that is synchronized by gPTP. */
+
+#else
+
+#define LOCAL_CLOCK_TIMER                   (0)            /* Free running timer for packet timestamping. */
+#define SYNCRHONIZED_CLOCK_TIMER            (1)            /* Timer that is synchronized by gPTP. */
+
+#endif
 
 /* Cyclic debug output. If this is set to true, only the information of the instance accessing the hardware clock is shown */
 #define SHOW_ONLY_HW_CLOCK_INSTANCE         (false)

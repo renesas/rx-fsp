@@ -8,6 +8,38 @@
 #define R_I3C_POSMSK_H
 
 /* =========================================================================================================================== */
+/* ================                                 Pos/Mask Cluster Section                                  ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup PosMask_clusters
+ * @{
+ */
+
+/* =========================================================================================================================== */
+/* ================                                          ICTDATR                                          ================ */
+/* =========================================================================================================================== */
+
+/* ========================================================  ICTDATR  ======================================================== */
+#define R_I3C0_ICTDATR_ICTDATR_TYPE_Pos      (31UL)         /*!< TYPE (Bit 31)                                         */
+#define R_I3C0_ICTDATR_ICTDATR_TYPE_Msk      (0x80000000UL) /*!< TYPE (Bitfield-Mask: 0x01)                            */
+#define R_I3C0_ICTDATR_ICTDATR_NACKRC_Pos    (29UL)         /*!< NACKRC (Bit 29)                                       */
+#define R_I3C0_ICTDATR_ICTDATR_NACKRC_Msk    (0x60000000UL) /*!< NACKRC (Bitfield-Mask: 0x03)                          */
+#define R_I3C0_ICTDATR_ICTDATR_DADR_Pos      (16UL)         /*!< DADR (Bit 16)                                         */
+#define R_I3C0_ICTDATR_ICTDATR_DADR_Msk      (0xff0000UL)   /*!< DADR (Bitfield-Mask: 0xff)                            */
+#define R_I3C0_ICTDATR_ICTDATR_IBITSE_Pos    (15UL)         /*!< IBITSE (Bit 15)                                       */
+#define R_I3C0_ICTDATR_ICTDATR_IBITSE_Msk    (0x8000UL)     /*!< IBITSE (Bitfield-Mask: 0x01)                          */
+#define R_I3C0_ICTDATR_ICTDATR_CRRRJ_Pos     (14UL)         /*!< CRRRJ (Bit 14)                                        */
+#define R_I3C0_ICTDATR_ICTDATR_CRRRJ_Msk     (0x4000UL)     /*!< CRRRJ (Bitfield-Mask: 0x01)                           */
+#define R_I3C0_ICTDATR_ICTDATR_TIRRJ_Pos     (13UL)         /*!< TIRRJ (Bit 13)                                        */
+#define R_I3C0_ICTDATR_ICTDATR_TIRRJ_Msk     (0x2000UL)     /*!< TIRRJ (Bitfield-Mask: 0x01)                           */
+#define R_I3C0_ICTDATR_ICTDATR_IBIPL_Pos     (12UL)         /*!< IBIPL (Bit 12)                                        */
+#define R_I3C0_ICTDATR_ICTDATR_IBIPL_Msk     (0x1000UL)     /*!< IBIPL (Bitfield-Mask: 0x01)                           */
+#define R_I3C0_ICTDATR_ICTDATR_SADR_Pos      (0UL)          /*!< SADR (Bit 0)                                          */
+#define R_I3C0_ICTDATR_ICTDATR_SADR_Msk      (0x7fUL)       /*!< SADR (Bitfield-Mask: 0x7f)                            */
+
+/** @} */ /* End of group PosMask_clusters */
+
+/* =========================================================================================================================== */
 /* ================                                Pos/Mask Peripheral Section                                ================ */
 /* =========================================================================================================================== */
 
@@ -16,7 +48,7 @@
  */
 
 /* =========================================================================================================================== */
-/* ================                                           R_I3C0                                           ================ */
+/* ================                                          R_I3C0                                           ================ */
 /* =========================================================================================================================== */
 
 /* =========================================================  ICMR  ========================================================== */
@@ -233,22 +265,22 @@
 /* ========================================================  ICTDLR  ========================================================= */
 #define R_I3C0_ICTDLR_DLGTH_Pos      (16UL)         /*!< DLGTH (Bit 16)                                        */
 #define R_I3C0_ICTDLR_DLGTH_Msk      (0xffff0000UL) /*!< DLGTH (Bitfield-Mask: 0xffff)                         */
-/* =========================================================  ICSYTCR  ======================================================= */
-#define R_I3C0_ICSYTCR_STOE_Pos      (0UL)          /*!< STOE (Bit 0)                                         */
-#define R_I3C0_ICSYTCR_STOE_Msk      (0x1UL)        /*!< STOE (Bitfield-Mask: 0x01)                           */
-/* ========================================================  ICASTCR  ========================================================= */
-#define R_I3C0_ICASTCR_CDIV_Pos      (8UL)          /*!< CDIV (Bit 8)                                         */
-#define R_I3C0_ICASTCR_CDIV_Msk      (0xff00UL)     /*!< CDIV (Bitfield-Mask: 0xff)                           */
-#define R_I3C0_ICASTCR_ABEOE_Pos     (2UL)          /*!< ABEOE (Bit 2)                                        */
-#define R_I3C0_ICASTCR_ABEOE_Msk     (0x4UL)        /*!< ABEOE (Bitfield-Mask: 0x01)                          */
-#define R_I3C0_ICASTCR_CREFOE_Pos    (1UL)          /*!< CREFOE (Bit 1)                                       */
-#define R_I3C0_ICASTCR_CREFOE_Msk    (0x2UL)        /*!< CREFOE (Bitfield-Mask: 0x01)                         */
-#define R_I3C0_ICASTCR_ATTRGS_Pos    (0UL)          /*!< ATTRGS (Bit 0)                                       */
-#define R_I3C0_ICASTCR_ATTRGS_Msk    (0x1UL)        /*!< ATTRGS (Bitfield-Mask: 0x01)                         */
-/* ========================================================  ICASTTR  ========================================================= */
+/* ========================================================  ICSYTCR  ======================================================== */
+#define R_I3C0_ICSYTCR_STOE_Pos      (0UL)          /*!< STOE (Bit 0)                                          */
+#define R_I3C0_ICSYTCR_STOE_Msk      (0x1UL)        /*!< STOE (Bitfield-Mask: 0x01)                            */
+/* ========================================================  ICASTCR  ======================================================== */
+#define R_I3C0_ICASTCR_CDIV_Pos      (8UL)          /*!< CDIV (Bit 8)                                          */
+#define R_I3C0_ICASTCR_CDIV_Msk      (0xff00UL)     /*!< CDIV (Bitfield-Mask: 0xff)                            */
+#define R_I3C0_ICASTCR_ABEOE_Pos     (2UL)          /*!< ABEOE (Bit 2)                                         */
+#define R_I3C0_ICASTCR_ABEOE_Msk     (0x4UL)        /*!< ABEOE (Bitfield-Mask: 0x01)                           */
+#define R_I3C0_ICASTCR_CREFOE_Pos    (1UL)          /*!< CREFOE (Bit 1)                                        */
+#define R_I3C0_ICASTCR_CREFOE_Msk    (0x2UL)        /*!< CREFOE (Bitfield-Mask: 0x01)                          */
+#define R_I3C0_ICASTCR_ATTRGS_Pos    (0UL)          /*!< ATTRGS (Bit 0)                                        */
+#define R_I3C0_ICASTCR_ATTRGS_Msk    (0x1UL)        /*!< ATTRGS (Bitfield-Mask: 0x01)                          */
+/* ========================================================  ICASTTR  ======================================================== */
 #define R_I3C0_ICASTTR_ATSTRG_Pos    (0UL)          /*!< ATSTRG (Bit 0)                                        */
 #define R_I3C0_ICASTTR_ATSTRG_Msk    (0x1UL)        /*!< ATSTRG (Bitfield-Mask: 0x01)                          */
-/* ========================================================  ICASTCCR  ======================================================== */
+/* =======================================================  ICASTCCR  ======================================================== */
 #define R_I3C0_ICASTCCR_ATCE_Pos     (0UL)          /*!< ATCE (Bit 0)                                          */
 #define R_I3C0_ICASTCCR_ATCE_Msk     (0x1UL)        /*!< ATCE (Bitfield-Mask: 0x01)                            */
 /* =========================================================  ICCGR  ========================================================= */
@@ -468,23 +500,6 @@
 #define R_I3C0_ICWUSR_WUASYNF_Pos     (0UL)          /*!< WUASYNF (Bit 0)                                       */
 #define R_I3C0_ICWUSR_WUASYNF_Msk     (0x1UL)        /*!< WUASYNF (Bitfield-Mask: 0x01)                         */
 /* ========================================================  ICCSCCR  ======================================================== */
-/* ========================================================  ICTDATR  ======================================================== */
-#define R_I3C0_ICTDATR_TYPE_Pos       (31UL)         /*!< TYPE (Bit 31)                                         */
-#define R_I3C0_ICTDATR_TYPE_Msk       (0x80000000UL) /*!< TYPE (Bitfield-Mask: 0x01)                            */
-#define R_I3C0_ICTDATR_NACKRC_Pos     (29UL)         /*!< NACKRC (Bit 29)                                       */
-#define R_I3C0_ICTDATR_NACKRC_Msk     (0x60000000UL) /*!< NACKRC (Bitfield-Mask: 0x03)                          */
-#define R_I3C0_ICTDATR_DADR_Pos       (16UL)         /*!< DADR (Bit 16)                                         */
-#define R_I3C0_ICTDATR_DADR_Msk       (0xff0000UL)   /*!< DADR (Bitfield-Mask: 0xff)                            */
-#define R_I3C0_ICTDATR_IBITSE_Pos     (15UL)         /*!< IBITSE (Bit 15)                                       */
-#define R_I3C0_ICTDATR_IBITSE_Msk     (0x8000UL)     /*!< IBITSE (Bitfield-Mask: 0x01)                          */
-#define R_I3C0_ICTDATR_CRRRJ_Pos      (14UL)         /*!< CRRRJ (Bit 14)                                        */
-#define R_I3C0_ICTDATR_CRRRJ_Msk      (0x4000UL)     /*!< CRRRJ (Bitfield-Mask: 0x01)                           */
-#define R_I3C0_ICTDATR_TIRRJ_Pos      (13UL)         /*!< TIRRJ (Bit 13)                                        */
-#define R_I3C0_ICTDATR_TIRRJ_Msk      (0x2000UL)     /*!< TIRRJ (Bitfield-Mask: 0x01)                           */
-#define R_I3C0_ICTDATR_IBIPL_Pos      (12UL)         /*!< IBIPL (Bit 12)                                        */
-#define R_I3C0_ICTDATR_IBIPL_Msk      (0x1000UL)     /*!< IBIPL (Bitfield-Mask: 0x01)                           */
-#define R_I3C0_ICTDATR_SADR_Pos       (0UL)          /*!< SADR (Bit 0)                                          */
-#define R_I3C0_ICTDATR_SADR_Msk       (0x7fUL)       /*!< SADR (Bitfield-Mask: 0x7f)                            */
 /* ========================================================  ICEDATR  ======================================================== */
 #define R_I3C0_ICEDATR_TYPE_Pos       (31UL)         /*!< TYPE (Bit 31)                                         */
 #define R_I3C0_ICEDATR_TYPE_Msk       (0x80000000UL) /*!< TYPE (Bitfield-Mask: 0x01)                            */
@@ -494,42 +509,42 @@
 #define R_I3C0_ICEDATR_DADR_Msk       (0xff0000UL)   /*!< DADR (Bitfield-Mask: 0xff)                            */
 #define R_I3C0_ICEDATR_SADR_Pos       (0UL)          /*!< SADR (Bit 0)                                          */
 #define R_I3C0_ICEDATR_SADR_Msk       (0x7fUL)       /*!< SADR (Bitfield-Mask: 0x7f)                            */
-/* =========================================================  ICDAR0  ========================================================== */
+/* ========================================================  ICDAR0  ========================================================= */
 #define R_I3C0_ICDAR0_DADR_Pos        (16UL)         /*!< DADR (Bit 16)                                         */
 #define R_I3C0_ICDAR0_DADR_Msk        (0x7f0000UL)   /*!< DADR (Bitfield-Mask: 0x7f)                            */
 #define R_I3C0_ICDAR0_IBIPL_Pos       (12UL)         /*!< IBIPL (Bit 12)                                        */
 #define R_I3C0_ICDAR0_IBIPL_Msk       (0x1000UL)     /*!< IBIPL (Bitfield-Mask: 0x01)                           */
 #define R_I3C0_ICDAR0_SADR_Pos        (0UL)          /*!< SADR (Bit 0)                                          */
 #define R_I3C0_ICDAR0_SADR_Msk        (0x3ffUL)      /*!< SADR (Bitfield-Mask: 0x3ff)                           */
-/* =========================================================  ICDAR1  ========================================================== */
+/* ========================================================  ICDAR1  ========================================================= */
 #define R_I3C0_ICDAR1_DADR_Pos        (16UL)         /*!< DADR (Bit 16)                                         */
 #define R_I3C0_ICDAR1_DADR_Msk        (0x7f0000UL)   /*!< DADR (Bitfield-Mask: 0x7f)                            */
 #define R_I3C0_ICDAR1_IBIPL_Pos       (12UL)         /*!< IBIPL (Bit 12)                                        */
 #define R_I3C0_ICDAR1_IBIPL_Msk       (0x1000UL)     /*!< IBIPL (Bitfield-Mask: 0x01)                           */
 #define R_I3C0_ICDAR1_SADR_Pos        (0UL)          /*!< SADR (Bit 0)                                          */
 #define R_I3C0_ICDAR1_SADR_Msk        (0x3ffUL)      /*!< SADR (Bitfield-Mask: 0x3ff)                           */
-/* =========================================================  ICDAR2  ========================================================== */
+/* ========================================================  ICDAR2  ========================================================= */
 #define R_I3C0_ICDAR2_DADR_Pos        (16UL)         /*!< DADR (Bit 16)                                         */
 #define R_I3C0_ICDAR2_DADR_Msk        (0x7f0000UL)   /*!< DADR (Bitfield-Mask: 0x7f)                            */
 #define R_I3C0_ICDAR2_IBIPL_Pos       (12UL)         /*!< IBIPL (Bit 12)                                        */
 #define R_I3C0_ICDAR2_IBIPL_Msk       (0x1000UL)     /*!< IBIPL (Bitfield-Mask: 0x01)                           */
 #define R_I3C0_ICDAR2_SADR_Pos        (0UL)          /*!< SADR (Bit 0)                                          */
 #define R_I3C0_ICDAR2_SADR_Msk        (0x3ffUL)      /*!< SADR (Bitfield-Mask: 0x3ff)                           */
-/* ==========================================================  SAR0  ========================================================== */
-#define R_I3C0_SAR0_FS_Pos            (10UL)         /*!< IBIPL (Bit 10)                                        */
-#define R_I3C0_SAR0_FS_Msk            (0x400UL)      /*!< IBIPL (Bitfield-Mask: 0x01)                           */
-#define R_I3C0_SAR0_SVA_Pos           (0UL)          /*!< SADR (Bit 0)                                          */
-#define R_I3C0_SAR0_SVA_Msk           (0x3ffUL)      /*!< SADR (Bitfield-Mask: 0x3ff)                           */
-/* ==========================================================  SAR1  ========================================================== */
-#define R_I3C0_SAR1_FS_Pos            (10UL)         /*!< IBIPL (Bit 10)                                        */
-#define R_I3C0_SAR1_FS_Msk            (0x400UL)      /*!< IBIPL (Bitfield-Mask: 0x01)                           */
-#define R_I3C0_SAR1_SVA_Pos           (0UL)          /*!< SADR (Bit 0)                                          */
-#define R_I3C0_SAR1_SVA_Msk           (0x3ffUL)      /*!< SADR (Bitfield-Mask: 0x3ff)                           */
-/* ==========================================================  SAR2  ========================================================== */
-#define R_I3C0_SAR2_FS_Pos            (10UL)         /*!< IBIPL (Bit 10)                                        */
-#define R_I3C0_SAR2_FS_Msk            (0x400UL)      /*!< IBIPL (Bitfield-Mask: 0x01)                           */
-#define R_I3C0_SAR2_SVA_Pos           (0UL)          /*!< SADR (Bit 0)                                          */
-#define R_I3C0_SAR2_SVA_Msk           (0x3ffUL)      /*!< SADR (Bitfield-Mask: 0x3ff)                           */
+/* =========================================================  SAR0  ========================================================== */
+#define R_I3C0_SAR0_FS_Pos            (10UL)         /*!< FS (Bit 10)                                           */
+#define R_I3C0_SAR0_FS_Msk            (0x400UL)      /*!< FS (Bitfield-Mask: 0x01)                              */
+#define R_I3C0_SAR0_SVA_Pos           (0UL)          /*!< SVA (Bit 0)                                           */
+#define R_I3C0_SAR0_SVA_Msk           (0x3ffUL)      /*!< SVA (Bitfield-Mask: 0x3ff)                            */
+/* =========================================================  SAR1  ========================================================== */
+#define R_I3C0_SAR1_FS_Pos            (10UL)         /*!< FS (Bit 10)                                           */
+#define R_I3C0_SAR1_FS_Msk            (0x400UL)      /*!< FS (Bitfield-Mask: 0x01)                              */
+#define R_I3C0_SAR1_SVA_Pos           (0UL)          /*!< SVA (Bit 0)                                           */
+#define R_I3C0_SAR1_SVA_Msk           (0x3ffUL)      /*!< SVA (Bitfield-Mask: 0x3ff)                            */
+/* =========================================================  SAR2  ========================================================== */
+#define R_I3C0_SAR2_FS_Pos            (10UL)         /*!< FS (Bit 10)                                           */
+#define R_I3C0_SAR2_FS_Msk            (0x400UL)      /*!< FS (Bitfield-Mask: 0x01)                              */
+#define R_I3C0_SAR2_SVA_Pos           (0UL)          /*!< SVA (Bit 0)                                           */
+#define R_I3C0_SAR2_SVA_Msk           (0x3ffUL)      /*!< SVA (Bitfield-Mask: 0x3ff)                            */
 /* ========================================================  ICTDCTR  ======================================================== */
 #define R_I3C0_ICTDCTR_ROLE_Pos       (14UL)         /*!< ROLE (Bit 14)                                         */
 #define R_I3C0_ICTDCTR_ROLE_Msk       (0xc000UL)     /*!< ROLE (Bitfield-Mask: 0x03)                            */
@@ -590,22 +605,22 @@
 #define R_I3C0_SAMR0_SAV_Msk          (0x40000000UL) /*!< SAV (Bitfield-Mask: 0x01)                             */
 #define R_I3C0_SAMR0_FS_Pos           (27UL)         /*!< FS (Bit 27)                                           */
 #define R_I3C0_SAMR0_FS_Msk           (0x8000000UL)  /*!< FS (Bitfield-Mask: 0x01)                              */
-#define R_I3C0_SAMR0_SVA_Pos          (16UL)         /*!< TADR (Bit 16)                                         */
-#define R_I3C0_SAMR0_SVA_Msk          (0x3ff0000UL)  /*!< TADR (Bitfield-Mask: 0x3ff)                           */
+#define R_I3C0_SAMR0_SVA_Pos          (16UL)         /*!< SVA (Bit 16)                                          */
+#define R_I3C0_SAMR0_SVA_Msk          (0x3ff0000UL)  /*!< SVA (Bitfield-Mask: 0x3ff)                            */
 /* =========================================================  SAMR1  ========================================================= */
 #define R_I3C0_SAMR1_SAV_Pos          (30UL)         /*!< SAV (Bit 30)                                          */
 #define R_I3C0_SAMR1_SAV_Msk          (0x40000000UL) /*!< SAV (Bitfield-Mask: 0x01)                             */
 #define R_I3C0_SAMR1_FS_Pos           (27UL)         /*!< FS (Bit 27)                                           */
 #define R_I3C0_SAMR1_FS_Msk           (0x8000000UL)  /*!< FS (Bitfield-Mask: 0x01)                              */
-#define R_I3C0_SAMR1_SVA_Pos          (16UL)         /*!< TADR (Bit 16)                                         */
-#define R_I3C0_SAMR1_SVA_Msk          (0x3ff0000UL)  /*!< TADR (Bitfield-Mask: 0x3ff)                           */
+#define R_I3C0_SAMR1_SVA_Pos          (16UL)         /*!< SVA (Bit 16)                                          */
+#define R_I3C0_SAMR1_SVA_Msk          (0x3ff0000UL)  /*!< SVA (Bitfield-Mask: 0x3ff)                            */
 /* =========================================================  SAMR2  ========================================================= */
 #define R_I3C0_SAMR2_SAV_Pos          (30UL)         /*!< SAV (Bit 30)                                          */
 #define R_I3C0_SAMR2_SAV_Msk          (0x40000000UL) /*!< SAV (Bitfield-Mask: 0x01)                             */
 #define R_I3C0_SAMR2_FS_Pos           (27UL)         /*!< FS (Bit 27)                                           */
 #define R_I3C0_SAMR2_FS_Msk           (0x8000000UL)  /*!< FS (Bitfield-Mask: 0x01)                              */
-#define R_I3C0_SAMR2_SVA_Pos          (16UL)         /*!< TADR (Bit 16)                                         */
-#define R_I3C0_SAMR2_SVA_Msk          (0x3ff0000UL)  /*!< TADR (Bitfield-Mask: 0x3ff)                           */
+#define R_I3C0_SAMR2_SVA_Pos          (16UL)         /*!< SVA (Bit 16)                                          */
+#define R_I3C0_SAMR2_SVA_Msk          (0x3ff0000UL)  /*!< SVA (Bitfield-Mask: 0x3ff)                            */
 /* ========================================================  ICTEVR  ========================================================= */
 #define R_I3C0_ICTEVR_ENCR_Pos        (1UL)          /*!< ENCR (Bit 1)                                          */
 #define R_I3C0_ICTEVR_ENCR_Msk        (0x2UL)        /*!< ENCR (Bitfield-Mask: 0x01)                            */
@@ -722,4 +737,6 @@
 #define R_I3C0_ICTC2CR_SC2C_Pos       (0UL)          /*!< SC2C (Bit 0)                                          */
 #define R_I3C0_ICTC2CR_SC2C_Msk       (0xffffUL)     /*!< SC2C (Bitfield-Mask: 0xffff)                          */
 
-#endif /* R_I3C_POSMARK_H */
+/** @} */ /* End of group PosMask_peripherals */
+
+#endif /* R_I3C_POSMSK_H */

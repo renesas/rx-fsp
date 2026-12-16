@@ -269,11 +269,11 @@ UINT sce_nx_crypto_gcm_encrypt_update (NX_CRYPTO_AES * aes_ctx, UCHAR * input, U
 
         /* Set up bit sizes for AAD and plaintext */
         /* Store carry in word 0 if the aad_len is larger than 2^29 */
-        bit_size[0] = change_endian_long((aad_len & 0xe000000U) >> 29U);
+        bit_size[0] = change_endian_long((aad_len & 0xE0000000U) >> 29U);
         bit_size[1] = change_endian_long(aad_len << 3U);
 
         /* Store carry in word 0 if the length is larger than 2^29 */
-        bit_size[2] = change_endian_long((total_len & 0xe000000U) >> 29U);
+        bit_size[2] = change_endian_long((total_len & 0xE0000000U) >> 29U);
         bit_size[3] = change_endian_long(total_len << 3U);
         err         = sce_nx_crypto_gcm_encrypt_final(aes_ctx,
                                                       bit_size,

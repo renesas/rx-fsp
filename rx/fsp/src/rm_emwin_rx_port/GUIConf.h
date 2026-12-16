@@ -10,7 +10,7 @@
 #include "rm_emwin_rx_port_cfg.h"
 
 #define GUI_NUM_LAYERS        (1)
-#define GUI_SUPPORT_TOUCH     (0)
+#define GUI_SUPPORT_TOUCH     (1)
 #define GUI_SUPPORT_MOUSE     (0)
 #define GUI_SUPPORT_MEMDEV    (1)
 #define GUI_WINSUPPORT        (1)

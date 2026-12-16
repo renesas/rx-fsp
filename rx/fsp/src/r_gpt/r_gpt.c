@@ -900,7 +900,7 @@ fsp_err_t R_GPT_PwmOutputDelaySet (timer_ctrl_t * const           p_ctrl,
     uint16_t channel_mask = (uint16_t) (1U << local_channel);
 
  #if GPT_CFG_PARAM_CHECKING_ENABLE
-    FSP_ERROR_RETURN(0U != (p_hrpwm->HROCR1 & R_GPT_HRPWM_HROCR1_DLLEN_Msk), FSP_ERR_NOT_INITIALIZED);
+    FSP_ERROR_RETURN(0U != (p_hrpwm->HROCR & R_GPT_HRPWM_HROCR_DLLEN_Msk), FSP_ERR_NOT_INITIALIZED);
 
     if (TIMER_MODE_PWM == p_instance_ctrl->p_cfg->mode)
     {
@@ -1162,7 +1162,7 @@ fsp_err_t R_GPT_PwmOutputDelayInitialize (void)
     FSP_ERROR_RETURN(BSP_FEATURE_GPT_HRPWM_FREQ_MIN <= gpt_frequency, FSP_ERR_INVALID_STATE);
  #endif
 
-    uint32_t hrocr1 = R_GPT_HRPWM_HROCR1_HRRST_Msk;
+    uint32_t hrocr1 = R_GPT_HRPWM_HROCR_HRRST_Msk;
 
  #if BSP_FEATURE_GPT_HRPWM_FRANGE_FREQ_MIN > 0
     hrocr1 |= BSP_FEATURE_GPT_HRPWM_FRANGE_SET_BIT(gpt_frequency);
@@ -1196,11 +1196,11 @@ fsp_err_t R_GPT_PwmOutputDelayInitialize (void)
  #endif
 
         /* Reset the PWM Delay Generation Circuit. */
-        p_hrpwm->HROCR1 = (uint16_t) hrocr1;
+        p_hrpwm->HROCR  = (uint16_t) hrocr1;
         p_hrpwm->HROCR2 = 0U;
 
         /* Enable the DLL. */
-        p_hrpwm->HROCR1 = (uint16_t) (hrocr1 | R_GPT_HRPWM_HROCR1_DLLEN_Msk);
+        p_hrpwm->HROCR = (uint16_t) (hrocr1 | R_GPT_HRPWM_HROCR_DLLEN_Msk);
     }
 
     /* Wait for the DLL to be enabled. */
@@ -1214,7 +1214,7 @@ fsp_err_t R_GPT_PwmOutputDelayInitialize (void)
  #endif
 
         /* Release the PWM Delay Generation Circuit from reset. */
-        p_hrpwm->HROCR1 &= (uint16_t) ~R_GPT_HRPWM_HROCR1_HRRST_Msk;
+        p_hrpwm->HROCR &= (uint16_t) ~R_GPT_HRPWM_HROCR_HRRST_Msk;
     }
 
  #if GPT_CFG_WRITE_PROTECT_ENABLE

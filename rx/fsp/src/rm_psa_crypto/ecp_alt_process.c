@@ -330,6 +330,15 @@ int mbedtls_ecp_gen_privkey (const mbedtls_ecp_group * grp,
         return MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE;
     }
 
+  #if BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED
+    if (((bool) (grp->vendor_ctx) == false) &&
+        ((MBEDTLS_ECP_DP_SECP521R1 == grp->id) || (MBEDTLS_ECP_DP_CURVE25519 == grp->id)))
+    {
+        /* SECP521R1 and Curve25519 plaintext key generation is not supported on RSIP-E50D currently. */
+        return MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE;
+    }
+  #endif
+
   #if defined(MBEDTLS_CHECK_PARAMS)
    #if BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED || BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED || \
     BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED

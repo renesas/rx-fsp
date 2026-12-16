@@ -7,6 +7,7 @@
 #include "bsp_api.h"
 #include "GUI.h"
 #include "GUIConf.h"
+#include "PIDConf.h"
 #include "rm_emwin_rx_port.h"
 
 #define RM_EMWIN_RX_PORT_GUI_AV_BLOCK_SIZE    (0x80) // NOLINT(readability-magic-numbers,modernize-macro-to-enum)
@@ -23,6 +24,9 @@ void GUI_X_Config (void)
     }
 
     GUI_ALLOC_SetAvBlockSize(RM_EMWIN_RX_PORT_GUI_AV_BLOCK_SIZE);
+
+    GUI_PID_SetInitFunc(PID_X_Init);
+    GUI_SetAfterExitHook(PID_X_Exit);
 }
 
 /* Unused weak definition for AppWizard-required function. */

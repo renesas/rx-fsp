@@ -1230,7 +1230,7 @@ static void usb_hstd_interrupt (usb_utr_t * ptr)
                 type = USB_CLASS_INTERNAL_HHID;
    #endif                                                                         /* defined(USB_CFG_HHID_USE) */
 
-                g_usb_open_class[ptr->ip] |= (uint16_t) (1 << type);              /* Set USB Open device class */
+                g_usb_open_class[ptr->ip] |= (1 << type);                         /* Set USB Open device class */
                 if (USB_CLASS_INTERNAL_HCDC == type)
                 {
                     g_usb_open_class[ptr->ip] |= (1 << USB_CLASS_INTERNAL_HCDCC); /* Set USB Open device class */

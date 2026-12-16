@@ -8,11 +8,19 @@
 #define R_WDT_REG_H
 
 /* =========================================================================================================================== */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
 /* ================                                           R_WDT                                           ================ */
 /* =========================================================================================================================== */
 
 /**
- * @brief Watchdog Timer (R_WDT)
+ * @brief Watchdog Timer 0 (R_WDT)
  */
 
 typedef struct                         /*!< (@ 0x87802600) R_WDT Structure                                            */
@@ -40,13 +48,13 @@ typedef struct                         /*!< (@ 0x87802600) R_WDT Structure      
             __IOM uint16_t RPSS : 2;   /*!< [13..12] Window Start Position Select                                     */
             uint16_t            : 2;
             __IOM uint16_t RPES : 2;   /*!< [9..8] Window End Position Select                                         */
-            __IOM uint16_t CKS  : 4;   /*!< [7..4] Clock Division Ratio Select                                        */
+            __IOM uint16_t CKS  : 4;   /*!< [7..4] Clock Divide Ratio Select                                          */
             uint16_t            : 2;
             __IOM uint16_t TOPS : 2;   /*!< [1..0] Timeout Period Select                                              */
 #else
             __IOM uint16_t TOPS : 2;   /*!< [1..0] Timeout Period Select                                              */
             uint16_t            : 2;
-            __IOM uint16_t CKS  : 4;   /*!< [7..4] Clock Division Ratio Select                                        */
+            __IOM uint16_t CKS  : 4;   /*!< [7..4] Clock Divide Ratio Select                                          */
             __IOM uint16_t RPES : 2;   /*!< [9..8] Window End Position Select                                         */
             uint16_t            : 2;
             __IOM uint16_t RPSS : 2;   /*!< [13..12] Window Start Position Select                                     */
@@ -108,5 +116,7 @@ typedef struct                         /*!< (@ 0x87802600) R_WDT Structure      
     __IM uint8_t  RESERVED2;
     __IM uint16_t RESERVED3;
 } R_WDT_Type;                          /*!< Size = 12 (0xc)                                                           */
+
+/** @} */ /* End of group Device_Peripheral_peripherals */
 
 #endif /* R_WDT_REG_H */

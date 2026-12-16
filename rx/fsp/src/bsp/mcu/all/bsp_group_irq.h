@@ -112,7 +112,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqIsEnabled (uint8_t irq, uint8_t factor) {
         /* For IL0 */
         case BSP_GRP_IRQ_IL0:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             ret = R_ICU->GENIL0_S & group_irq_bitmask;
+  #else
+            ret = R_ICU->GENIL0_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -121,7 +125,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqIsEnabled (uint8_t irq, uint8_t factor) {
         /* For IL1 */
         case BSP_GRP_IRQ_IL1:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             ret = R_ICU->GENIL1_S & group_irq_bitmask;
+  #else
+            ret = R_ICU->GENIL1_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -130,7 +138,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqIsEnabled (uint8_t irq, uint8_t factor) {
         /* For BL0 */
         case BSP_GRP_IRQ_BL0:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             ret = R_ICU->GENBL0_S & group_irq_bitmask;
+  #else
+            ret = R_ICU->GENBL0_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -139,7 +151,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqIsEnabled (uint8_t irq, uint8_t factor) {
         /* For BL1 */
         case BSP_GRP_IRQ_BL1:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             ret = R_ICU->GENBL1_S & group_irq_bitmask;
+  #else
+            ret = R_ICU->GENBL1_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -148,7 +164,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqIsEnabled (uint8_t irq, uint8_t factor) {
         /* For AL0 */
         case BSP_GRP_IRQ_AL0:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             ret = R_ICU->GENAL0_S & group_irq_bitmask;
+  #else
+            ret = R_ICU->GENAL0_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -157,7 +177,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqIsEnabled (uint8_t irq, uint8_t factor) {
         /* For AL1 */
         case BSP_GRP_IRQ_AL1:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             ret = R_ICU->GENAL1_S & group_irq_bitmask;
+  #else
+            ret = R_ICU->GENAL1_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -166,7 +190,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqIsEnabled (uint8_t irq, uint8_t factor) {
         /* For AL2 */
         case BSP_GRP_IRQ_AL2:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             ret = R_ICU->GENAL2_S & group_irq_bitmask;
+  #else
+            ret = R_ICU->GENAL2_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -175,7 +203,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqIsEnabled (uint8_t irq, uint8_t factor) {
         /* For AL3 */
         case BSP_GRP_IRQ_AL3:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             ret = R_ICU->GENAL3_S & group_irq_bitmask;
+  #else
+            ret = R_ICU->GENAL3_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -184,7 +216,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqIsEnabled (uint8_t irq, uint8_t factor) {
         /* For AL4 */
         case BSP_GRP_IRQ_AL4:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             ret = R_ICU->GENAL4_S & group_irq_bitmask;
+  #else
+            ret = R_ICU->GENAL4_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -193,7 +229,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqIsEnabled (uint8_t irq, uint8_t factor) {
         /* For AL5 */
         case BSP_GRP_IRQ_AL5:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             ret = R_ICU->GENAL5_S & group_irq_bitmask;
+  #else
+            ret = R_ICU->GENAL5_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -202,7 +242,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqIsEnabled (uint8_t irq, uint8_t factor) {
         /* For AL6 */
         case BSP_GRP_IRQ_AL6:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             ret = R_ICU->GENAL6_S & group_irq_bitmask;
+  #else
+            ret = R_ICU->GENAL6_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -232,8 +276,13 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqStatusGet (uint8_t irq) {
         /* For IL0 */
         case BSP_GRP_IRQ_IL0:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             status  = R_ICU->GRPIL0_S;
             status &= R_ICU->GENIL0_S;
+  #else
+            status  = R_ICU->GRPIL0_NS;
+            status &= R_ICU->GENIL0_NS;
+  #endif
             break;
         }
  #endif
@@ -242,8 +291,13 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqStatusGet (uint8_t irq) {
         /* For IL1 */
         case BSP_GRP_IRQ_IL1:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             status  = R_ICU->GRPIL1_S;
             status &= R_ICU->GENIL1_S;
+  #else
+            status  = R_ICU->GRPIL1_NS;
+            status &= R_ICU->GENIL1_NS;
+  #endif
             break;
         }
  #endif
@@ -252,8 +306,13 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqStatusGet (uint8_t irq) {
         /* For BL0 */
         case BSP_GRP_IRQ_BL0:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             status  = R_ICU->GRPBL0_S;
             status &= R_ICU->GENBL0_S;
+  #else
+            status  = R_ICU->GRPBL0_NS;
+            status &= R_ICU->GENBL0_NS;
+  #endif
             break;
         }
  #endif
@@ -262,8 +321,13 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqStatusGet (uint8_t irq) {
         /* For BL1 */
         case BSP_GRP_IRQ_BL1:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             status  = R_ICU->GRPBL1_S;
             status &= R_ICU->GENBL1_S;
+  #else
+            status  = R_ICU->GRPBL1_NS;
+            status &= R_ICU->GENBL1_NS;
+  #endif
             break;
         }
  #endif
@@ -272,8 +336,13 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqStatusGet (uint8_t irq) {
         /* For AL0 */
         case BSP_GRP_IRQ_AL0:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             status  = R_ICU->GRPAL0_S;
             status &= R_ICU->GENAL0_S;
+  #else
+            status  = R_ICU->GRPAL0_NS;
+            status &= R_ICU->GENAL0_NS;
+  #endif
             break;
         }
  #endif
@@ -282,8 +351,13 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqStatusGet (uint8_t irq) {
         /* For AL1 */
         case BSP_GRP_IRQ_AL1:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             status  = R_ICU->GRPAL1_S;
             status &= R_ICU->GENAL1_S;
+  #else
+            status  = R_ICU->GRPAL1_NS;
+            status &= R_ICU->GENAL1_NS;
+  #endif
             break;
         }
  #endif
@@ -292,8 +366,13 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqStatusGet (uint8_t irq) {
         /* For AL2 */
         case BSP_GRP_IRQ_AL2:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             status  = R_ICU->GRPAL2_S;
             status &= R_ICU->GENAL2_S;
+  #else
+            status  = R_ICU->GRPAL2_NS;
+            status &= R_ICU->GENAL2_NS;
+  #endif
             break;
         }
  #endif
@@ -302,8 +381,13 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqStatusGet (uint8_t irq) {
         /* For AL3 */
         case BSP_GRP_IRQ_AL3:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             status  = R_ICU->GRPAL3_S;
             status &= R_ICU->GENAL3_S;
+  #else
+            status  = R_ICU->GRPAL3_NS;
+            status &= R_ICU->GENAL3_NS;
+  #endif
             break;
         }
  #endif
@@ -312,8 +396,13 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqStatusGet (uint8_t irq) {
         /* For AL4 */
         case BSP_GRP_IRQ_AL4:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             status  = R_ICU->GRPAL4_S;
             status &= R_ICU->GENAL4_S;
+  #else
+            status  = R_ICU->GRPAL4_NS;
+            status &= R_ICU->GENAL4_NS;
+  #endif
             break;
         }
  #endif
@@ -322,8 +411,13 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqStatusGet (uint8_t irq) {
         /* For AL5 */
         case BSP_GRP_IRQ_AL5:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             status  = R_ICU->GRPAL5_S;
             status &= R_ICU->GENAL5_S;
+  #else
+            status  = R_ICU->GRPAL5_NS;
+            status &= R_ICU->GENAL5_NS;
+  #endif
             break;
         }
  #endif
@@ -332,8 +426,13 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqStatusGet (uint8_t irq) {
         /* For AL6 */
         case BSP_GRP_IRQ_AL6:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             status  = R_ICU->GRPAL6_S;
             status &= R_ICU->GENAL6_S;
+  #else
+            status  = R_ICU->GRPAL6_NS;
+            status &= R_ICU->GENAL6_NS;
+  #endif
             break;
         }
  #endif
@@ -358,7 +457,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqCfgGet (uint8_t irq) {
         /* For IL0 */
         case BSP_GRP_IRQ_IL0:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             cfg = R_ICU->GENIL0_S;
+  #else
+            cfg = R_ICU->GENIL0_NS;
+  #endif
             break;
         }
  #endif
@@ -367,7 +470,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqCfgGet (uint8_t irq) {
         /* For IL1 */
         case BSP_GRP_IRQ_IL1:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             cfg = R_ICU->GENIL1_S;
+  #else
+            cfg = R_ICU->GENIL1_NS;
+  #endif
             break;
         }
  #endif
@@ -376,7 +483,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqCfgGet (uint8_t irq) {
         /* For BL0 */
         case BSP_GRP_IRQ_BL0:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             cfg = R_ICU->GENBL0_S;
+  #else
+            cfg = R_ICU->GENBL0_NS;
+  #endif
             break;
         }
  #endif
@@ -385,7 +496,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqCfgGet (uint8_t irq) {
         /* For BL1 */
         case BSP_GRP_IRQ_BL1:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             cfg = R_ICU->GENBL1_S;
+  #else
+            cfg = R_ICU->GENBL1_NS;
+  #endif
             break;
         }
  #endif
@@ -394,7 +509,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqCfgGet (uint8_t irq) {
         /* For AL0 */
         case BSP_GRP_IRQ_AL0:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             cfg = R_ICU->GENAL0_S;
+  #else
+            cfg = R_ICU->GENAL0_NS;
+  #endif
             break;
         }
  #endif
@@ -403,7 +522,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqCfgGet (uint8_t irq) {
         /* For AL1 */
         case BSP_GRP_IRQ_AL1:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             cfg = R_ICU->GENAL1_S;
+  #else
+            cfg = R_ICU->GENAL1_NS;
+  #endif
             break;
         }
  #endif
@@ -412,7 +535,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqCfgGet (uint8_t irq) {
         /* For AL2 */
         case BSP_GRP_IRQ_AL2:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             cfg = R_ICU->GENAL2_S;
+  #else
+            cfg = R_ICU->GENAL2_NS;
+  #endif
             break;
         }
  #endif
@@ -421,7 +548,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqCfgGet (uint8_t irq) {
         /* For AL3 */
         case BSP_GRP_IRQ_AL3:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             cfg = R_ICU->GENAL3_S;
+  #else
+            cfg = R_ICU->GENAL3_NS;
+  #endif
             break;
         }
  #endif
@@ -430,7 +561,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqCfgGet (uint8_t irq) {
         /* For AL4 */
         case BSP_GRP_IRQ_AL4:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             cfg = R_ICU->GENAL4_S;
+  #else
+            cfg = R_ICU->GENAL4_NS;
+  #endif
             break;
         }
  #endif
@@ -439,7 +574,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqCfgGet (uint8_t irq) {
         /* For AL5 */
         case BSP_GRP_IRQ_AL5:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             cfg = R_ICU->GENAL5_S;
+  #else
+            cfg = R_ICU->GENAL5_NS;
+  #endif
             break;
         }
  #endif
@@ -448,7 +587,11 @@ __STATIC_INLINE uint32_t R_BSP_GroupIrqCfgGet (uint8_t irq) {
         /* For AL6 */
         case BSP_GRP_IRQ_AL6:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             cfg = R_ICU->GENAL6_S;
+  #else
+            cfg = R_ICU->GENAL6_NS;
+  #endif
             break;
         }
  #endif
@@ -584,7 +727,11 @@ __STATIC_INLINE void R_BSP_GroupIrqEnableNoClear (uint8_t irq, uint8_t factor) {
         /* For IL0 */
         case BSP_GRP_IRQ_IL0:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENIL0_S = R_ICU->GENIL0_S | group_irq_bitmask;
+  #else
+            R_ICU->GENIL0_NS = R_ICU->GENIL0_NS | group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -593,7 +740,11 @@ __STATIC_INLINE void R_BSP_GroupIrqEnableNoClear (uint8_t irq, uint8_t factor) {
         /* For IL1 */
         case BSP_GRP_IRQ_IL1:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENIL1_S = R_ICU->GENIL1_S | group_irq_bitmask;
+  #else
+            R_ICU->GENIL1_NS = R_ICU->GENIL1_NS | group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -602,7 +753,11 @@ __STATIC_INLINE void R_BSP_GroupIrqEnableNoClear (uint8_t irq, uint8_t factor) {
         /* For BL0 */
         case BSP_GRP_IRQ_BL0:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENBL0_S = R_ICU->GENBL0_S | group_irq_bitmask;
+  #else
+            R_ICU->GENBL0_NS = R_ICU->GENBL0_NS | group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -611,7 +766,11 @@ __STATIC_INLINE void R_BSP_GroupIrqEnableNoClear (uint8_t irq, uint8_t factor) {
         /* For BL1 */
         case BSP_GRP_IRQ_BL1:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENBL1_S = R_ICU->GENBL1_S | group_irq_bitmask;
+  #else
+            R_ICU->GENBL1_NS = R_ICU->GENBL1_NS | group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -620,7 +779,11 @@ __STATIC_INLINE void R_BSP_GroupIrqEnableNoClear (uint8_t irq, uint8_t factor) {
         /* For AL0 */
         case BSP_GRP_IRQ_AL0:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENAL0_S = R_ICU->GENAL0_S | group_irq_bitmask;
+  #else
+            R_ICU->GENAL0_NS = R_ICU->GENAL0_NS | group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -629,7 +792,11 @@ __STATIC_INLINE void R_BSP_GroupIrqEnableNoClear (uint8_t irq, uint8_t factor) {
         /* For AL1 */
         case BSP_GRP_IRQ_AL1:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENAL1_S = R_ICU->GENAL1_S | group_irq_bitmask;
+  #else
+            R_ICU->GENAL1_NS = R_ICU->GENAL1_NS | group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -638,7 +805,11 @@ __STATIC_INLINE void R_BSP_GroupIrqEnableNoClear (uint8_t irq, uint8_t factor) {
         /* For AL2 */
         case BSP_GRP_IRQ_AL2:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENAL2_S = R_ICU->GENAL2_S | group_irq_bitmask;
+  #else
+            R_ICU->GENAL2_NS = R_ICU->GENAL2_NS | group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -647,7 +818,11 @@ __STATIC_INLINE void R_BSP_GroupIrqEnableNoClear (uint8_t irq, uint8_t factor) {
         /* For AL3 */
         case BSP_GRP_IRQ_AL3:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENAL3_S = R_ICU->GENAL3_S | group_irq_bitmask;
+  #else
+            R_ICU->GENAL3_NS = R_ICU->GENAL3_NS | group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -656,7 +831,11 @@ __STATIC_INLINE void R_BSP_GroupIrqEnableNoClear (uint8_t irq, uint8_t factor) {
         /* For AL4 */
         case BSP_GRP_IRQ_AL4:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENAL4_S = R_ICU->GENAL4_S | group_irq_bitmask;
+  #else
+            R_ICU->GENAL4_NS = R_ICU->GENAL4_NS | group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -665,7 +844,11 @@ __STATIC_INLINE void R_BSP_GroupIrqEnableNoClear (uint8_t irq, uint8_t factor) {
         /* For AL5 */
         case BSP_GRP_IRQ_AL5:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENAL5_S = R_ICU->GENAL5_S | group_irq_bitmask;
+  #else
+            R_ICU->GENAL5_NS = R_ICU->GENAL5_NS | group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -674,7 +857,11 @@ __STATIC_INLINE void R_BSP_GroupIrqEnableNoClear (uint8_t irq, uint8_t factor) {
         /* For AL6 */
         case BSP_GRP_IRQ_AL6:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENAL6_S = R_ICU->GENAL6_S | group_irq_bitmask;
+  #else
+            R_ICU->GENAL6_NS = R_ICU->GENAL6_NS | group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -696,7 +883,11 @@ __STATIC_INLINE void R_BSP_GroupIrqDisable (uint8_t irq, uint8_t factor) {
         /* For IL0 */
         case BSP_GRP_IRQ_IL0:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENIL0_S = R_ICU->GENIL0_S & group_irq_bitmask;
+  #else
+            R_ICU->GENIL0_NS = R_ICU->GENIL0_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -705,7 +896,11 @@ __STATIC_INLINE void R_BSP_GroupIrqDisable (uint8_t irq, uint8_t factor) {
         /* For IL1 */
         case BSP_GRP_IRQ_IL1:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENIL1_S = R_ICU->GENIL1_S & group_irq_bitmask;
+  #else
+            R_ICU->GENIL1_NS = R_ICU->GENIL1_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -714,7 +909,11 @@ __STATIC_INLINE void R_BSP_GroupIrqDisable (uint8_t irq, uint8_t factor) {
         /* For BL0 */
         case BSP_GRP_IRQ_BL0:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENBL0_S = R_ICU->GENBL0_S & group_irq_bitmask;
+  #else
+            R_ICU->GENBL0_NS = R_ICU->GENBL0_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -723,7 +922,11 @@ __STATIC_INLINE void R_BSP_GroupIrqDisable (uint8_t irq, uint8_t factor) {
         /* For BL1 */
         case BSP_GRP_IRQ_BL1:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENBL1_S = R_ICU->GENBL1_S & group_irq_bitmask;
+  #else
+            R_ICU->GENBL1_NS = R_ICU->GENBL1_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -732,7 +935,11 @@ __STATIC_INLINE void R_BSP_GroupIrqDisable (uint8_t irq, uint8_t factor) {
         /* For AL0 */
         case BSP_GRP_IRQ_AL0:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENAL0_S = R_ICU->GENAL0_S & group_irq_bitmask;
+  #else
+            R_ICU->GENAL0_NS = R_ICU->GENAL0_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -741,7 +948,11 @@ __STATIC_INLINE void R_BSP_GroupIrqDisable (uint8_t irq, uint8_t factor) {
         /* For AL1 */
         case BSP_GRP_IRQ_AL1:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENAL1_S = R_ICU->GENAL1_S & group_irq_bitmask;
+  #else
+            R_ICU->GENAL1_NS = R_ICU->GENAL1_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -750,7 +961,11 @@ __STATIC_INLINE void R_BSP_GroupIrqDisable (uint8_t irq, uint8_t factor) {
         /* For AL2 */
         case BSP_GRP_IRQ_AL2:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENAL2_S = R_ICU->GENAL2_S & group_irq_bitmask;
+  #else
+            R_ICU->GENAL2_NS = R_ICU->GENAL2_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -759,7 +974,11 @@ __STATIC_INLINE void R_BSP_GroupIrqDisable (uint8_t irq, uint8_t factor) {
         /* For AL3 */
         case BSP_GRP_IRQ_AL3:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENAL3_S = R_ICU->GENAL3_S & group_irq_bitmask;
+  #else
+            R_ICU->GENAL3_NS = R_ICU->GENAL3_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -768,7 +987,11 @@ __STATIC_INLINE void R_BSP_GroupIrqDisable (uint8_t irq, uint8_t factor) {
         /* For AL4 */
         case BSP_GRP_IRQ_AL4:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENAL4_S = R_ICU->GENAL4_S & group_irq_bitmask;
+  #else
+            R_ICU->GENAL4_NS = R_ICU->GENAL4_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -777,7 +1000,11 @@ __STATIC_INLINE void R_BSP_GroupIrqDisable (uint8_t irq, uint8_t factor) {
         /* For AL5 */
         case BSP_GRP_IRQ_AL5:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENAL5_S = R_ICU->GENAL5_S & group_irq_bitmask;
+  #else
+            R_ICU->GENAL5_NS = R_ICU->GENAL5_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif
@@ -786,7 +1013,11 @@ __STATIC_INLINE void R_BSP_GroupIrqDisable (uint8_t irq, uint8_t factor) {
         /* For AL6 */
         case BSP_GRP_IRQ_AL6:
         {
+  #if !BSP_PZ_NONSECURE_BUILD
             R_ICU->GENAL6_S = R_ICU->GENAL6_S & group_irq_bitmask;
+  #else
+            R_ICU->GENAL6_NS = R_ICU->GENAL6_NS & group_irq_bitmask;
+  #endif
             break;
         }
  #endif

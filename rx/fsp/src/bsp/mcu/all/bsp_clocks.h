@@ -336,6 +336,54 @@ FSP_HEADER
 #define BSP_CLOCKS_DSMIF_CLOCK_DIV_16        (8)  // Divide DSMIF source clock by 16
 #define BSP_CLOCKS_DSMIF_CLOCK_DIV_32        (9)  // Divide DSMIF source clock by 32
 
+/* ENC0 clock divider options. */
+#define BSP_CLOCKS_ENC0_CLOCK_DIV_1          (0)  // Divide ENC0 source clock by 1
+#define BSP_CLOCKS_ENC0_CLOCK_DIV_2          (1)  // Divide ENC0 source clock by 2
+#define BSP_CLOCKS_ENC0_CLOCK_DIV_3          (5)  // Divide ENC0 source clock by 3
+#define BSP_CLOCKS_ENC0_CLOCK_DIV_4          (2)  // Divide ENC0 source clock by 4
+#define BSP_CLOCKS_ENC0_CLOCK_DIV_5          (6)  // Divide ENC0 source clock by 5
+#define BSP_CLOCKS_ENC0_CLOCK_DIV_6          (3)  // Divide ENC0 source clock by 6
+#define BSP_CLOCKS_ENC0_CLOCK_DIV_8          (4)  // Divide ENC0 source clock by 8
+#define BSP_CLOCKS_ENC0_CLOCK_DIV_10         (7)  // Divide ENC0 source clock by 10
+#define BSP_CLOCKS_ENC0_CLOCK_DIV_16         (8)  // Divide ENC0 source clock by 16
+#define BSP_CLOCKS_ENC0_CLOCK_DIV_32         (9)  // Divide ENC0 source clock by 32
+
+/* ENC1 clock divider options. */
+#define BSP_CLOCKS_ENC1_CLOCK_DIV_1          (0)  // Divide ENC1 source clock by 1
+#define BSP_CLOCKS_ENC1_CLOCK_DIV_2          (1)  // Divide ENC1 source clock by 2
+#define BSP_CLOCKS_ENC1_CLOCK_DIV_3          (5)  // Divide ENC1 source clock by 3
+#define BSP_CLOCKS_ENC1_CLOCK_DIV_4          (2)  // Divide ENC1 source clock by 4
+#define BSP_CLOCKS_ENC1_CLOCK_DIV_5          (6)  // Divide ENC1 source clock by 5
+#define BSP_CLOCKS_ENC1_CLOCK_DIV_6          (3)  // Divide ENC1 source clock by 6
+#define BSP_CLOCKS_ENC1_CLOCK_DIV_8          (4)  // Divide ENC1 source clock by 8
+#define BSP_CLOCKS_ENC1_CLOCK_DIV_10         (7)  // Divide ENC1 source clock by 10
+#define BSP_CLOCKS_ENC1_CLOCK_DIV_16         (8)  // Divide ENC1 source clock by 16
+#define BSP_CLOCKS_ENC1_CLOCK_DIV_32         (9)  // Divide ENC1 source clock by 32
+
+/* ED30 clock divider options. */
+#define BSP_CLOCKS_ED30_CLOCK_DIV_1          (0)  // Divide ED30 source clock by 1
+#define BSP_CLOCKS_ED30_CLOCK_DIV_2          (1)  // Divide ED30 source clock by 2
+#define BSP_CLOCKS_ED30_CLOCK_DIV_3          (5)  // Divide ED30 source clock by 3
+#define BSP_CLOCKS_ED30_CLOCK_DIV_4          (2)  // Divide ED30 source clock by 4
+#define BSP_CLOCKS_ED30_CLOCK_DIV_5          (6)  // Divide ED30 source clock by 5
+#define BSP_CLOCKS_ED30_CLOCK_DIV_6          (3)  // Divide ED30 source clock by 6
+#define BSP_CLOCKS_ED30_CLOCK_DIV_8          (4)  // Divide ED30 source clock by 8
+#define BSP_CLOCKS_ED30_CLOCK_DIV_10         (7)  // Divide ED30 source clock by 10
+#define BSP_CLOCKS_ED30_CLOCK_DIV_16         (8)  // Divide ED30 source clock by 16
+#define BSP_CLOCKS_ED30_CLOCK_DIV_32         (9)  // Divide ED30 source clock by 32
+
+/* ED31 clock divider options. */
+#define BSP_CLOCKS_ED31_CLOCK_DIV_1          (0)  // Divide ED31 source clock by 1
+#define BSP_CLOCKS_ED31_CLOCK_DIV_2          (1)  // Divide ED31 source clock by 2
+#define BSP_CLOCKS_ED31_CLOCK_DIV_3          (5)  // Divide ED31 source clock by 3
+#define BSP_CLOCKS_ED31_CLOCK_DIV_4          (2)  // Divide ED31 source clock by 4
+#define BSP_CLOCKS_ED31_CLOCK_DIV_5          (6)  // Divide ED31 source clock by 5
+#define BSP_CLOCKS_ED31_CLOCK_DIV_6          (3)  // Divide ED31 source clock by 6
+#define BSP_CLOCKS_ED31_CLOCK_DIV_8          (4)  // Divide ED31 source clock by 8
+#define BSP_CLOCKS_ED31_CLOCK_DIV_10         (7)  // Divide ED31 source clock by 10
+#define BSP_CLOCKS_ED31_CLOCK_DIV_16         (8)  // Divide ED31 source clock by 16
+#define BSP_CLOCKS_ED31_CLOCK_DIV_32         (9)  // Divide ED31 source clock by 32
+
 /* BCLKA clock divider options. */
 #define BSP_CLOCKS_BCLKA_CLOCK_DIV_1         (0)  // Divide BCLKA source clock by 1
 #define BSP_CLOCKS_BCLKA_CLOCK_DIV_2         (1)  // Divide BCLKA source clock by 2

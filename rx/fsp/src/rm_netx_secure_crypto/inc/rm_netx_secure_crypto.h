@@ -31,7 +31,10 @@
 /* Common macro for FSP header files. There is also a corresponding FSP_FOOTER macro at the end of this file. */
 FSP_HEADER
 
-#if defined(__GNUC__)                  /* GCC compiler */
+/* Converts a word to big endian byte order (same as change_endian_long()), so no swap is needed for big endian. */
+#if defined(__BIG)
+ #define RM_NETX_CRYPTO_CHANGE_ULONG_ENDIAN(arg)    ((uint32_t) (arg))
+#elif defined(__GNUC__)                /* GCC compiler */
  #define RM_NETX_CRYPTO_CHANGE_ULONG_ENDIAN(arg)    (__builtin_bswap32(arg))
 #elif defined(__ICCRX__)               /* IAR compiler for RX */
  #define RM_NETX_CRYPTO_CHANGE_ULONG_ENDIAN(arg) \

@@ -16,11 +16,11 @@
  */
 
 /* =========================================================================================================================== */
-/* ================                                           R_PCIF0                                           ================ */
+/* ================                                          R_PCIF0                                          ================ */
 /* =========================================================================================================================== */
 
 /**
- * @brief Phase Counting Interface 0 (R_PCIF0)
+ * @brief Phase-Counting Interface 0 (R_PCIF0)
  */
 
 typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure                                          */
@@ -33,9 +33,9 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 31;
-            __IOM uint32_t CLKEN : 1;  /*!< [0..0] Division clock enable                                              */
+            __IOM uint32_t CLKEN : 1;  /*!< [0..0] Frequency-Divided Clock Enable                                     */
 #else
-            __IOM uint32_t CLKEN : 1;  /*!< [0..0] Division clock enable                                              */
+            __IOM uint32_t CLKEN : 1;  /*!< [0..0] Frequency-Divided Clock Enable                                     */
             uint32_t             : 31;
 #endif
         } CLKER_b;
@@ -49,9 +49,9 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t           : 31;
-            __IM uint32_t CLKS : 1;    /*!< [0..0] Division clock status                                              */
+            __IM uint32_t CLKS : 1;    /*!< [0..0] Frequency-Divided Clock Status Flag                                */
 #else
-            __IM uint32_t CLKS : 1;    /*!< [0..0] Division clock status                                              */
+            __IM uint32_t CLKS : 1;    /*!< [0..0] Frequency-Divided Clock Status Flag                                */
             uint32_t           : 31;
 #endif
         } CLKSR_b;
@@ -65,13 +65,13 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 19;
-            __IOM uint32_t DIVR   : 5; /*!< [12..8] Division clock ratio select                                       */
+            __IOM uint32_t DIVR   : 5; /*!< [12..8] Frequency-Divided Clock Ratio Select                              */
             uint32_t              : 7;
-            __IOM uint32_t CLKSEL : 1; /*!< [0..0] CCLK clock source select                                           */
+            __IOM uint32_t CLKSEL : 1; /*!< [0..0] CCLK Clock Source Select                                           */
 #else
-            __IOM uint32_t CLKSEL : 1; /*!< [0..0] CCLK clock source select                                           */
+            __IOM uint32_t CLKSEL : 1; /*!< [0..0] CCLK Clock Source Select                                           */
             uint32_t              : 7;
-            __IOM uint32_t DIVR   : 5; /*!< [12..8] Division clock ratio select                                       */
+            __IOM uint32_t DIVR   : 5; /*!< [12..8] Frequency-Divided Clock Ratio Select                              */
             uint32_t              : 19;
 #endif
         } CLKCR_b;
@@ -85,17 +85,17 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 21;
-            __IOM uint32_t ZPOL   : 1; /*!< [10..10] Z-phase polarity select                                          */
-            __IOM uint32_t BPOL   : 1; /*!< [9..9] B-phase polarity select                                            */
-            __IOM uint32_t APOL   : 1; /*!< [8..8] A-phase polarity select                                            */
+            __IOM uint32_t ZPOL   : 1; /*!< [10..10] Z-Phase Output Active Sense Select                               */
+            __IOM uint32_t BPOL   : 1; /*!< [9..9] B-Phase Output Active Sense Select                                 */
+            __IOM uint32_t APOL   : 1; /*!< [8..8] A-Phase Output Active Sense Select                                 */
             uint32_t              : 7;
-            __IOM uint32_t PCIFMD : 1; /*!< [0..0] PCIF mode select                                                   */
+            __IOM uint32_t PCIFMD : 1; /*!< [0..0] PCIF Mode Select                                                   */
 #else
-            __IOM uint32_t PCIFMD : 1; /*!< [0..0] PCIF mode select                                                   */
+            __IOM uint32_t PCIFMD : 1; /*!< [0..0] PCIF Mode Select                                                   */
             uint32_t              : 7;
-            __IOM uint32_t APOL   : 1; /*!< [8..8] A-phase polarity select                                            */
-            __IOM uint32_t BPOL   : 1; /*!< [9..9] B-phase polarity select                                            */
-            __IOM uint32_t ZPOL   : 1; /*!< [10..10] Z-phase polarity select                                          */
+            __IOM uint32_t APOL   : 1; /*!< [8..8] A-Phase Output Active Sense Select                                 */
+            __IOM uint32_t BPOL   : 1; /*!< [9..9] B-Phase Output Active Sense Select                                 */
+            __IOM uint32_t ZPOL   : 1; /*!< [10..10] Z-Phase Output Active Sense Select                               */
             uint32_t              : 21;
 #endif
         } CTLR_b;
@@ -103,15 +103,15 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
 
     union
     {
-        __IOM uint32_t POSMAXR;        /*!< (@ 0x00000010) PCIF Position Maximum number setting Register              */
+        __IOM uint32_t POSMAXR;        /*!< (@ 0x00000010) PCIF Maximum Position Setting Register                     */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 16;
-            __IOM uint32_t POSMAX : 16; /*!< [15..0] Position maximum number setting                                   */
+            __IOM uint32_t POSMAX : 16; /*!< [15..0] Maximum Position Setting                                          */
 #else
-            __IOM uint32_t POSMAX : 16; /*!< [15..0] Position maximum number setting                                   */
+            __IOM uint32_t POSMAX : 16; /*!< [15..0] Maximum Position Setting                                          */
             uint32_t              : 16;
 #endif
         } POSMAXR_b;
@@ -119,23 +119,23 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
 
     union
     {
-        __IOM uint32_t TRGR;           /*!< (@ 0x00000014) PCIF start/stop Trigger Register                           */
+        __IOM uint32_t TRGR;           /*!< (@ 0x00000014) PCIF Start/Stop Trigger Register                           */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                : 7;
-            __IOM uint32_t PHCSTPT  : 1; /*!< [24..24] Phase counting mode stop trigger                                 */
+            __IOM uint32_t PHCSTPT  : 1; /*!< [24..24] Phase Counting Mode Stop Trigger                                 */
             uint32_t                : 7;
-            __IOM uint32_t PCIFSTPT : 1; /*!< [16..16] PCIF stop trigger                                                */
+            __IOM uint32_t PCIFSTPT : 1; /*!< [16..16] PCIF Stop Trigger                                                */
             uint32_t                : 15;
-            __IOM uint32_t PCIFSTRT : 1; /*!< [0..0] PCIF start trigger                                                 */
+            __IOM uint32_t PCIFSTRT : 1; /*!< [0..0] PCIF Start Trigger                                                 */
 #else
-            __IOM uint32_t PCIFSTRT : 1; /*!< [0..0] PCIF start trigger                                                 */
+            __IOM uint32_t PCIFSTRT : 1; /*!< [0..0] PCIF Start Trigger                                                 */
             uint32_t                : 15;
-            __IOM uint32_t PCIFSTPT : 1; /*!< [16..16] PCIF stop trigger                                                */
+            __IOM uint32_t PCIFSTPT : 1; /*!< [16..16] PCIF Stop Trigger                                                */
             uint32_t                : 7;
-            __IOM uint32_t PHCSTPT  : 1; /*!< [24..24] Phase counting mode stop trigger                                 */
+            __IOM uint32_t PHCSTPT  : 1; /*!< [24..24] Phase Counting Mode Stop Trigger                                 */
             uint32_t                : 7;
 #endif
         } TRGR_b;
@@ -149,9 +149,9 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 31;
-            __IM uint32_t PCIFPS : 1;  /*!< [0..0] PCIF processing status                                             */
+            __IM uint32_t PCIFPS : 1;  /*!< [0..0] PCIF Operation Status Flag                                         */
 #else
-            __IM uint32_t PCIFPS : 1;  /*!< [0..0] PCIF processing status                                             */
+            __IM uint32_t PCIFPS : 1;  /*!< [0..0] PCIF Operation Status Flag                                         */
             uint32_t             : 31;
 #endif
         } SR_b;
@@ -160,31 +160,31 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
 
     union
     {
-        __IOM uint32_t PHCCTLR;        /*!< (@ 0x00000020) PCIF Phase Counting mode Control Register                  */
+        __IOM uint32_t PHCCTLR;        /*!< (@ 0x00000020) PCIF Phase Counting Mode Control Register                  */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                 : 7;
-            __IOM uint32_t PHCECACMD : 1; /*!< [24..24] Phase counting mode edge count number auto-clear mode
-                                           *   select                                                                    */
+            __IOM uint32_t PHCECACMD : 1; /*!< [24..24] Automatic Edge Count Clear Mode Select in Phase Counting
+                                           *   Mode                                                                      */
             uint32_t                 : 7;
-            __IOM uint32_t PHCCEDAMD : 1; /*!< [16..16] Phase counting mode carrier period event difference
-                                           *   adjustment mode select                                                    */
+            __IOM uint32_t PHCCEDAMD : 1; /*!< [16..16] Carrier Period Event Difference Adjustment Mode Select
+                                           *   in Phase Counting Mode                                                    */
             uint32_t              : 12;
-            __IOM uint32_t PHCZOS : 1;    /*!< [3..3] Phase counting mode Z-phase output to synchronize phase
-                                           *   select                                                                    */
-            __IOM uint32_t PHCZW : 3;     /*!< [2..0] Phase counting mode Z-phase width select                           */
+            __IOM uint32_t PHCZOS : 1;    /*!< [3..3] Z-Phase Output Synchronization Phase Select in Phase
+                                           *   Counting Mode                                                             */
+            __IOM uint32_t PHCZW : 3;     /*!< [2..0] Z-Phase Pulse Width Select in Phase Counting Mode                  */
 #else
-            __IOM uint32_t PHCZW  : 3;    /*!< [2..0] Phase counting mode Z-phase width select                           */
-            __IOM uint32_t PHCZOS : 1;    /*!< [3..3] Phase counting mode Z-phase output to synchronize phase
-                                           *   select                                                                    */
+            __IOM uint32_t PHCZW  : 3;    /*!< [2..0] Z-Phase Pulse Width Select in Phase Counting Mode                  */
+            __IOM uint32_t PHCZOS : 1;    /*!< [3..3] Z-Phase Output Synchronization Phase Select in Phase
+                                           *   Counting Mode                                                             */
             uint32_t                 : 12;
-            __IOM uint32_t PHCCEDAMD : 1; /*!< [16..16] Phase counting mode carrier period event difference
-                                           *   adjustment mode select                                                    */
+            __IOM uint32_t PHCCEDAMD : 1; /*!< [16..16] Carrier Period Event Difference Adjustment Mode Select
+                                           *   in Phase Counting Mode                                                    */
             uint32_t                 : 7;
-            __IOM uint32_t PHCECACMD : 1; /*!< [24..24] Phase counting mode edge count number auto-clear mode
-                                           *   select                                                                    */
+            __IOM uint32_t PHCECACMD : 1; /*!< [24..24] Automatic Edge Count Clear Mode Select in Phase Counting
+                                           *   Mode                                                                      */
             uint32_t : 7;
 #endif
         } PHCCTLR_b;
@@ -192,18 +192,18 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
 
     union
     {
-        __IOM uint32_t PHCCEDTHR;      /*!< (@ 0x00000024) PCIF Phase Counting mode Carrier period Event
-                                        *                  Difference Threshold select Register                       */
+        __IOM uint32_t PHCCEDTHR;      /*!< (@ 0x00000024) Carrier Period Event Difference Threshold Select
+                                        *                  Register for PCIF Phase Counting Mode                      */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                : 16;
-            __IOM uint32_t PHCCEDTH : 16; /*!< [15..0] Phase counting mode carrier period event difference
-                                           *   threshold                                                                 */
+            __IOM uint32_t PHCCEDTH : 16; /*!< [15..0] Carrier Period Event Difference Threshold in Phase Counting
+                                           *   Mode                                                                      */
 #else
-            __IOM uint32_t PHCCEDTH : 16; /*!< [15..0] Phase counting mode carrier period event difference
-                                           *   threshold                                                                 */
+            __IOM uint32_t PHCCEDTH : 16; /*!< [15..0] Carrier Period Event Difference Threshold in Phase Counting
+                                           *   Mode                                                                      */
             uint32_t : 16;
 #endif
         } PHCCEDTHR_b;
@@ -211,16 +211,16 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
 
     union
     {
-        __IOM uint32_t PHCPERIODR;     /*!< (@ 0x00000028) PCIF Phase Counting mode carrier Period setting
+        __IOM uint32_t PHCPERIODR;     /*!< (@ 0x00000028) PCIF Phase Counting Mode Carrier Period Setting
                                         *                  Register                                                   */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                 : 16;
-            __IOM uint32_t PHCPERIOD : 16; /*!< [15..0] Phase counting mode carrier period setting                        */
+            __IOM uint32_t PHCPERIOD : 16; /*!< [15..0] Phase Counting Mode Carrier Period Setting                        */
 #else
-            __IOM uint32_t PHCPERIOD : 16; /*!< [15..0] Phase counting mode carrier period setting                        */
+            __IOM uint32_t PHCPERIOD : 16; /*!< [15..0] Phase Counting Mode Carrier Period Setting                        */
             uint32_t                 : 16;
 #endif
         } PHCPERIODR_b;
@@ -228,16 +228,15 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
 
     union
     {
-        __IOM uint32_t PHCECR;         /*!< (@ 0x0000002C) PCIF Phase Counting mode Edge Count number setting
-                                        *                  Register                                                   */
+        __IOM uint32_t PHCECR;         /*!< (@ 0x0000002C) PCIF Phase Counting Mode Edge Count Setting Register       */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                 : 16;
-            __IOM uint32_t PHCEDGCNT : 16; /*!< [15..0] Phase counting mode edge count number setting                     */
+            __IOM uint32_t PHCEDGCNT : 16; /*!< [15..0] Edge Count Setting in Phase Counting Mode                         */
 #else
-            __IOM uint32_t PHCEDGCNT : 16; /*!< [15..0] Phase counting mode edge count number setting                     */
+            __IOM uint32_t PHCEDGCNT : 16; /*!< [15..0] Edge Count Setting in Phase Counting Mode                         */
             uint32_t                 : 16;
 #endif
         } PHCECR_b;
@@ -245,16 +244,16 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
 
     union
     {
-        __IM uint32_t PHCPCMR;         /*!< (@ 0x00000030) PCIF Phase Counting mode Position Count number
-                                        *                  Monitor Register                                           */
+        __IM uint32_t PHCPCMR;         /*!< (@ 0x00000030) PCIF Phase Counting Mode Position Count Monitor
+                                        *                  Register                                                   */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                 : 16;
-            __IM uint32_t PHCPOSCNTM : 16; /*!< [15..0] Phase counting mode position count number monitor                 */
+            __IM uint32_t PHCPOSCNTM : 16; /*!< [15..0] Position Count Monitor in Phase Counting Mode                     */
 #else
-            __IM uint32_t PHCPOSCNTM : 16; /*!< [15..0] Phase counting mode position count number monitor                 */
+            __IM uint32_t PHCPOSCNTM : 16; /*!< [15..0] Position Count Monitor in Phase Counting Mode                     */
             uint32_t                 : 16;
 #endif
         } PHCPCMR_b;
@@ -262,16 +261,16 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
 
     union
     {
-        __IOM uint32_t PHCPCWDR;       /*!< (@ 0x00000034) PCIF Phase Counting mode Position Count number
-                                        *                  Write Data Register                                        */
+        __IOM uint32_t PHCPCWDR;       /*!< (@ 0x00000034) PCIF Phase Counting Mode Position Counter Write
+                                        *                  Register                                                   */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                   : 16;
-            __IOM uint32_t PHCPOSCNTWD : 16; /*!< [15..0] Phase counting mode position count number write data              */
+            __IOM uint32_t PHCPOSCNTWD : 16; /*!< [15..0] Position Counter Write Data in Phase Counting Mode                */
 #else
-            __IOM uint32_t PHCPOSCNTWD : 16; /*!< [15..0] Phase counting mode position count number write data              */
+            __IOM uint32_t PHCPOSCNTWD : 16; /*!< [15..0] Position Counter Write Data in Phase Counting Mode                */
             uint32_t                   : 16;
 #endif
         } PHCPCWDR_b;
@@ -279,39 +278,41 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
 
     union
     {
-        __IM uint32_t PHCSR;           /*!< (@ 0x00000038) PCIF Phase Counting mode Status Register                   */
+        __IM uint32_t PHCSR;           /*!< (@ 0x00000038) PCIF Phase Counting Mode Status Register                   */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                : 12;
-            __IM uint32_t PHCOECUES : 1; /*!< [19..19] Phase counting mode old edge count number using error
-                                          *   status                                                                    */
-            __IM uint32_t PHCIECOES : 1; /*!< [18..18] Phase counting mode internal edge count number overflow
-                                          *   error status                                                              */
-            __IM uint32_t PHCIECES : 1;  /*!< [17..17] Phase counting mode internal edge count number error
-                                          *   status                                                                    */
-            __IM uint32_t PHCCEES : 1;   /*!< [16..16] Phase counting mode carrier period event error status            */
+            __IM uint32_t PHCOECUES : 1; /*!< [19..19] Old Edge Count Usage Error Status Flag in Phase Counting
+                                          *   Mode                                                                      */
+            __IM uint32_t PHCIECOES : 1; /*!< [18..18] Internal Edge Count Overflow Error Status Flag in Phase
+                                          *   Counting Mode                                                             */
+            __IM uint32_t PHCIECES : 1;  /*!< [17..17] Internal Edge Count Error Status Flag in Phase Counting
+                                          *   Mode                                                                      */
+            __IM uint32_t PHCCEES : 1;   /*!< [16..16] Carrier Period Event Error Status Flag in Phase Counting
+                                          *   Mode                                                                      */
             uint32_t              : 6;
-            __IM uint32_t PHCECUS : 1;   /*!< [9..9] Phase counting mode edge count number using capable status         */
-            __IM uint32_t PHCPCUS : 1;   /*!< [8..8] Phase counting mode position count number using capable
-                                          *   status                                                                    */
+            __IM uint32_t PHCECUS : 1;   /*!< [9..9] Edge Count Available Status Flag in Phase Counting Mode            */
+            __IM uint32_t PHCPCUS : 1;   /*!< [8..8] Position Count Available Status Flag in Phase Counting
+                                          *   Mode                                                                      */
             uint32_t              : 7;
-            __IM uint32_t PHCOENS : 1;   /*!< [0..0] Phase counting mode output edge number status                      */
+            __IM uint32_t PHCOENS : 1;   /*!< [0..0] Output Edge Count Status Flag in Phase Counting Mode               */
 #else
-            __IM uint32_t PHCOENS : 1;   /*!< [0..0] Phase counting mode output edge number status                      */
+            __IM uint32_t PHCOENS : 1;   /*!< [0..0] Output Edge Count Status Flag in Phase Counting Mode               */
             uint32_t              : 7;
-            __IM uint32_t PHCPCUS : 1;   /*!< [8..8] Phase counting mode position count number using capable
-                                          *   status                                                                    */
-            __IM uint32_t PHCECUS  : 1;  /*!< [9..9] Phase counting mode edge count number using capable status         */
-            uint32_t               : 6;
-            __IM uint32_t PHCCEES  : 1;  /*!< [16..16] Phase counting mode carrier period event error status            */
-            __IM uint32_t PHCIECES : 1;  /*!< [17..17] Phase counting mode internal edge count number error
-                                          *   status                                                                    */
-            __IM uint32_t PHCIECOES : 1; /*!< [18..18] Phase counting mode internal edge count number overflow
-                                          *   error status                                                              */
-            __IM uint32_t PHCOECUES : 1; /*!< [19..19] Phase counting mode old edge count number using error
-                                          *   status                                                                    */
+            __IM uint32_t PHCPCUS : 1;   /*!< [8..8] Position Count Available Status Flag in Phase Counting
+                                          *   Mode                                                                      */
+            __IM uint32_t PHCECUS : 1;   /*!< [9..9] Edge Count Available Status Flag in Phase Counting Mode            */
+            uint32_t              : 6;
+            __IM uint32_t PHCCEES : 1;   /*!< [16..16] Carrier Period Event Error Status Flag in Phase Counting
+                                          *   Mode                                                                      */
+            __IM uint32_t PHCIECES : 1;  /*!< [17..17] Internal Edge Count Error Status Flag in Phase Counting
+                                          *   Mode                                                                      */
+            __IM uint32_t PHCIECOES : 1; /*!< [18..18] Internal Edge Count Overflow Error Status Flag in Phase
+                                          *   Counting Mode                                                             */
+            __IM uint32_t PHCOECUES : 1; /*!< [19..19] Old Edge Count Usage Error Status Flag in Phase Counting
+                                          *   Mode                                                                      */
             uint32_t : 12;
 #endif
         } PHCSR_b;
@@ -319,31 +320,31 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
 
     union
     {
-        __IOM uint32_t PHCSCR;         /*!< (@ 0x0000003C) PCIF Phase Counting mode Status Clear Register             */
+        __IOM uint32_t PHCSCR;         /*!< (@ 0x0000003C) PCIF Phase Counting Mode Status Clear Register             */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                  : 12;
-            __IOM uint32_t PHCOECUESC : 1; /*!< [19..19] Phase counting mode old edge count number using error
-                                            *   status clear                                                              */
-            __IOM uint32_t PHCIECOESC : 1; /*!< [18..18] Phase counting mode internal edge count number overflow
-                                            *   error status clear                                                        */
-            __IOM uint32_t PHCIECESC : 1;  /*!< [17..17] Phase counting mode internal edge count number error
-                                            *   status clear                                                              */
-            __IOM uint32_t PHCCEESC : 1;   /*!< [16..16] Phase counting mode carrier period event error status
-                                            *   clear                                                                     */
+            __IOM uint32_t PHCOECUESC : 1; /*!< [19..19] Old Edge Count Usage Error Status Clear in Phase Counting
+                                            *   Mode                                                                      */
+            __IOM uint32_t PHCIECOESC : 1; /*!< [18..18] Internal Edge Count Overflow Error Status Clear in
+                                            *   Phase Counting Mode                                                       */
+            __IOM uint32_t PHCIECESC : 1;  /*!< [17..17] Internal Edge Count Error Status Clear in Phase Counting
+                                            *   Mode                                                                      */
+            __IOM uint32_t PHCCEESC : 1;   /*!< [16..16] Carrier Period Event Error Status Clear in Phase Counting
+                                            *   Mode                                                                      */
             uint32_t : 16;
 #else
             uint32_t                : 16;
-            __IOM uint32_t PHCCEESC : 1;   /*!< [16..16] Phase counting mode carrier period event error status
-                                            *   clear                                                                     */
-            __IOM uint32_t PHCIECESC : 1;  /*!< [17..17] Phase counting mode internal edge count number error
-                                            *   status clear                                                              */
-            __IOM uint32_t PHCIECOESC : 1; /*!< [18..18] Phase counting mode internal edge count number overflow
-                                            *   error status clear                                                        */
-            __IOM uint32_t PHCOECUESC : 1; /*!< [19..19] Phase counting mode old edge count number using error
-                                            *   status clear                                                              */
+            __IOM uint32_t PHCCEESC : 1;   /*!< [16..16] Carrier Period Event Error Status Clear in Phase Counting
+                                            *   Mode                                                                      */
+            __IOM uint32_t PHCIECESC : 1;  /*!< [17..17] Internal Edge Count Error Status Clear in Phase Counting
+                                            *   Mode                                                                      */
+            __IOM uint32_t PHCIECOESC : 1; /*!< [18..18] Internal Edge Count Overflow Error Status Clear in
+                                            *   Phase Counting Mode                                                       */
+            __IOM uint32_t PHCOECUESC : 1; /*!< [19..19] Old Edge Count Usage Error Status Clear in Phase Counting
+                                            *   Mode                                                                      */
             uint32_t : 12;
 #endif
         } PHCSCR_b;
@@ -351,31 +352,31 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
 
     union
     {
-        __IOM uint32_t PHCSER;         /*!< (@ 0x00000040) PCIF Phase Counting mode Status Enable Register            */
+        __IOM uint32_t PHCSER;         /*!< (@ 0x00000040) PCIF Phase Counting Mode Status Enable Register            */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                  : 12;
-            __IOM uint32_t PHCOECUESE : 1; /*!< [19..19] Phase counting mode old edge count number using error
-                                            *   status enable                                                             */
-            __IOM uint32_t PHCIECOESE : 1; /*!< [18..18] Phase counting mode internal edge count number overflow
-                                            *   error status enable                                                       */
-            __IOM uint32_t PHCIECESE : 1;  /*!< [17..17] Phase counting mode internal edge count number status
-                                            *   error enable                                                              */
-            __IOM uint32_t PHCCEESE : 1;   /*!< [16..16] Phase counting mode carrier period event error status
-                                            *   enable                                                                    */
+            __IOM uint32_t PHCOECUESE : 1; /*!< [19..19] Old Edge Count Usage Error Status Enable in Phase Counting
+                                            *   Mode                                                                      */
+            __IOM uint32_t PHCIECOESE : 1; /*!< [18..18] Internal Edge Count Overflow Error Status Enable in
+                                            *   Phase Counting Mode                                                       */
+            __IOM uint32_t PHCIECESE : 1;  /*!< [17..17] Internal Edge Count Error Status Enable in Phase Counting
+                                            *   Mode                                                                      */
+            __IOM uint32_t PHCCEESE : 1;   /*!< [16..16] Carrier Period Event Error Status Enable in Phase Counting
+                                            *   Mode                                                                      */
             uint32_t : 16;
 #else
             uint32_t                : 16;
-            __IOM uint32_t PHCCEESE : 1;   /*!< [16..16] Phase counting mode carrier period event error status
-                                            *   enable                                                                    */
-            __IOM uint32_t PHCIECESE : 1;  /*!< [17..17] Phase counting mode internal edge count number status
-                                            *   error enable                                                              */
-            __IOM uint32_t PHCIECOESE : 1; /*!< [18..18] Phase counting mode internal edge count number overflow
-                                            *   error status enable                                                       */
-            __IOM uint32_t PHCOECUESE : 1; /*!< [19..19] Phase counting mode old edge count number using error
-                                            *   status enable                                                             */
+            __IOM uint32_t PHCCEESE : 1;   /*!< [16..16] Carrier Period Event Error Status Enable in Phase Counting
+                                            *   Mode                                                                      */
+            __IOM uint32_t PHCIECESE : 1;  /*!< [17..17] Internal Edge Count Error Status Enable in Phase Counting
+                                            *   Mode                                                                      */
+            __IOM uint32_t PHCIECOESE : 1; /*!< [18..18] Internal Edge Count Overflow Error Status Enable in
+                                            *   Phase Counting Mode                                                       */
+            __IOM uint32_t PHCOECUESE : 1; /*!< [19..19] Old Edge Count Usage Error Status Enable in Phase Counting
+                                            *   Mode                                                                      */
             uint32_t : 12;
 #endif
         } PHCSER_b;
@@ -384,83 +385,97 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
 
     union
     {
-        __IOM uint32_t INCCTLR;        /*!< (@ 0x00000050) PCIF Incremental mode Control Register                     */
+        __IOM uint32_t INCCTLR;        /*!< (@ 0x00000050) PCIF Incremental Mode Control Register                     */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                : 2;
-            __IOM uint32_t INCRSL   : 6; /*!< [29..24] Incremental mode resolution ratio select                         */
-            __IOM uint32_t INCZOMIN : 8; /*!< [23..16] Incremental mode Z-phase output minimum cycle set                */
-            uint32_t                : 10;
-            __IOM uint32_t INCZOS   : 2; /*!< [5..4] Incremental mode Z-phase output to synchronize phase
-                                          *   select                                                                    */
+            __IOM uint32_t INCRSL   : 6; /*!< [29..24] Incremental Mode Resolution Ratio Select                         */
+            __IOM uint32_t INCZOMIN : 8; /*!< [23..16] Z-Phase Output Minimum Cycle Setting in Incremental
+                                          *   Mode                                                                      */
+            uint32_t              : 10;
+            __IOM uint32_t INCZOS : 2;   /*!< [5..4] Z-Phase Output Synchronous Phase Select in Incremental
+                                          *   Mode                                                                      */
             uint32_t              : 1;
-            __IOM uint32_t INCOMD : 1;   /*!< [2..2] Incremental mode ABZ-phase output mode select                      */
-            __IOM uint32_t INCIMD : 2;   /*!< [1..0] Incremental mode ABZ-phase input mode select                       */
+            __IOM uint32_t INCOMD : 1;   /*!< [2..2] ABZ-Phase Output Mode Select in Incremental Mode                   */
+            __IOM uint32_t INCIMD : 2;   /*!< [1..0] ABZ-Phase Input Mode Select in Incremental Mode                    */
 #else
-            __IOM uint32_t INCIMD : 2;   /*!< [1..0] Incremental mode ABZ-phase input mode select                       */
-            __IOM uint32_t INCOMD : 1;   /*!< [2..2] Incremental mode ABZ-phase output mode select                      */
+            __IOM uint32_t INCIMD : 2;   /*!< [1..0] ABZ-Phase Input Mode Select in Incremental Mode                    */
+            __IOM uint32_t INCOMD : 1;   /*!< [2..2] ABZ-Phase Output Mode Select in Incremental Mode                   */
             uint32_t              : 1;
-            __IOM uint32_t INCZOS : 2;   /*!< [5..4] Incremental mode Z-phase output to synchronize phase
-                                          *   select                                                                    */
+            __IOM uint32_t INCZOS : 2;   /*!< [5..4] Z-Phase Output Synchronous Phase Select in Incremental
+                                          *   Mode                                                                      */
             uint32_t                : 10;
-            __IOM uint32_t INCZOMIN : 8; /*!< [23..16] Incremental mode Z-phase output minimum cycle set                */
-            __IOM uint32_t INCRSL   : 6; /*!< [29..24] Incremental mode resolution ratio select                         */
-            uint32_t                : 2;
+            __IOM uint32_t INCZOMIN : 8; /*!< [23..16] Z-Phase Output Minimum Cycle Setting in Incremental
+                                          *   Mode                                                                      */
+            __IOM uint32_t INCRSL : 6;   /*!< [29..24] Incremental Mode Resolution Ratio Select                         */
+            uint32_t              : 2;
 #endif
         } INCCTLR_b;
     };
 
     union
     {
-        __IOM uint32_t INCZGCTLR;      /*!< (@ 0x00000054) PCIF Incremental mode Z-phase Generate Control
+        __IOM uint32_t INCZGCTLR;      /*!< (@ 0x00000054) PCIF Incremental Mode Z-Phase Generation Control
                                         *                  Register                                                   */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                : 27;
-            __IOM uint32_t INCSWZGE : 1; /*!< [4..4] Incremental mode software trigger Z generate enable                */
-            __IOM uint32_t INCVIZGE : 1; /*!< [3..3] Incremental mode valley input Z generate enable                    */
-            __IOM uint32_t INCPIZGE : 1; /*!< [2..2] Incremental mode peak input Z generate enable                      */
-            __IOM uint32_t INCZIZGE : 1; /*!< [1..1] Incremental mode Z input Z generate enable                         */
-            __IOM uint32_t INCZAGE  : 1; /*!< [0..0] Incremental mode Z-phase auto-generate enable                      */
+            __IOM uint32_t INCSWZGE : 1; /*!< [4..4] Incremental Mode Z-Phase Generation with Software Trigger
+                                          *   Enable                                                                    */
+            __IOM uint32_t INCVIZGE : 1; /*!< [3..3] Incremental Mode Z-Phase Generation with Trough Event
+                                          *   Trigger Input Enable                                                      */
+            __IOM uint32_t INCPIZGE : 1; /*!< [2..2] Incremental Mode Z-Phase Generation with Crest Event
+                                          *   Trigger Input Enable                                                      */
+            __IOM uint32_t INCZIZGE : 1; /*!< [1..1] Incremental Mode Z-Phase Generation with Z-Phase Input
+                                          *   Enable                                                                    */
+            __IOM uint32_t INCZAGE : 1;  /*!< [0..0] Incremental Mode Z-Phase Automatic Generation Enable               */
 #else
-            __IOM uint32_t INCZAGE  : 1; /*!< [0..0] Incremental mode Z-phase auto-generate enable                      */
-            __IOM uint32_t INCZIZGE : 1; /*!< [1..1] Incremental mode Z input Z generate enable                         */
-            __IOM uint32_t INCPIZGE : 1; /*!< [2..2] Incremental mode peak input Z generate enable                      */
-            __IOM uint32_t INCVIZGE : 1; /*!< [3..3] Incremental mode valley input Z generate enable                    */
-            __IOM uint32_t INCSWZGE : 1; /*!< [4..4] Incremental mode software trigger Z generate enable                */
-            uint32_t                : 27;
+            __IOM uint32_t INCZAGE  : 1; /*!< [0..0] Incremental Mode Z-Phase Automatic Generation Enable               */
+            __IOM uint32_t INCZIZGE : 1; /*!< [1..1] Incremental Mode Z-Phase Generation with Z-Phase Input
+                                          *   Enable                                                                    */
+            __IOM uint32_t INCPIZGE : 1; /*!< [2..2] Incremental Mode Z-Phase Generation with Crest Event
+                                          *   Trigger Input Enable                                                      */
+            __IOM uint32_t INCVIZGE : 1; /*!< [3..3] Incremental Mode Z-Phase Generation with Trough Event
+                                          *   Trigger Input Enable                                                      */
+            __IOM uint32_t INCSWZGE : 1; /*!< [4..4] Incremental Mode Z-Phase Generation with Software Trigger
+                                          *   Enable                                                                    */
+            uint32_t : 27;
 #endif
         } INCZGCTLR_b;
     };
 
     union
     {
-        __IOM uint32_t INCPCCER;       /*!< (@ 0x00000058) PCIF Incremental mode Position Counter Clear
+        __IOM uint32_t INCPCCER;       /*!< (@ 0x00000058) PCIF Incremental Mode Position Counter Clear
                                         *                  Enable Register                                            */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t                 : 27;
-            __IOM uint32_t INCSWCLRE : 1; /*!< [4..4] Incremental mode software trigger position counter clear
-                                           *   enable                                                                    */
-            __IOM uint32_t INCVICLRE : 1; /*!< [3..3] Incremental mode valley input position counter clear
-                                           *   enable                                                                    */
-            __IOM uint32_t INCPICLRE : 1; /*!< [2..2] Incremental mode peak input position counter clear enable          */
-            __IOM uint32_t INCZICLRE : 1; /*!< [1..1] Incremental mode Z input position counter clear enable             */
-            uint32_t                 : 1;
+            __IOM uint32_t INCSWCLRE : 1; /*!< [4..4] Incremental Mode Software Trigger Position Counter Clear
+                                           *   Enable                                                                    */
+            __IOM uint32_t INCVICLRE : 1; /*!< [3..3] Incremental Mode Trough Event Trigger Input Position
+                                           *   Counter Clear Enable                                                      */
+            __IOM uint32_t INCPICLRE : 1; /*!< [2..2] Incremental Mode Crest Event Trigger Input Position Counter
+                                           *   Clear Enable                                                              */
+            __IOM uint32_t INCZICLRE : 1; /*!< [1..1] Incremental Mode Z-Phase Input Position Counter Clear
+                                           *   Enable                                                                    */
+            uint32_t : 1;
 #else
             uint32_t                 : 1;
-            __IOM uint32_t INCZICLRE : 1; /*!< [1..1] Incremental mode Z input position counter clear enable             */
-            __IOM uint32_t INCPICLRE : 1; /*!< [2..2] Incremental mode peak input position counter clear enable          */
-            __IOM uint32_t INCVICLRE : 1; /*!< [3..3] Incremental mode valley input position counter clear
-                                           *   enable                                                                    */
-            __IOM uint32_t INCSWCLRE : 1; /*!< [4..4] Incremental mode software trigger position counter clear
-                                           *   enable                                                                    */
+            __IOM uint32_t INCZICLRE : 1; /*!< [1..1] Incremental Mode Z-Phase Input Position Counter Clear
+                                           *   Enable                                                                    */
+            __IOM uint32_t INCPICLRE : 1; /*!< [2..2] Incremental Mode Crest Event Trigger Input Position Counter
+                                           *   Clear Enable                                                              */
+            __IOM uint32_t INCVICLRE : 1; /*!< [3..3] Incremental Mode Trough Event Trigger Input Position
+                                           *   Counter Clear Enable                                                      */
+            __IOM uint32_t INCSWCLRE : 1; /*!< [4..4] Incremental Mode Software Trigger Position Counter Clear
+                                           *   Enable                                                                    */
             uint32_t : 27;
 #endif
         } INCPCCER_b;
@@ -468,15 +483,15 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
 
     union
     {
-        __IOM uint32_t INCSWTRGR;      /*!< (@ 0x0000005C) PCIF Incremental mode Software Trigger Register            */
+        __IOM uint32_t INCSWTRGR;      /*!< (@ 0x0000005C) PCIF Incremental Mode Software Trigger Register            */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 31;
-            __IOM uint32_t INCSWT : 1; /*!< [0..0] Incremental mode software trigger                                  */
+            __IOM uint32_t INCSWT : 1; /*!< [0..0] Incremental Mode Software Trigger                                  */
 #else
-            __IOM uint32_t INCSWT : 1; /*!< [0..0] Incremental mode software trigger                                  */
+            __IOM uint32_t INCSWT : 1; /*!< [0..0] Incremental Mode Software Trigger                                  */
             uint32_t              : 31;
 #endif
         } INCSWTRGR_b;
@@ -484,25 +499,23 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
 
     union
     {
-        __IM uint32_t INCPCMR;         /*!< (@ 0x00000060) PCIF Incremental mode Position Counter Monitor
+        __IM uint32_t INCPCMR;         /*!< (@ 0x00000060) PCIF Incremental Mode Position Counter Monitor
                                         *                  Register                                                   */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            __IM uint32_t INCROTM  : 1;  /*!< [31..31] Incremental mode Rotation direction monitor                      */
+            __IM uint32_t INCROTM  : 1;  /*!< [31..31] Incremental Mode Rotation Direction Monitor                      */
             uint32_t               : 1;
-            __IM uint32_t INCICNTM : 6;  /*!< [29..24] Incremental mode input position counter (pre-scaler)
-                                          *   monitor                                                                   */
+            __IM uint32_t INCICNTM : 6;  /*!< [29..24] Incremental Mode Input Position Counter Monitor                  */
             uint32_t               : 8;
-            __IM uint32_t INCOCNTM : 16; /*!< [15..0] Incremental mode output position counter monitor                  */
+            __IM uint32_t INCOCNTM : 16; /*!< [15..0] Incremental Mode Output Position Counter Monitor                  */
 #else
-            __IM uint32_t INCOCNTM : 16; /*!< [15..0] Incremental mode output position counter monitor                  */
+            __IM uint32_t INCOCNTM : 16; /*!< [15..0] Incremental Mode Output Position Counter Monitor                  */
             uint32_t               : 8;
-            __IM uint32_t INCICNTM : 6;  /*!< [29..24] Incremental mode input position counter (pre-scaler)
-                                          *   monitor                                                                   */
-            uint32_t              : 1;
-            __IM uint32_t INCROTM : 1;   /*!< [31..31] Incremental mode Rotation direction monitor                      */
+            __IM uint32_t INCICNTM : 6;  /*!< [29..24] Incremental Mode Input Position Counter Monitor                  */
+            uint32_t               : 1;
+            __IM uint32_t INCROTM  : 1;  /*!< [31..31] Incremental Mode Rotation Direction Monitor                      */
 #endif
         } INCPCMR_b;
     };
@@ -516,15 +529,15 @@ typedef struct                         /*!< (@ 0x87827000) R_PCIF0 Structure    
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 31;
-            __IOM uint32_t SWRST : 1;  /*!< [0..0] Software reset                                                     */
+            __IOM uint32_t SWRST : 1;  /*!< [0..0] Software Reset                                                     */
 #else
-            __IOM uint32_t SWRST : 1;  /*!< [0..0] Software reset                                                     */
+            __IOM uint32_t SWRST : 1;  /*!< [0..0] Software Reset                                                     */
             uint32_t             : 31;
 #endif
         } SWRSTR_b;
     };
-} R_PCIF0_Type;                        /*!< Size = 116 (0x74)                                                          */
+} R_PCIF0_Type;                        /*!< Size = 116 (0x74)                                                         */
 
 /** @} */ /* End of group Device_Peripheral_peripherals */
 
-#endif                                 /* R_PCIF_REG_H */
+#endif /* R_PCIF_REG_H */

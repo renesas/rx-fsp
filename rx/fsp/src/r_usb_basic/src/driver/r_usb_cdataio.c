@@ -149,7 +149,7 @@ static const uint8_t g_usb_pipe_host[] =
 #endif  /* (USB_CFG_MODE & USB_CFG_HOST) == USB_CFG_HOST */
 
 #if ((USB_CFG_MODE & USB_CFG_PERI) == USB_CFG_PERI)
-static const uint8_t g_usb_pipe_peri[] =
+uint8_t g_usb_pipe_peri[] =
 {
     /* OUT pipe */          /* IN pipe */
  #if defined(USB_CFG_PCDC_USE)
@@ -190,6 +190,8 @@ static const uint8_t g_usb_pipe_peri[] =
  #endif                                           /* defined(USB_CFG_PPRN_USE) */
 
     USB_NULL,               USB_NULL,             /* USB_DFU (8) */
+    USB_NULL,               USB_NULL,             /* USB_UVC (9) */
+    USB_NULL,               USB_NULL,             /* USB_VND (10) */
 };
 #endif  /* (USB_CFG_MODE & USB_CFG_PERI) == USB_CFG_PERI */
 
@@ -264,8 +266,19 @@ void (* g_usb_callback[])(usb_utr_t *, uint16_t, uint16_t) =
     /* DFU */
     USB_NULL, USB_NULL,                              /* USB_DFU (8) */
 
+    /* PUVC */
+#if defined(USB_CFG_PUVC_USE)
+ #if (BSP_CFG_RTOS != 1)
+    NULL, usb_puvc_write_complete,     /* USB_PUVC (9) */
+ #else  /*  #if (BSP_CFG_RTOS != 1) */
+    USB_NULL, USB_NULL,                /* USB_PUVC (9) */
+ #endif  /*  #if (BSP_CFG_RTOS != 1) */
+#else
+    USB_NULL, USB_NULL,                /* USB_PUVC (9) */
+#endif
+
     /* PVND */
-    USB_NULL, USB_NULL,                              /* USB_PVND (9) */
+    USB_NULL, USB_NULL,                /* USB_PVND (9) */
 
     /* HCDC, HCDCC */
 #if defined(USB_CFG_HCDC_USE)

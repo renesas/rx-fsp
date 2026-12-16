@@ -4,8 +4,16 @@
 * SPDX-License-Identifier: BSD-3-Clause
 */
 
-#ifndef _R_TMR_REG_H
-#define _R_TMR_REG_H
+#ifndef R_TMR_REG_H
+#define R_TMR_REG_H
+
+/* =========================================================================================================================== */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
 
 /* =========================================================================================================================== */
 /* ================                                           R_TMR                                           ================ */
@@ -15,7 +23,7 @@
  * @brief 8-Bit Timer (R_TMR)
  */
 
-typedef struct                         /*!< (@ 0x00088200) R_TMR Structure                                            */
+typedef struct                         /*!< (@ 0x87825000) R_TMR Structure                                            */
 {
     union
     {
@@ -59,29 +67,59 @@ typedef struct                         /*!< (@ 0x00088200) R_TMR Structure      
 
     union
     {
-        __IOM uint16_t TCORA;
-        struct
+        __IOM uint16_t TCORA;          /*!< (@ 0x00000004) Time Constant Register A                                   */
+
+        union
         {
-            __IOM uint8_t TCORA;
-        } TCORA_BY[2];
+            __IOM uint8_t TCORA_BY[2]; /*!< (@ 0x00000004) Time Constant Register A (Byte access)                     */
+
+            struct
+            {
+#if defined(__BIG) && defined(__GNUC__)
+                __IOM uint8_t TCORA : 8; /*!< [7..0] Byte access field                                                  */
+#else
+                __IOM uint8_t TCORA : 8; /*!< [7..0] Byte access field                                                  */
+#endif
+            } TCORA_BY_b[2];
+        };
     };
 
     union
     {
-        __IOM uint16_t TCORB;
-        struct
+        __IOM uint16_t TCORB;          /*!< (@ 0x00000006) Time Constant Register B                                   */
+
+        union
         {
-            __IOM uint8_t TCORB;
-        } TCORB_BY[2];
+            __IOM uint8_t TCORB_BY[2]; /*!< (@ 0x00000006) Time Constant Register B (Byte access)                     */
+
+            struct
+            {
+#if defined(__BIG) && defined(__GNUC__)
+                __IOM uint8_t TCORB : 8; /*!< [7..0] Byte access field                                                  */
+#else
+                __IOM uint8_t TCORB : 8; /*!< [7..0] Byte access field                                                  */
+#endif
+            } TCORB_BY_b[2];
+        };
     };
 
     union
     {
-        __IOM uint16_t TCNT;
-        struct
+        __IOM uint16_t TCNT;           /*!< (@ 0x00000008) Timer Counter                                              */
+
+        union
         {
-            __IOM uint8_t TCNT;
-        } TCNT_BY[2];
+            __IOM uint8_t TCNT_BY[2];  /*!< (@ 0x00000008) Timer Counter (Byte access)                                */
+
+            struct
+            {
+#if defined(__BIG) && defined(__GNUC__)
+                __IOM uint8_t TCNT : 8; /*!< [7..0] Byte access field                                                  */
+#else
+                __IOM uint8_t TCNT : 8; /*!< [7..0] Byte access field                                                  */
+#endif
+            } TCNT_BY_b[2];
+        };
     };
 
     union
@@ -103,6 +141,7 @@ typedef struct                         /*!< (@ 0x00088200) R_TMR Structure      
 #endif
         } TCCR_b[2];
     };
+
     union
     {
         __IOM uint8_t TCSTR[2];        /*!< (@ 0x0000000C) Timer Counter Start Register                               */
@@ -118,6 +157,8 @@ typedef struct                         /*!< (@ 0x00088200) R_TMR Structure      
 #endif
         } TCSTR_b[2];
     };
-} R_TMR_Type;                          /*!< Size = 13 (0xd)                                                           */
+} R_TMR_Type;                          /*!< Size = 14 (0xe)                                                           */
 
-#endif  /* R_TMR_REG_H */
+/** @} */ /* End of group Device_Peripheral_peripherals */
+
+#endif /* R_TMR_REG_H */

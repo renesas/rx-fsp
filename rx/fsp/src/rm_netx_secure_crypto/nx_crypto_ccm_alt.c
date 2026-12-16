@@ -1,14 +1,13 @@
-/**************************************************************************/
-/*                                                                        */
-/*       Copyright (c) Microsoft Corporation. All rights reserved.        */
-/*                                                                        */
-/*       This software is licensed under the Microsoft Software License   */
-/*       Terms for Microsoft Azure RTOS. Full text of the license can be  */
-/*       found in the LICENSE file at https://aka.ms/AzureRTOS_EULA       */
-/*       and in the root directory of this software.                      */
-/*                                                                        */
-/**************************************************************************/
-
+/***************************************************************************
+ * Copyright (c) 2024 Microsoft Corporation
+ * Copyright (c) 2025-present Eclipse ThreadX Contributors
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the MIT License which is available at
+ * https://opensource.org/licenses/MIT.
+ *
+ * SPDX-License-Identifier: MIT
+ **************************************************************************/
 
 /**************************************************************************/
 /**************************************************************************/
@@ -24,10 +23,11 @@
 #include "nx_crypto_ccm.h"
 
 #if (0U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((0U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) || \
-    (0U == BSP_FEATURE_RSIP_SCE5_SUPPORTED) || (0U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || \
-    (0U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || \
-    (0U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (0U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || \
+    (0U == BSP_FEATURE_RSIP_SCE5_SUPPORTED) || (0U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) ||              \
+    (0U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (0U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) ||          \
+    (0U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (0U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) ||     \
     (0U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
+
 /**************************************************************************/
 /*                                                                        */
 /*  FUNCTION                                               RELEASE        */
@@ -71,35 +71,35 @@
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_ccm_xor(UCHAR *plaintext, UCHAR *key, UCHAR *ciphertext)
+NX_CRYPTO_KEEP static VOID _nx_crypto_ccm_xor (UCHAR * plaintext, UCHAR * key, UCHAR * ciphertext)
 {
-#ifdef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
-UINT *p = (UINT *)plaintext;
-UINT *c = (UINT *)ciphertext;
-UINT *k = (UINT *)key;
+ #ifdef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
+    UINT * p = (UINT *) plaintext;
+    UINT * c = (UINT *) ciphertext;
+    UINT * k = (UINT *) key;
 
     c[0] = p[0] ^ k[0];
     c[1] = p[1] ^ k[1];
     c[2] = p[2] ^ k[2];
     c[3] = p[3] ^ k[3];
-#else
-    ciphertext[0] = plaintext[0] ^ key[0];
-    ciphertext[1] = plaintext[1] ^ key[1];
-    ciphertext[2] = plaintext[2] ^ key[2];
-    ciphertext[3] = plaintext[3] ^ key[3];
-    ciphertext[4] = plaintext[4] ^ key[4];
-    ciphertext[5] = plaintext[5] ^ key[5];
-    ciphertext[6] = plaintext[6] ^ key[6];
-    ciphertext[7] = plaintext[7] ^ key[7];
-    ciphertext[8] = plaintext[8] ^ key[8];
-    ciphertext[9] = plaintext[9] ^ key[9];
+ #else
+    ciphertext[0]  = plaintext[0] ^ key[0];
+    ciphertext[1]  = plaintext[1] ^ key[1];
+    ciphertext[2]  = plaintext[2] ^ key[2];
+    ciphertext[3]  = plaintext[3] ^ key[3];
+    ciphertext[4]  = plaintext[4] ^ key[4];
+    ciphertext[5]  = plaintext[5] ^ key[5];
+    ciphertext[6]  = plaintext[6] ^ key[6];
+    ciphertext[7]  = plaintext[7] ^ key[7];
+    ciphertext[8]  = plaintext[8] ^ key[8];
+    ciphertext[9]  = plaintext[9] ^ key[9];
     ciphertext[10] = plaintext[10] ^ key[10];
     ciphertext[11] = plaintext[11] ^ key[11];
     ciphertext[12] = plaintext[12] ^ key[12];
     ciphertext[13] = plaintext[13] ^ key[13];
     ciphertext[14] = plaintext[14] ^ key[14];
     ciphertext[15] = plaintext[15] ^ key[15];
-#endif
+ #endif
 }
 
 /**************************************************************************/
@@ -150,21 +150,23 @@ UINT *k = (UINT *)key;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_ccm_cbc_pad(VOID *crypto_metadata,
-                                                  UINT (*crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
-                                                  UCHAR *input, UCHAR *output, UINT length, UCHAR *iv, UINT block_size)
+NX_CRYPTO_KEEP static VOID _nx_crypto_ccm_cbc_pad (VOID * crypto_metadata,
+                                                   UINT (* crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
+                                                   UCHAR * input,
+                                                   UCHAR * output,
+                                                   UINT length,
+                                                   UCHAR * iv,
+                                                   UINT block_size)
 {
-UINT  i = 0;
-UCHAR last_cipher[NX_CRYPTO_CCM_BLOCK_SIZE];
+    UINT  i = 0;
+    UCHAR last_cipher[NX_CRYPTO_CCM_BLOCK_SIZE];
 
     NX_CRYPTO_MEMCPY(last_cipher, iv, block_size); /* Use case of memcpy is verified. */
     for (i = 0; i < length; i += block_size)
     {
-
         /* XOR */
         if ((length - i) < block_size)
         {
-
             /* If the length of this block is less than block size, pad it with zero.  */
             NX_CRYPTO_MEMCPY(output, input + i, length - i); /* Use case of memcpy is verified. */
             NX_CRYPTO_MEMSET(output + length - i, 0, block_size - (length - i));
@@ -182,26 +184,32 @@ UCHAR last_cipher[NX_CRYPTO_CCM_BLOCK_SIZE];
     /* Return last block of the cipher.  */
     NX_CRYPTO_MEMCPY(output, last_cipher, block_size); /* Use case of memcpy is verified. */
 
-#ifdef NX_SECURE_KEY_CLEAR
+ #ifdef NX_SECURE_KEY_CLEAR
     NX_CRYPTO_MEMSET(last_cipher, 0, sizeof(last_cipher));
-#endif /* NX_SECURE_KEY_CLEAR  */
+ #endif /* NX_SECURE_KEY_CLEAR  */
 }
 
-NX_CRYPTO_KEEP static VOID _nx_crypto_ccm_authentication_init(VOID *crypto_metadata,
-                                                              UINT (*crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
-                                                              UCHAR *a_data, UINT a_len, UINT m_len,
-                                                              UCHAR *X, UCHAR *Nonce, UCHAR L,
-                                                              USHORT M, UINT block_size)
+NX_CRYPTO_KEEP static VOID _nx_crypto_ccm_authentication_init (VOID * crypto_metadata,
+                                                               UINT (* crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
+                                                               UCHAR * a_data,
+                                                               UINT a_len,
+                                                               UINT m_len,
+                                                               UCHAR * X,
+                                                               UCHAR * Nonce,
+                                                               UCHAR L,
+                                                               USHORT M,
+                                                               UINT block_size)
 {
-UCHAR Flags = 0;
-UCHAR B[NX_CRYPTO_CCM_BLOCK_SIZE];
-UCHAR temp_len = 0;
+    UCHAR Flags = 0;
+    UCHAR B[NX_CRYPTO_CCM_BLOCK_SIZE];
+    UCHAR temp_len = 0;
 
     NX_CRYPTO_MEMSET(B, 0, NX_CRYPTO_CCM_BLOCK_SIZE);
     NX_CRYPTO_MEMSET(X, 0, NX_CRYPTO_CCM_BLOCK_SIZE);
 
     /* AddAuthData: Right-concatenate the l(a) with the string a,
-       and pad it with zero so that the AddAuthData has length divisible by 16.  */
+     * and pad it with zero so that the AddAuthData has length divisible by 16.  */
+
     /* PlaintextData: Pad string m with zero so that the PlaintextData has length divisible by 16.  */
     /* AuthData = AddAuthData||PlaintextData.  */
     /* Parse the AuthData as B(1)||B(2)||...||B(t), where the block B(i) is a 16-bytes string.  */
@@ -217,40 +225,49 @@ UCHAR temp_len = 0;
     {
         Flags = 0;
     }
-    Flags |= (UCHAR)(((M - 2) >> 1) << 3);
-    Flags |= (UCHAR)(L - 1);
+
+    Flags |= (UCHAR) (((M - 2) >> 1) << 3);
+    Flags |= (UCHAR) (L - 1);
 
     /* B(0) = Flags||Nonce||l(m)  */
     B[0] = Flags;
-    NX_CRYPTO_MEMCPY(B + 1, Nonce, (UINT)15 - L); /* Use case of memcpy is verified. */
-    B[14] = (UCHAR)(m_len >> 8);
-    B[15] = (UCHAR)(m_len);
+    NX_CRYPTO_MEMCPY(B + 1, Nonce, (UINT) 15 - L); /* Use case of memcpy is verified. */
+    B[14] = (UCHAR) (m_len >> 8);
+    B[15] = (UCHAR) (m_len);
 
     /* Get the CBC-MAC value X(1).  */
     _nx_crypto_ccm_cbc_pad(crypto_metadata, crypto_function, B, X, block_size, X, block_size);
 
     /* B(1) = 2 bytes l(a) + leftmost 14 bytes of string a.  */
-    B[0] = (UCHAR)(a_len >> 8);
-    B[1] = (UCHAR)(a_len);
+    B[0] = (UCHAR) (a_len >> 8);
+    B[1] = (UCHAR) (a_len);
 
     /* If the length of string a is less than 14, pad B(1) with 0.  */
-    temp_len = (UCHAR)((a_len > (block_size - 2)) ? (block_size - 2) : a_len);
-    NX_CRYPTO_MEMCPY(B + 2, a_data, (UINT)temp_len); /* Use case of memcpy is verified. */
+    temp_len = (UCHAR) ((a_len > (block_size - 2)) ? (block_size - 2) : a_len);
+    NX_CRYPTO_MEMCPY(B + 2, a_data, (UINT) temp_len); /* Use case of memcpy is verified. */
 
     /* Get the CBC-MAC value X(2).  */
-    _nx_crypto_ccm_cbc_pad(crypto_metadata, crypto_function, B, X, (UINT)(temp_len + 2), X, block_size);
+    _nx_crypto_ccm_cbc_pad(crypto_metadata, crypto_function, B, X, (UINT) (temp_len + 2), X, block_size);
 
     /* Get the CBC-MAC value X(i), for i = 3,...,t + 1.  */
     if (a_len > (block_size - 2))
     {
-        _nx_crypto_ccm_cbc_pad(crypto_metadata, crypto_function, a_data + block_size - 2, X, a_len - (block_size - 2), X, block_size);
+        _nx_crypto_ccm_cbc_pad(crypto_metadata,
+                               crypto_function,
+                               a_data + block_size - 2,
+                               X,
+                               a_len - (block_size - 2),
+                               X,
+                               block_size);
     }
 
-#ifdef NX_SECURE_KEY_CLEAR
+ #ifdef NX_SECURE_KEY_CLEAR
     NX_CRYPTO_MEMSET(B, 0, sizeof(B));
-#endif /* NX_SECURE_KEY_CLEAR  */
+ #endif                                /* NX_SECURE_KEY_CLEAR  */
 }
+
 #endif
+
 /**************************************************************************/
 /*                                                                        */
 /*  FUNCTION                                               RELEASE        */
@@ -303,65 +320,77 @@ UCHAR temp_len = 0;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_ccm_encrypt_init(VOID *crypto_metadata, NX_CRYPTO_CCM *ccm_metadata,
-                                                UINT (*crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
-                                                VOID *additional_data, UINT additional_len,
-                                                UINT length, UCHAR *iv, USHORT icv_len, USHORT block_size)
+NX_CRYPTO_KEEP UINT _nx_crypto_ccm_encrypt_init (VOID * crypto_metadata,
+                                                 NX_CRYPTO_CCM * ccm_metadata,
+                                                 UINT (* crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
+                                                 VOID * additional_data,
+                                                 UINT additional_len,
+                                                 UINT length,
+                                                 UCHAR * iv,
+                                                 USHORT icv_len,
+                                                 USHORT block_size)
 {
 #if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE5_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || \
+    (1U == BSP_FEATURE_RSIP_SCE5_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) ||              \
+    (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) ||          \
+    (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) ||     \
     (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
     NX_CRYPTO_PARAMETER_NOT_USED(ccm_metadata);
     NX_CRYPTO_PARAMETER_NOT_USED(crypto_function);
 
     UINT ret = sce_nx_crypto_ccm_encrypt_init((NX_CRYPTO_AES *) crypto_metadata,
                                               additional_data, /* pointers to AAD */
-                                              additional_len, /* length of AAD */
-                                              length, /* total length of message */
-                                              iv, 
+                                              additional_len,  /* length of AAD */
+                                              length,          /* total length of message */
+                                              iv,
                                               icv_len,
                                               block_size);
     if (NX_CRYPTO_SUCCESS != ret)
     {
         return ret;
     }
-#else
-UCHAR  L = (UCHAR)(15 - iv[0]);
-UCHAR *Nonce = iv + 1;
 
-UCHAR  Flags = 0;
-UCHAR *A = ccm_metadata -> nx_crypto_ccm_A;
+#else
+    UCHAR   L     = (UCHAR) (15 - iv[0]);
+    UCHAR * Nonce = iv + 1;
+
+    UCHAR   Flags = 0;
+    UCHAR * A     = ccm_metadata->nx_crypto_ccm_A;
 
     /* Check the block size. */
     /* Accroding to RFC 3610, valid values of L range between 2 octets and 8 octets, iv[0] range between 7 octets and 13 octets. */
-    if (block_size != NX_CRYPTO_CCM_BLOCK_SIZE || iv[0] > 13 || iv[0] < 7)
+    if ((block_size != NX_CRYPTO_CCM_BLOCK_SIZE) || (iv[0] > 13) || (iv[0] < 7))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
-    ccm_metadata -> nx_crypto_ccm_icv_length = icv_len;
+    ccm_metadata->nx_crypto_ccm_icv_length = icv_len;
 
     /* Data authentication.  */
     if (icv_len > 0)
     {
-
         /* Compute authentication tag T.  */
-        _nx_crypto_ccm_authentication_init(crypto_metadata, crypto_function,
-                                           (UCHAR *)additional_data, additional_len, length,
-                                           ccm_metadata -> nx_crypto_ccm_X,
-                                           Nonce, L, icv_len, block_size);
+        _nx_crypto_ccm_authentication_init(crypto_metadata,
+                                           crypto_function,
+                                           (UCHAR *) additional_data,
+                                           additional_len,
+                                           length,
+                                           ccm_metadata->nx_crypto_ccm_X,
+                                           Nonce,
+                                           L,
+                                           icv_len,
+                                           block_size);
     }
 
-    NX_CRYPTO_MEMSET(A, 0, sizeof(ccm_metadata -> nx_crypto_ccm_A));
+    NX_CRYPTO_MEMSET(A, 0, sizeof(ccm_metadata->nx_crypto_ccm_A));
 
     /* Create A(i) = Flags||Nonce||Counter i, for i = 0, 1, 2,....  */
-    Flags = (UCHAR)(L - 1);
-    A[0] = Flags;
-    NX_CRYPTO_MEMCPY(A + 1, Nonce, (UINT)(15 - L)); /* Use case of memcpy is verified. */
+    Flags = (UCHAR) (L - 1);
+    A[0]  = Flags;
+    NX_CRYPTO_MEMCPY(A + 1, Nonce, (UINT) (15 - L)); /* Use case of memcpy is verified. */
 #endif
-    return(NX_CRYPTO_SUCCESS);
+
+    return NX_CRYPTO_SUCCESS;
 }
 
 /**************************************************************************/
@@ -409,62 +438,68 @@ UCHAR *A = ccm_metadata -> nx_crypto_ccm_A;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_ccm_encrypt_update(UINT op, VOID *crypto_metadata, NX_CRYPTO_CCM *ccm_metadata,
-                                                  UINT (*crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
-                                                  UCHAR *input, UCHAR *output, UINT length, UINT block_size)
+NX_CRYPTO_KEEP UINT _nx_crypto_ccm_encrypt_update (UINT op,
+                                                   VOID * crypto_metadata,
+                                                   NX_CRYPTO_CCM * ccm_metadata,
+                                                   UINT (* crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
+                                                   UCHAR * input,
+                                                   UCHAR * output,
+                                                   UINT length,
+                                                   UINT block_size)
 {
 #if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE5_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || \
+    (1U == BSP_FEATURE_RSIP_SCE5_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) ||              \
+    (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) ||          \
+    (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) ||     \
     (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
     NX_CRYPTO_PARAMETER_NOT_USED(op);
     NX_CRYPTO_PARAMETER_NOT_USED(ccm_metadata);
     NX_CRYPTO_PARAMETER_NOT_USED(crypto_function);
 
-        /* Check the block size.  */
+    /* Check the block size.  */
     if (block_size != NX_CRYPTO_CCM_BLOCK_SIZE)
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
-    
-    UINT ret = sce_nx_crypto_ccm_encrypt_update ((NX_CRYPTO_AES *)crypto_metadata, input, output, length);
+
+    UINT ret = sce_nx_crypto_ccm_encrypt_update((NX_CRYPTO_AES *) crypto_metadata, input, output, length);
 
     return ret;
 #else
-UCHAR *A = ccm_metadata -> nx_crypto_ccm_A;
-UCHAR  X[NX_CRYPTO_CCM_BLOCK_SIZE];
-UINT   i = 0, k = 0;
+    UCHAR * A = ccm_metadata->nx_crypto_ccm_A;
+    UCHAR   X[NX_CRYPTO_CCM_BLOCK_SIZE];
+    UINT    i = 0, k = 0;
 
     /* Check the block size.  */
     if (block_size != NX_CRYPTO_CCM_BLOCK_SIZE)
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
     if (op == NX_CRYPTO_ENCRYPT_UPDATE)
     {
-        
         /* Data authentication.  */
-        if (ccm_metadata -> nx_crypto_ccm_icv_length > 0)
+        if (ccm_metadata->nx_crypto_ccm_icv_length > 0)
         {
-
             /* Compute authentication tag T.  */
-            _nx_crypto_ccm_cbc_pad(crypto_metadata, crypto_function, input,
-                                   ccm_metadata -> nx_crypto_ccm_X, length,
-                                   ccm_metadata -> nx_crypto_ccm_X, block_size);
+            _nx_crypto_ccm_cbc_pad(crypto_metadata,
+                                   crypto_function,
+                                   input,
+                                   ccm_metadata->nx_crypto_ccm_X,
+                                   length,
+                                   ccm_metadata->nx_crypto_ccm_X,
+                                   block_size);
         }
     }
 
     /* Data encryption.  */
     if (length > 0)
     {
-
         /* Parse the plain text as M(1)||M(2)||..., where the block M(i) is a 16-byte string.  */
         /* Cipher text block: C(i) = E(Key, A(i)) ^ M(i)   */
         for (i = 0; i < length; i += block_size)
         {
-            A[15] = (UCHAR)(A[15] + 1);
+            A[15] = (UCHAR) (A[15] + 1);
             crypto_function(crypto_metadata, A, X, block_size);
 
             for (k = 0; (k < block_size) && ((i + k) < length); k++)
@@ -476,23 +511,25 @@ UINT   i = 0, k = 0;
 
     if (op == NX_CRYPTO_DECRYPT_UPDATE)
     {
-        
         /* Data authentication.  */
-        if (ccm_metadata -> nx_crypto_ccm_icv_length > 0)
+        if (ccm_metadata->nx_crypto_ccm_icv_length > 0)
         {
-
             /* Compute authentication tag T.  */
-            _nx_crypto_ccm_cbc_pad(crypto_metadata, crypto_function, output,
-                                   ccm_metadata -> nx_crypto_ccm_X, length,
-                                   ccm_metadata -> nx_crypto_ccm_X, block_size);
+            _nx_crypto_ccm_cbc_pad(crypto_metadata,
+                                   crypto_function,
+                                   output,
+                                   ccm_metadata->nx_crypto_ccm_X,
+                                   length,
+                                   ccm_metadata->nx_crypto_ccm_X,
+                                   block_size);
         }
     }
 
-#ifdef NX_SECURE_KEY_CLEAR
+ #ifdef NX_SECURE_KEY_CLEAR
     NX_CRYPTO_MEMSET(X, 0, sizeof(X));
-#endif
+ #endif
 
-    return(NX_CRYPTO_SUCCESS);
+    return NX_CRYPTO_SUCCESS;
 #endif
 }
 
@@ -540,53 +577,57 @@ UINT   i = 0, k = 0;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_ccm_encrypt_calculate(VOID *crypto_metadata, NX_CRYPTO_CCM *ccm_metadata,
-                                                     UINT (*crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
-                                                     UCHAR *icv, UINT block_size)
+NX_CRYPTO_KEEP UINT _nx_crypto_ccm_encrypt_calculate (VOID * crypto_metadata,
+                                                      NX_CRYPTO_CCM * ccm_metadata,
+                                                      UINT (* crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
+                                                      UCHAR * icv,
+                                                      UINT block_size)
 {
-UCHAR *A = ccm_metadata -> nx_crypto_ccm_A;
-UINT i;
+    UCHAR * A = ccm_metadata->nx_crypto_ccm_A;
+    UINT    i;
 
 #if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE5_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || \
+    (1U == BSP_FEATURE_RSIP_SCE5_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) ||              \
+    (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) ||          \
+    (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) ||     \
     (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
     NX_CRYPTO_PARAMETER_NOT_USED(A);
     NX_CRYPTO_PARAMETER_NOT_USED(i);
     NX_CRYPTO_PARAMETER_NOT_USED(crypto_function);
+
     /* Check the block size.  */
     if (block_size != NX_CRYPTO_CCM_BLOCK_SIZE)
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
-    UINT ret = sce_nx_crypto_ccm_encrypt_final ((NX_CRYPTO_AES *) crypto_metadata, icv);
+    UINT ret = sce_nx_crypto_ccm_encrypt_final((NX_CRYPTO_AES *) crypto_metadata, icv);
+
     return ret;
 #else
-    /* Data authentication.  */
-    if (ccm_metadata -> nx_crypto_ccm_icv_length > 0)
-    {
 
+    /* Data authentication.  */
+    if (ccm_metadata->nx_crypto_ccm_icv_length > 0)
+    {
         /* The authentication tag T is the leftmost M bytes of the CBC-MAC value X(t + 1).  */
-        NX_CRYPTO_MEMCPY(icv, ccm_metadata -> nx_crypto_ccm_X, ccm_metadata -> nx_crypto_ccm_icv_length); /* Use case of memcpy is verified. */
+        NX_CRYPTO_MEMCPY(icv, ccm_metadata->nx_crypto_ccm_X, ccm_metadata->nx_crypto_ccm_icv_length); /* Use case of memcpy is verified. */
 
         /* Get encryption block X.  */
         A[15] = 0;
         crypto_function(crypto_metadata, A, A, block_size);
 
         /* Encrypt authentication tag.  */
-        for (i = 0; i < ccm_metadata -> nx_crypto_ccm_icv_length; i++)
+        for (i = 0; i < ccm_metadata->nx_crypto_ccm_icv_length; i++)
         {
             icv[i] = A[i] ^ icv[i];
         }
     }
 
-#ifdef NX_SECURE_KEY_CLEAR
+ #ifdef NX_SECURE_KEY_CLEAR
     NX_CRYPTO_MEMSET(ccm_metadata, 0, sizeof(NX_CRYPTO_CCM));
-#endif
+ #endif
 
-    return(NX_CRYPTO_SUCCESS);
+    return NX_CRYPTO_SUCCESS;
 #endif
 }
 
@@ -634,39 +675,40 @@ UINT i;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_ccm_decrypt_calculate(VOID *crypto_metadata, NX_CRYPTO_CCM *ccm_metadata,
-                                                     UINT (*crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
-                                                     UCHAR *icv, UINT block_size)
+NX_CRYPTO_KEEP UINT _nx_crypto_ccm_decrypt_calculate (VOID * crypto_metadata,
+                                                      NX_CRYPTO_CCM * ccm_metadata,
+                                                      UINT (* crypto_function)(VOID *, UCHAR *, UCHAR *, UINT),
+                                                      UCHAR * icv,
+                                                      UINT block_size)
 {
-UCHAR temp[NX_CRYPTO_CCM_BLOCK_SIZE];
-UINT i;
+    UCHAR temp[NX_CRYPTO_CCM_BLOCK_SIZE];
+    UINT  i;
 
     /* Check the block size.  */
     if (block_size != NX_CRYPTO_CCM_BLOCK_SIZE)
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
     /* Data authentication.  */
-    if (ccm_metadata -> nx_crypto_ccm_icv_length > 0)
+    if (ccm_metadata->nx_crypto_ccm_icv_length > 0)
     {
-
-        NX_CRYPTO_MEMCPY(temp, ccm_metadata -> nx_crypto_ccm_A, block_size); /* Use case of memcpy is verified. */
+        NX_CRYPTO_MEMCPY(temp, ccm_metadata->nx_crypto_ccm_A, block_size); /* Use case of memcpy is verified. */
         temp[15] = 0;
         crypto_function(crypto_metadata, temp, temp, block_size);
 
         /* Encrypt authentication tag.  */
-        for (i = 0; i < ccm_metadata -> nx_crypto_ccm_icv_length; i++)
+        for (i = 0; i < ccm_metadata->nx_crypto_ccm_icv_length; i++)
         {
             temp[i] = temp[i] ^ icv[i];
         }
 
         /* The authentication tag T is the leftmost M bytes of the CBC-MAC value X(t + 1).  */
-        if (NX_CRYPTO_MEMCMP(temp, ccm_metadata -> nx_crypto_ccm_X, ccm_metadata -> nx_crypto_ccm_icv_length))
+        if (NX_CRYPTO_MEMCMP(temp, ccm_metadata->nx_crypto_ccm_X, ccm_metadata->nx_crypto_ccm_icv_length))
         {
 
             /* Authentication failed.  */
-            return(NX_CRYPTO_AUTHENTICATION_FAILED);
+            return NX_CRYPTO_AUTHENTICATION_FAILED;
         }
     }
 
@@ -674,5 +716,5 @@ UINT i;
     NX_CRYPTO_MEMSET(ccm_metadata, 0, sizeof(NX_CRYPTO_CCM));
 #endif
 
-    return(NX_CRYPTO_SUCCESS);
+    return NX_CRYPTO_SUCCESS;
 }

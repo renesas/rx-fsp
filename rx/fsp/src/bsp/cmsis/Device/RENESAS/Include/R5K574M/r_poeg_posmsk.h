@@ -8,6 +8,14 @@
 #define R_POEG_POSMSK_H
 
 /* =========================================================================================================================== */
+/* ================                                Pos/Mask Peripheral Section                                ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup PosMask_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
 /* ================                                        R_GPT_POEG0                                        ================ */
 /* =========================================================================================================================== */
 
@@ -42,7 +50,7 @@
 #define R_GPT_POEG0_POEGG_IOCF_Msk        (0x2UL)        /*!< IOCF (Bitfield-Mask: 0x01)                            */
 #define R_GPT_POEG0_POEGG_PIDF_Pos        (0UL)          /*!< PIDF (Bit 0)                                          */
 #define R_GPT_POEG0_POEGG_PIDF_Msk        (0x1UL)        /*!< PIDF (Bitfield-Mask: 0x01)                            */
-/* ========================================================  POEGPICR  ======================================================= */
+/* =======================================================  POEGPICR  ======================================================== */
 #define R_GPT_POEG0_POEGPICR_NFEN_Pos     (28UL)         /*!< NFEN (Bit 28)                                         */
 #define R_GPT_POEG0_POEGPICR_NFEN_Msk     (0x10000000UL) /*!< NFEN (Bitfield-Mask: 0x01)                            */
 #define R_GPT_POEG0_POEGPICR_NFCS_Pos     (24UL)         /*!< NFCS (Bit 24)                                         */
@@ -59,5 +67,7 @@
 #define R_GPT_POEG0_POEGPICR_PIDE_Msk     (0x10UL)       /*!< PIDE (Bitfield-Mask: 0x01)                            */
 #define R_GPT_POEG0_POEGPICR_PIDF_Pos     (0UL)          /*!< PIDF (Bit 0)                                          */
 #define R_GPT_POEG0_POEGPICR_PIDF_Msk     (0x1UL)        /*!< PIDF (Bitfield-Mask: 0x01)                            */
+
+/** @} */ /* End of group PosMask_peripherals */
 
 #endif /* R_POEG_POSMSK_H */

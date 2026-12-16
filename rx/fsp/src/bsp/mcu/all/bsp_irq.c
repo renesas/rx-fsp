@@ -333,17 +333,8 @@ void bsp_irq_cfg (void)
 #if BSP_PZ_SECURE_BUILD
     uint32_t   icu0sar_register[BSP_ICU0SAR_REGISTER_NUM] = {0};
     uint32_t * p_icu0sar = (uint32_t *) &R_CPSCU->ICU0SAR0;
-#endif
 
-    /* Enable selectable interrupts */
-    bsp_selectable_irq_cfg();
-
-    /* Enable all group interrupts */
-    bsp_group_irq_cfg();
-
-    g_current_isr_number = BSP_IRQ_DISABLED;
-#if BSP_PZ_SECURE_BUILD
-    for (uint8_t irq = 0; irq < BSP_ICU_VECTOR_MAX_ENTRIES - 1; irq++)
+    for (uint16_t irq = 0; irq < BSP_ICU_VECTOR_MAX_ENTRIES; irq++)
     {
         /* Set as Secure if a valid handler is registered in Secure vector or Secure group IRQ. */
         if ((g_vector_table[irq] != Reserved_Isr) && (g_vector_table[irq] != NULL))
@@ -351,8 +342,8 @@ void bsp_irq_cfg (void)
             icu0sar_register[irq / BSP_ICU0SAR_REGISTER_SIZE] |= (0x1UL << (irq % BSP_ICU0SAR_REGISTER_SIZE));
 
             /* If IPR is different bit, also set this as Secure attribute. */
-            uint8_t ipr = bsp_get_interrupt_priority(irq);
-            if (ipr != irq)
+            uint8_t ipr = bsp_get_interrupt_priority((uint8_t) (irq & UINT8_MAX));
+            if (ipr != (uint8_t) (irq & UINT8_MAX))
             {
                 icu0sar_register[ipr / BSP_ICU0SAR_REGISTER_SIZE] |= (0x1UL << (ipr % BSP_ICU0SAR_REGISTER_SIZE));
             }
@@ -370,6 +361,14 @@ void bsp_irq_cfg (void)
     /* Reenable PRCR for SARs. */
     R_BSP_RegisterProtectEnable(BSP_REG_PROTECT_SAR);
 #endif
+
+    /* Enable selectable interrupts */
+    bsp_selectable_irq_cfg();
+
+    /* Enable all group interrupts */
+    bsp_group_irq_cfg();
+
+    g_current_isr_number = BSP_IRQ_DISABLED;
 
     /* Enable interrupts */
     __SETPSW_I();

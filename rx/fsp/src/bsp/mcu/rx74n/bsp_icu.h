@@ -742,7 +742,7 @@ typedef enum e_icu_event_rx74n
 /** Which interrupts can have callbacks registered. */
 typedef enum e_bsp_grp_irq_rx74n
 {
-#if !_RX_PZ_NONSECURE
+#if !defined(_RX_PZ_NONSECURE)
     BSP_GRP_IRQ_IL0 = ICU_EVENT_FIXED_ICU_GROUPIL0,
     BSP_GRP_IRQ_BL0 = ICU_EVENT_FIXED_ICU_GROUPBL0,
     BSP_GRP_IRQ_BL1 = ICU_EVENT_FIXED_ICU_GROUPBL1,
@@ -797,7 +797,10 @@ __STATIC_INLINE void bsp_set_selectable_irq_cfg (uint16_t * const               
 {
     for (uint32_t i = 0; i < size; i++)
     {
-        p_base_addr[i] = (uint16_t) p_selectable_irq_table[i];
+        if (ICU_EVENT_NONE != (icu_event_t) p_selectable_irq_table[i])
+        {
+            p_base_addr[i] = (uint16_t) p_selectable_irq_table[i];
+        }
     }
 }
 

@@ -57,6 +57,9 @@
 /* DTC Control Register RRS Disable value. */
 #define DTC_PRV_RRS_DISABLE           (0x08)
 
+/* DTC Security Attribution Register */
+#define DTC_PRV_DTCSAR_DTCSTSA        (R_CPSCU->DTCSAR_b.SADTC0)
+
 /***********************************************************************************************************************
  * Private function prototypes
  **********************************************************************************************************************/

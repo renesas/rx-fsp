@@ -94,6 +94,28 @@ typedef union
     } bit;
 } sdhi_event_t;
 
+/** SDHI clock division ratio options. */
+typedef enum e_sdhi_clock_div
+{
+    SDHI_CLOCK_DIV_AUTO = 0xFFFFFFFF,  ///< Automatically calculate optimal clock divider based on card type and standard limits
+    SDHI_CLOCK_DIV_1    = 0xFF,        ///< PCLK / 1
+    SDHI_CLOCK_DIV_2    = 0x00,        ///< PCLK / 2
+    SDHI_CLOCK_DIV_4    = 1 << 0,      ///< PCLK / 4
+    SDHI_CLOCK_DIV_8    = 1 << 1,      ///< PCLK / 8
+    SDHI_CLOCK_DIV_16   = 1 << 2,      ///< PCLK / 16
+    SDHI_CLOCK_DIV_32   = 1 << 3,      ///< PCLK / 32
+    SDHI_CLOCK_DIV_64   = 1 << 4,      ///< PCLK / 64
+    SDHI_CLOCK_DIV_128  = 1 << 5,      ///< PCLK / 128
+    SDHI_CLOCK_DIV_256  = 1 << 6,      ///< PCLK / 256
+    SDHI_CLOCK_DIV_512  = 1 << 7,      ///< PCLK / 512
+} sdhi_clock_div_t;
+
+/** SDHI extended configuration. */
+typedef struct st_sdhi_extended_cfg
+{
+    sdhi_clock_div_t clock_div;        ///< SDHI clock division ratio
+} sdhi_extended_cfg_t;
+
 /** SDMMC instance control block.  This is private to the FSP and should not be used or modified by the application. */
 typedef struct st_sdmmc_instance_ctrl
 {

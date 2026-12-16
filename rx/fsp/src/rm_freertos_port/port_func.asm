@@ -130,9 +130,10 @@ _vSwitchContextISR:
 ;    /* Ensure the interrupt mask is set to the syscall priority while the kernel
 ;     * structures are being accessed. */
     MOV.L  #_g_configMAX_SYSCALL_INTERRUPT_PRIORITY, R4
+    MOV.L  [R4], R4
     MVFC   PSW, R5
     SHLL   #24, R4
-    AND    #-0F000001H, R5
+    AND    #-1F000001H, R5
     OR     R4, R5
     MVTC   R5, PSW
 
@@ -142,9 +143,10 @@ _vSwitchContextISR:
 
 ;    /* Reset the interrupt mask as no more data structure access is required. */
     MOV.L  #_g_configKERNEL_INTERRUPT_PRIORITY, R4
+    MOV.L  [R4], R4
     MVFC   PSW, R5
     SHLL   #24, R4
-    AND    #-0F000001H, R5
+    AND    #-1F000001H, R5
     OR     R4, R5
     MVTC   R5, PSW
 
@@ -223,7 +225,7 @@ _vPortSetInterruptPriority:
     PUSH.L R5
     MVFC   PSW, R5
     SHLL   #24, R1
-    AND    #-0F000001H, R5
+    AND    #-1F000001H, R5
     OR     R1, R5
     MVTC   R5, PSW
     POP    R5

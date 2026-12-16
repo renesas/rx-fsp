@@ -509,8 +509,9 @@ void r_pcif_phc_main_process (timer_callback_args_t * args)
 
         if (NULL != p_instance_ctrl)
         {
-            /* Get status, mask out non-error statuses */
-            uint32_t phcsr = p_instance_ctrl->p_reg->PHCSR & PCIF_PRV_PHCSR_ERROR_MASK;
+            /* Get status, mask out non-error statuses and disabled error flags */
+            uint32_t error_mask = (p_instance_ctrl->p_reg->PHCSER & PCIF_PRV_PHCSR_ERROR_MASK);
+            uint32_t phcsr      = p_instance_ctrl->p_reg->PHCSR & error_mask;
 
             /* Set errors */
             pcif_error_t event = (pcif_error_t) (phcsr);
@@ -608,10 +609,10 @@ static void r_pcif_hw_initialize (pcif_instance_ctrl_t * const p_instance_ctrl, 
         p_reg->PHCPERIODR = (uint32_t) (p_extend->carrier_period_counts << R_PCIF0_PHCPERIODR_PHCPERIOD_Pos);
 
         /* Set error enable */
-        p_reg->PHCSER = (uint32_t) (p_extend->error_carrier_period_enable << R_PCIF0_PHCSCR_PHCCEESC_Pos) |
-                        (uint32_t) (p_extend->error_edge_count_enable << R_PCIF0_PHCSCR_PHCIECESC_Pos) |
-                        (uint32_t) (p_extend->error_edge_count_overflow_enable << R_PCIF0_PHCSCR_PHCIECOESC_Pos) |
-                        (uint32_t) (p_extend->error_old_edge_count_enable << R_PCIF0_PHCSCR_PHCOECUESC_Pos);
+        p_reg->PHCSER = (uint32_t) (p_extend->error_carrier_period_enable << R_PCIF0_PHCSER_PHCCEESE_Pos) |
+                        (uint32_t) (p_extend->error_edge_count_enable << R_PCIF0_PHCSER_PHCIECESE_Pos) |
+                        (uint32_t) (p_extend->error_edge_count_overflow_enable << R_PCIF0_PHCSER_PHCIECOESE_Pos) |
+                        (uint32_t) (p_extend->error_old_edge_count_enable << R_PCIF0_PHCSER_PHCOECUESE_Pos);
 
         /* Set position */
         pcif_phc_counter_info_t * p_init_counter_data = p_extend->p_init_counter_data;

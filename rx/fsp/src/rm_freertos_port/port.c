@@ -340,7 +340,7 @@ StackType_t * pxPortInitialiseStack (StackType_t  * pxTopOfStack,
                                      TaskFunction_t pxCode,
                                      void         * pvParameters)
 #else
-StackType_t * pxPortInitialiseStack (StackType_t * pxTopOfStack, TaskFunction_t pxCode, void * pvParameters)
+StackType_t * pxPortInitialiseStack(StackType_t * pxTopOfStack, TaskFunction_t pxCode, void * pvParameters)
 #endif
 {
     /* R0 is not included as it is the stack pointer. */
@@ -540,7 +540,7 @@ void vPortSetInterruptPriority (uint32_t ulNewIPL __attribute__((unused)))
         "PUSH   R5                  \n"
         "MVFC   PSW, R5             \n"
         "SHLL   #24, R1             \n"
-        "AND    #-0F000001H, R5     \n"
+        "AND    #-1F000001H, R5     \n"
         "OR     R1, R5              \n"
         "MVTC   R5, PSW             \n"
         "POP    R5                  \n"

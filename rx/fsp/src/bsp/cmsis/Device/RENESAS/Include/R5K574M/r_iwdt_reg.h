@@ -8,6 +8,14 @@
 #define R_IWDT_REG_H
 
 /* =========================================================================================================================== */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
 /* ================                                          R_IWDT                                           ================ */
 /* =========================================================================================================================== */
 
@@ -31,13 +39,13 @@ typedef struct                         /*!< (@ 0x87802200) R_IWDT Structure     
             __IOM uint16_t RPSS : 2;   /*!< [13..12] Window Start Position Select                                     */
             uint16_t            : 2;
             __IOM uint16_t RPES : 2;   /*!< [9..8] Window End Position Select                                         */
-            __IOM uint16_t CKS  : 4;   /*!< [7..4] Clock Division Ratio Select                                        */
+            __IOM uint16_t CKS  : 4;   /*!< [7..4] Clock Divide Ratio Select                                          */
             uint16_t            : 2;
             __IOM uint16_t TOPS : 2;   /*!< [1..0] Timeout Period Select                                              */
 #else
             __IOM uint16_t TOPS : 2;   /*!< [1..0] Timeout Period Select                                              */
             uint16_t            : 2;
-            __IOM uint16_t CKS  : 4;   /*!< [7..4] Clock Division Ratio Select                                        */
+            __IOM uint16_t CKS  : 4;   /*!< [7..4] Clock Divide Ratio Select                                          */
             __IOM uint16_t RPES : 2;   /*!< [9..8] Window End Position Select                                         */
             uint16_t            : 2;
             __IOM uint16_t RPSS : 2;   /*!< [13..12] Window Start Position Select                                     */
@@ -100,4 +108,6 @@ typedef struct                         /*!< (@ 0x87802200) R_IWDT Structure     
     __IM uint16_t RESERVED3;
 } R_IWDT_Type;                         /*!< Size = 12 (0xc)                                                           */
 
-#endif                                 /* R_IWDT_REG_H */
+/** @} */ /* End of group Device_Peripheral_peripherals */
+
+#endif /* R_IWDT_REG_H */

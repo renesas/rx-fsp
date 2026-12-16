@@ -8,16 +8,24 @@
 #define R_CRC_POSMSK_H
 
 /* =========================================================================================================================== */
+/* ================                                Pos/Mask Peripheral Section                                ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup PosMask_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
 /* ================                                           R_CRC                                           ================ */
 /* =========================================================================================================================== */
 
-/* =========================================================  CRCCR  ========================================================= */
-#define R_CRC_CRCCR0_DORCLR_Pos          (7UL)          /*!< DORCLR (Bit 7)                                        */
-#define R_CRC_CRCCR0_DORCLR_Msk          (0x80UL)       /*!< DORCLR (Bitfield-Mask: 0x01)                          */
-#define R_CRC_CRCCR0_LMS_Pos             (6UL)          /*!< LMS (Bit 6)                                           */
-#define R_CRC_CRCCR0_LMS_Msk             (0x40UL)       /*!< LMS (Bitfield-Mask: 0x01)                             */
-#define R_CRC_CRCCR0_GPS_Pos             (0UL)          /*!< GPS (Bit 0)                                           */
-#define R_CRC_CRCCR0_GPS_Msk             (0x7UL)        /*!< GPS (Bitfield-Mask: 0x07)                             */
+/* =========================================================  CRCCR0  ========================================================= */
+#define R_CRC_CRCCR0_DORCLR_Pos           (7UL)          /*!< DORCLR (Bit 7)                                        */
+#define R_CRC_CRCCR0_DORCLR_Msk           (0x80UL)       /*!< DORCLR (Bitfield-Mask: 0x01)                          */
+#define R_CRC_CRCCR0_LMS_Pos              (6UL)          /*!< LMS (Bit 6)                                           */
+#define R_CRC_CRCCR0_LMS_Msk              (0x40UL)       /*!< LMS (Bitfield-Mask: 0x01)                             */
+#define R_CRC_CRCCR0_GPS_Pos              (0UL)          /*!< GPS (Bit 0)                                           */
+#define R_CRC_CRCCR0_GPS_Msk              (0x7UL)        /*!< GPS (Bitfield-Mask: 0x07)                             */
 /* ========================================================  CRCDIR  ========================================================= */
 #define R_CRC_CRCDIR_CRCDIR_Pos          (0UL)          /*!< CRCDIR (Bit 0)                                        */
 #define R_CRC_CRCDIR_CRCDIR_Msk          (0xffffffffUL) /*!< CRCDIR (Bitfield-Mask: 0xffffffff)                    */
@@ -33,5 +41,7 @@
 /* =======================================================  CRCDOR_BY  ======================================================= */
 #define R_CRC_CRCDOR_BY_CRCDOR_BY_Pos    (0UL)          /*!< CRCDOR_BY (Bit 0)                                     */
 #define R_CRC_CRCDOR_BY_CRCDOR_BY_Msk    (0xffUL)       /*!< CRCDOR_BY (Bitfield-Mask: 0xff)                       */
+
+/** @} */ /* End of group PosMask_peripherals */
 
 #endif /* R_CRC_POSMSK_H */

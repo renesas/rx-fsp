@@ -1,21 +1,20 @@
 /**************************************************************************/
+
 /* This file is a copy of the nx_crypto_aes.c file from NetX Duo          */
 /* It has been modified to work with Renesas Secure Crypto Engine.        */
 /*  \file nx_crypto_aes_alt.c                                             */
 /**************************************************************************/
 
-
-/**************************************************************************/
-/*                                                                        */
-/*       Copyright (c) Microsoft Corporation. All rights reserved.        */
-/*                                                                        */
-/*       This software is licensed under the Microsoft Software License   */
-/*       Terms for Microsoft Azure RTOS. Full text of the license can be  */
-/*       found in the LICENSE file at https://aka.ms/AzureRTOS_EULA       */
-/*       and in the root directory of this software.                      */
-/*                                                                        */
-/**************************************************************************/
-
+/***************************************************************************
+ * Copyright (c) 2024 Microsoft Corporation
+ * Copyright (c) 2025-present Eclipse ThreadX Contributors
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the MIT License which is available at
+ * https://opensource.org/licenses/MIT.
+ *
+ * SPDX-License-Identifier: MIT
+ **************************************************************************/
 
 /**************************************************************************/
 /**************************************************************************/
@@ -27,22 +26,22 @@
 /**************************************************************************/
 /**************************************************************************/
 
-
 /* Include necessary system files.  */
 #include "rm_netx_secure_crypto.h"
 #include "nx_crypto_aes.h"
 #include "nx_crypto_xcbc_mac.h"
 #if (0U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT)
-  #if !defined(NX_CRYPTO_LITTLE_ENDIAN)
+ #if !defined(NX_CRYPTO_LITTLE_ENDIAN)
+
 /*
-    Encryption table for BIG ENDIAN architecture.
-
-    Lookup table for computing the MixColumns() Transformation with SubBytes applied to input value S.
-    Each entry of this table represents the result of {02} dot S[x,c] | {01} dot S[x,c] | {01} dot S[x,c] | {03} dot S[x,c]. See Equation
-    5.6 on page 18 AES specification(Pub 197)
-
-    The most significant byte is the result of {02} dot S, and the least significant byte is the result
-    of {03} dot S[x,c].
+ *  Encryption table for BIG ENDIAN architecture.
+ *
+ *  Lookup table for computing the MixColumns() Transformation with SubBytes applied to input value S.
+ *  Each entry of this table represents the result of {02} dot S[x,c] | {01} dot S[x,c] | {01} dot S[x,c] | {03} dot S[x,c]. See Equation
+ *  5.6 on page 18 AES specification(Pub 197)
+ *
+ *  The most significant byte is the result of {02} dot S, and the least significant byte is the result
+ *  of {03} dot S[x,c].
  */
 NX_CRYPTO_AES_TABLE ULONG aes_encryption_table[256] =
 {
@@ -80,17 +79,16 @@ NX_CRYPTO_AES_TABLE ULONG aes_encryption_table[256] =
     0x824141c3, 0x299999b0, 0x5a2d2d77, 0x1e0f0f11, 0x7bb0b0cb, 0xa85454fc, 0x6dbbbbd6, 0x2c16163a
 };
 
-
 /*
-   Decryption table for LITTLE ENDIAN architecture.
-
-   Lookup table for computing the InvMixColumns() Transformation with InvSubBytes applied to input
-   value S.  Each entry of this table represents
-   the result of {0e} dot S[x,c] | {09} dot S[x,c] | {0d} dot S[x,c] | {0b} dot S[x,c]. See Equation
-   5.10 on page 23 AES specification(Pub 197)
-
-   The most significant byte is the result of {0e} dot S, and the least significant byte is the result
-   of {0b} dot S[x,c].
+ * Decryption table for LITTLE ENDIAN architecture.
+ *
+ * Lookup table for computing the InvMixColumns() Transformation with InvSubBytes applied to input
+ * value S.  Each entry of this table represents
+ * the result of {0e} dot S[x,c] | {09} dot S[x,c] | {0d} dot S[x,c] | {0b} dot S[x,c]. See Equation
+ * 5.10 on page 23 AES specification(Pub 197)
+ *
+ * The most significant byte is the result of {0e} dot S, and the least significant byte is the result
+ * of {0b} dot S[x,c].
  */
 NX_CRYPTO_AES_TABLE ULONG aes_decryption_table[256] =
 {
@@ -129,13 +127,13 @@ NX_CRYPTO_AES_TABLE ULONG aes_decryption_table[256] =
 };
 
 /*
-    Inverse Mix Table for LITTLE ENDIAN architecture.
-    Lookup table for computing the InvMixColumns() Transformation.  Each entry of this table represents
-    the result of {0e} dot S[x,c] | {09} dot S[x,c] | {0d} dot S[x,c] | {0b} dot S[x,c]. See Equation
-    5.10 on page 23 AES specification(Pub 197)
-
-    The most significant byte is the result of {0e} dot S, and the least significant byte is the result
-    of {0b} dot S[x,c].
+ *  Inverse Mix Table for LITTLE ENDIAN architecture.
+ *  Lookup table for computing the InvMixColumns() Transformation.  Each entry of this table represents
+ *  the result of {0e} dot S[x,c] | {09} dot S[x,c] | {0d} dot S[x,c] | {0b} dot S[x,c]. See Equation
+ *  5.10 on page 23 AES specification(Pub 197)
+ *
+ *  The most significant byte is the result of {0e} dot S, and the least significant byte is the result
+ *  of {0b} dot S[x,c].
  */
 NX_CRYPTO_AES_TABLE ULONG aes_inv_mix_table[256] =
 {
@@ -173,17 +171,17 @@ NX_CRYPTO_AES_TABLE ULONG aes_inv_mix_table[256] =
     0xa779b492, 0xa970b999, 0xbb6bae84, 0xb562a38f, 0x9f5d80be, 0x91548db5, 0x834f9aa8, 0x8d4697a3
 };
 
-  #else
+ #else
 
 /*
-    Encryption table for LITTLE ENDIAN architecture.
-
-    Lookup table for computing the MixColumns() Transformation with SubBytes applied to input value S.
-    Each entry of this table represents the result of {02} dot S[x,c] | {01} dot S[x,c] | {01} dot S[x,c] | {03} dot S[x,c]. See Equation
-    5.6 on page 18 AES specification(Pub 197)
-
-    The most significant byte is the result of {02} dot S, and the least significant byte is the result
-    of {03} dot S[x,c].
+ *  Encryption table for LITTLE ENDIAN architecture.
+ *
+ *  Lookup table for computing the MixColumns() Transformation with SubBytes applied to input value S.
+ *  Each entry of this table represents the result of {02} dot S[x,c] | {01} dot S[x,c] | {01} dot S[x,c] | {03} dot S[x,c]. See Equation
+ *  5.6 on page 18 AES specification(Pub 197)
+ *
+ *  The most significant byte is the result of {02} dot S, and the least significant byte is the result
+ *  of {03} dot S[x,c].
  */
 
 NX_CRYPTO_AES_TABLE ULONG aes_encryption_table[256] =
@@ -223,15 +221,15 @@ NX_CRYPTO_AES_TABLE ULONG aes_encryption_table[256] =
 };
 
 /*
-   Decryption table for LITTLE ENDIAN architecture.
-
-   Lookup table for computing the InvMixColumns() Transformation with InvSubBytes applied to input
-   value S.  Each entry of this table represents
-   the result of {0e} dot S[x,c] | {09} dot S[x,c] | {0d} dot S[x,c] | {0b} dot S[x,c]. See Equation
-   5.10 on page 23 AES specification(Pub 197)
-
-   The most significant byte is the result of {0e} dot S, and the least significant byte is the result
-   of {0b} dot S[x,c].
+ * Decryption table for LITTLE ENDIAN architecture.
+ *
+ * Lookup table for computing the InvMixColumns() Transformation with InvSubBytes applied to input
+ * value S.  Each entry of this table represents
+ * the result of {0e} dot S[x,c] | {09} dot S[x,c] | {0d} dot S[x,c] | {0b} dot S[x,c]. See Equation
+ * 5.10 on page 23 AES specification(Pub 197)
+ *
+ * The most significant byte is the result of {0e} dot S, and the least significant byte is the result
+ * of {0b} dot S[x,c].
  */
 NX_CRYPTO_AES_TABLE ULONG aes_decryption_table[256] =
 {
@@ -270,13 +268,13 @@ NX_CRYPTO_AES_TABLE ULONG aes_decryption_table[256] =
 };
 
 /*
-    Inverse Mix Table for LITTLE ENDIAN architecture.
-    Lookup table for computing the InvMixColumns() Transformation.  Each entry of this table represents
-    the result of {0e} dot S[x,c] | {09} dot S[x,c] | {0d} dot S[x,c] | {0b} dot S[x,c]. See Equation
-    5.10 on page 23 AES specification(Pub 197)
-
-    The most significant byte is the result of {0e} dot S, and the least significant byte is the result
-    of {0b} dot S[x,c].
+ *  Inverse Mix Table for LITTLE ENDIAN architecture.
+ *  Lookup table for computing the InvMixColumns() Transformation.  Each entry of this table represents
+ *  the result of {0e} dot S[x,c] | {09} dot S[x,c] | {0d} dot S[x,c] | {0b} dot S[x,c]. See Equation
+ *  5.10 on page 23 AES specification(Pub 197)
+ *
+ *  The most significant byte is the result of {0e} dot S, and the least significant byte is the result
+ *  of {0b} dot S[x,c].
  */
 
 NX_CRYPTO_AES_TABLE ULONG aes_inv_mix_table[256] =
@@ -315,8 +313,7 @@ NX_CRYPTO_AES_TABLE ULONG aes_inv_mix_table[256] =
     0x92b479a7, 0x99b970a9, 0x84ae6bbb, 0x8fa362b5, 0xbe805d9f, 0xb58d5491, 0xa89a4f83, 0xa397468d
 };
 
-
-  #endif
+ #endif
 
 /* S-Box.  Refer to figure 7 on page 16,  AES specification(Pub 197) */
 NX_CRYPTO_AES_TABLE UCHAR sub_bytes_sbox[] =
@@ -360,59 +357,59 @@ NX_CRYPTO_AES_TABLE UCHAR inverse_sub_bytes_sbox[] =
     0x17, 0x2b, 0x04, 0x7e, 0xba, 0x77, 0xd6, 0x26, 0xe1, 0x69, 0x14, 0x63, 0x55, 0x21, 0x0c, 0x7d
 };
 
-
 /* Rcon array, used for key expansion.  Refer to Appendix A on page 27,  AES specification(Pub 197) */
 NX_CRYPTO_AES_TABLE UCHAR aes_rcon_array[] = {0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1b, 0x36};
 #endif
+
 /* This array is generated using the nx_crypto_aes_multiply function, as powers of x in the
-   AES polynomial field. The array is shifted such that the indexes line up so that x**1 is
-   at index 1. The powers of x are cyclical, so the element at index 0 is actually x**255. */
+ * AES polynomial field. The array is shifted such that the indexes line up so that x**1 is
+ * at index 1. The powers of x are cyclical, so the element at index 0 is actually x**255. */
+
 /* For Little endian */
 #ifdef NX_CRYPTO_LITTLE_ENDIAN
-#define LEFT_ROTATE8(val)     (((val) >> 8) | ((val) << 24))
-#define LEFT_ROTATE16(val)    (((val) >> 16) | ((val) << 16))
-#define LEFT_ROTATE24(val)    (((val) >> 24) | ((val) << 8))
-#define SET_MSB_BYTE(val)     ((UINT)(val))
-#define SET_2ND_BYTE(val)     ((UINT)(val) << 8)
-#define SET_3RD_BYTE(val)     ((UINT)(val) << 16)
-#define SET_LSB_BYTE(val)     ((UINT)(val) << 24)
-#define EXTRACT_MSB_BYTE(val) ((val) & 0xFF)
-#define EXTRACT_2ND_BYTE(val) (((val) >> 8) & 0xFF)
-#define EXTRACT_3RD_BYTE(val) (((val) >> 16) & 0xFF)
-#define EXTRACT_LSB_BYTE(val) ((val) >> 24)
+ #define LEFT_ROTATE8(val)        (((val) >> 8) | ((val) << 24))
+ #define LEFT_ROTATE16(val)       (((val) >> 16) | ((val) << 16))
+ #define LEFT_ROTATE24(val)       (((val) >> 24) | ((val) << 8))
+ #define SET_MSB_BYTE(val)        ((UINT) (val))
+ #define SET_2ND_BYTE(val)        ((UINT) (val) << 8)
+ #define SET_3RD_BYTE(val)        ((UINT) (val) << 16)
+ #define SET_LSB_BYTE(val)        ((UINT) (val) << 24)
+ #define EXTRACT_MSB_BYTE(val)    ((val) & 0xFF)
+ #define EXTRACT_2ND_BYTE(val)    (((val) >> 8) & 0xFF)
+ #define EXTRACT_3RD_BYTE(val)    (((val) >> 16) & 0xFF)
+ #define EXTRACT_LSB_BYTE(val)    ((val) >> 24)
 
-#define SWAP_ENDIAN(val)      ((((val) & 0xFF000000) >> 24) | (((val) & 0x00FF0000) >> 8) | (((val) & 0x0000FF00) << 8) | (((val) & 0x000000FF) << 24))
-
-
+ #define SWAP_ENDIAN(val)         ((((val) & 0xFF000000) >> 24) | (((val) & 0x00FF0000) >> 8) | \
+                                   (((val) & 0x0000FF00) << 8) | (((val) & 0x000000FF) << 24))
 
 /* End of for little endian */
 /* For Big Endian */
 #else
-#define LEFT_ROTATE8(val)     (((val) << 8) | ((val) >> 24))
-#define LEFT_ROTATE16(val)    (((val) >> 16) | ((val) << 16))
-#define LEFT_ROTATE24(val)    (((val) << 24) | ((val) >> 8))
+ #define LEFT_ROTATE8(val)        (((val) << 8) | ((val) >> 24))
+ #define LEFT_ROTATE16(val)       (((val) >> 16) | ((val) << 16))
+ #define LEFT_ROTATE24(val)       (((val) << 24) | ((val) >> 8))
 
-#define SET_MSB_BYTE(val)     ((val) << 24)
-#define SET_2ND_BYTE(val)     ((val) << 16)
-#define SET_3RD_BYTE(val)     ((val) << 8)
-#define SET_LSB_BYTE(val)     ((UINT)(val))
-#define EXTRACT_MSB_BYTE(val) ((val) >> 24)
-#define EXTRACT_2ND_BYTE(val) (((val) >> 16) & 0xFF)
-#define EXTRACT_3RD_BYTE(val) (((val) >> 8) & 0xFF)
-#define EXTRACT_LSB_BYTE(val) ((val) & 0xFF)
+ #define SET_MSB_BYTE(val)        ((val) << 24)
+ #define SET_2ND_BYTE(val)        ((val) << 16)
+ #define SET_3RD_BYTE(val)        ((val) << 8)
+ #define SET_LSB_BYTE(val)        ((UINT) (val))
+ #define EXTRACT_MSB_BYTE(val)    ((val) >> 24)
+ #define EXTRACT_2ND_BYTE(val)    (((val) >> 16) & 0xFF)
+ #define EXTRACT_3RD_BYTE(val)    (((val) >> 8) & 0xFF)
+ #define EXTRACT_LSB_BYTE(val)    ((val) & 0xFF)
 
 #endif
 
 #ifdef NX_CRYPTO_SELF_TEST
 extern UINT _nx_crypto_library_state;
-#endif /* NX_CRYPTO_SELF_TEST */
+#endif                                 /* NX_CRYPTO_SELF_TEST */
 
 /**************************************************************************/
 /* Utility routines                                                       */
 /**************************************************************************/
 
-
 #if (0U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT)
+
 /**************************************************************************/
 /*                                                                        */
 /*  FUNCTION                                               RELEASE        */
@@ -460,16 +457,15 @@ extern UINT _nx_crypto_library_state;
 /*                                            resulting in version 6.1.7  */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_aes_add_round_key(NX_CRYPTO_AES *aes_ptr, UINT *round_key)
+NX_CRYPTO_KEEP static VOID _nx_crypto_aes_add_round_key (NX_CRYPTO_AES * aes_ptr, UINT * round_key)
 {
-UINT i;
+    UINT i;
 
     for (i = 0; i < 4; ++i)
     {
-        aes_ptr -> nx_crypto_aes_state[i] ^= round_key[i];
+        aes_ptr->nx_crypto_aes_state[i] ^= round_key[i];
     }
 }
-
 
 /**************************************************************************/
 /* Encryption routines                                                    */
@@ -518,23 +514,21 @@ UINT i;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_aes_sub_shift_roundkey(NX_CRYPTO_AES *aes_ptr, UINT *round_key)
+NX_CRYPTO_KEEP static VOID _nx_crypto_aes_sub_shift_roundkey (NX_CRYPTO_AES * aes_ptr, UINT * round_key)
 {
 /*
-   S00    S04    S08    S12          S00    S04    S08    S12
-
-   S01    S05    S09    S13          S05    S09    S13    S01
-                              --->
-   S02    S06    S10    S14          S10    S14    S02    S06
-
-   S03    S07    S11    S15          S15    S03    S07    S11
+ * S00    S04    S08    S12          S00    S04    S08    S12
+ *
+ * S01    S05    S09    S13          S05    S09    S13    S01
+ *                            --->
+ * S02    S06    S10    S14          S10    S14    S02    S06
+ *
+ * S03    S07    S11    S15          S15    S03    S07    S11
  */
+    UINT    S0, S1, S2, S3;
+    UCHAR * S;
 
-
-UINT   S0, S1, S2, S3;
-UCHAR *S;
-
-    S = (UCHAR *)aes_ptr -> nx_crypto_aes_state;
+    S = (UCHAR *) aes_ptr->nx_crypto_aes_state;
 
     S0 = ((SET_MSB_BYTE(sub_bytes_sbox[S[0]])) |
           (SET_2ND_BYTE(sub_bytes_sbox[S[5]])) |
@@ -556,14 +550,14 @@ UCHAR *S;
           (SET_3RD_BYTE(sub_bytes_sbox[S[06]])) |
           (SET_LSB_BYTE(sub_bytes_sbox[S[11]]))) ^ round_key[3];
 
-    aes_ptr -> nx_crypto_aes_state[0] = S0;
-    aes_ptr -> nx_crypto_aes_state[1] = S1;
-    aes_ptr -> nx_crypto_aes_state[2] = S2;
-    aes_ptr -> nx_crypto_aes_state[3] = S3;
+    aes_ptr->nx_crypto_aes_state[0] = S0;
+    aes_ptr->nx_crypto_aes_state[1] = S1;
+    aes_ptr->nx_crypto_aes_state[2] = S2;
+    aes_ptr->nx_crypto_aes_state[3] = S3;
 
-#ifdef NX_SECURE_KEY_CLEAR
+ #ifdef NX_SECURE_KEY_CLEAR
     S0 = 0; S1 = 0; S2 = 0; S3 = 0;
-#endif /* NX_SECURE_KEY_CLEAR  */
+ #endif                                /* NX_SECURE_KEY_CLEAR  */
 }
 
 /**************************************************************************/
@@ -610,23 +604,21 @@ UCHAR *S;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_aes_inv_sub_shift_roundkey(NX_CRYPTO_AES *aes_ptr, UINT *round_key)
+NX_CRYPTO_KEEP static VOID _nx_crypto_aes_inv_sub_shift_roundkey (NX_CRYPTO_AES * aes_ptr, UINT * round_key)
 {
 /*
-   S00    S04    S08    S12          S00    S04    S08    S12
-
-   S01    S05    S09    S13          S13    S01    S05    S09
-                              --->
-   S02    S06    S10    S14          S10    S14    S02    S06
-
-   S03    S07    S11    S15          S07    S11    S15    S03
+ * S00    S04    S08    S12          S00    S04    S08    S12
+ *
+ * S01    S05    S09    S13          S13    S01    S05    S09
+ *                            --->
+ * S02    S06    S10    S14          S10    S14    S02    S06
+ *
+ * S03    S07    S11    S15          S07    S11    S15    S03
  */
+    UINT    S0, S1, S2, S3;
+    UCHAR * S;
 
-
-UINT   S0, S1, S2, S3;
-UCHAR *S;
-
-    S = (UCHAR *)aes_ptr -> nx_crypto_aes_state;
+    S = (UCHAR *) aes_ptr->nx_crypto_aes_state;
 
     S0 = ((SET_MSB_BYTE(inverse_sub_bytes_sbox[S[0]])) |
           (SET_2ND_BYTE(inverse_sub_bytes_sbox[S[13]])) |
@@ -648,36 +640,33 @@ UCHAR *S;
           (SET_3RD_BYTE(inverse_sub_bytes_sbox[S[6]])) |
           (SET_LSB_BYTE(inverse_sub_bytes_sbox[S[3]]))) ^ round_key[3];
 
+    aes_ptr->nx_crypto_aes_state[0] = S0;
+    aes_ptr->nx_crypto_aes_state[1] = S1;
+    aes_ptr->nx_crypto_aes_state[2] = S2;
+    aes_ptr->nx_crypto_aes_state[3] = S3;
 
-    aes_ptr -> nx_crypto_aes_state[0] = S0;
-    aes_ptr -> nx_crypto_aes_state[1] = S1;
-    aes_ptr -> nx_crypto_aes_state[2] = S2;
-    aes_ptr -> nx_crypto_aes_state[3] = S3;
-
-#ifdef NX_SECURE_KEY_CLEAR
-    S0= 0; S1 = 0; S2 = 0; S3 = 0;
-#endif /* NX_SECURE_KEY_CLEAR  */
+ #ifdef NX_SECURE_KEY_CLEAR
+    S0 = 0; S1 = 0; S2 = 0; S3 = 0;
+ #endif                                /* NX_SECURE_KEY_CLEAR  */
 }
 
-
 /*
-
-    __  __   __             __  __   __
+ *
+ *  __  __   __             __  __   __
  | S0'|   | 02  03  01  01|  | S0  |
  | S1'|   | 01  02  03  01|  | S1  |
  | S2'| = | 01  01  02  03|  | S2  |
  | S3'|   | 03  01  01  02|  | S3  |
-    --  --   --             --  --   --
-
-    S' =    V0   ^    V1   ^     V2  ^    V3
-   S0' = {02}*S0 ^ {03}*S1 ^ {01}*S2 ^ {01}*S3
-   S1' = {01}*S0 ^ {02}*S1 ^ {03}*S2 ^ {01}*S3
-   S2' = {01}*S0 ^ {01}*S1 ^ {02}*S2 ^ {03}*S3
-   S3' = {03}*S0 ^ {01}*S1 ^ {01}*S2 ^ {02}*S3
-
-
+ |  --  --   --             --  --   --
+ |
+ |  S' =    V0   ^    V1   ^     V2  ^    V3
+ | S0' = {02}*S0 ^ {03}*S1 ^ {01}*S2 ^ {01}*S3
+ | S1' = {01}*S0 ^ {02}*S1 ^ {03}*S2 ^ {01}*S3
+ | S2' = {01}*S0 ^ {01}*S1 ^ {02}*S2 ^ {03}*S3
+ | S3' = {03}*S0 ^ {01}*S1 ^ {01}*S2 ^ {02}*S3
+ |
+ |
  */
-
 
 /**************************************************************************/
 /*                                                                        */
@@ -726,18 +715,17 @@ UCHAR *S;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_aes_encryption_round(NX_CRYPTO_AES *aes_ptr, int num_rounds)
+NX_CRYPTO_KEEP static VOID _nx_crypto_aes_encryption_round (NX_CRYPTO_AES * aes_ptr, int num_rounds)
 {
-UINT state_data[4];
-UINT saved_state[4];
+    UINT state_data[4];
+    UINT saved_state[4];
 
-int  round;
+    int round;
 
-
-    state_data[0] = aes_ptr -> nx_crypto_aes_state[0];
-    state_data[1] = aes_ptr -> nx_crypto_aes_state[1];
-    state_data[2] = aes_ptr -> nx_crypto_aes_state[2];
-    state_data[3] = aes_ptr -> nx_crypto_aes_state[3];
+    state_data[0] = aes_ptr->nx_crypto_aes_state[0];
+    state_data[1] = aes_ptr->nx_crypto_aes_state[1];
+    state_data[2] = aes_ptr->nx_crypto_aes_state[2];
+    state_data[3] = aes_ptr->nx_crypto_aes_state[3];
 
     for (round = 1; round < num_rounds; round++)
     {
@@ -749,117 +737,114 @@ int  round;
         saved_state[3] = state_data[3];
 
         /*
-           The MixColumns operates on the state after rotation.  The table below
-           illustrates the bytes before and after the ShiftRows operation.
-           This routine picks up bytes from its position BEFORE the rotation,
-           effectively combining SubBytes, ShiftRows, MixColumns, AddRoundKey
-           into one routine.
-
-           S00    S04    S08    S12          S00    S04    S08    S12
-
-           S01    S05    S09    S13          S05    S09    S13    S01
-                                      --->
-           S02    S06    S10    S14          S10    S14    S02    S06
-
-           S03    S07    S11    S15          S15    S03    S07    S11
-
-           The following code segment fully spells out the AES encryption, step by step.
-
-
-
-           S = bytes[ 0];
-           V0 = aes_encryption_table[S];
-           S = bytes[ 5];
-           val = aes_encryption_table[S];
-           V1 = LEFT_ROTATE24(val);
-           S = bytes[10];
-           val = aes_encryption_table[S];
-           V2 = LEFT_ROTATE16(val);
-           S = bytes[15];
-           val = aes_encryption_table[S];
-           V3 = LEFT_ROTATE8(val);
-           temp_state[0] = V0 ^ V1 ^ V2 ^ V3 ^ (aes_ptr -> nx_crypto_aes_key_schedule[round * 4]);
-
-           S = bytes[ 4];
-           V0 = aes_encryption_table[S];
-           S = bytes[ 9];
-           val = aes_encryption_table[S];
-           V1 = LEFT_ROTATE24(val);
-           S = bytes[14];
-           val = aes_encryption_table[S];
-           V2 = LEFT_ROTATE16(val);
-           S = bytes[ 3];
-           val = aes_encryption_table[S];
-           V3 = LEFT_ROTATE8(val);
-           temp_state[1] = V0 ^ V1 ^ V2 ^ V3 ^ (aes_ptr -> nx_crypto_aes_key_schedule[round * 4 + 1]);
-
-
-           S = bytes[ 8];
-           V0 = aes_encryption_table[S];
-           S = bytes[13];
-           val = aes_encryption_table[S];
-           V1 = LEFT_ROTATE24(val);
-           S = bytes[ 2];
-           val = aes_encryption_table[S];
-           V2 = LEFT_ROTATE16(val);
-           S = bytes[ 7];
-           val = aes_encryption_table[S];
-           V3 = LEFT_ROTATE8(val);
-           temp_state[2] = V0 ^ V1 ^ V2 ^ V3 ^ (aes_ptr -> nx_crypto_aes_key_schedule[round * 4 + 2]);
-
-           S = bytes[12];
-           V0 = aes_encryption_table[S];
-           S = bytes[ 1];
-           val = aes_encryption_table[S];
-           V1 = LEFT_ROTATE24(val);
-           S = bytes[ 6];
-           val = aes_encryption_table[S];
-           V2 = LEFT_ROTATE16(val);
-           S = bytes[11];
-           val = aes_encryption_table[S];
-           V3 = LEFT_ROTATE8(val);
-           temp_state[3] = V0 ^ V1 ^ V2 ^ V3 ^ (aes_ptr -> nx_crypto_aes_key_schedule[round * 4 + 3]);
-
-         */
-
-        /* The following logic implements the steps above but could allow compiler to produce more
-           efficient code. */
-
+         * The MixColumns operates on the state after rotation.  The table below
+         * illustrates the bytes before and after the ShiftRows operation.
+         * This routine picks up bytes from its position BEFORE the rotation,
+         * effectively combining SubBytes, ShiftRows, MixColumns, AddRoundKey
+         * into one routine.
+         *
+         * S00    S04    S08    S12          S00    S04    S08    S12
+         *
+         * S01    S05    S09    S13          S05    S09    S13    S01
+         *                            --->
+         * S02    S06    S10    S14          S10    S14    S02    S06
+         *
+         * S03    S07    S11    S15          S15    S03    S07    S11
+         *
+         * The following code segment fully spells out the AES encryption, step by step.
+         *
+         *
+         *
+         * S = bytes[ 0];
+         * V0 = aes_encryption_table[S];
+         * S = bytes[ 5];
+         * val = aes_encryption_table[S];
+         * V1 = LEFT_ROTATE24(val);
+         * S = bytes[10];
+         * val = aes_encryption_table[S];
+         * V2 = LEFT_ROTATE16(val);
+         * S = bytes[15];
+         * val = aes_encryption_table[S];
+         * V3 = LEFT_ROTATE8(val);
+         * temp_state[0] = V0 ^ V1 ^ V2 ^ V3 ^ (aes_ptr -> nx_crypto_aes_key_schedule[round * 4]);
+         *
+         * S = bytes[ 4];
+         * V0 = aes_encryption_table[S];
+         * S = bytes[ 9];
+         * val = aes_encryption_table[S];
+         * V1 = LEFT_ROTATE24(val);
+         * S = bytes[14];
+         * val = aes_encryption_table[S];
+         * V2 = LEFT_ROTATE16(val);
+         * S = bytes[ 3];
+         * val = aes_encryption_table[S];
+         * V3 = LEFT_ROTATE8(val);
+         * temp_state[1] = V0 ^ V1 ^ V2 ^ V3 ^ (aes_ptr -> nx_crypto_aes_key_schedule[round * 4 + 1]);
+         *
+         *
+         * S = bytes[ 8];
+         * V0 = aes_encryption_table[S];
+         * S = bytes[13];
+         * val = aes_encryption_table[S];
+         * V1 = LEFT_ROTATE24(val);
+         * S = bytes[ 2];
+         * val = aes_encryption_table[S];
+         * V2 = LEFT_ROTATE16(val);
+         * S = bytes[ 7];
+         * val = aes_encryption_table[S];
+         * V3 = LEFT_ROTATE8(val);
+         * temp_state[2] = V0 ^ V1 ^ V2 ^ V3 ^ (aes_ptr -> nx_crypto_aes_key_schedule[round * 4 + 2]);
+         *
+         * S = bytes[12];
+         * V0 = aes_encryption_table[S];
+         * S = bytes[ 1];
+         * val = aes_encryption_table[S];
+         * V1 = LEFT_ROTATE24(val);
+         * S = bytes[ 6];
+         * val = aes_encryption_table[S];
+         * V2 = LEFT_ROTATE16(val);
+         * S = bytes[11];
+         * val = aes_encryption_table[S];
+         * V3 = LEFT_ROTATE8(val);
+         * temp_state[3] = V0 ^ V1 ^ V2 ^ V3 ^ (aes_ptr -> nx_crypto_aes_key_schedule[round * 4 + 3]);
+         *
+         *//* The following logic implements the steps above but could allow compiler to produce more
+         * efficient code. */
         state_data[0] = aes_encryption_table[EXTRACT_MSB_BYTE(saved_state[0])] ^
-            (LEFT_ROTATE24(aes_encryption_table[EXTRACT_2ND_BYTE(saved_state[1])])) ^
-            (LEFT_ROTATE16(aes_encryption_table[EXTRACT_3RD_BYTE(saved_state[2])])) ^
-            (LEFT_ROTATE8(aes_encryption_table[EXTRACT_LSB_BYTE(saved_state[3])])) ^
-            (aes_ptr -> nx_crypto_aes_key_schedule[round * 4]);
+                        (LEFT_ROTATE24(aes_encryption_table[EXTRACT_2ND_BYTE(saved_state[1])])) ^
+                        (LEFT_ROTATE16(aes_encryption_table[EXTRACT_3RD_BYTE(saved_state[2])])) ^
+                        (LEFT_ROTATE8(aes_encryption_table[EXTRACT_LSB_BYTE(saved_state[3])])) ^
+                        (aes_ptr->nx_crypto_aes_key_schedule[round * 4]);
 
         state_data[1] = aes_encryption_table[EXTRACT_MSB_BYTE(saved_state[1])] ^
-            (LEFT_ROTATE24(aes_encryption_table[EXTRACT_2ND_BYTE(saved_state[2])])) ^
-            (LEFT_ROTATE16(aes_encryption_table[EXTRACT_3RD_BYTE(saved_state[3])])) ^
-            (LEFT_ROTATE8(aes_encryption_table[EXTRACT_LSB_BYTE(saved_state[0])])) ^
-            (aes_ptr -> nx_crypto_aes_key_schedule[round * 4 + 1]);
+                        (LEFT_ROTATE24(aes_encryption_table[EXTRACT_2ND_BYTE(saved_state[2])])) ^
+                        (LEFT_ROTATE16(aes_encryption_table[EXTRACT_3RD_BYTE(saved_state[3])])) ^
+                        (LEFT_ROTATE8(aes_encryption_table[EXTRACT_LSB_BYTE(saved_state[0])])) ^
+                        (aes_ptr->nx_crypto_aes_key_schedule[round * 4 + 1]);
 
         state_data[2] = aes_encryption_table[EXTRACT_MSB_BYTE(saved_state[2])] ^
-            (LEFT_ROTATE24(aes_encryption_table[EXTRACT_2ND_BYTE(saved_state[3])])) ^
-            (LEFT_ROTATE16(aes_encryption_table[EXTRACT_3RD_BYTE(saved_state[0])])) ^
-            (LEFT_ROTATE8(aes_encryption_table[EXTRACT_LSB_BYTE(saved_state[1])])) ^
-            (aes_ptr -> nx_crypto_aes_key_schedule[round * 4 + 2]);
+                        (LEFT_ROTATE24(aes_encryption_table[EXTRACT_2ND_BYTE(saved_state[3])])) ^
+                        (LEFT_ROTATE16(aes_encryption_table[EXTRACT_3RD_BYTE(saved_state[0])])) ^
+                        (LEFT_ROTATE8(aes_encryption_table[EXTRACT_LSB_BYTE(saved_state[1])])) ^
+                        (aes_ptr->nx_crypto_aes_key_schedule[round * 4 + 2]);
 
         state_data[3] = aes_encryption_table[EXTRACT_MSB_BYTE(saved_state[3])] ^
-            (LEFT_ROTATE24(aes_encryption_table[EXTRACT_2ND_BYTE(saved_state[0])])) ^
-            (LEFT_ROTATE16(aes_encryption_table[EXTRACT_3RD_BYTE(saved_state[1])])) ^
-            (LEFT_ROTATE8(aes_encryption_table[EXTRACT_LSB_BYTE(saved_state[2])])) ^
-            (aes_ptr -> nx_crypto_aes_key_schedule[round * 4 + 3]);
+                        (LEFT_ROTATE24(aes_encryption_table[EXTRACT_2ND_BYTE(saved_state[0])])) ^
+                        (LEFT_ROTATE16(aes_encryption_table[EXTRACT_3RD_BYTE(saved_state[1])])) ^
+                        (LEFT_ROTATE8(aes_encryption_table[EXTRACT_LSB_BYTE(saved_state[2])])) ^
+                        (aes_ptr->nx_crypto_aes_key_schedule[round * 4 + 3]);
     }
 
     /* Write the data back to state structure. */
-    aes_ptr -> nx_crypto_aes_state[0] = state_data[0];
-    aes_ptr -> nx_crypto_aes_state[1] = state_data[1];
-    aes_ptr -> nx_crypto_aes_state[2] = state_data[2];
-    aes_ptr -> nx_crypto_aes_state[3] = state_data[3];
+    aes_ptr->nx_crypto_aes_state[0] = state_data[0];
+    aes_ptr->nx_crypto_aes_state[1] = state_data[1];
+    aes_ptr->nx_crypto_aes_state[2] = state_data[2];
+    aes_ptr->nx_crypto_aes_state[3] = state_data[3];
 
-#ifdef NX_SECURE_KEY_CLEAR
+ #ifdef NX_SECURE_KEY_CLEAR
     NX_CRYPTO_MEMSET(state_data, 0, sizeof(state_data));
     NX_CRYPTO_MEMSET(saved_state, 0, sizeof(saved_state));
-#endif /* NX_SECURE_KEY_CLEAR  */
+ #endif                                /* NX_SECURE_KEY_CLEAR  */
 }
 
 /**************************************************************************/
@@ -910,93 +895,93 @@ int  round;
 /*                                            in version 6.1              */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_aes_decryption_round(NX_CRYPTO_AES *aes_ptr, int round)
+NX_CRYPTO_KEEP static VOID _nx_crypto_aes_decryption_round (NX_CRYPTO_AES * aes_ptr, int round)
 {
-UINT   temp_state[4];
-UCHAR *bytes = (UCHAR *)aes_ptr -> nx_crypto_aes_state;
-UINT  *w = aes_ptr -> nx_crypto_aes_decrypt_key_schedule;
-UINT   V0, V1, V2, V3;
+    UINT    temp_state[4];
+    UCHAR * bytes = (UCHAR *) aes_ptr->nx_crypto_aes_state;
+    UINT  * w = aes_ptr->nx_crypto_aes_decrypt_key_schedule;
+    UINT    V0, V1, V2, V3;
 
-UCHAR  S;
-ULONG  val;
-
+    UCHAR S;
+    ULONG val;
 
 /*
-   The InvMixColumns operates on the state after rotation.  The table below
-   illustrates the bytes before and after the InvShiftRows operation.
-   This routine picks up bytes from its position BEFORE the rotation,
-   effectively combining InvSubBytes, InvShiftRows, InvMixColumns, AddRoundKey
-   into one routine.
-
-   S00    S04    S08    S12          S00    S04    S08    S12
-
-   S01    S05    S09    S13          S13    S01    S05    S09
-                              --->
-   S02    S06    S10    S14          S10    S14    S02    S06
-
-   S03    S07    S11    S15          S07    S11    S15    S03
+ * The InvMixColumns operates on the state after rotation.  The table below
+ * illustrates the bytes before and after the InvShiftRows operation.
+ * This routine picks up bytes from its position BEFORE the rotation,
+ * effectively combining InvSubBytes, InvShiftRows, InvMixColumns, AddRoundKey
+ * into one routine.
+ *
+ * S00    S04    S08    S12          S00    S04    S08    S12
+ *
+ * S01    S05    S09    S13          S13    S01    S05    S09
+ *                            --->
+ * S02    S06    S10    S14          S10    S14    S02    S06
+ *
+ * S03    S07    S11    S15          S07    S11    S15    S03
  */
-    S = bytes[0];
-    V0 = aes_decryption_table[S];
-    S = bytes[13];
-    val = aes_decryption_table[S];
-    V1 = LEFT_ROTATE24(val);
-    S = bytes[10];
-    val = aes_decryption_table[S];
-    V2 = LEFT_ROTATE16(val);
-    S = bytes[7];
-    val = aes_decryption_table[S];
-    V3 = LEFT_ROTATE8(val);
+    S             = bytes[0];
+    V0            = aes_decryption_table[S];
+    S             = bytes[13];
+    val           = aes_decryption_table[S];
+    V1            = LEFT_ROTATE24(val);
+    S             = bytes[10];
+    val           = aes_decryption_table[S];
+    V2            = LEFT_ROTATE16(val);
+    S             = bytes[7];
+    val           = aes_decryption_table[S];
+    V3            = LEFT_ROTATE8(val);
     temp_state[0] = V0 ^ V1 ^ V2 ^ V3 ^ (w[round * 4]);
 
-    S = bytes[4];
-    V0 = aes_decryption_table[S];
-    S = bytes[1];
-    val = aes_decryption_table[S];
-    V1 = LEFT_ROTATE24(val);
-    S = bytes[14];
-    val = aes_decryption_table[S];
-    V2 = LEFT_ROTATE16(val);
-    S = bytes[11];
-    val = aes_decryption_table[S];
-    V3 = LEFT_ROTATE8(val);
+    S             = bytes[4];
+    V0            = aes_decryption_table[S];
+    S             = bytes[1];
+    val           = aes_decryption_table[S];
+    V1            = LEFT_ROTATE24(val);
+    S             = bytes[14];
+    val           = aes_decryption_table[S];
+    V2            = LEFT_ROTATE16(val);
+    S             = bytes[11];
+    val           = aes_decryption_table[S];
+    V3            = LEFT_ROTATE8(val);
     temp_state[1] = V0 ^ V1 ^ V2 ^ V3 ^ (w[round * 4 + 1]);
 
-    S = bytes[8];
-    V0 = aes_decryption_table[S];
-    S = bytes[5];
-    val = aes_decryption_table[S];
-    V1 = LEFT_ROTATE24(val);
-    S = bytes[2];
-    val = aes_decryption_table[S];
-    V2 = LEFT_ROTATE16(val);
-    S = bytes[15];
-    val = aes_decryption_table[S];
-    V3 = LEFT_ROTATE8(val);
+    S             = bytes[8];
+    V0            = aes_decryption_table[S];
+    S             = bytes[5];
+    val           = aes_decryption_table[S];
+    V1            = LEFT_ROTATE24(val);
+    S             = bytes[2];
+    val           = aes_decryption_table[S];
+    V2            = LEFT_ROTATE16(val);
+    S             = bytes[15];
+    val           = aes_decryption_table[S];
+    V3            = LEFT_ROTATE8(val);
     temp_state[2] = V0 ^ V1 ^ V2 ^ V3 ^ (w[round * 4 + 2]);
 
-    S = bytes[12];
-    V0 = aes_decryption_table[S];
-    S = bytes[9];
-    val = aes_decryption_table[S];
-    V1 = LEFT_ROTATE24(val);
-    S = bytes[6];
-    val = aes_decryption_table[S];
-    V2 = LEFT_ROTATE16(val);
-    S = bytes[3];
-    val = aes_decryption_table[S];
-    V3 = LEFT_ROTATE8(val);
+    S             = bytes[12];
+    V0            = aes_decryption_table[S];
+    S             = bytes[9];
+    val           = aes_decryption_table[S];
+    V1            = LEFT_ROTATE24(val);
+    S             = bytes[6];
+    val           = aes_decryption_table[S];
+    V2            = LEFT_ROTATE16(val);
+    S             = bytes[3];
+    val           = aes_decryption_table[S];
+    V3            = LEFT_ROTATE8(val);
     temp_state[3] = V0 ^ V1 ^ V2 ^ V3 ^ (w[round * 4 + 3]);
 
-    aes_ptr -> nx_crypto_aes_state[0] = temp_state[0];
-    aes_ptr -> nx_crypto_aes_state[1] = temp_state[1];
-    aes_ptr -> nx_crypto_aes_state[2] = temp_state[2];
-    aes_ptr -> nx_crypto_aes_state[3] = temp_state[3];
+    aes_ptr->nx_crypto_aes_state[0] = temp_state[0];
+    aes_ptr->nx_crypto_aes_state[1] = temp_state[1];
+    aes_ptr->nx_crypto_aes_state[2] = temp_state[2];
+    aes_ptr->nx_crypto_aes_state[3] = temp_state[3];
 
-#ifdef NX_SECURE_KEY_CLEAR
+ #ifdef NX_SECURE_KEY_CLEAR
     NX_CRYPTO_MEMSET(temp_state, 0, sizeof(temp_state));
-#endif /* NX_SECURE_KEY_CLEAR  */
+ #endif                                /* NX_SECURE_KEY_CLEAR  */
 }
+
 #endif
 
 /**************************************************************************/
@@ -1055,98 +1040,98 @@ ULONG  val;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_aes_encrypt(NX_CRYPTO_AES *aes_ptr, UCHAR *input, UCHAR *output, UINT length)
+NX_CRYPTO_KEEP UINT _nx_crypto_aes_encrypt (NX_CRYPTO_AES * aes_ptr, UCHAR * input, UCHAR * output, UINT length)
 {
-UINT  num_rounds;
-UINT *w;
+    UINT   num_rounds;
+    UINT * w;
 #ifndef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
-UCHAR *aes_state;
+    UCHAR * aes_state;
 #else
-UINT *buf;
+    UINT * buf;
 #endif
-
 
     NX_CRYPTO_PARAMETER_NOT_USED(length);
 
-    w = aes_ptr -> nx_crypto_aes_key_schedule;
+    w = aes_ptr->nx_crypto_aes_key_schedule;
 
-    num_rounds = aes_ptr -> nx_crypto_aes_rounds;
+    num_rounds = aes_ptr->nx_crypto_aes_rounds;
 
-    if (num_rounds < 10 || num_rounds > 14)
+    if ((num_rounds < 10) || (num_rounds > 14))
     {
-        return(NX_CRYPTO_INVALID_PARAMETER);
+        return NX_CRYPTO_INVALID_PARAMETER;
     }
-    
+
 #if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT)
-#ifndef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
+ #ifndef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
     NX_CRYPTO_PARAMETER_NOT_USED(aes_state);
-#endif
+ #endif
     NX_CRYPTO_PARAMETER_NOT_USED(w);
-    return(sce_nx_crypto_aes_encrypt(aes_ptr, input, output, length));
+
+    return sce_nx_crypto_aes_encrypt(aes_ptr, input, output, length);
 #else
-#ifndef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
-    aes_state = (UCHAR *)aes_ptr -> nx_crypto_aes_state;
-    aes_state[0] = input[0];
-    aes_state[1] = input[1];
-    aes_state[2] = input[2];
-    aes_state[3] = input[3];
-    aes_state[4] = input[4];
-    aes_state[5] = input[5];
-    aes_state[6] = input[6];
-    aes_state[7] = input[7];
-    aes_state[8] = input[8];
-    aes_state[9] = input[9];
+ #ifndef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
+    aes_state     = (UCHAR *) aes_ptr->nx_crypto_aes_state;
+    aes_state[0]  = input[0];
+    aes_state[1]  = input[1];
+    aes_state[2]  = input[2];
+    aes_state[3]  = input[3];
+    aes_state[4]  = input[4];
+    aes_state[5]  = input[5];
+    aes_state[6]  = input[6];
+    aes_state[7]  = input[7];
+    aes_state[8]  = input[8];
+    aes_state[9]  = input[9];
     aes_state[10] = input[10];
     aes_state[11] = input[11];
     aes_state[12] = input[12];
     aes_state[13] = input[13];
     aes_state[14] = input[14];
     aes_state[15] = input[15];
-#else
-    buf = (UINT *)input;
-    aes_ptr -> nx_crypto_aes_state[0] = buf[0];
-    aes_ptr -> nx_crypto_aes_state[1] = buf[1];
-    aes_ptr -> nx_crypto_aes_state[2] = buf[2];
-    aes_ptr -> nx_crypto_aes_state[3] = buf[3];
-#endif
+ #else
+    buf = (UINT *) input;
+    aes_ptr->nx_crypto_aes_state[0] = buf[0];
+    aes_ptr->nx_crypto_aes_state[1] = buf[1];
+    aes_ptr->nx_crypto_aes_state[2] = buf[2];
+    aes_ptr->nx_crypto_aes_state[3] = buf[3];
+ #endif
 
     _nx_crypto_aes_add_round_key(aes_ptr, &w[0]);
 
-    _nx_crypto_aes_encryption_round(aes_ptr, (INT)num_rounds);
+    _nx_crypto_aes_encryption_round(aes_ptr, (INT) num_rounds);
 
     _nx_crypto_aes_sub_shift_roundkey(aes_ptr, &w[num_rounds * 4]);
 
-
-#ifndef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
-    output[0] = aes_state[0];
-    output[1] = aes_state[1];
-    output[2] = aes_state[2];
-    output[3] = aes_state[3];
-    output[4] = aes_state[4];
-    output[5] = aes_state[5];
-    output[6] = aes_state[6];
-    output[7] = aes_state[7];
-    output[8] = aes_state[8];
-    output[9] = aes_state[9];
+ #ifndef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
+    output[0]  = aes_state[0];
+    output[1]  = aes_state[1];
+    output[2]  = aes_state[2];
+    output[3]  = aes_state[3];
+    output[4]  = aes_state[4];
+    output[5]  = aes_state[5];
+    output[6]  = aes_state[6];
+    output[7]  = aes_state[7];
+    output[8]  = aes_state[8];
+    output[9]  = aes_state[9];
     output[10] = aes_state[10];
     output[11] = aes_state[11];
     output[12] = aes_state[12];
     output[13] = aes_state[13];
     output[14] = aes_state[14];
     output[15] = aes_state[15];
-#else
-    buf = (UINT *)output;
-    buf[0] = aes_ptr -> nx_crypto_aes_state[0];
-    buf[1] = aes_ptr -> nx_crypto_aes_state[1];
-    buf[2] = aes_ptr -> nx_crypto_aes_state[2];
-    buf[3] = aes_ptr -> nx_crypto_aes_state[3];
-#endif
+ #else
+    buf    = (UINT *) output;
+    buf[0] = aes_ptr->nx_crypto_aes_state[0];
+    buf[1] = aes_ptr->nx_crypto_aes_state[1];
+    buf[2] = aes_ptr->nx_crypto_aes_state[2];
+    buf[3] = aes_ptr->nx_crypto_aes_state[3];
+ #endif
 
-    return(NX_CRYPTO_SUCCESS);
+    return NX_CRYPTO_SUCCESS;
 #endif
 }
 
 #if (0U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT)
+
 /**************************************************************************/
 /* Key expansion routines                                                 */
 /**************************************************************************/
@@ -1191,14 +1176,15 @@ UINT *buf;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static UINT _nx_crypto_aes_subword(UINT word)
+NX_CRYPTO_KEEP static UINT _nx_crypto_aes_subword (UINT word)
 {
-UINT result;
+    UINT result;
 
-    result = sub_bytes_sbox[word & 0xFF];
-    result |= (UINT)((sub_bytes_sbox[(word & 0x0000FF00) >>  8]) <<  8);
-    result |= (UINT)((sub_bytes_sbox[(word & 0x00FF0000) >> 16]) << 16);
-    result |= (UINT)((sub_bytes_sbox[(word & 0xFF000000) >> 24]) << 24);
+    result  = sub_bytes_sbox[word & 0xFF];
+    result |= (UINT) ((sub_bytes_sbox[(word & 0x0000FF00) >> 8]) << 8);
+    result |= (UINT) ((sub_bytes_sbox[(word & 0x00FF0000) >> 16]) << 16);
+    result |= (UINT) ((sub_bytes_sbox[(word & 0xFF000000) >> 24]) << 24);
+
     return result;
 }
 
@@ -1242,86 +1228,103 @@ UINT result;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_aes_key_expansion(NX_CRYPTO_AES *aes_ptr)
+NX_CRYPTO_KEEP static VOID _nx_crypto_aes_key_expansion (NX_CRYPTO_AES * aes_ptr)
 {
-UINT  temp;
-UINT  i;
-UINT  iterations = 0;
-UINT  loop_count;
-UINT *expanded_key;
-UINT  key_size;
+    UINT   temp;
+    UINT   i;
+    UINT   iterations = 0;
+    UINT   loop_count;
+    UINT * expanded_key;
+    UINT   key_size;
 
-    expanded_key = aes_ptr -> nx_crypto_aes_key_schedule;
+    expanded_key = aes_ptr->nx_crypto_aes_key_schedule;
 
-    key_size = aes_ptr -> nx_crypto_aes_key_size;
+    key_size = aes_ptr->nx_crypto_aes_key_size;
 
     switch (key_size)
     {
-    case NX_CRYPTO_AES_KEY_SIZE_128_BITS:
-        iterations = 9;
-        break;
-    case NX_CRYPTO_AES_KEY_SIZE_192_BITS:
-        iterations = 7;
-        break;
+        case NX_CRYPTO_AES_KEY_SIZE_128_BITS:
+        {
+            iterations = 9;
+            break;
+        }
 
-    /* case NX_CRYPTO_AES_KEY_SIZE_256_BITS: */
-    default:
-        iterations = 6;
-        break;
+        case NX_CRYPTO_AES_KEY_SIZE_192_BITS:
+        {
+            iterations = 7;
+            break;
+        }
+
+        /* case NX_CRYPTO_AES_KEY_SIZE_256_BITS: */
+        default:
+        {
+            iterations = 6;
+            break;
+        }
     }
 
     temp = expanded_key[key_size - 1];
+
     /* Expand the key schedule from the initial key. */
     i = key_size;
     for (loop_count = 0; loop_count < iterations; loop_count++)
     {
-
-        temp = LEFT_ROTATE8(temp);                              /* (temp << 8) | (temp >> 24); */
-        temp = _nx_crypto_aes_subword(temp);
-        temp ^= SET_MSB_BYTE((UINT)aes_rcon_array[loop_count]); /* (((UINT)aes_rcon_array[loop_count]) << 24); */
-        temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
+        temp  = LEFT_ROTATE8(temp);                              /* (temp << 8) | (temp >> 24); */
+        temp  = _nx_crypto_aes_subword(temp);
+        temp ^= SET_MSB_BYTE((UINT) aes_rcon_array[loop_count]); /* (((UINT)aes_rcon_array[loop_count]) << 24); */
+        temp  = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
         switch (key_size)
         {
-        case NX_CRYPTO_AES_KEY_SIZE_256_BITS:
-            temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
-            temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
-        /* AES KEY 256 bits: fall through the rest of the statement to complete
-           one iteration of key expansion. */ /* fallthrough */
-        case NX_CRYPTO_AES_KEY_SIZE_192_BITS:
-            temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
-
-            /* Special case for AES 256: Need an extra subword operation on 4th step. */
-            if (key_size == NX_CRYPTO_AES_KEY_SIZE_256_BITS)
+            case NX_CRYPTO_AES_KEY_SIZE_256_BITS:
             {
-                temp = _nx_crypto_aes_subword(temp);
+                temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
+                temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
+
+                /* AES KEY 256 bits: fall through the rest of the statement to complete
+                 * one iteration of key expansion. */ /* fallthrough */
             }
-            temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
-        /* AES KEY 256 and 192 bits: fall through the rest of the statement to complete
-           one iteration of key expansion. */ /* fallthrough */
-        /* case NX_CRYPTO_AES_KEY_SIZE_128_BITS: */
-        default:
-            temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
-            temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
-            temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
-            break;
+
+            case NX_CRYPTO_AES_KEY_SIZE_192_BITS:
+            {
+                temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
+
+                /* Special case for AES 256: Need an extra subword operation on 4th step. */
+                if (key_size == NX_CRYPTO_AES_KEY_SIZE_256_BITS)
+                {
+                    temp = _nx_crypto_aes_subword(temp);
+                }
+
+                temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
+
+                /* AES KEY 256 and 192 bits: fall through the rest of the statement to complete
+                 * one iteration of key expansion. */ /* fallthrough */
+
+                /* case NX_CRYPTO_AES_KEY_SIZE_128_BITS: */
+            }
+
+            default:
+            {
+                temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
+                temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
+                temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
+                break;
+            }
         }
     }
+
     /* Last round. */
-    temp = LEFT_ROTATE8(temp);                              /* (temp << 8) | (temp >> 24); */
-    temp = _nx_crypto_aes_subword(temp);
-    temp ^= SET_MSB_BYTE((UINT)aes_rcon_array[loop_count]); /* (((UINT)aes_rcon_array[loop_count]) << 24); */
-    temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
-    temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
-    temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
-    temp = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
+    temp  = LEFT_ROTATE8(temp);                              /* (temp << 8) | (temp >> 24); */
+    temp  = _nx_crypto_aes_subword(temp);
+    temp ^= SET_MSB_BYTE((UINT) aes_rcon_array[loop_count]); /* (((UINT)aes_rcon_array[loop_count]) << 24); */
+    temp  = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
+    temp  = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
+    temp  = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
+    temp  = expanded_key[i - key_size] ^ temp; expanded_key[i] = temp; i++;
 
-#ifdef NX_SECURE_KEY_CLEAR
+ #ifdef NX_SECURE_KEY_CLEAR
     temp = 0;
-#endif /* NX_SECURE_KEY_CLEAR  */
-
-    return;
+ #endif                                /* NX_SECURE_KEY_CLEAR  */
 }
-
 
 /**************************************************************************/
 /*                                                                        */
@@ -1371,98 +1374,92 @@ UINT  key_size;
 /*                                            resulting in version 6.1.10 */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP static VOID _nx_crypto_aes_key_expansion_inverse(NX_CRYPTO_AES *aes_ptr)
+NX_CRYPTO_KEEP static VOID _nx_crypto_aes_key_expansion_inverse (NX_CRYPTO_AES * aes_ptr)
 {
-UINT  i;
-UINT  num_rounds;
-UINT *expanded_key;
-UINT  V0, V1, V2, V3;
+    UINT   i;
+    UINT   num_rounds;
+    UINT * expanded_key;
+    UINT   V0, V1, V2, V3;
 
-UCHAR S;
-ULONG val;
-ULONG key;
+    UCHAR S;
+    ULONG val;
+    ULONG key;
 
-    expanded_key = aes_ptr -> nx_crypto_aes_decrypt_key_schedule;
+    expanded_key = aes_ptr->nx_crypto_aes_decrypt_key_schedule;
 
-    num_rounds = aes_ptr -> nx_crypto_aes_rounds;
+    num_rounds = aes_ptr->nx_crypto_aes_rounds;
 
     /* Copy the 1st set of keys */
     for (i = 0; i < 4; i++)
     {
-        aes_ptr -> nx_crypto_aes_decrypt_key_schedule[i] = aes_ptr -> nx_crypto_aes_key_schedule[i];
+        aes_ptr->nx_crypto_aes_decrypt_key_schedule[i] = aes_ptr->nx_crypto_aes_key_schedule[i];
     }
 
-    for (; i < 4 * (num_rounds); i++)
+    for ( ; i < 4 * (num_rounds); i++)
     {
-
         /* Pick up the key value from key_schedule[]. */
-        key = aes_ptr -> nx_crypto_aes_key_schedule[i];
-        S = EXTRACT_MSB_BYTE(key); /* (key >> 24) & 0xFF; */
+        key = aes_ptr->nx_crypto_aes_key_schedule[i];
+        S   = EXTRACT_MSB_BYTE(key);   /* (key >> 24) & 0xFF; */
 
         /* Performs InvMixColumns() operation by using the look up table. */
         V0 = aes_inv_mix_table[S];
 
-        S = EXTRACT_2ND_BYTE(key);        /* (key >> 16) & 0xFF; */
+        S   = EXTRACT_2ND_BYTE(key);         /* (key >> 16) & 0xFF; */
         val = aes_inv_mix_table[S];
-        V1 = LEFT_ROTATE24(val);          /* (val >> 8) | (val << 24); */
+        V1  = LEFT_ROTATE24(val);            /* (val >> 8) | (val << 24); */
 
-        S = EXTRACT_3RD_BYTE(key);        /* (key >>  8) & 0xFF;*/
+        S   = EXTRACT_3RD_BYTE(key);         /* (key >>  8) & 0xFF;*/
         val = aes_inv_mix_table[S];
-        V2 = LEFT_ROTATE16(val);          /* (val >> 16) | (val << 16); */
+        V2  = LEFT_ROTATE16(val);            /* (val >> 16) | (val << 16); */
 
-        S = (UCHAR)EXTRACT_LSB_BYTE(key); /* key & 0xFF; */
+        S   = (UCHAR) EXTRACT_LSB_BYTE(key); /* key & 0xFF; */
         val = aes_inv_mix_table[S];
-        V3 = LEFT_ROTATE8(val);           /* (val >> 24) | (val << 8);*/
+        V3  = LEFT_ROTATE8(val);             /* (val >> 24) | (val << 8);*/
 
         /* Put values together */
-        key =  V0 ^ V1 ^ V2 ^ V3;
+        key = V0 ^ V1 ^ V2 ^ V3;
 
         /* Stores the expanded key (after applying InvMixColumns()) */
         expanded_key[i] = key;
     }
 
     /* No need to perform InvMixColums() on the last 4 words. */
-    expanded_key[i]     = aes_ptr -> nx_crypto_aes_key_schedule[i];
-    expanded_key[i + 1] = aes_ptr -> nx_crypto_aes_key_schedule[i + 1];
-    expanded_key[i + 2] = aes_ptr -> nx_crypto_aes_key_schedule[i + 2];
-    expanded_key[i + 3] = aes_ptr -> nx_crypto_aes_key_schedule[i + 3];
+    expanded_key[i]     = aes_ptr->nx_crypto_aes_key_schedule[i];
+    expanded_key[i + 1] = aes_ptr->nx_crypto_aes_key_schedule[i + 1];
+    expanded_key[i + 2] = aes_ptr->nx_crypto_aes_key_schedule[i + 2];
+    expanded_key[i + 3] = aes_ptr->nx_crypto_aes_key_schedule[i + 3];
 
     /* Set the inverse key expansion flag. */
-    aes_ptr -> nx_crypto_aes_inverse_key_expanded = 1;
+    aes_ptr->nx_crypto_aes_inverse_key_expanded = 1;
 
-#ifdef NX_SECURE_KEY_CLEAR
+ #ifdef NX_SECURE_KEY_CLEAR
     key = 0;
-#endif /* NX_SECURE_KEY_CLEAR  */
-
-    return;
+ #endif                                /* NX_SECURE_KEY_CLEAR  */
 }
+
 #endif
 
 /**************************************************************************/
 /* Decryption routines                                                    */
 /**************************************************************************/
 
-
-
-
 /*
-
-    __  __   __             __  __   __
+ *
+ *  __  __   __             __  __   __
  | S0'|   | 0e  0b  0d  09|  | S0  |
  | S1'|   | 09  0e  0b  0d|  | S1  |
  | S2'| = | 0d  09  0e  0b|  | S2  |
  | S3'|   | 0b  0d  09  0e|  | S3  |
-    --  --   --             --  --   --
-
-    S' =    V0   ^    V1   ^     V2  ^    V3
-   S0' = {0e}*S0 ^ {0b}*S1 ^ {0d}*S2 ^ {09}*S3
-   S1' = {09}*S0 ^ {0e}*S1 ^ {0b}*S2 ^ {0d}*S3
-   S2' = {0d}*S0 ^ {09}*S1 ^ {0e}*S2 ^ {0b}*S3
-   S3' = {0b}*S0 ^ {0d}*S1 ^ {09}*S2 ^ {0e}*S3
-
-
+ |  --  --   --             --  --   --
+ |
+ |  S' =    V0   ^    V1   ^     V2  ^    V3
+ | S0' = {0e}*S0 ^ {0b}*S1 ^ {0d}*S2 ^ {09}*S3
+ | S1' = {09}*S0 ^ {0e}*S1 ^ {0b}*S2 ^ {0d}*S3
+ | S2' = {0d}*S0 ^ {09}*S1 ^ {0e}*S2 ^ {0b}*S3
+ | S3' = {0b}*S0 ^ {0d}*S1 ^ {09}*S2 ^ {0e}*S3
+ |
+ |
  */
-
 
 /**************************************************************************/
 /*                                                                        */
@@ -1522,109 +1519,105 @@ ULONG key;
 /*                                            resulting in version 6.1.10 */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_aes_decrypt(NX_CRYPTO_AES *aes_ptr, UCHAR *input, UCHAR *output, UINT length)
+NX_CRYPTO_KEEP UINT _nx_crypto_aes_decrypt (NX_CRYPTO_AES * aes_ptr, UCHAR * input, UCHAR * output, UINT length)
 {
 #if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT)
-    return(sce_nx_crypto_aes_decrypt(aes_ptr, input, output, length));
-#else
-UINT  num_rounds;
-UINT  round;
-UINT *w;
-UINT *v;
-#ifndef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
-UCHAR *aes_state;
-#else
-UINT *buf;
-#endif
 
+    return sce_nx_crypto_aes_decrypt(aes_ptr, input, output, length);
+#else
+    UINT   num_rounds;
+    UINT   round;
+    UINT * w;
+    UINT * v;
+ #ifndef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
+    UCHAR * aes_state;
+ #else
+    UINT * buf;
+ #endif
 
     NX_CRYPTO_PARAMETER_NOT_USED(length);
 
-    /* If the flag is not set, we assume the inverse key expansion 
-       table is not created yet. Call the routine to create one. */
-    if(aes_ptr -> nx_crypto_aes_inverse_key_expanded == 0)
+    /* If the flag is not set, we assume the inverse key expansion
+     * table is not created yet. Call the routine to create one. */
+    if (aes_ptr->nx_crypto_aes_inverse_key_expanded == 0)
     {
         _nx_crypto_aes_key_expansion_inverse(aes_ptr);
     }
 
+    w = aes_ptr->nx_crypto_aes_decrypt_key_schedule;
+    v = aes_ptr->nx_crypto_aes_key_schedule;
 
-    w = aes_ptr -> nx_crypto_aes_decrypt_key_schedule;
-    v = aes_ptr -> nx_crypto_aes_key_schedule;
-
-#ifndef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
-    aes_state = (UCHAR *)aes_ptr -> nx_crypto_aes_state;
-    aes_state[0] = input[0];
-    aes_state[1] = input[1];
-    aes_state[2] = input[2];
-    aes_state[3] = input[3];
-    aes_state[4] = input[4];
-    aes_state[5] = input[5];
-    aes_state[6] = input[6];
-    aes_state[7] = input[7];
-    aes_state[8] = input[8];
-    aes_state[9] = input[9];
+ #ifndef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
+    aes_state     = (UCHAR *) aes_ptr->nx_crypto_aes_state;
+    aes_state[0]  = input[0];
+    aes_state[1]  = input[1];
+    aes_state[2]  = input[2];
+    aes_state[3]  = input[3];
+    aes_state[4]  = input[4];
+    aes_state[5]  = input[5];
+    aes_state[6]  = input[6];
+    aes_state[7]  = input[7];
+    aes_state[8]  = input[8];
+    aes_state[9]  = input[9];
     aes_state[10] = input[10];
     aes_state[11] = input[11];
     aes_state[12] = input[12];
     aes_state[13] = input[13];
     aes_state[14] = input[14];
     aes_state[15] = input[15];
-#else
-    buf = (UINT *)input;
-    aes_ptr -> nx_crypto_aes_state[0] = buf[0];
-    aes_ptr -> nx_crypto_aes_state[1] = buf[1];
-    aes_ptr -> nx_crypto_aes_state[2] = buf[2];
-    aes_ptr -> nx_crypto_aes_state[3] = buf[3];
-#endif
+ #else
+    buf = (UINT *) input;
+    aes_ptr->nx_crypto_aes_state[0] = buf[0];
+    aes_ptr->nx_crypto_aes_state[1] = buf[1];
+    aes_ptr->nx_crypto_aes_state[2] = buf[2];
+    aes_ptr->nx_crypto_aes_state[3] = buf[3];
+ #endif
 
+    num_rounds = aes_ptr->nx_crypto_aes_rounds;
 
-    num_rounds = aes_ptr -> nx_crypto_aes_rounds;
-
-    if (num_rounds < 10 || num_rounds > 14)
+    if ((num_rounds < 10) || (num_rounds > 14))
     {
-        return(NX_CRYPTO_INVALID_PARAMETER);
+        return NX_CRYPTO_INVALID_PARAMETER;
     }
 
     _nx_crypto_aes_add_round_key(aes_ptr, &v[num_rounds * 4]);
 
     for (round = num_rounds - 1; round >= 1; --round)
     {
-
-        _nx_crypto_aes_decryption_round(aes_ptr, (INT)round);
+        _nx_crypto_aes_decryption_round(aes_ptr, (INT) round);
     }
 
     _nx_crypto_aes_inv_sub_shift_roundkey(aes_ptr, &w[0]);
 
     /* Extract the output encrypted block. */
-#ifndef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
-    output[0] = aes_state[0];
-    output[1] = aes_state[1];
-    output[2] = aes_state[2];
-    output[3] = aes_state[3];
-    output[4] = aes_state[4];
-    output[5] = aes_state[5];
-    output[6] = aes_state[6];
-    output[7] = aes_state[7];
-    output[8] = aes_state[8];
-    output[9] = aes_state[9];
+ #ifndef NX_CRYPTO_ENABLE_UNALIGNED_ACCESS
+    output[0]  = aes_state[0];
+    output[1]  = aes_state[1];
+    output[2]  = aes_state[2];
+    output[3]  = aes_state[3];
+    output[4]  = aes_state[4];
+    output[5]  = aes_state[5];
+    output[6]  = aes_state[6];
+    output[7]  = aes_state[7];
+    output[8]  = aes_state[8];
+    output[9]  = aes_state[9];
     output[10] = aes_state[10];
     output[11] = aes_state[11];
     output[12] = aes_state[12];
     output[13] = aes_state[13];
     output[14] = aes_state[14];
     output[15] = aes_state[15];
-#else
-    buf = (UINT *)output;
-    buf[0] = aes_ptr -> nx_crypto_aes_state[0];
-    buf[1] = aes_ptr -> nx_crypto_aes_state[1];
-    buf[2] = aes_ptr -> nx_crypto_aes_state[2];
-    buf[3] = aes_ptr -> nx_crypto_aes_state[3];
-#endif
+ #else
+    buf    = (UINT *) output;
+    buf[0] = aes_ptr->nx_crypto_aes_state[0];
+    buf[1] = aes_ptr->nx_crypto_aes_state[1];
+    buf[2] = aes_ptr->nx_crypto_aes_state[2];
+    buf[3] = aes_ptr->nx_crypto_aes_state[3];
+ #endif
 
-    return(NX_CRYPTO_SUCCESS);
+    return NX_CRYPTO_SUCCESS;
 #endif
 }
-
 
 /**************************************************************************/
 /*                                                                        */
@@ -1675,49 +1668,58 @@ UINT *buf;
 /*                                            resulting in version 6.1.10 */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT _nx_crypto_aes_key_set(NX_CRYPTO_AES *aes_ptr, UCHAR *key, UINT key_size)
+NX_CRYPTO_KEEP UINT _nx_crypto_aes_key_set (NX_CRYPTO_AES * aes_ptr, UCHAR * key, UINT key_size)
 {
 #if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT)
-    return(sce_nx_crypto_aes_key_set(aes_ptr, key, key_size));
+
+    return sce_nx_crypto_aes_key_set(aes_ptr, key, key_size);
 #else
-UCHAR *expanded_key;
-UINT   i;
+    UCHAR * expanded_key;
+    UINT    i;
 
     /* Set the AES key size (should be in 32-bit *words*). */
-    aes_ptr -> nx_crypto_aes_key_size = (USHORT)key_size;
+    aes_ptr->nx_crypto_aes_key_size = (USHORT) key_size;
 
-    expanded_key = (UCHAR *)aes_ptr -> nx_crypto_aes_key_schedule;
+    expanded_key = (UCHAR *) aes_ptr->nx_crypto_aes_key_schedule;
 
     /* Copy the key into the beginning of the expanded key buffer. */
     for (i = 0; i < key_size * 4; ++i)
     {
-        expanded_key[i]  = key[i];
+        expanded_key[i] = key[i];
     }
 
     /* Based on the key size, determine the number of rounds. */
     switch (key_size)
     {
-    case NX_CRYPTO_AES_KEY_SIZE_128_BITS:
-        aes_ptr -> nx_crypto_aes_rounds = 10;
-        break;
-    case NX_CRYPTO_AES_KEY_SIZE_192_BITS:
-        aes_ptr -> nx_crypto_aes_rounds = 12;
-        break;
-    /* case NX_CRYPTO_AES_KEY_SIZE_256_BITS: */
-    default:
-        aes_ptr -> nx_crypto_aes_rounds = 14;
-        break;
-    }
+        case NX_CRYPTO_AES_KEY_SIZE_128_BITS:
+        {
+            aes_ptr->nx_crypto_aes_rounds = 10;
+            break;
+        }
 
+        case NX_CRYPTO_AES_KEY_SIZE_192_BITS:
+        {
+            aes_ptr->nx_crypto_aes_rounds = 12;
+            break;
+        }
+
+        /* case NX_CRYPTO_AES_KEY_SIZE_256_BITS: */
+        default:
+        {
+            aes_ptr->nx_crypto_aes_rounds = 14;
+            break;
+        }
+    }
 
     _nx_crypto_aes_key_expansion(aes_ptr);
 
-    /* Move key_expansion_inverse into the decrypt logic. 
-       No reason to build the inverse table if the application doesn't do decryption. */
-    /* Clear the inverse key expansion flag; */
-    aes_ptr -> nx_crypto_aes_inverse_key_expanded = 0;
+    /* Move key_expansion_inverse into the decrypt logic.
+     * No reason to build the inverse table if the application doesn't do decryption. */
 
-    return(NX_CRYPTO_SUCCESS);
+    /* Clear the inverse key expansion flag; */
+    aes_ptr->nx_crypto_aes_inverse_key_expanded = 0;
+
+    return NX_CRYPTO_SUCCESS;
 #endif
 }
 
@@ -1765,47 +1767,48 @@ UINT   i;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT  _nx_crypto_method_aes_init(struct NX_CRYPTO_METHOD_STRUCT *method,
-                                                UCHAR *key, NX_CRYPTO_KEY_SIZE key_size_in_bits,
-                                                VOID **handle,
-                                                VOID *crypto_metadata,
-                                                ULONG crypto_metadata_size)
+NX_CRYPTO_KEEP UINT _nx_crypto_method_aes_init (struct NX_CRYPTO_METHOD_STRUCT * method,
+                                                UCHAR                          * key,
+                                                NX_CRYPTO_KEY_SIZE               key_size_in_bits,
+                                                VOID                          ** handle,
+                                                VOID                           * crypto_metadata,
+                                                ULONG                            crypto_metadata_size)
 {
-
     NX_CRYPTO_PARAMETER_NOT_USED(handle);
 
     NX_CRYPTO_STATE_CHECK
 
-
     if ((method == NX_CRYPTO_NULL) || (key == NX_CRYPTO_NULL) || (crypto_metadata == NX_CRYPTO_NULL))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
     /* Verify the metadata addrsss is 4-byte aligned. */
-    if((((ULONG)crypto_metadata) & 0x3) != 0)
+    if ((((ULONG) crypto_metadata) & 0x3) != 0)
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
-    if(crypto_metadata_size < sizeof(NX_CRYPTO_AES))
+    if (crypto_metadata_size < sizeof(NX_CRYPTO_AES))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
     /* We only support 128-bit or 256-bit key size for the time-being. */
-    if ((key_size_in_bits != NX_CRYPTO_AES_128_KEY_LEN_IN_BITS) && (key_size_in_bits != NX_CRYPTO_AES_192_KEY_LEN_IN_BITS) && (key_size_in_bits != NX_CRYPTO_AES_256_KEY_LEN_IN_BITS))
+    if ((key_size_in_bits != NX_CRYPTO_AES_128_KEY_LEN_IN_BITS) &&
+        (key_size_in_bits != NX_CRYPTO_AES_192_KEY_LEN_IN_BITS) &&
+        (key_size_in_bits != NX_CRYPTO_AES_256_KEY_LEN_IN_BITS))
     {
-        return(NX_CRYPTO_UNSUPPORTED_KEY_SIZE);
+        return NX_CRYPTO_UNSUPPORTED_KEY_SIZE;
     }
 
-    NX_CRYPTO_MEMSET(&((NX_CRYPTO_AES *)crypto_metadata) -> nx_crypto_aes_mode_context, 0, sizeof(((NX_CRYPTO_AES *)crypto_metadata) -> nx_crypto_aes_mode_context));
+    NX_CRYPTO_MEMSET(&((NX_CRYPTO_AES *) crypto_metadata)->nx_crypto_aes_mode_context, 0,
+                     sizeof(((NX_CRYPTO_AES *) crypto_metadata)->nx_crypto_aes_mode_context));
 
-    _nx_crypto_aes_key_set((NX_CRYPTO_AES *)crypto_metadata, key, key_size_in_bits >> 5);
+    _nx_crypto_aes_key_set((NX_CRYPTO_AES *) crypto_metadata, key, key_size_in_bits >> 5);
 
-    return(NX_CRYPTO_SUCCESS);
+    return NX_CRYPTO_SUCCESS;
 }
-
 
 /**************************************************************************/
 /*                                                                        */
@@ -1846,24 +1849,24 @@ NX_CRYPTO_KEEP UINT  _nx_crypto_method_aes_init(struct NX_CRYPTO_METHOD_STRUCT *
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT  _nx_crypto_method_aes_cleanup(VOID *crypto_metadata)
+NX_CRYPTO_KEEP UINT _nx_crypto_method_aes_cleanup (VOID * crypto_metadata)
 {
-
     NX_CRYPTO_STATE_CHECK
 
 #ifdef NX_SECURE_KEY_CLEAR
     if (!crypto_metadata)
-        return (NX_CRYPTO_SUCCESS);
+    {
+        return NX_CRYPTO_SUCCESS;
+    }
 
     /* Clean up the crypto metadata.  */
     NX_CRYPTO_MEMSET(crypto_metadata, 0, sizeof(NX_CRYPTO_AES));
 #else
     NX_CRYPTO_PARAMETER_NOT_USED(crypto_metadata);
-#endif /* NX_SECURE_KEY_CLEAR  */
+#endif                                 /* NX_SECURE_KEY_CLEAR  */
 
-    return(NX_CRYPTO_SUCCESS);
+    return NX_CRYPTO_SUCCESS;
 }
-
 
 /**************************************************************************/
 /*                                                                        */
@@ -1922,88 +1925,131 @@ NX_CRYPTO_KEEP UINT  _nx_crypto_method_aes_cleanup(VOID *crypto_metadata)
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT  _nx_crypto_method_aes_operation(UINT op,      /* Encrypt, Decrypt, Authenticate */
-                                                     VOID *handle, /* Crypto handler */
-                                                     struct NX_CRYPTO_METHOD_STRUCT *method,
-                                                     UCHAR *key,
-                                                     NX_CRYPTO_KEY_SIZE key_size_in_bits,
-                                                     UCHAR *input,
-                                                     ULONG input_length_in_byte,
-                                                     UCHAR *iv_ptr,
-                                                     UCHAR *output,
-                                                     ULONG output_length_in_byte,
-                                                     VOID *crypto_metadata,
-                                                     ULONG crypto_metadata_size,
-                                                     VOID *packet_ptr,
-                                                     VOID (*nx_crypto_hw_process_callback)(VOID *packet_ptr, UINT status))
+NX_CRYPTO_KEEP UINT _nx_crypto_method_aes_operation (UINT op,
+                                       /* Encrypt, Decrypt, Authenticate */
+                                                     VOID * handle,
+                                       /* Crypto handler */
+                                                     struct NX_CRYPTO_METHOD_STRUCT * method,
+                                                     UCHAR                          * key,
+                                                     NX_CRYPTO_KEY_SIZE               key_size_in_bits,
+                                                     UCHAR                          * input,
+                                                     ULONG                            input_length_in_byte,
+                                                     UCHAR                          * iv_ptr,
+                                                     UCHAR                          * output,
+                                                     ULONG                            output_length_in_byte,
+                                                     VOID                           * crypto_metadata,
+                                                     ULONG                            crypto_metadata_size,
+                                                     VOID                           * packet_ptr,
+                                                     VOID (                         * nx_crypto_hw_process_callback)(
+                                                         VOID                       * packet_ptr,
+                                                         UINT                         status))
 {
-UINT    status;
+    UINT status;
 
     NX_CRYPTO_STATE_CHECK
 
     /* Verify the metadata addrsss is 4-byte aligned. */
-    if((method == NX_CRYPTO_NULL) || (crypto_metadata == NX_CRYPTO_NULL) || ((((ULONG)crypto_metadata) & 0x3) != 0))
+    if ((method == NX_CRYPTO_NULL) || (crypto_metadata == NX_CRYPTO_NULL) || ((((ULONG) crypto_metadata) & 0x3) != 0))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
-    if(crypto_metadata_size < sizeof(NX_CRYPTO_AES))
+    if (crypto_metadata_size < sizeof(NX_CRYPTO_AES))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
     /* Check if the algorithm is cbc or ctr. */
-    if (method -> nx_crypto_algorithm == NX_CRYPTO_ENCRYPTION_AES_CBC)
+    if (method->nx_crypto_algorithm == NX_CRYPTO_ENCRYPTION_AES_CBC)
     {
-
         /* AES CBC */
-        status = _nx_crypto_method_aes_cbc_operation(op, handle, method, key, key_size_in_bits,
-                                                     input, input_length_in_byte, iv_ptr,
-                                                     output, output_length_in_byte,
-                                                     crypto_metadata, crypto_metadata_size,
-                                                     packet_ptr, nx_crypto_hw_process_callback);
+        status = _nx_crypto_method_aes_cbc_operation(op,
+                                                     handle,
+                                                     method,
+                                                     key,
+                                                     key_size_in_bits,
+                                                     input,
+                                                     input_length_in_byte,
+                                                     iv_ptr,
+                                                     output,
+                                                     output_length_in_byte,
+                                                     crypto_metadata,
+                                                     crypto_metadata_size,
+                                                     packet_ptr,
+                                                     nx_crypto_hw_process_callback);
     }
-    else if ((method -> nx_crypto_algorithm >= NX_CRYPTO_ENCRYPTION_AES_CCM_8) &&
-             (method -> nx_crypto_algorithm <= NX_CRYPTO_ENCRYPTION_AES_CCM))
+    else if ((method->nx_crypto_algorithm >= NX_CRYPTO_ENCRYPTION_AES_CCM_8) &&
+             (method->nx_crypto_algorithm <= NX_CRYPTO_ENCRYPTION_AES_CCM))
     {
-
         /* AES CCM */
-        status = _nx_crypto_method_aes_ccm_operation(op, handle, method, key, key_size_in_bits,
-                                                     input, input_length_in_byte, iv_ptr,
-                                                     output, output_length_in_byte,
-                                                     crypto_metadata, crypto_metadata_size,
-                                                     packet_ptr, nx_crypto_hw_process_callback);
-
+        status = _nx_crypto_method_aes_ccm_operation(op,
+                                                     handle,
+                                                     method,
+                                                     key,
+                                                     key_size_in_bits,
+                                                     input,
+                                                     input_length_in_byte,
+                                                     iv_ptr,
+                                                     output,
+                                                     output_length_in_byte,
+                                                     crypto_metadata,
+                                                     crypto_metadata_size,
+                                                     packet_ptr,
+                                                     nx_crypto_hw_process_callback);
     }
-    else if ((method -> nx_crypto_algorithm >= NX_CRYPTO_ENCRYPTION_AES_GCM_8) &&
-             (method -> nx_crypto_algorithm <= NX_CRYPTO_ENCRYPTION_AES_GCM_16))
+    else if ((method->nx_crypto_algorithm >= NX_CRYPTO_ENCRYPTION_AES_GCM_8) &&
+             (method->nx_crypto_algorithm <= NX_CRYPTO_ENCRYPTION_AES_GCM_16))
     {
-
         /* AES GCM */
-        status = _nx_crypto_method_aes_gcm_operation(op, handle, method, key, key_size_in_bits,
-                                                     input, input_length_in_byte, iv_ptr,
-                                                     output, output_length_in_byte,
-                                                     crypto_metadata, crypto_metadata_size,
-                                                     packet_ptr, nx_crypto_hw_process_callback);
-
+        status = _nx_crypto_method_aes_gcm_operation(op,
+                                                     handle,
+                                                     method,
+                                                     key,
+                                                     key_size_in_bits,
+                                                     input,
+                                                     input_length_in_byte,
+                                                     iv_ptr,
+                                                     output,
+                                                     output_length_in_byte,
+                                                     crypto_metadata,
+                                                     crypto_metadata_size,
+                                                     packet_ptr,
+                                                     nx_crypto_hw_process_callback);
     }
-    else if (method -> nx_crypto_algorithm == NX_CRYPTO_ENCRYPTION_AES_CTR)
+    else if (method->nx_crypto_algorithm == NX_CRYPTO_ENCRYPTION_AES_CTR)
     {
-
         /* AES_CTR */
-        status = _nx_crypto_method_aes_ctr_operation(op, handle, method, key, key_size_in_bits,
-                                                     input, input_length_in_byte, iv_ptr,
-                                                     output, output_length_in_byte,
-                                                     crypto_metadata, crypto_metadata_size,
-                                                     packet_ptr, nx_crypto_hw_process_callback);
+        status = _nx_crypto_method_aes_ctr_operation(op,
+                                                     handle,
+                                                     method,
+                                                     key,
+                                                     key_size_in_bits,
+                                                     input,
+                                                     input_length_in_byte,
+                                                     iv_ptr,
+                                                     output,
+                                                     output_length_in_byte,
+                                                     crypto_metadata,
+                                                     crypto_metadata_size,
+                                                     packet_ptr,
+                                                     nx_crypto_hw_process_callback);
     }
-    else if (method -> nx_crypto_algorithm == NX_CRYPTO_AUTHENTICATION_AES_XCBC_MAC_96)
+    else if (method->nx_crypto_algorithm == NX_CRYPTO_AUTHENTICATION_AES_XCBC_MAC_96)
     {
-        status = _nx_crypto_method_aes_xcbc_operation(op, handle, method, key, key_size_in_bits,
-                                                      input, input_length_in_byte, iv_ptr,
-                                                      output, output_length_in_byte,
-                                                      crypto_metadata, crypto_metadata_size,
-                                                      packet_ptr, nx_crypto_hw_process_callback);
+        status = _nx_crypto_method_aes_xcbc_operation(op,
+                                                      handle,
+                                                      method,
+                                                      key,
+                                                      key_size_in_bits,
+                                                      input,
+                                                      input_length_in_byte,
+                                                      iv_ptr,
+                                                      output,
+                                                      output_length_in_byte,
+                                                      crypto_metadata,
+                                                      crypto_metadata_size,
+                                                      packet_ptr,
+                                                      nx_crypto_hw_process_callback);
     }
     else
     {
@@ -2067,24 +2113,27 @@ UINT    status;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT  _nx_crypto_method_aes_cbc_operation(UINT op,      /* Encrypt, Decrypt, Authenticate */
-                                                         VOID *handle, /* Crypto handler */
-                                                         struct NX_CRYPTO_METHOD_STRUCT *method,
-                                                         UCHAR *key,
-                                                         NX_CRYPTO_KEY_SIZE key_size_in_bits,
-                                                         UCHAR *input,
-                                                         ULONG input_length_in_byte,
-                                                         UCHAR *iv_ptr,
-                                                         UCHAR *output,
-                                                         ULONG output_length_in_byte,
-                                                         VOID *crypto_metadata,
-                                                         ULONG crypto_metadata_size,
-                                                         VOID *packet_ptr,
-                                                         VOID (*nx_crypto_hw_process_callback)(VOID *packet_ptr, UINT status))
+NX_CRYPTO_KEEP UINT _nx_crypto_method_aes_cbc_operation (UINT op,
+                                       /* Encrypt, Decrypt, Authenticate */
+                                                         VOID * handle,
+                                       /* Crypto handler */
+                                                         struct NX_CRYPTO_METHOD_STRUCT * method,
+                                                         UCHAR                          * key,
+                                                         NX_CRYPTO_KEY_SIZE               key_size_in_bits,
+                                                         UCHAR                          * input,
+                                                         ULONG                            input_length_in_byte,
+                                                         UCHAR                          * iv_ptr,
+                                                         UCHAR                          * output,
+                                                         ULONG                            output_length_in_byte,
+                                                         VOID                           * crypto_metadata,
+                                                         ULONG                            crypto_metadata_size,
+                                                         VOID                           * packet_ptr,
+                                                         VOID (                         * nx_crypto_hw_process_callback)(
+                                                             VOID                       * packet_ptr,
+                                                             UINT                         status))
 {
-
-NX_CRYPTO_AES *ctx;
-UINT    status;
+    NX_CRYPTO_AES * ctx;
+    UINT            status;
 
     NX_CRYPTO_PARAMETER_NOT_USED(handle);
     NX_CRYPTO_PARAMETER_NOT_USED(key);
@@ -2092,98 +2141,126 @@ UINT    status;
     NX_CRYPTO_PARAMETER_NOT_USED(output_length_in_byte);
     NX_CRYPTO_PARAMETER_NOT_USED(packet_ptr);
     NX_CRYPTO_PARAMETER_NOT_USED(nx_crypto_hw_process_callback);
-    
+
     NX_CRYPTO_STATE_CHECK
 
     /* Verify the metadata addrsss is 4-byte aligned. */
-    if((method == NX_CRYPTO_NULL) || (crypto_metadata == NX_CRYPTO_NULL) || ((((ULONG)crypto_metadata) & 0x3) != 0))
+    if ((method == NX_CRYPTO_NULL) || (crypto_metadata == NX_CRYPTO_NULL) || ((((ULONG) crypto_metadata) & 0x3) != 0))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
-    if(crypto_metadata_size < sizeof(NX_CRYPTO_AES))
+    if (crypto_metadata_size < sizeof(NX_CRYPTO_AES))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
-    ctx = (NX_CRYPTO_AES *)crypto_metadata;
+    ctx = (NX_CRYPTO_AES *) crypto_metadata;
 
     switch (op)
     {
         case NX_CRYPTO_DECRYPT:
         {
-            status = _nx_crypto_cbc_decrypt_init(&(ctx -> nx_crypto_aes_mode_context.cbc),
-                                                 iv_ptr, method -> nx_crypto_IV_size_in_bits >> 3);
+            status = _nx_crypto_cbc_decrypt_init(&(ctx->nx_crypto_aes_mode_context.cbc),
+                                                 iv_ptr,
+                                                 method->nx_crypto_IV_size_in_bits >> 3);
             if (status)
             {
                 break;
             }
 
-            status = _nx_crypto_cbc_decrypt(ctx, &(ctx -> nx_crypto_aes_mode_context.cbc),
-                                            (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_decrypt,
-                                            input, output, input_length_in_byte,
-                                            NX_CRYPTO_AES_BLOCK_SIZE);
-        } break;
+            status =
+                _nx_crypto_cbc_decrypt(ctx,
+                                       &(ctx->nx_crypto_aes_mode_context.cbc),
+                                       (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_decrypt,
+                                       input,
+                                       output,
+                                       input_length_in_byte,
+                                       NX_CRYPTO_AES_BLOCK_SIZE);
+            break;
+        }
 
         case NX_CRYPTO_ENCRYPT:
         {
-            status = _nx_crypto_cbc_encrypt_init(&(ctx -> nx_crypto_aes_mode_context.cbc),
-                                                 iv_ptr, method -> nx_crypto_IV_size_in_bits >> 3);
+            status = _nx_crypto_cbc_encrypt_init(&(ctx->nx_crypto_aes_mode_context.cbc),
+                                                 iv_ptr,
+                                                 method->nx_crypto_IV_size_in_bits >> 3);
             if (status)
             {
                 break;
             }
 
-            status = _nx_crypto_cbc_encrypt(ctx, &(ctx -> nx_crypto_aes_mode_context.cbc),
-                                            (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                            input, output, input_length_in_byte,
-                                            NX_CRYPTO_AES_BLOCK_SIZE);
-        } break;
+            status =
+                _nx_crypto_cbc_encrypt(ctx,
+                                       &(ctx->nx_crypto_aes_mode_context.cbc),
+                                       (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                       input,
+                                       output,
+                                       input_length_in_byte,
+                                       NX_CRYPTO_AES_BLOCK_SIZE);
+            break;
+        }
 
         case NX_CRYPTO_DECRYPT_INITIALIZE:
         {
-            status = _nx_crypto_cbc_decrypt_init(&(ctx -> nx_crypto_aes_mode_context.cbc),
-                                                 iv_ptr, method -> nx_crypto_IV_size_in_bits >> 3);
-        } break;
+            status = _nx_crypto_cbc_decrypt_init(&(ctx->nx_crypto_aes_mode_context.cbc),
+                                                 iv_ptr,
+                                                 method->nx_crypto_IV_size_in_bits >> 3);
+            break;
+        }
 
         case NX_CRYPTO_ENCRYPT_INITIALIZE:
         {
-            status = _nx_crypto_cbc_encrypt_init(&(ctx -> nx_crypto_aes_mode_context.cbc),
-                                                 iv_ptr, method -> nx_crypto_IV_size_in_bits >> 3);
-        } break;
+            status = _nx_crypto_cbc_encrypt_init(&(ctx->nx_crypto_aes_mode_context.cbc),
+                                                 iv_ptr,
+                                                 method->nx_crypto_IV_size_in_bits >> 3);
+            break;
+        }
 
         case NX_CRYPTO_DECRYPT_UPDATE:
         {
-            status = _nx_crypto_cbc_decrypt(ctx, &(ctx -> nx_crypto_aes_mode_context.cbc),
-                                            (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_decrypt,
-                                            input, output, input_length_in_byte,
-                                            NX_CRYPTO_AES_BLOCK_SIZE);
-        } break;
+            status =
+                _nx_crypto_cbc_decrypt(ctx,
+                                       &(ctx->nx_crypto_aes_mode_context.cbc),
+                                       (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_decrypt,
+                                       input,
+                                       output,
+                                       input_length_in_byte,
+                                       NX_CRYPTO_AES_BLOCK_SIZE);
+            break;
+        }
 
         case NX_CRYPTO_ENCRYPT_UPDATE:
         {
-            status = _nx_crypto_cbc_encrypt(ctx, &(ctx -> nx_crypto_aes_mode_context.cbc),
-                                            (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                            input, output, input_length_in_byte,
-                                            NX_CRYPTO_AES_BLOCK_SIZE);
-        } break;
+            status =
+                _nx_crypto_cbc_encrypt(ctx,
+                                       &(ctx->nx_crypto_aes_mode_context.cbc),
+                                       (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                       input,
+                                       output,
+                                       input_length_in_byte,
+                                       NX_CRYPTO_AES_BLOCK_SIZE);
+            break;
+        }
 
         case NX_CRYPTO_ENCRYPT_CALCULATE:
+
         /* fallthrough */
         case NX_CRYPTO_DECRYPT_CALCULATE:
         {
-
             /* Nothing to do. */
             status = NX_CRYPTO_SUCCESS;
-        } break;
+            break;
+        }
 
         default:
         {
             status = NX_CRYPTO_INVALID_ALGORITHM;
-        } break;
+            break;
+        }
     }
 
-    return(status);
+    return status;
 }
 
 /**************************************************************************/
@@ -2241,24 +2318,27 @@ UINT    status;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT  _nx_crypto_method_aes_ccm_operation(UINT op,      /* Encrypt, Decrypt, Authenticate */
-                                                         VOID *handle, /* Crypto handler */
-                                                         struct NX_CRYPTO_METHOD_STRUCT *method,
-                                                         UCHAR *key,
-                                                         NX_CRYPTO_KEY_SIZE key_size_in_bits,
-                                                         UCHAR *input,
-                                                         ULONG input_length_in_byte,
-                                                         UCHAR *iv_ptr,
-                                                         UCHAR *output,
-                                                         ULONG output_length_in_byte,
-                                                         VOID *crypto_metadata,
-                                                         ULONG crypto_metadata_size,
-                                                         VOID *packet_ptr,
-                                                         VOID (*nx_crypto_hw_process_callback)(VOID *packet_ptr, UINT status))
+NX_CRYPTO_KEEP UINT _nx_crypto_method_aes_ccm_operation (UINT op,
+                                       /* Encrypt, Decrypt, Authenticate */
+                                                         VOID * handle,
+                                       /* Crypto handler */
+                                                         struct NX_CRYPTO_METHOD_STRUCT * method,
+                                                         UCHAR                          * key,
+                                                         NX_CRYPTO_KEY_SIZE               key_size_in_bits,
+                                                         UCHAR                          * input,
+                                                         ULONG                            input_length_in_byte,
+                                                         UCHAR                          * iv_ptr,
+                                                         UCHAR                          * output,
+                                                         ULONG                            output_length_in_byte,
+                                                         VOID                           * crypto_metadata,
+                                                         ULONG                            crypto_metadata_size,
+                                                         VOID                           * packet_ptr,
+                                                         VOID (                         * nx_crypto_hw_process_callback)(
+                                                             VOID                       * packet_ptr,
+                                                             UINT                         status))
 {
-
-NX_CRYPTO_AES *ctx;
-UINT    status;
+    NX_CRYPTO_AES * ctx;
+    UINT            status;
 
     NX_CRYPTO_PARAMETER_NOT_USED(handle);
     NX_CRYPTO_PARAMETER_NOT_USED(key);
@@ -2266,87 +2346,99 @@ UINT    status;
     NX_CRYPTO_PARAMETER_NOT_USED(output_length_in_byte);
     NX_CRYPTO_PARAMETER_NOT_USED(packet_ptr);
     NX_CRYPTO_PARAMETER_NOT_USED(nx_crypto_hw_process_callback);
-    
+
     NX_CRYPTO_STATE_CHECK
 
     /* Verify the metadata addrsss is 4-byte aligned. */
-    if((method == NX_CRYPTO_NULL) || (crypto_metadata == NX_CRYPTO_NULL) || ((((ULONG)crypto_metadata) & 0x3) != 0))
+    if ((method == NX_CRYPTO_NULL) || (crypto_metadata == NX_CRYPTO_NULL) || ((((ULONG) crypto_metadata) & 0x3) != 0))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
-    if(crypto_metadata_size < sizeof(NX_CRYPTO_AES))
+    if (crypto_metadata_size < sizeof(NX_CRYPTO_AES))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
-    ctx = (NX_CRYPTO_AES *)crypto_metadata;
+    ctx = (NX_CRYPTO_AES *) crypto_metadata;
 
-    if ((method -> nx_crypto_algorithm < NX_CRYPTO_ENCRYPTION_AES_CCM_8) ||
-        (method -> nx_crypto_algorithm > NX_CRYPTO_ENCRYPTION_AES_CCM))
+    if ((method->nx_crypto_algorithm < NX_CRYPTO_ENCRYPTION_AES_CCM_8) ||
+        (method->nx_crypto_algorithm > NX_CRYPTO_ENCRYPTION_AES_CCM))
     {
-        return(NX_CRYPTO_INVALID_ALGORITHM);
+        return NX_CRYPTO_INVALID_ALGORITHM;
     }
 
     /* IV : Nonce length(1 byte) + Nonce
-       nx_crypto_ICV_size_in_bits: authentication tag length in bits */
+     * nx_crypto_ICV_size_in_bits: authentication tag length in bits */
     switch (op)
     {
         case NX_CRYPTO_DECRYPT:
         {
-            if (iv_ptr == NX_CRYPTO_NULL ||
-                (ctx -> nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data_len > 0 &&
-                 ctx -> nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data == NX_CRYPTO_NULL))
+            if ((iv_ptr == NX_CRYPTO_NULL) ||
+                ((ctx->nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data_len > 0) &&
+                 (ctx->nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data == NX_CRYPTO_NULL)))
             {
                 status = NX_CRYPTO_PTR_ERROR;
                 break;
             }
 
-            if (input_length_in_byte < (method -> nx_crypto_ICV_size_in_bits >> 3) ||
-                output_length_in_byte < input_length_in_byte - (method -> nx_crypto_ICV_size_in_bits >> 3))
+            if ((input_length_in_byte < (method->nx_crypto_ICV_size_in_bits >> 3)) ||
+                (output_length_in_byte < input_length_in_byte - (method->nx_crypto_ICV_size_in_bits >> 3)))
             {
                 status = NX_CRYPTO_INVALID_BUFFER_SIZE;
                 break;
             }
-#if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE5_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
-            status = sce_nx_crypto_ccm_decrypt_init(ctx, &(ctx -> nx_crypto_aes_mode_context.ccm),
-                                                    ctx -> nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data,
-                                                    ctx -> nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data_len,
-                                                    input_length_in_byte - (method -> nx_crypto_ICV_size_in_bits >> 3), iv_ptr, 
-                                                    (UCHAR)(method -> nx_crypto_ICV_size_in_bits >> 3),
+
+#if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) ||     \
+            (1U == BSP_FEATURE_RSIP_SCE5_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) ||          \
+            (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) ||      \
+            (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || \
+            (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
+            status = sce_nx_crypto_ccm_decrypt_init(ctx,
+                                                    &(ctx->nx_crypto_aes_mode_context.ccm),
+                                                    ctx->nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data,
+                                                    ctx->nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data_len,
+                                                    input_length_in_byte - (method->nx_crypto_ICV_size_in_bits >> 3),
+                                                    iv_ptr,
+                                                    (UCHAR) (method->nx_crypto_ICV_size_in_bits >> 3),
                                                     NX_CRYPTO_AES_BLOCK_SIZE);
             if (status)
             {
                 break;
             }
 
-            status = sce_nx_crypto_ccm_decrypt_update(ctx, input, output,
-            		                                  input_length_in_byte - (method -> nx_crypto_ICV_size_in_bits >> 3),
-                                                      NX_CRYPTO_AES_BLOCK_SIZE);
+            status =
+                sce_nx_crypto_ccm_decrypt_update(ctx,
+                                                 input,
+                                                 output,
+                                                 input_length_in_byte - (method->nx_crypto_ICV_size_in_bits >> 3),
+                                                 NX_CRYPTO_AES_BLOCK_SIZE);
             if (status)
             {
-                break; 
+                break;
             }
 
-            status = sce_nx_crypto_ccm_decrypt_final(ctx, &(ctx -> nx_crypto_aes_mode_context.ccm),
-                                                     input + input_length_in_byte - (method -> nx_crypto_ICV_size_in_bits >> 3),
+            status = sce_nx_crypto_ccm_decrypt_final(ctx,
+                                                     &(ctx->nx_crypto_aes_mode_context.ccm),
+                                                     input + input_length_in_byte -
+                                                     (method->nx_crypto_ICV_size_in_bits >> 3),
                                                      NX_CRYPTO_AES_BLOCK_SIZE);
             if (status)
             {
                 break;
             }
+
 #else
-            status = _nx_crypto_ccm_decrypt_init(ctx, &(ctx -> nx_crypto_aes_mode_context.ccm),
-                                                 (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                 ctx -> nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data,
-                                                 ctx -> nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data_len,
-                                                 input_length_in_byte - (method -> nx_crypto_ICV_size_in_bits >> 3), iv_ptr, 
-                                                 (UCHAR)(method -> nx_crypto_ICV_size_in_bits >> 3),
-                                                 NX_CRYPTO_AES_BLOCK_SIZE);
+            status =
+                _nx_crypto_ccm_decrypt_init(ctx,
+                                            &(ctx->nx_crypto_aes_mode_context.ccm),
+                                            (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                            ctx->nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data,
+                                            ctx->nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data_len,
+                                            input_length_in_byte - (method->nx_crypto_ICV_size_in_bits >> 3),
+                                            iv_ptr,
+                                            (UCHAR) (method->nx_crypto_ICV_size_in_bits >> 3),
+                                            NX_CRYPTO_AES_BLOCK_SIZE);
 
             if (status)
             {
@@ -2354,50 +2446,60 @@ UINT    status;
             }
 
             status = _nx_crypto_ccm_decrypt_update(NX_CRYPTO_DECRYPT_UPDATE,
-                                                   ctx, &(ctx -> nx_crypto_aes_mode_context.ccm),
+                                                   ctx,
+                                                   &(ctx->nx_crypto_aes_mode_context.ccm),
                                                    (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                   input, output, input_length_in_byte - (method -> nx_crypto_ICV_size_in_bits >> 3),
+                                                   input,
+                                                   output,
+                                                   input_length_in_byte - (method->nx_crypto_ICV_size_in_bits >> 3),
                                                    NX_CRYPTO_AES_BLOCK_SIZE);
             if (status)
             {
                 break;
             }
 
-            status = _nx_crypto_ccm_decrypt_calculate(ctx, &(ctx -> nx_crypto_aes_mode_context.ccm),
-                                                      (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                      input + input_length_in_byte - (method -> nx_crypto_ICV_size_in_bits >> 3),
-                                                      NX_CRYPTO_AES_BLOCK_SIZE);
+            status =
+                _nx_crypto_ccm_decrypt_calculate(ctx,
+                                                 &(ctx->nx_crypto_aes_mode_context.ccm),
+                                                 (UINT (*)(VOID *, UCHAR *, UCHAR *,
+                                                           UINT))_nx_crypto_aes_encrypt,
+                                                 input + input_length_in_byte - (method->nx_crypto_ICV_size_in_bits >> 3),
+                                                 NX_CRYPTO_AES_BLOCK_SIZE);
 
             if (status)
             {
                 break;
             }
 #endif
-        } break;
+            break;
+        }
 
         case NX_CRYPTO_ENCRYPT:
         {
-            if (iv_ptr == NX_CRYPTO_NULL ||
-                (ctx -> nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data_len > 0 &&
-                 ctx -> nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data == NX_CRYPTO_NULL))
+            if ((iv_ptr == NX_CRYPTO_NULL) ||
+                ((ctx->nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data_len > 0) &&
+                 (ctx->nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data == NX_CRYPTO_NULL)))
             {
                 status = NX_CRYPTO_PTR_ERROR;
                 break;
             }
 
-            if (output_length_in_byte < input_length_in_byte + (method -> nx_crypto_ICV_size_in_bits >> 3))
+            if (output_length_in_byte < input_length_in_byte + (method->nx_crypto_ICV_size_in_bits >> 3))
             {
                 status = NX_CRYPTO_INVALID_BUFFER_SIZE;
                 break;
             }
 
-            status = _nx_crypto_ccm_encrypt_init(ctx, &(ctx -> nx_crypto_aes_mode_context.ccm),
-                                                 (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                 ctx -> nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data,
-                                                 ctx -> nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data_len,
-                                                 input_length_in_byte, iv_ptr, 
-                                                 (UCHAR)(method -> nx_crypto_ICV_size_in_bits >> 3),
-                                                 NX_CRYPTO_AES_BLOCK_SIZE);
+            status =
+                _nx_crypto_ccm_encrypt_init(ctx,
+                                            &(ctx->nx_crypto_aes_mode_context.ccm),
+                                            (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                            ctx->nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data,
+                                            ctx->nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data_len,
+                                            input_length_in_byte,
+                                            iv_ptr,
+                                            (UCHAR) (method->nx_crypto_ICV_size_in_bits >> 3),
+                                            NX_CRYPTO_AES_BLOCK_SIZE);
 
             if (status)
             {
@@ -2405,36 +2507,43 @@ UINT    status;
             }
 
             status = _nx_crypto_ccm_encrypt_update(NX_CRYPTO_ENCRYPT_UPDATE,
-                                                   ctx, &(ctx -> nx_crypto_aes_mode_context.ccm),
+                                                   ctx,
+                                                   &(ctx->nx_crypto_aes_mode_context.ccm),
                                                    (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                   input, output, input_length_in_byte,
+                                                   input,
+                                                   output,
+                                                   input_length_in_byte,
                                                    NX_CRYPTO_AES_BLOCK_SIZE);
             if (status)
             {
                 break;
             }
 
-            status = _nx_crypto_ccm_encrypt_calculate(ctx, &(ctx -> nx_crypto_aes_mode_context.ccm),
-                                                      (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                      output + input_length_in_byte,
-                                                      NX_CRYPTO_AES_BLOCK_SIZE);
+            status =
+                _nx_crypto_ccm_encrypt_calculate(ctx,
+                                                 &(ctx->nx_crypto_aes_mode_context.ccm),
+                                                 (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                                 output + input_length_in_byte,
+                                                 NX_CRYPTO_AES_BLOCK_SIZE);
             if (status)
             {
                 break;
             }
-        } break;
+
+            break;
+        }
 
         case NX_CRYPTO_SET_ADDITIONAL_DATA:
         {
-
             /* Set additonal data pointer.  */
-            ctx -> nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data = (VOID *)input;
+            ctx->nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data = (VOID *) input;
 
             /* Set additional data length.  */
-            ctx -> nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data_len = input_length_in_byte;
+            ctx->nx_crypto_aes_mode_context.ccm.nx_crypto_ccm_additional_data_len = input_length_in_byte;
 
             status = NX_CRYPTO_SUCCESS;
-        } break;
+            break;
+        }
 
         case NX_CRYPTO_DECRYPT_INITIALIZE:
         {
@@ -2443,63 +2552,77 @@ UINT    status;
                 status = NX_CRYPTO_PTR_ERROR;
                 break;
             }
-#if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE5_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
-            status = sce_nx_crypto_ccm_decrypt_init(ctx, &(ctx -> nx_crypto_aes_mode_context.ccm),
-                                                    input, /* pointers to AAD */
-                                                    input_length_in_byte, /* length of AAD */
+
+#if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) ||     \
+            (1U == BSP_FEATURE_RSIP_SCE5_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) ||          \
+            (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) ||      \
+            (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || \
+            (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
+            status = sce_nx_crypto_ccm_decrypt_init(ctx,
+                                                    &(ctx->nx_crypto_aes_mode_context.ccm),
+                                                    input,                 /* pointers to AAD */
+                                                    input_length_in_byte,  /* length of AAD */
                                                     output_length_in_byte, /* total length of message */
-                                                    iv_ptr, 
-                                                    (UCHAR)(method -> nx_crypto_ICV_size_in_bits >> 3),
+                                                    iv_ptr,
+                                                    (UCHAR) (method->nx_crypto_ICV_size_in_bits >> 3),
                                                     NX_CRYPTO_AES_BLOCK_SIZE);
 #else
-            status = _nx_crypto_ccm_decrypt_init(ctx, &(ctx -> nx_crypto_aes_mode_context.ccm),
+            status = _nx_crypto_ccm_decrypt_init(ctx,
+                                                 &(ctx->nx_crypto_aes_mode_context.ccm),
                                                  (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                 input, /* pointers to AAD */
-                                                 input_length_in_byte, /* length of AAD */
+                                                 input,                 /* pointers to AAD */
+                                                 input_length_in_byte,  /* length of AAD */
                                                  output_length_in_byte, /* total length of message */
-                                                 iv_ptr, 
-                                                 (UCHAR)(method -> nx_crypto_ICV_size_in_bits >> 3),
+                                                 iv_ptr,
+                                                 (UCHAR) (method->nx_crypto_ICV_size_in_bits >> 3),
                                                  NX_CRYPTO_AES_BLOCK_SIZE);
 #endif
-        } break;
+            break;
+        }
 
         case NX_CRYPTO_DECRYPT_UPDATE:
         {
-#if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE5_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
-            status = sce_nx_crypto_ccm_decrypt_update(ctx, input, output, input_length_in_byte,
-                                                      NX_CRYPTO_AES_BLOCK_SIZE);
+#if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) ||     \
+            (1U == BSP_FEATURE_RSIP_SCE5_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) ||          \
+            (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) ||      \
+            (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || \
+            (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
+            status =
+                sce_nx_crypto_ccm_decrypt_update(ctx, input, output, input_length_in_byte, NX_CRYPTO_AES_BLOCK_SIZE);
 #else
             status = _nx_crypto_ccm_decrypt_update(NX_CRYPTO_DECRYPT_UPDATE,
-                                                   ctx, &(ctx -> nx_crypto_aes_mode_context.ccm),
+                                                   ctx,
+                                                   &(ctx->nx_crypto_aes_mode_context.ccm),
                                                    (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                   input, output, input_length_in_byte,
+                                                   input,
+                                                   output,
+                                                   input_length_in_byte,
                                                    NX_CRYPTO_AES_BLOCK_SIZE);
 #endif
-        } break;
+            break;
+        }
 
         case NX_CRYPTO_DECRYPT_CALCULATE:
         {
-#if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE5_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || \
-    (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
-            status = sce_nx_crypto_ccm_decrypt_final(ctx, &(ctx -> nx_crypto_aes_mode_context.ccm),
-                                                     input, NX_CRYPTO_AES_BLOCK_SIZE);
+#if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) ||     \
+            (1U == BSP_FEATURE_RSIP_SCE5_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) ||          \
+            (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) ||      \
+            (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || \
+            (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
+            status = sce_nx_crypto_ccm_decrypt_final(ctx,
+                                                     &(ctx->nx_crypto_aes_mode_context.ccm),
+                                                     input,
+                                                     NX_CRYPTO_AES_BLOCK_SIZE);
 #else
-            status = _nx_crypto_ccm_decrypt_calculate(ctx, &(ctx -> nx_crypto_aes_mode_context.ccm),
-                                                      (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                      input, NX_CRYPTO_AES_BLOCK_SIZE);
+            status =
+                _nx_crypto_ccm_decrypt_calculate(ctx,
+                                                 &(ctx->nx_crypto_aes_mode_context.ccm),
+                                                 (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                                 input,
+                                                 NX_CRYPTO_AES_BLOCK_SIZE);
 #endif
-        } break;
+            break;
+        }
 
         case NX_CRYPTO_ENCRYPT_INITIALIZE:
         {
@@ -2509,41 +2632,50 @@ UINT    status;
                 break;
             }
 
-            status = _nx_crypto_ccm_encrypt_init(ctx, &(ctx -> nx_crypto_aes_mode_context.ccm),
+            status = _nx_crypto_ccm_encrypt_init(ctx,
+                                                 &(ctx->nx_crypto_aes_mode_context.ccm),
                                                  (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                 input, /* pointers to AAD */
-                                                 input_length_in_byte, /* length of AAD */
+                                                 input,                 /* pointers to AAD */
+                                                 input_length_in_byte,  /* length of AAD */
                                                  output_length_in_byte, /* total length of message */
-                                                 iv_ptr, 
-                                                 (UCHAR)(method -> nx_crypto_ICV_size_in_bits >> 3),
+                                                 iv_ptr,
+                                                 (UCHAR) (method->nx_crypto_ICV_size_in_bits >> 3),
                                                  NX_CRYPTO_AES_BLOCK_SIZE);
-        } break;
+            break;
+        }
 
         case NX_CRYPTO_ENCRYPT_UPDATE:
         {
-
             status = _nx_crypto_ccm_encrypt_update(NX_CRYPTO_ENCRYPT_UPDATE,
-                                                   ctx, &(ctx -> nx_crypto_aes_mode_context.ccm),
+                                                   ctx,
+                                                   &(ctx->nx_crypto_aes_mode_context.ccm),
                                                    (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                   input, output, input_length_in_byte,
+                                                   input,
+                                                   output,
+                                                   input_length_in_byte,
                                                    NX_CRYPTO_AES_BLOCK_SIZE);
-        } break;
+            break;
+        }
 
         case NX_CRYPTO_ENCRYPT_CALCULATE:
         {
-
-            status = _nx_crypto_ccm_encrypt_calculate(ctx, &(ctx -> nx_crypto_aes_mode_context.ccm),
-                                                      (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                      output, NX_CRYPTO_AES_BLOCK_SIZE);
-        } break;
+            status =
+                _nx_crypto_ccm_encrypt_calculate(ctx,
+                                                 &(ctx->nx_crypto_aes_mode_context.ccm),
+                                                 (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                                 output,
+                                                 NX_CRYPTO_AES_BLOCK_SIZE);
+            break;
+        }
 
         default:
         {
             status = NX_CRYPTO_INVALID_ALGORITHM;
-        } break;
+            break;
+        }
     }
 
-    return(status);
+    return status;
 }
 
 /**************************************************************************/
@@ -2601,26 +2733,29 @@ UINT    status;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT  _nx_crypto_method_aes_gcm_operation(UINT op,      /* Encrypt, Decrypt, Authenticate */
-                                                         VOID *handle, /* Crypto handler */
-                                                         struct NX_CRYPTO_METHOD_STRUCT *method,
-                                                         UCHAR *key,
-                                                         NX_CRYPTO_KEY_SIZE key_size_in_bits,
-                                                         UCHAR *input,
-                                                         ULONG input_length_in_byte,
-                                                         UCHAR *iv_ptr,
-                                                         UCHAR *output,
-                                                         ULONG output_length_in_byte,
-                                                         VOID *crypto_metadata,
-                                                         ULONG crypto_metadata_size,
-                                                         VOID *packet_ptr,
-                                                         VOID (*nx_crypto_hw_process_callback)(VOID *packet_ptr, UINT status))
+NX_CRYPTO_KEEP UINT _nx_crypto_method_aes_gcm_operation (UINT op,
+                                       /* Encrypt, Decrypt, Authenticate */
+                                                         VOID * handle,
+                                       /* Crypto handler */
+                                                         struct NX_CRYPTO_METHOD_STRUCT * method,
+                                                         UCHAR                          * key,
+                                                         NX_CRYPTO_KEY_SIZE               key_size_in_bits,
+                                                         UCHAR                          * input,
+                                                         ULONG                            input_length_in_byte,
+                                                         UCHAR                          * iv_ptr,
+                                                         UCHAR                          * output,
+                                                         ULONG                            output_length_in_byte,
+                                                         VOID                           * crypto_metadata,
+                                                         ULONG                            crypto_metadata_size,
+                                                         VOID                           * packet_ptr,
+                                                         VOID (                         * nx_crypto_hw_process_callback)(
+                                                             VOID                       * packet_ptr,
+                                                             UINT                         status))
 {
-
-NX_CRYPTO_AES *ctx;
-UINT icv_len;
-UINT message_len;
-UINT    status;
+    NX_CRYPTO_AES * ctx;
+    UINT            icv_len;
+    UINT            message_len;
+    UINT            status;
 
     NX_CRYPTO_PARAMETER_NOT_USED(handle);
     NX_CRYPTO_PARAMETER_NOT_USED(key);
@@ -2632,66 +2767,73 @@ UINT    status;
     NX_CRYPTO_STATE_CHECK
 
     /* Verify the metadata addrsss is 4-byte aligned. */
-    if((method == NX_CRYPTO_NULL) || (crypto_metadata == NX_CRYPTO_NULL) || ((((ULONG)crypto_metadata) & 0x3) != 0))
+    if ((method == NX_CRYPTO_NULL) || (crypto_metadata == NX_CRYPTO_NULL) || ((((ULONG) crypto_metadata) & 0x3) != 0))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
-    if(crypto_metadata_size < sizeof(NX_CRYPTO_AES))
+    if (crypto_metadata_size < sizeof(NX_CRYPTO_AES))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
-    ctx = (NX_CRYPTO_AES *)crypto_metadata;
+    ctx = (NX_CRYPTO_AES *) crypto_metadata;
 
-    if ((method -> nx_crypto_algorithm < NX_CRYPTO_ENCRYPTION_AES_GCM_8) ||
-        (method -> nx_crypto_algorithm > NX_CRYPTO_ENCRYPTION_AES_GCM_16))
+    if ((method->nx_crypto_algorithm < NX_CRYPTO_ENCRYPTION_AES_GCM_8) ||
+        (method->nx_crypto_algorithm > NX_CRYPTO_ENCRYPTION_AES_GCM_16))
     {
-        return(NX_CRYPTO_INVALID_ALGORITHM);
+        return NX_CRYPTO_INVALID_ALGORITHM;
     }
 
     /* IV : Nonce length(1 byte) + Nonce
-       nx_crypto_ICV_size_in_bits: authentication tag length in bits */
+     * nx_crypto_ICV_size_in_bits: authentication tag length in bits */
     switch (op)
     {
         case NX_CRYPTO_DECRYPT:
         {
-            if (iv_ptr == NX_CRYPTO_NULL ||
-                (ctx -> nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data_len > 0 &&
-                 ctx -> nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data == NX_CRYPTO_NULL))
+            if ((iv_ptr == NX_CRYPTO_NULL) ||
+                ((ctx->nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data_len > 0) &&
+                 (ctx->nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data == NX_CRYPTO_NULL)))
             {
                 status = NX_CRYPTO_PTR_ERROR;
                 break;
             }
 
-            icv_len = (method -> nx_crypto_ICV_size_in_bits >> 3);
+            icv_len = (method->nx_crypto_ICV_size_in_bits >> 3);
 
-            if (input_length_in_byte < icv_len || output_length_in_byte < input_length_in_byte - icv_len)
+            if ((input_length_in_byte < icv_len) || (output_length_in_byte < input_length_in_byte - icv_len))
             {
                 status = NX_CRYPTO_INVALID_BUFFER_SIZE;
                 break;
             }
 
             message_len = input_length_in_byte - icv_len;
-#if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) || \
-            (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || \
+#if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) ||     \
+            (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) ||          \
             (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || \
             (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E11A_SUPPORTED))
+
             /* SCE9 APIs are different for Encryption and Decryption.
-             * Since _nx_crypto_gcm_decrypt_init is mapped to _nx_crypto_gcm_encrypt_init this 
+             * Since _nx_crypto_gcm_decrypt_init is mapped to _nx_crypto_gcm_encrypt_init this
              * new function is created for supporting decryption specific HW acceleration: GHASH and block cipher.
              */
-            status = sce_nx_crypto_gcm_decrypt_init(ctx, &(ctx -> nx_crypto_aes_mode_context.gcm),
-                                                    (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                    ctx -> nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data,
-                                                    ctx -> nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data_len,
-                                                    iv_ptr, NX_CRYPTO_AES_BLOCK_SIZE);
+            status =
+                sce_nx_crypto_gcm_decrypt_init(ctx,
+                                               &(ctx->nx_crypto_aes_mode_context.gcm),
+                                               (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                               ctx->nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data,
+                                               ctx->nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data_len,
+                                               iv_ptr,
+                                               NX_CRYPTO_AES_BLOCK_SIZE);
 #else
-            status = _nx_crypto_gcm_decrypt_init(ctx, &(ctx -> nx_crypto_aes_mode_context.gcm),
-                                                 (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                 ctx -> nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data,
-                                                 ctx -> nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data_len,
-                                                 iv_ptr, NX_CRYPTO_AES_BLOCK_SIZE);
+            status =
+                _nx_crypto_gcm_decrypt_init(ctx,
+                                            &(ctx->nx_crypto_aes_mode_context.gcm),
+                                            (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                            ctx->nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data,
+                                            ctx->nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data_len,
+                                            iv_ptr,
+                                            NX_CRYPTO_AES_BLOCK_SIZE);
 #endif
 
             if (status)
@@ -2699,33 +2841,41 @@ UINT    status;
                 break;
             }
 
-            status = _nx_crypto_gcm_decrypt_update(ctx, &(ctx -> nx_crypto_aes_mode_context.gcm),
-                                                   (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                   input, output, message_len,
-                                                   NX_CRYPTO_AES_BLOCK_SIZE);
+            status =
+                _nx_crypto_gcm_decrypt_update(ctx,
+                                              &(ctx->nx_crypto_aes_mode_context.gcm),
+                                              (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                              input,
+                                              output,
+                                              message_len,
+                                              NX_CRYPTO_AES_BLOCK_SIZE);
 
             if (status)
             {
                 break;
             }
 
-            status = _nx_crypto_gcm_decrypt_calculate(ctx, &(ctx -> nx_crypto_aes_mode_context.gcm),
-                                                      (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                      input + message_len, icv_len,
-                                                      NX_CRYPTO_AES_BLOCK_SIZE);
-        } break;
+            status =
+                _nx_crypto_gcm_decrypt_calculate(ctx,
+                                                 &(ctx->nx_crypto_aes_mode_context.gcm),
+                                                 (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                                 input + message_len,
+                                                 icv_len,
+                                                 NX_CRYPTO_AES_BLOCK_SIZE);
+            break;
+        }
 
         case NX_CRYPTO_ENCRYPT:
         {
-            if (iv_ptr == NX_CRYPTO_NULL ||
-                (ctx -> nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data_len > 0 &&
-                 ctx -> nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data == NX_CRYPTO_NULL))
+            if ((iv_ptr == NX_CRYPTO_NULL) ||
+                ((ctx->nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data_len > 0) &&
+                 (ctx->nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data == NX_CRYPTO_NULL)))
             {
                 status = NX_CRYPTO_PTR_ERROR;
                 break;
             }
 
-            icv_len = (method -> nx_crypto_ICV_size_in_bits >> 3);
+            icv_len = (method->nx_crypto_ICV_size_in_bits >> 3);
 
             if (output_length_in_byte < input_length_in_byte + icv_len)
             {
@@ -2733,32 +2883,43 @@ UINT    status;
                 break;
             }
 
-            status = _nx_crypto_gcm_encrypt_init(ctx, &(ctx -> nx_crypto_aes_mode_context.gcm),
+            status =
+                _nx_crypto_gcm_encrypt_init(ctx,
+                                            &(ctx->nx_crypto_aes_mode_context.gcm),
+                                            (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                            ctx->nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data,
+                                            ctx->nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data_len,
+                                            iv_ptr,
+                                            NX_CRYPTO_AES_BLOCK_SIZE);
+
+            if (status)
+            {
+                break;
+            }
+
+            status =
+                _nx_crypto_gcm_encrypt_update(ctx,
+                                              &(ctx->nx_crypto_aes_mode_context.gcm),
+                                              (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                              input,
+                                              output,
+                                              input_length_in_byte,
+                                              NX_CRYPTO_AES_BLOCK_SIZE);
+
+            if (status)
+            {
+                break;
+            }
+
+            status =
+                _nx_crypto_gcm_encrypt_calculate(ctx,
+                                                 &(ctx->nx_crypto_aes_mode_context.gcm),
                                                  (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                 ctx -> nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data,
-                                                 ctx -> nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data_len,
-                                                 iv_ptr, NX_CRYPTO_AES_BLOCK_SIZE);
-
-            if (status)
-            {
-                break;
-            }
-
-            status = _nx_crypto_gcm_encrypt_update(ctx, &(ctx -> nx_crypto_aes_mode_context.gcm),
-                                                   (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                   input, output, input_length_in_byte,
-                                                   NX_CRYPTO_AES_BLOCK_SIZE);
-
-            if (status)
-            {
-                break;
-            }
-
-            status = _nx_crypto_gcm_encrypt_calculate(ctx, &(ctx -> nx_crypto_aes_mode_context.gcm),
-                                                      (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                      output + input_length_in_byte, icv_len,
-                                                      NX_CRYPTO_AES_BLOCK_SIZE);
-        } break;
+                                                 output + input_length_in_byte,
+                                                 icv_len,
+                                                 NX_CRYPTO_AES_BLOCK_SIZE);
+            break;
+        }
 
         case NX_CRYPTO_DECRYPT_INITIALIZE:
         {
@@ -2769,48 +2930,64 @@ UINT    status;
             }
 
 #if (1U == NETX_SECURE_CRYPTO_NX_CRYPTO_METHODS_AES_ALT) && ((1U == BSP_FEATURE_RSIP_SCE9_SUPPORTED) || \
-            (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) || \
+            (1U == BSP_FEATURE_RSIP_SCE5B_SUPPORTED) || (1U == BSP_FEATURE_RSIP_SCE7_SUPPORTED) ||      \
+            (1U == BSP_FEATURE_RSIP_RSIP_E51A_SUPPORTED) ||                                             \
             (1U == BSP_FEATURE_RSIP_RSIP_E50D_SUPPORTED) || (1U == BSP_FEATURE_RSIP_RSIP_E31A_SUPPORTED))
+
             /* SCE9 APIs are different for Encryption and Decryption.
-             * Since _nx_crypto_gcm_decrypt_init is mapped to _nx_crypto_gcm_encrypt_init this 
+             * Since _nx_crypto_gcm_decrypt_init is mapped to _nx_crypto_gcm_encrypt_init this
              * new function is created for supporting decryption specific HW acceleration: GHASH and block cipher.
              */
-            status = sce_nx_crypto_gcm_decrypt_init(ctx, &(ctx -> nx_crypto_aes_mode_context.gcm),
+            status = sce_nx_crypto_gcm_decrypt_init(ctx,
+                                                    &(ctx->nx_crypto_aes_mode_context.gcm),
                                                     (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                    input, /* pointers to AAD */
+                                                    input,                /* pointers to AAD */
                                                     input_length_in_byte, /* length of AAD */
-                                                    iv_ptr, NX_CRYPTO_AES_BLOCK_SIZE);
+                                                    iv_ptr,
+                                                    NX_CRYPTO_AES_BLOCK_SIZE);
 #else
-            status = _nx_crypto_gcm_decrypt_init(ctx, &(ctx -> nx_crypto_aes_mode_context.gcm),
+            status = _nx_crypto_gcm_decrypt_init(ctx,
+                                                 &(ctx->nx_crypto_aes_mode_context.gcm),
                                                  (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                 input, /* pointers to AAD */
+                                                 input,                /* pointers to AAD */
                                                  input_length_in_byte, /* length of AAD */
-                                                 iv_ptr, NX_CRYPTO_AES_BLOCK_SIZE);
+                                                 iv_ptr,
+                                                 NX_CRYPTO_AES_BLOCK_SIZE);
 #endif
-        } break;
+            break;
+        }
 
         case NX_CRYPTO_DECRYPT_UPDATE:
         {
-            status = _nx_crypto_gcm_decrypt_update(ctx, &(ctx -> nx_crypto_aes_mode_context.gcm),
-                                                   (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                   input, output, input_length_in_byte,
-                                                   NX_CRYPTO_AES_BLOCK_SIZE);
-        } break;
+            status =
+                _nx_crypto_gcm_decrypt_update(ctx,
+                                              &(ctx->nx_crypto_aes_mode_context.gcm),
+                                              (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                              input,
+                                              output,
+                                              input_length_in_byte,
+                                              NX_CRYPTO_AES_BLOCK_SIZE);
+            break;
+        }
 
         case NX_CRYPTO_DECRYPT_CALCULATE:
         {
-            icv_len = (method -> nx_crypto_ICV_size_in_bits >> 3);
+            icv_len = (method->nx_crypto_ICV_size_in_bits >> 3);
             if (input_length_in_byte < icv_len)
             {
                 status = NX_CRYPTO_INVALID_BUFFER_SIZE;
                 break;
             }
 
-            status = _nx_crypto_gcm_decrypt_calculate(ctx, &(ctx -> nx_crypto_aes_mode_context.gcm),
-                                                      (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                      input, icv_len,
-                                                      NX_CRYPTO_AES_BLOCK_SIZE);
-        } break;
+            status =
+                _nx_crypto_gcm_decrypt_calculate(ctx,
+                                                 &(ctx->nx_crypto_aes_mode_context.gcm),
+                                                 (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                                 input,
+                                                 icv_len,
+                                                 NX_CRYPTO_AES_BLOCK_SIZE);
+            break;
+        }
 
         case NX_CRYPTO_ENCRYPT_INITIALIZE:
         {
@@ -2820,55 +2997,68 @@ UINT    status;
                 break;
             }
 
-            status = _nx_crypto_gcm_encrypt_init(ctx, &(ctx -> nx_crypto_aes_mode_context.gcm),
+            status = _nx_crypto_gcm_encrypt_init(ctx,
+                                                 &(ctx->nx_crypto_aes_mode_context.gcm),
                                                  (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                 input, /* pointers to AAD */
+                                                 input,                /* pointers to AAD */
                                                  input_length_in_byte, /* length of AAD */
-                                                 iv_ptr, NX_CRYPTO_AES_BLOCK_SIZE);
-        } break;
+                                                 iv_ptr,
+                                                 NX_CRYPTO_AES_BLOCK_SIZE);
+            break;
+        }
 
         case NX_CRYPTO_ENCRYPT_UPDATE:
         {
-            status = _nx_crypto_gcm_encrypt_update(ctx, &(ctx -> nx_crypto_aes_mode_context.gcm),
-                                                   (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                   input, output, input_length_in_byte,
-                                                   NX_CRYPTO_AES_BLOCK_SIZE);
-        } break;
+            status =
+                _nx_crypto_gcm_encrypt_update(ctx,
+                                              &(ctx->nx_crypto_aes_mode_context.gcm),
+                                              (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                              input,
+                                              output,
+                                              input_length_in_byte,
+                                              NX_CRYPTO_AES_BLOCK_SIZE);
+            break;
+        }
 
         case NX_CRYPTO_ENCRYPT_CALCULATE:
         {
-            icv_len = (method -> nx_crypto_ICV_size_in_bits >> 3);
+            icv_len = (method->nx_crypto_ICV_size_in_bits >> 3);
             if (output_length_in_byte < icv_len)
             {
                 status = NX_CRYPTO_INVALID_BUFFER_SIZE;
                 break;
             }
 
-            status = _nx_crypto_gcm_encrypt_calculate(ctx, &(ctx -> nx_crypto_aes_mode_context.gcm),
-                                                      (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                                      output, icv_len,
-                                                      NX_CRYPTO_AES_BLOCK_SIZE);
-        } break;
+            status =
+                _nx_crypto_gcm_encrypt_calculate(ctx,
+                                                 &(ctx->nx_crypto_aes_mode_context.gcm),
+                                                 (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                                 output,
+                                                 icv_len,
+                                                 NX_CRYPTO_AES_BLOCK_SIZE);
+            break;
+        }
 
         case NX_CRYPTO_SET_ADDITIONAL_DATA:
         {
-
             /* Set additonal data pointer.  */
-            ctx -> nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data = (VOID *)input;
+            ctx->nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data = (VOID *) input;
 
             /* Set additional data length.  */
-            ctx -> nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data_len = input_length_in_byte;
+            ctx->nx_crypto_aes_mode_context.gcm.nx_crypto_gcm_additional_data_len = input_length_in_byte;
 
             status = NX_CRYPTO_SUCCESS;
-        } break;
+            break;
+        }
 
         default:
         {
             status = NX_CRYPTO_INVALID_ALGORITHM;
-        } break;
+            break;
+        }
     }
 
-    return(status);
+    return status;
 }
 
 /**************************************************************************/
@@ -2925,97 +3115,119 @@ UINT    status;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT  _nx_crypto_method_aes_ctr_operation(UINT op,      /* Encrypt, Decrypt, Authenticate */
-                                                         VOID *handle, /* Crypto handler */
-                                                         struct NX_CRYPTO_METHOD_STRUCT *method,
-                                                         UCHAR *key,
-                                                         NX_CRYPTO_KEY_SIZE key_size_in_bits,
-                                                         UCHAR *input,
-                                                         ULONG input_length_in_byte,
-                                                         UCHAR *iv_ptr,
-                                                         UCHAR *output,
-                                                         ULONG output_length_in_byte,
-                                                         VOID *crypto_metadata,
-                                                         ULONG crypto_metadata_size,
-                                                         VOID *packet_ptr,
-                                                         VOID (*nx_crypto_hw_process_callback)(VOID *packet_ptr, UINT status))
+NX_CRYPTO_KEEP UINT _nx_crypto_method_aes_ctr_operation (UINT op,
+                                       /* Encrypt, Decrypt, Authenticate */
+                                                         VOID * handle,
+                                       /* Crypto handler */
+                                                         struct NX_CRYPTO_METHOD_STRUCT * method,
+                                                         UCHAR                          * key,
+                                                         NX_CRYPTO_KEY_SIZE               key_size_in_bits,
+                                                         UCHAR                          * input,
+                                                         ULONG                            input_length_in_byte,
+                                                         UCHAR                          * iv_ptr,
+                                                         UCHAR                          * output,
+                                                         ULONG                            output_length_in_byte,
+                                                         VOID                           * crypto_metadata,
+                                                         ULONG                            crypto_metadata_size,
+                                                         VOID                           * packet_ptr,
+                                                         VOID (                         * nx_crypto_hw_process_callback)(
+                                                             VOID                       * packet_ptr,
+                                                             UINT                         status))
 {
-
-NX_CRYPTO_AES      *ctx;
-UINT                status;
+    NX_CRYPTO_AES * ctx;
+    UINT            status;
 
     NX_CRYPTO_PARAMETER_NOT_USED(op);
     NX_CRYPTO_PARAMETER_NOT_USED(handle);
     NX_CRYPTO_PARAMETER_NOT_USED(output_length_in_byte);
     NX_CRYPTO_PARAMETER_NOT_USED(packet_ptr);
     NX_CRYPTO_PARAMETER_NOT_USED(nx_crypto_hw_process_callback);
-    
+
     NX_CRYPTO_STATE_CHECK
 
     /* Verify the metadata addrsss is 4-byte aligned. */
-    if((method == NX_CRYPTO_NULL) || (crypto_metadata == NX_CRYPTO_NULL) || ((((ULONG)crypto_metadata) & 0x3) != 0))
+    if ((method == NX_CRYPTO_NULL) || (crypto_metadata == NX_CRYPTO_NULL) || ((((ULONG) crypto_metadata) & 0x3) != 0))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
-    if(crypto_metadata_size < sizeof(NX_CRYPTO_AES))
+    if (crypto_metadata_size < sizeof(NX_CRYPTO_AES))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
-    ctx = (NX_CRYPTO_AES *)crypto_metadata;
+    ctx = (NX_CRYPTO_AES *) crypto_metadata;
 
     switch (op)
     {
         case NX_CRYPTO_ENCRYPT:
+
         /* fallthrough */
         case NX_CRYPTO_DECRYPT:
         {
-            status = _nx_crypto_ctr_encrypt_init(&(ctx -> nx_crypto_aes_mode_context.ctr),
-                                                 iv_ptr, 8, &key[key_size_in_bits >> 3], 4);
+            status =
+                _nx_crypto_ctr_encrypt_init(&(ctx->nx_crypto_aes_mode_context.ctr), iv_ptr, 8,
+                                            &key[key_size_in_bits >> 3], 4);
             if (status)
             {
                 break;
             }
 
-            status = _nx_crypto_ctr_encrypt(ctx, &(ctx -> nx_crypto_aes_mode_context.ctr),
-                                            (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                            input, output, input_length_in_byte,
-                                            NX_CRYPTO_AES_BLOCK_SIZE);
-        } break;
+            status =
+                _nx_crypto_ctr_encrypt(ctx,
+                                       &(ctx->nx_crypto_aes_mode_context.ctr),
+                                       (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                       input,
+                                       output,
+                                       input_length_in_byte,
+                                       NX_CRYPTO_AES_BLOCK_SIZE);
+            break;
+        }
 
         case NX_CRYPTO_ENCRYPT_INITIALIZE:
+
         /* fallthrough */
         case NX_CRYPTO_DECRYPT_INITIALIZE:
         {
-            status = _nx_crypto_ctr_encrypt_init(&(ctx -> nx_crypto_aes_mode_context.ctr),
-                                                 iv_ptr, 8, input, /* input pointers to nonce */
+            status = _nx_crypto_ctr_encrypt_init(&(ctx->nx_crypto_aes_mode_context.ctr),
+                                                 iv_ptr,
+                                                 8,
+                                                 input, /* input pointers to nonce */
                                                  input_length_in_byte);
-        } break;
+            break;
+        }
 
         case NX_CRYPTO_ENCRYPT_UPDATE:
+
         /* fallthrough */
         case NX_CRYPTO_DECRYPT_UPDATE:
         {
-            status = _nx_crypto_ctr_encrypt(ctx, &(ctx -> nx_crypto_aes_mode_context.ctr),
-                                            (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                            input, output, input_length_in_byte,
-                                            NX_CRYPTO_AES_BLOCK_SIZE);
-        } break;
+            status =
+                _nx_crypto_ctr_encrypt(ctx,
+                                       &(ctx->nx_crypto_aes_mode_context.ctr),
+                                       (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                                       input,
+                                       output,
+                                       input_length_in_byte,
+                                       NX_CRYPTO_AES_BLOCK_SIZE);
+            break;
+        }
 
         case NX_CRYPTO_ENCRYPT_CALCULATE:
+
         /* fallthrough */
         case NX_CRYPTO_DECRYPT_CALCULATE:
         {
-
             /* Nothing to do. */
             status = NX_CRYPTO_SUCCESS;
-        } break;
+            break;
+        }
 
         default:
         {
             status = NX_CRYPTO_INVALID_ALGORITHM;
-        } break;
+            break;
+        }
     }
 
     return status;
@@ -3075,24 +3287,27 @@ UINT                status;
 /*                                            resulting in version 6.1    */
 /*                                                                        */
 /**************************************************************************/
-NX_CRYPTO_KEEP UINT  _nx_crypto_method_aes_xcbc_operation(UINT op,      /* Encrypt, Decrypt, Authenticate */
-                                                          VOID *handle, /* Crypto handler */
-                                                          struct NX_CRYPTO_METHOD_STRUCT *method,
-                                                          UCHAR *key,
-                                                          NX_CRYPTO_KEY_SIZE key_size_in_bits,
-                                                          UCHAR *input,
-                                                          ULONG input_length_in_byte,
-                                                          UCHAR *iv_ptr,
-                                                          UCHAR *output,
-                                                          ULONG output_length_in_byte,
-                                                          VOID *crypto_metadata,
-                                                          ULONG crypto_metadata_size,
-                                                          VOID *packet_ptr,
-                                                          VOID (*nx_crypto_hw_process_callback)(VOID *packet_ptr, UINT status))
+NX_CRYPTO_KEEP UINT _nx_crypto_method_aes_xcbc_operation (UINT op,
+                                       /* Encrypt, Decrypt, Authenticate */
+                                                          VOID * handle,
+                                       /* Crypto handler */
+                                                          struct NX_CRYPTO_METHOD_STRUCT * method,
+                                                          UCHAR                          * key,
+                                                          NX_CRYPTO_KEY_SIZE               key_size_in_bits,
+                                                          UCHAR                          * input,
+                                                          ULONG                            input_length_in_byte,
+                                                          UCHAR                          * iv_ptr,
+                                                          UCHAR                          * output,
+                                                          ULONG                            output_length_in_byte,
+                                                          VOID                           * crypto_metadata,
+                                                          ULONG                            crypto_metadata_size,
+                                                          VOID                           * packet_ptr,
+                                                          VOID (                         * nx_crypto_hw_process_callback)(
+                                                              VOID                       * packet_ptr,
+                                                              UINT                         status))
 {
-
-NX_CRYPTO_AES  *ctx;
-UINT            status;
+    NX_CRYPTO_AES * ctx;
+    UINT            status;
 
     NX_CRYPTO_PARAMETER_NOT_USED(op);
     NX_CRYPTO_PARAMETER_NOT_USED(handle);
@@ -3104,25 +3319,31 @@ UINT            status;
     NX_CRYPTO_STATE_CHECK
 
     /* Verify the metadata addrsss is 4-byte aligned. */
-    if((method == NX_CRYPTO_NULL) || (key == NX_CRYPTO_NULL) || (crypto_metadata == NX_CRYPTO_NULL) || ((((ULONG)crypto_metadata) & 0x3) != 0))
+    if ((method == NX_CRYPTO_NULL) || (key == NX_CRYPTO_NULL) || (crypto_metadata == NX_CRYPTO_NULL) ||
+        ((((ULONG) crypto_metadata) & 0x3) != 0))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
-    if(crypto_metadata_size < sizeof(NX_CRYPTO_AES))
+    if (crypto_metadata_size < sizeof(NX_CRYPTO_AES))
     {
-        return(NX_CRYPTO_PTR_ERROR);
+        return NX_CRYPTO_PTR_ERROR;
     }
 
-    ctx = (NX_CRYPTO_AES *)crypto_metadata;
+    ctx = (NX_CRYPTO_AES *) crypto_metadata;
 
-    status = _nx_crypto_xcbc_mac(ctx,
-                                 (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
-                                 (UINT (*)(VOID *, UCHAR *, UINT))_nx_crypto_aes_key_set,
-                                 key, key_size_in_bits,
-                                 input, output, input_length_in_byte,
-                                 NX_CRYPTO_NULL, NX_CRYPTO_AUTHENTICATION_ICV_TRUNC_BITS >> 3,
-                                 NX_CRYPTO_AES_BLOCK_SIZE);
+    status =
+        _nx_crypto_xcbc_mac(ctx,
+                            (UINT (*)(VOID *, UCHAR *, UCHAR *, UINT))_nx_crypto_aes_encrypt,
+                            (UINT (*)(VOID *, UCHAR *, UINT))_nx_crypto_aes_key_set,
+                            key,
+                            key_size_in_bits,
+                            input,
+                            output,
+                            input_length_in_byte,
+                            NX_CRYPTO_NULL,
+                            NX_CRYPTO_AUTHENTICATION_ICV_TRUNC_BITS >> 3,
+                            NX_CRYPTO_AES_BLOCK_SIZE);
 
     return status;
 }

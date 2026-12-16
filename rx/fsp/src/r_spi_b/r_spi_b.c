@@ -507,13 +507,6 @@ static void r_spi_b_hw_config (spi_b_instance_ctrl_t * p_ctrl)
     uint8_t  spckd  = 0;
     uint8_t  sslnd  = 0;
     uint8_t  spnd   = 0;
-#if SPI_B_TRANSMIT_FROM_RXI_ISR
-    if (p_ctrl->p_cfg->p_transfer_tx)
-#endif
-    {
-        /* Transmit Buffer Empty IRQ must be enabled for DTC even if TRANSMIT_FROM_RXI is enabled. */
-        spcr |= R_SPI_B0_SPCR_SPTIE_Msk;
-    }
 
     /* Enable Error interrupt. */
     spcr |= R_SPI_B0_SPCR_SPEIE_Msk;

@@ -1580,39 +1580,40 @@ static fsp_err_t r_rmac_set_tx_buffer (rmac_instance_ctrl_t * p_instance_ctrl,
     /* Configure transmission descriptor. */
     descriptor.basic.ds_h = (uint8_t) ((RMAC_DESCRIPTOR_FIELD_DS_UPPER_MASK & frame_length) >>
                                        RMAC_DESCRIPTOR_FIELD_DS_UPPER_POSITION);
-    descriptor.basic.ds_l   = (uint8_t) (RMAC_DESCRIPTOR_FIELD_DS_LOWER_MASK & frame_length);
-    descriptor.basic.dt     = LAYER3_SWITCH_DESCRIPTOR_TYPE_FSINGLE;
-    descriptor.basic.die    = 1;
-    descriptor.info1_tx.fmt = (uint8_t) (p_extend->transmission_descriptor_format & 0x1);
+    descriptor.basic.ds_l         = (uint8_t) (RMAC_DESCRIPTOR_FIELD_DS_LOWER_MASK & frame_length);
+    descriptor.basic.dt           = LAYER3_SWITCH_DESCRIPTOR_TYPE_FSINGLE;
+    descriptor.basic.die          = 1;
+    descriptor.info1.info1_tx.fmt = (uint8_t) (p_extend->transmission_descriptor_format & 0x1);
 
     /*
      * If the TX descriptor uses the direct descriptor format, set DV to select the destination ports.
      * Otherwise, forwarding rules are used and DV is ignored.
      */
-    if (RMAC_TRANSMISSION_DESCRIPTOR_FORMAT_DIRECT == descriptor.info1_tx.fmt)
+    if (RMAC_TRANSMISSION_DESCRIPTOR_FORMAT_DIRECT == descriptor.info1.info1_tx.fmt)
     {
-        descriptor.info1_tx.dv = (uint8_t) (RMAC_DESCRIPTOR_FIELD_DV_MASK & (1 << p_instance_ctrl->p_cfg->channel));
+        descriptor.info1.info1_tx.dv =
+            (uint8_t) (RMAC_DESCRIPTOR_FIELD_DV_MASK & (1 << p_instance_ctrl->p_cfg->channel));
     }
     else
     {
-        descriptor.info1_tx.dv = 0;
+        descriptor.info1.info1_tx.dv = 0;
     }
 
     if (RMAC_WRITE_CFG_TX_TIMESTAMP_ENABLE == p_instance_ctrl->write_cfg.tx_timestamp_enable)
     {
-        descriptor.info1_tx.txc = 1;
-        descriptor.info1_tx.tn  =
+        descriptor.info1.info1_tx.txc = 1;
+        descriptor.info1.info1_tx.tn  =
             (uint8_t) (p_layer3_switch_extend->gptp_timer_numbers[p_instance_ctrl->p_cfg->channel] & 0x1);
-        descriptor.info1_tx.tsun = (uint8_t)
-                                   (p_instance_ctrl->tx_timestamp_seq_num & RMAC_TS_SEQUENCE_NUMBER_MASK);
+        descriptor.info1.info1_tx.tsun = (uint8_t)
+                                         (p_instance_ctrl->tx_timestamp_seq_num & RMAC_TS_SEQUENCE_NUMBER_MASK);
         p_instance_ctrl->tx_timestamp_seq_num = (uint32_t) ((p_instance_ctrl->tx_timestamp_seq_num + 1) &
                                                             RMAC_TS_SEQUENCE_NUMBER_MASK);
     }
     else
     {
-        descriptor.info1_tx.txc  = 0;
-        descriptor.info1_tx.tn   = 0;
-        descriptor.info1_tx.tsun = 0;
+        descriptor.info1.info1_tx.txc  = 0;
+        descriptor.info1.info1_tx.tn   = 0;
+        descriptor.info1.info1_tx.tsun = 0;
     }
 
     err =
@@ -1818,21 +1819,25 @@ static fsp_err_t r_rmac_get_rx_queue (rmac_instance_ctrl_t * p_instance_ctrl, ui
  #if defined(__BIG)
 
                 /* Access descriptor as 32-bit words and apply endian conversion per word before reading tsv/tsns/tss bitfields.*/
-                p_reception_ethernet_descriptor    = (uint32_t *) (&descriptor.reception_ethernet_descriptor);
+                p_reception_ethernet_descriptor =
+                    (uint32_t *) (&descriptor.reception_descriptor.reception_ethernet_descriptor);
                 *(p_reception_ethernet_descriptor) = RMAC_BYTES_SWAP_32(*(p_reception_ethernet_descriptor));
 
-                if (1 == descriptor.reception_ethernet_descriptor.tsv)
+                if (1 == descriptor.reception_descriptor.reception_ethernet_descriptor.tsv)
                 {
-                    p_buffer_node->timestamp.ns        = descriptor.reception_ethernet_descriptor.tsns;
+                    p_buffer_node->timestamp.ns =
+                        descriptor.reception_descriptor.reception_ethernet_descriptor.tsns;
                     p_buffer_node->timestamp.sec_lower =
-                        RMAC_BYTES_SWAP_32(descriptor.reception_ethernet_descriptor.tss);
+                        RMAC_BYTES_SWAP_32(descriptor.reception_descriptor.reception_ethernet_descriptor.tss);
                 }
 
  #else
-                if (1 == descriptor.reception_ethernet_descriptor.tsv)
+                if (1 == descriptor.reception_descriptor.reception_ethernet_descriptor.tsv)
                 {
-                    p_buffer_node->timestamp.ns        = descriptor.reception_ethernet_descriptor.tsns;
-                    p_buffer_node->timestamp.sec_lower = descriptor.reception_ethernet_descriptor.tss;
+                    p_buffer_node->timestamp.ns =
+                        descriptor.reception_descriptor.reception_ethernet_descriptor.tsns;
+                    p_buffer_node->timestamp.sec_lower =
+                        descriptor.reception_descriptor.reception_ethernet_descriptor.tss;
                 }
  #endif
                 else
@@ -1936,29 +1941,31 @@ static fsp_err_t r_rmac_get_tx_timestamp (rmac_instance_ctrl_t * p_instance_ctrl
     for (uint8_t i = 0; i < (queue_cfg.array_length - 1); i++)
     {
         if ((LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY_ND !=
-             queue_cfg.p_ts_descriptor_array[i].ts_reception_descriptor_result.dt) &&
+             queue_cfg.p_ts_descriptor_array[i].ts_reception_descriptor.ts_reception_descriptor_result.dt) &&
             (((p_instance_ctrl->tx_timestamp_seq_num - 1) & RMAC_TS_SEQUENCE_NUMBER_MASK) ==
-             queue_cfg.p_ts_descriptor_array[i].ts_reception_descriptor_result.tsun))
+             queue_cfg.p_ts_descriptor_array[i].ts_reception_descriptor.ts_reception_descriptor_result.tsun))
         {
 #if defined(__BIG)
 
             /* Access descriptor as 32-bit words and apply endian conversion per word before reading tss/tsns bitfields.*/
             p_ts_reception_descriptor_result =
-                (uint32_t *) (&queue_cfg.p_ts_descriptor_array[i].ts_reception_descriptor_result);
+                (uint32_t *) (&queue_cfg.p_ts_descriptor_array[i].ts_reception_descriptor.ts_reception_descriptor_result);
             p_ts_reception_descriptor_result[RMAC_TX_TIMESTAMP_BIT_INDEX] = RMAC_BYTES_SWAP_32(
                 p_ts_reception_descriptor_result[RMAC_TX_TIMESTAMP_BIT_INDEX]);
 
             p_instance_ctrl->tx_timestamp.sec_lower =
-                RMAC_BYTES_SWAP_32(queue_cfg.p_ts_descriptor_array[i].ts_reception_descriptor_result.tss);
-            p_instance_ctrl->tx_timestamp.ns = queue_cfg.p_ts_descriptor_array[i].ts_reception_descriptor_result.tsns;
+                RMAC_BYTES_SWAP_32(
+                    queue_cfg.p_ts_descriptor_array[i].ts_reception_descriptor.ts_reception_descriptor_result.tss);
+            p_instance_ctrl->tx_timestamp.ns =
+                queue_cfg.p_ts_descriptor_array[i].ts_reception_descriptor.ts_reception_descriptor_result.tsns;
 #else
             p_instance_ctrl->tx_timestamp.sec_lower =
-                queue_cfg.p_ts_descriptor_array[i].ts_reception_descriptor_result.tss;
+                queue_cfg.p_ts_descriptor_array[i].ts_reception_descriptor.ts_reception_descriptor_result.tss;
             p_instance_ctrl->tx_timestamp.ns =
-                queue_cfg.p_ts_descriptor_array[i].ts_reception_descriptor_result.tsns;
+                queue_cfg.p_ts_descriptor_array[i].ts_reception_descriptor.ts_reception_descriptor_result.tsns;
 #endif
 
-            queue_cfg.p_ts_descriptor_array[i].ts_reception_descriptor_result.dt =
+            queue_cfg.p_ts_descriptor_array[i].ts_reception_descriptor.ts_reception_descriptor_result.dt =
                 LAYER3_SWITCH_DESCRIPTOR_TYPE_FEMPTY_ND;
 
             err = FSP_SUCCESS;
@@ -2168,20 +2175,24 @@ static void r_rmac_switch_interrupt_callback (ether_switch_callback_args_t * p_a
  #if defined(__BIG)
 
                         /* Access descriptor as 32-bit words and apply endian conversion per word before reading tsv/tsns/tss bitfields.*/
-                        p_reception_ethernet_descriptor    = (uint32_t *) (&descriptor.reception_ethernet_descriptor);
+                        p_reception_ethernet_descriptor =
+                            (uint32_t *) (&descriptor.reception_descriptor.reception_ethernet_descriptor);
                         *(p_reception_ethernet_descriptor) = RMAC_BYTES_SWAP_32(*(p_reception_ethernet_descriptor));
-                        if (1 == descriptor.reception_ethernet_descriptor.tsv)
+                        if (1 == descriptor.reception_descriptor.reception_ethernet_descriptor.tsv)
                         {
-                            p_buffer_node->timestamp.ns        = descriptor.reception_ethernet_descriptor.tsns;
+                            p_buffer_node->timestamp.ns =
+                                descriptor.reception_descriptor.reception_ethernet_descriptor.tsns;
                             p_buffer_node->timestamp.sec_lower = RMAC_BYTES_SWAP_32(
-                                descriptor.reception_ethernet_descriptor.tss);
+                                descriptor.reception_descriptor.reception_ethernet_descriptor.tss);
                         }
 
  #else
-                        if (1 == descriptor.reception_ethernet_descriptor.tsv)
+                        if (1 == descriptor.reception_descriptor.reception_ethernet_descriptor.tsv)
                         {
-                            p_buffer_node->timestamp.ns        = descriptor.reception_ethernet_descriptor.tsns;
-                            p_buffer_node->timestamp.sec_lower = descriptor.reception_ethernet_descriptor.tss;
+                            p_buffer_node->timestamp.ns =
+                                descriptor.reception_descriptor.reception_ethernet_descriptor.tsns;
+                            p_buffer_node->timestamp.sec_lower =
+                                descriptor.reception_descriptor.reception_ethernet_descriptor.tss;
                         }
  #endif
                         else

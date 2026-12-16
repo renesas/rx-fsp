@@ -427,7 +427,11 @@ __STATIC_INLINE uint32_t R_FSP_SciClockHzGet (void)
  **********************************************************************************************************************/
 __STATIC_INLINE bsp_unique_id_t const * R_BSP_UniqueIdGet (void)
 {
+#if BSP_FEATURE_PZ_HAS_PROTECTZONE == 1 && BSP_PZ_NONSECURE_BUILD == 1
+    return (bsp_unique_id_t *) (BSP_FEATURE_BSP_UNIQUE_ID_POINTER & (~BSP_FEATURE_PZ_S_OFFSET));
+#else
     return (bsp_unique_id_t *) BSP_FEATURE_BSP_UNIQUE_ID_POINTER;
+#endif
 }
 
 /*******************************************************************************************************************//**
@@ -451,7 +455,12 @@ __STATIC_INLINE fsp_err_t R_BSP_PartNumberGet (bsp_part_number_t * const p_part_
 #endif
 
     /* Pointer to Part Numbering Register PNR */
+#if BSP_FEATURE_PZ_HAS_PROTECTZONE == 1 && BSP_PZ_NONSECURE_BUILD == 1
+    volatile bsp_part_number_t * p_pnr =
+        (bsp_part_number_t *) (BSP_FEATURE_BSP_PART_NUMBER_POINTER & (~BSP_FEATURE_PZ_S_OFFSET));
+#else
     volatile bsp_part_number_t * p_pnr = (bsp_part_number_t *) BSP_FEATURE_BSP_PART_NUMBER_POINTER;
+#endif
 
     /* In case part number is following the right order
      * for example: R 5 K 5 7 4 M C A 4 F C_ _ _ */

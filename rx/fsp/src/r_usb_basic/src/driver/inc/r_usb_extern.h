@@ -33,6 +33,7 @@ extern uint16_t g_usb_change_device_state[USB_NUM_USBIP];
 extern usb_utr_t * g_p_usb_pstd_pipe[USB_MAX_PIPE_NO + 1U];
 extern uint32_t  g_usb_pstd_data_cnt[USB_MAX_PIPE_NO + 1U]; /* PIPEn Buffer counter */
 extern uint8_t * gp_usb_pstd_data[USB_MAX_PIPE_NO + 1U];    /* PIPEn Buffer pointer(8bit) */
+extern uint8_t   g_usb_pipe_peri[];                         /* Pipe number of USB Peri transfer.(Read pipe/Write pipe) */
 
 #endif  /* (USB_CFG_MODE & USB_CFG_PERI) == USB_CFG_PERI */
 
@@ -684,6 +685,12 @@ extern void usb_pmsc_task(void);
 
  #endif                                /* #if (BSP_CFG_RTOS != 1) */
 #endif                                 /* defined(USB_CFG_PMSC_USE) */
+
+#if defined(USB_CFG_PUVC_USE)
+extern uint16_t usb_puvc_pipe_set(usb_utr_t * p_utr, uint16_t requested_if_num, uint16_t requested_alt_num);
+extern void     usb_puvc_write_complete(usb_utr_t * mess, uint16_t data1, uint16_t data2);
+
+#endif                                 /* defined(USB_CFG_PUVC_USE) */
 
 #if defined(USB_CFG_HCDC_USE)
 extern void usb_hcdc_read_complete(usb_utr_t * mess, uint16_t devadr, uint16_t data2);

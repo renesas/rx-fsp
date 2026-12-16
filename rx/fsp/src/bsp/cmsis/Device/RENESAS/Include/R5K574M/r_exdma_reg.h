@@ -8,11 +8,19 @@
 #define R_EXDMA_REG_H
 
 /* =========================================================================================================================== */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
 /* ================                                          R_EXDMA                                          ================ */
 /* =========================================================================================================================== */
 
 /**
- * @brief EXDMA Controller Common (R_EXDMA)
+ * @brief EXDMA Controller (R_EXDMA)
  */
 
 typedef struct                         /*!< (@ 0x8701A800) R_EXDMA Structure                                          */
@@ -38,7 +46,7 @@ typedef struct                         /*!< (@ 0x8701A800) R_EXDMA Structure    
 
     union
     {
-        __IOM uint8_t EDMCTL;          /*!< (@ 0x00000010) DMAC Control Register                                     */
+        __IOM uint8_t EDMCTL;          /*!< (@ 0x00000010) EXDMAC Control Register                                    */
 
         struct
         {
@@ -62,30 +70,28 @@ typedef struct                         /*!< (@ 0x8701A800) R_EXDMA Structure    
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            uint32_t              : 15;
-            __IOM uint32_t DMESTA : 1;  /*!< [16..16] EXDMAC Error Status                                                */
-            uint32_t              : 3;
-            __IM uint32_t DMERRW  : 1;  /*!< [12..12] EXDMAC Error Read/Write Attribute Indicate the read/write
-                                         *   attribute of the error access                                             */
+            uint32_t               : 15;
+            __IOM uint32_t DMESTA  : 1; /*!< [16..16] EXDMAC Error Status Flag                                         */
             uint32_t               : 3;
-            __IM uint32_t DMECHSAM : 1; /*!< [8..8] EXDMAC Error channel SA Monitor                                      */
+            __IM uint32_t DMERRW   : 1; /*!< [12..12] EXDMAC Error Access Read/Write Attribute Flag                    */
+            uint32_t               : 3;
+            __IM uint32_t DMECHSAM : 1; /*!< [8..8] EXDMAC Error Channel Security Attribution Monitor Flag             */
             uint32_t               : 4;
-            __IM uint32_t DMECH    : 4; /*!< [3..0] EXDMAC Error channel Indicates the channel number causing
-                                         *   the error                                                                 */
+            __IM uint32_t DMECH    : 4; /*!< [3..0] EXDMAC Error Channel Flag                                          */
 #else
-            __IM uint32_t DMECH : 4;    /*!< [3..0] EXDMAC Error channel Indicates the channel number causing
-                                         *   the error                                                                 */
+            __IM uint32_t DMECH    : 4; /*!< [3..0] EXDMAC Error Channel Flag                                          */
             uint32_t               : 4;
-            __IM uint32_t DMECHSAM : 1; /*!< [8..8] EXDMAC Error channel SA Monitor                                      */
+            __IM uint32_t DMECHSAM : 1; /*!< [8..8] EXDMAC Error Channel Security Attribution Monitor Flag             */
             uint32_t               : 3;
-            __IM uint32_t DMERRW   : 1; /*!< [12..12] EXDMAC Error Read/Write Attribute Indicate the read/write
-                                         *   attribute of the error access                                             */
-            uint32_t              : 3;
-            __IOM uint32_t DMESTA : 1;  /*!< [16..16] EXDMAC Error Status                                                */
-            uint32_t              : 15;
+            __IM uint32_t DMERRW   : 1; /*!< [12..12] EXDMAC Error Access Read/Write Attribute Flag                    */
+            uint32_t               : 3;
+            __IOM uint32_t DMESTA  : 1; /*!< [16..16] EXDMAC Error Status Flag                                         */
+            uint32_t               : 15;
 #endif
         } EDMECHR_b;
     };
 } R_EXDMA_Type;                        /*!< Size = 68 (0x44)                                                          */
+
+/** @} */ /* End of group Device_Peripheral_peripherals */
 
 #endif /* R_EXDMA_REG_H */

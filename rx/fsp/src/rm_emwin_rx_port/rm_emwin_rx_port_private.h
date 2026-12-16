@@ -15,7 +15,6 @@
 #define RM_EMWIN_RX_PORT_MIRROR_X                     (1U)
 #define RM_EMWIN_RX_PORT_MIRROR_Y                     (1U << 1U)
 #define RM_EMWIN_RX_PORT_SWAP_XY                      (1U << 2U)
-#define RM_EMWIN_RX_PORT_BITS_PER_PIXEL_16            (16U)
 #define RM_EMWIN_RX_PORT_BITS_PER_PIXEL_24            (24U)
 #define RM_EMWIN_RX_PORT_FIRST_COM_ST7715             (1)
 #define RM_EMWIN_RX_PORT_FIRST_COM_ST7715_180         (3)
@@ -39,8 +38,10 @@
 #define RM_EMWIN_RX_PORT_WRITE_TIMEOUT_MS             (5000U)
 #define RM_EMWIN_RX_PORT_TRANSFER_POLL_DELAY_US       (1U)
 #define RM_EMWIN_RX_PORT_MICROSECONDS_PER_MS          (1000U)
+#define RM_EMWIN_RX_PORT_TOUCH_TIMEOUT_MS             (20U)
 
 void      rm_emwin_rx_port_spi_callback(spi_callback_args_t * p_args);
 fsp_err_t rm_emwin_rx_port_transfer_wait(rm_emwin_rx_port_instance_ctrl_t * p_ctrl, uint32_t timeout_ms);
+void      rm_emwin_rx_port_touch_spi_callback(spi_callback_args_t * p_args);
 
 #endif

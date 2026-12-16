@@ -11,19 +11,23 @@
 /* ================                                 Pos/Mask Cluster Section                                  ================ */
 /* =========================================================================================================================== */
 
+/** @addtogroup PosMask_clusters
+ * @{
+ */
+
 /* =========================================================================================================================== */
 /* ================                                           RTCCR                                           ================ */
 /* =========================================================================================================================== */
 
 /* =========================================================  RTCCR  ========================================================= */
-#define R_RTC_RTCCR_RTCCR_TCCT_Pos    (0UL)    /*!< TCCT (Bit 0)                                          */
-#define R_RTC_RTCCR_RTCCR_TCCT_Msk    (0x3UL)  /*!< TCCT (Bitfield-Mask: 0x03)                            */
-#define R_RTC_RTCCR_RTCCR_TCST_Pos    (2UL)    /*!< TCST (Bit 2)                                          */
-#define R_RTC_RTCCR_RTCCR_TCST_Msk    (0x4UL)  /*!< TCST (Bitfield-Mask: 0x01)                            */
-#define R_RTC_RTCCR_RTCCR_TCNF_Pos    (4UL)    /*!< TCNF (Bit 4)                                          */
-#define R_RTC_RTCCR_RTCCR_TCNF_Msk    (0x30UL) /*!< TCNF (Bitfield-Mask: 0x03)                            */
 #define R_RTC_RTCCR_RTCCR_TCEN_Pos    (7UL)    /*!< TCEN (Bit 7)                                          */
 #define R_RTC_RTCCR_RTCCR_TCEN_Msk    (0x80UL) /*!< TCEN (Bitfield-Mask: 0x01)                            */
+#define R_RTC_RTCCR_RTCCR_TCNF_Pos    (4UL)    /*!< TCNF (Bit 4)                                          */
+#define R_RTC_RTCCR_RTCCR_TCNF_Msk    (0x30UL) /*!< TCNF (Bitfield-Mask: 0x03)                            */
+#define R_RTC_RTCCR_RTCCR_TCST_Pos    (2UL)    /*!< TCST (Bit 2)                                          */
+#define R_RTC_RTCCR_RTCCR_TCST_Msk    (0x4UL)  /*!< TCST (Bitfield-Mask: 0x01)                            */
+#define R_RTC_RTCCR_RTCCR_TCCT_Pos    (0UL)    /*!< TCCT (Bit 0)                                          */
+#define R_RTC_RTCCR_RTCCR_TCCT_Msk    (0x3UL)  /*!< TCCT (Bitfield-Mask: 0x03)                            */
 
 /* =========================================================================================================================== */
 /* ================                                            CP                                             ================ */
@@ -33,45 +37,51 @@
 #define R_RTC_CP_BCNT0_BCNTCP_Pos    (0UL)    /*!< BCNTCP (Bit 0)                                        */
 #define R_RTC_CP_BCNT0_BCNTCP_Msk    (0xffUL) /*!< BCNTCP (Bitfield-Mask: 0xff)                          */
 /* =========================================================  RSEC  ========================================================== */
-#define R_RTC_CP_RSEC_SEC1_Pos       (0UL)    /*!< SEC1 (Bit 0)                                          */
-#define R_RTC_CP_RSEC_SEC1_Msk       (0xfUL)  /*!< SEC1 (Bitfield-Mask: 0x0f)                            */
 #define R_RTC_CP_RSEC_SEC10_Pos      (4UL)    /*!< SEC10 (Bit 4)                                         */
 #define R_RTC_CP_RSEC_SEC10_Msk      (0x70UL) /*!< SEC10 (Bitfield-Mask: 0x07)                           */
+#define R_RTC_CP_RSEC_SEC1_Pos       (0UL)    /*!< SEC1 (Bit 0)                                          */
+#define R_RTC_CP_RSEC_SEC1_Msk       (0xfUL)  /*!< SEC1 (Bitfield-Mask: 0x0f)                            */
 /* =========================================================  BCNT1  ========================================================= */
 #define R_RTC_CP_BCNT1_BCNTCP_Pos    (0UL)    /*!< BCNTCP (Bit 0)                                        */
 #define R_RTC_CP_BCNT1_BCNTCP_Msk    (0xffUL) /*!< BCNTCP (Bitfield-Mask: 0xff)                          */
 /* =========================================================  RMIN  ========================================================== */
-#define R_RTC_CP_RMIN_MIN1_Pos       (0UL)    /*!< MIN1 (Bit 0)                                          */
-#define R_RTC_CP_RMIN_MIN1_Msk       (0xfUL)  /*!< MIN1 (Bitfield-Mask: 0x0f)                            */
 #define R_RTC_CP_RMIN_MIN10_Pos      (4UL)    /*!< MIN10 (Bit 4)                                         */
 #define R_RTC_CP_RMIN_MIN10_Msk      (0x70UL) /*!< MIN10 (Bitfield-Mask: 0x07)                           */
+#define R_RTC_CP_RMIN_MIN1_Pos       (0UL)    /*!< MIN1 (Bit 0)                                          */
+#define R_RTC_CP_RMIN_MIN1_Msk       (0xfUL)  /*!< MIN1 (Bitfield-Mask: 0x0f)                            */
 /* =========================================================  BCNT2  ========================================================= */
 #define R_RTC_CP_BCNT2_BCNTCP_Pos    (0UL)    /*!< BCNTCP (Bit 0)                                        */
 #define R_RTC_CP_BCNT2_BCNTCP_Msk    (0xffUL) /*!< BCNTCP (Bitfield-Mask: 0xff)                          */
 /* ==========================================================  RHR  ========================================================== */
-#define R_RTC_CP_RHR_HR1_Pos         (0UL)    /*!< HR1 (Bit 0)                                           */
-#define R_RTC_CP_RHR_HR1_Msk         (0xfUL)  /*!< HR1 (Bitfield-Mask: 0x0f)                             */
-#define R_RTC_CP_RHR_HR10_Pos        (4UL)    /*!< HR10 (Bit 4)                                          */
-#define R_RTC_CP_RHR_HR10_Msk        (0x30UL) /*!< HR10 (Bitfield-Mask: 0x03)                            */
 #define R_RTC_CP_RHR_PM_Pos          (6UL)    /*!< PM (Bit 6)                                            */
 #define R_RTC_CP_RHR_PM_Msk          (0x40UL) /*!< PM (Bitfield-Mask: 0x01)                              */
+#define R_RTC_CP_RHR_HR10_Pos        (4UL)    /*!< HR10 (Bit 4)                                          */
+#define R_RTC_CP_RHR_HR10_Msk        (0x30UL) /*!< HR10 (Bitfield-Mask: 0x03)                            */
+#define R_RTC_CP_RHR_HR1_Pos         (0UL)    /*!< HR1 (Bit 0)                                           */
+#define R_RTC_CP_RHR_HR1_Msk         (0xfUL)  /*!< HR1 (Bitfield-Mask: 0x0f)                             */
 /* =========================================================  BCNT3  ========================================================= */
 #define R_RTC_CP_BCNT3_BCNTCP_Pos    (0UL)    /*!< BCNTCP (Bit 0)                                        */
 #define R_RTC_CP_BCNT3_BCNTCP_Msk    (0xffUL) /*!< BCNTCP (Bitfield-Mask: 0xff)                          */
 /* =========================================================  RDAY  ========================================================== */
-#define R_RTC_CP_RDAY_DATE1_Pos      (0UL)    /*!< DATE1 (Bit 0)                                         */
-#define R_RTC_CP_RDAY_DATE1_Msk      (0xfUL)  /*!< DATE1 (Bitfield-Mask: 0x0f)                           */
 #define R_RTC_CP_RDAY_DATE10_Pos     (4UL)    /*!< DATE10 (Bit 4)                                        */
 #define R_RTC_CP_RDAY_DATE10_Msk     (0x30UL) /*!< DATE10 (Bitfield-Mask: 0x03)                          */
+#define R_RTC_CP_RDAY_DATE1_Pos      (0UL)    /*!< DATE1 (Bit 0)                                         */
+#define R_RTC_CP_RDAY_DATE1_Msk      (0xfUL)  /*!< DATE1 (Bitfield-Mask: 0x0f)                           */
 /* =========================================================  RMON  ========================================================== */
-#define R_RTC_CP_RMON_MON1_Pos       (0UL)    /*!< MON1 (Bit 0)                                          */
-#define R_RTC_CP_RMON_MON1_Msk       (0xfUL)  /*!< MON1 (Bitfield-Mask: 0x0f)                            */
 #define R_RTC_CP_RMON_MON10_Pos      (4UL)    /*!< MON10 (Bit 4)                                         */
 #define R_RTC_CP_RMON_MON10_Msk      (0x10UL) /*!< MON10 (Bitfield-Mask: 0x01)                           */
+#define R_RTC_CP_RMON_MON1_Pos       (0UL)    /*!< MON1 (Bit 0)                                          */
+#define R_RTC_CP_RMON_MON1_Msk       (0xfUL)  /*!< MON1 (Bitfield-Mask: 0x0f)                            */
+
+/** @} */ /* End of group PosMask_clusters */
 
 /* =========================================================================================================================== */
 /* ================                                Pos/Mask Peripheral Section                                ================ */
 /* =========================================================================================================================== */
+
+/** @addtogroup PosMask_peripherals
+ * @{
+ */
 
 /* =========================================================================================================================== */
 /* ================                                           R_RTC                                           ================ */
@@ -255,5 +265,7 @@
 #define R_RTC_RADJ_PMADJ_Msk        (0xc0UL)   /*!< PMADJ (Bitfield-Mask: 0x03)                           */
 #define R_RTC_RADJ_ADJ_Pos          (0UL)      /*!< ADJ (Bit 0)                                           */
 #define R_RTC_RADJ_ADJ_Msk          (0x3fUL)   /*!< ADJ (Bitfield-Mask: 0x3f)                             */
+
+/** @} */ /* End of group PosMask_peripherals */
 
 #endif /* R_RTC_POSMSK_H */

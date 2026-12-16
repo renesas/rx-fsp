@@ -121,6 +121,7 @@
 #define BSP_FEATURE_BSP_HAS_USB_CLOCK_SEL_ALT                              (0UL)                   // Indicates the USBCKCR_ALT register should be used instead of USBCKCR.
 #define BSP_FEATURE_BSP_HAS_USB60_CLOCK                                    (1UL)                   // Indicates the USB60 clock is available.
 #define BSP_FEATURE_BSP_HAS_USBCKDIVCR                                     (1UL)                   // USBCKDIVCR register is available.
+#define BSP_FEATURE_BSP_HAS_VBATT_INIT                                     (1U)                    // Indicates the VBATT initiation is available.
 #define BSP_FEATURE_BSP_MCU_INFO_POINTER_LOCATION                          (0x00UL)                // Location of the FMIFRT register.
 #define BSP_FEATURE_BSP_MMF_SUPPORTED                                      (0UL)                   // Memory-mirror function is available.
 #define BSP_FEATURE_BSP_MPU_REGION0_MASK                                   (0x00UL)                // Mask for allowed address range of the MPU.
@@ -265,8 +266,9 @@
 #define BSP_FEATURE_DAC_B_CHANNELS_PER_UNIT                                (1UL)                               // Number of available channels per DAC_B instance.
 #define BSP_FEATURE_DAC_B_UNIT_COUNT                                       (2UL)                               // Number of available DAC_B instance.
 #define BSP_FEATURE_DAC_B_OUTPUT_ENABLE                                    (1UL)                               // DAOE bit function is available.
+#define BSP_FEATURE_DAC_B_EXTERNAL_OUTPUT_CHANNEL_MASK                     (0x03UL)                            // Channels that support the external output path.
 #define BSP_FEATURE_DAC_B_HAS_OUTPUT_AMPLIFIER                             (1UL)                               // DAAMP bit function is available.
-#define BSP_FEATURE_DAC_B_HAS_VOLTAGE_MODE_SELECTION                       (0UL)                               // Feature not available on this device.
+#define BSP_FEATURE_DAC_B_HAS_VOLTAGE_MODE_SELECTION                       (1UL)                               // OFSSEL bit function is available.
 #define BSP_FEATURE_DAC_HAS_CHARGEPUMP                                     (0UL)                               // Feature not available on this device.
 #define BSP_FEATURE_DAC_HAS_DA_AD_SYNCHRONIZE                              (0UL)                               // Feature not available on this device.
 #define BSP_FEATURE_DAC_HAS_DAVREFCR                                       (0UL)                               // Feature not available on this device.
@@ -453,7 +455,7 @@
 #define BSP_FEATURE_ICU_NMIER_MAX_INDEX                                    (18UL)                              // Maximum bit field index of valid fields of the NMIER register.
 #define BSP_FEATURE_ICU_SBYEDCR_MASK                                       (0x00ULL)                           // A mask of valid bits for [SBYEDCR1:SBYEDCR0].
 #define BSP_FEATURE_ICU_WUPEN_MASK                                         (0x00ULL)                           // A mask of valid bits for [WUPEN1:WUPEN0].
-#define BSP_FEATURE_ICU_HAS_IER                                            (0xFFFFF73FFFFFUL)                  // IERm register is available.
+#define BSP_FEATURE_ICU_HAS_IER                                            (0xFFFFF73FFFFFULL)                 // IERm register is available.
 
 #define BSP_FEATURE_IIC_IS_AVAILABLE                                       (1UL)
 #define BSP_FEATURE_IIC_B_CHECK_SCL_STATUS                                 (0UL)                               // SCL status needs to be checked before writing the transmission data in master mode.
@@ -539,6 +541,7 @@
 #define BSP_FEATURE_MRAM_IS_AVAILABLE                                      (1UL)
 #define BSP_FEATURE_MRAM_PROGRAMMING_SIZE_BYTES                            (32UL)                 // Write size for code MRAM.
 #define BSP_FEATURE_DATA_MRAM_PROGRAMMING_SIZE_BYTES                       (16UL)                 // Write size for data MRAM.
+#define BSP_FEATURE_MRAM_MRCPC_REG                                         (R_MRAM->MRCPCS)       // Register containing MRCPSEN.
 
 #define BSP_FEATURE_OPAMP_IS_AVAILABLE                                     (0UL)
 #define BSP_FEATURE_OPAMP_BASE_ADDRESS                                     (0UL)                  // Feature not available on this device.
@@ -779,7 +782,7 @@
 #define BSP_FEATURE_SRAM_SIZE                                              (0x00180000UL) // SRAM total size.
 
 #define BSP_FEATURE_PSW_MAX_IPL                                            (31UL)         // Number of processor interrupt priority level available.
-#define BSP_FEATURE_PSW_IPL_MASK                                           (0x1F)         // Mask of value for PSW IPL bits.
+#define BSP_FEATURE_PSW_IPL_MASK                                           (0x1FUL)       // Mask of value for PSW IPL bits.
 
 #define BSP_FEATURE_PZ_HAS_PROTECTZONE                                     (1UL)          // The device supports RX ProtectZone.
 #define BSP_FEATURE_PZ_S_OFFSET                                            (0x80000000UL) // Offset for the Secure address space of a peripheral.

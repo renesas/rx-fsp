@@ -241,7 +241,7 @@ fsp_err_t R_I3C_Open (i3c_ctrl_t * const p_api_ctrl, i3c_cfg_t const * const p_c
 
     /* Get a pointer to the I3C registers for this channel. */
 #if BSP_FEATURE_I3C_NUM_CHANNELS > 1
-    p_ctrl->p_reg = (R_I3C0_Type *) ((uint32_t) R_I3C0 + (p_cfg->channel * ((uint32_t) R_I3C1 - (uint32_t) R_I3C0)));
+    p_ctrl->p_reg = (R_I3C0_Type *) (R_I3C0_BASE + (p_cfg->channel * (R_I3C1_BASE - R_I3C0_BASE)));
 #else
     p_ctrl->p_reg = R_I3C0;
 #endif
@@ -620,27 +620,27 @@ fsp_err_t R_I3C_MasterDeviceTableSet (i3c_ctrl_t * const                   p_api
         p_ictdatrm_reg = (uint32_t *) (&p_ctrl->p_reg->ICTDATR[0] + device_index * address_offset);
 
         /* Configure the IBI settings for this device. */
-        ictdatrm |= (uint32_t) (p_device_table_cfg->ibi_payload << R_I3C0_ICTDATR_IBIPL_Pos) &
-                    R_I3C0_ICTDATR_IBIPL_Msk;
-        ictdatrm |= (uint32_t) (!p_device_table_cfg->ibi_accept << R_I3C0_ICTDATR_TIRRJ_Pos) &
-                    R_I3C0_ICTDATR_TIRRJ_Msk;
-        ictdatrm |= (uint32_t) (!p_device_table_cfg->master_request_accept << R_I3C0_ICTDATR_CRRRJ_Pos) &
-                    R_I3C0_ICTDATR_CRRRJ_Msk;
+        ictdatrm |= (uint32_t) (p_device_table_cfg->ibi_payload << R_I3C0_ICTDATR_ICTDATR_IBIPL_Pos) &
+                    R_I3C0_ICTDATR_ICTDATR_IBIPL_Msk;
+        ictdatrm |= (uint32_t) (!p_device_table_cfg->ibi_accept << R_I3C0_ICTDATR_ICTDATR_TIRRJ_Pos) &
+                    R_I3C0_ICTDATR_ICTDATR_TIRRJ_Msk;
+        ictdatrm |= (uint32_t) (!p_device_table_cfg->master_request_accept << R_I3C0_ICTDATR_ICTDATR_CRRRJ_Pos) &
+                    R_I3C0_ICTDATR_ICTDATR_CRRRJ_Msk;
     }
 
     /* Configure the device static address. */
-    ictdatrm |= (uint32_t) (p_device_table_cfg->static_address << R_I3C0_ICTDATR_SADR_Pos) &
-                R_I3C0_ICTDATR_SADR_Msk;
+    ictdatrm |= (uint32_t) (p_device_table_cfg->static_address << R_I3C0_ICTDATR_ICTDATR_SADR_Pos) &
+                R_I3C0_ICTDATR_ICTDATR_SADR_Msk;
 
     /* Configure the device dynamic address. */
     ictdatrm |=
-        (uint32_t) (i3c_address_parity(p_device_table_cfg->dynamic_address) << R_I3C0_ICTDATR_DADR_Pos) &
-        R_I3C0_ICTDATR_DADR_Msk;
+        (uint32_t) (i3c_address_parity(p_device_table_cfg->dynamic_address) << R_I3C0_ICTDATR_ICTDATR_DADR_Pos) &
+        R_I3C0_ICTDATR_ICTDATR_DADR_Msk;
 
     if (I3C_DEVICE_PROTOCOL_I2C == p_device_table_cfg->device_protocol)
     {
         /* Set the device type so that transfers with this device use the legacy I2C protocol. */
-        ictdatrm |= R_I3C0_ICTDATR_TYPE_Msk;
+        ictdatrm |= R_I3C0_ICTDATR_ICTDATR_TYPE_Msk;
     }
 
     /* Write to the ICTDATRm register. */

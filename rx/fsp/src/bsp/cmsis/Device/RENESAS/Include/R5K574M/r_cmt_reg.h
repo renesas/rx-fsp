@@ -16,7 +16,7 @@
  */
 
 /**
- * @brief CMT_UNT_CM [CM] (2 Timer Start Register Pairs)
+ * @brief R_CMT_UNT_CM [CM] (2 Timer Start Register Pairs)
  */
 typedef struct
 {
@@ -28,23 +28,23 @@ typedef struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint16_t            : 9;
-            __IOM uint16_t CMIE : 1;   /*!< [6..6] CMIE                                                               */
+            __IOM uint16_t CMIE : 1;   /*!< [6..6] Compare Match Interrupt Enable                                     */
             uint16_t            : 4;
-            __IOM uint16_t CKS  : 2;   /*!< [1..0] CKS                                                                */
+            __IOM uint16_t CKS  : 2;   /*!< [1..0] Clock Select                                                       */
 #else
-            __IOM uint16_t CKS  : 2;   /*!< [1..0] CKS                                                                */
+            __IOM uint16_t CKS  : 2;   /*!< [1..0] Clock Select                                                       */
             uint16_t            : 4;
-            __IOM uint16_t CMIE : 1;   /*!< [6..6] CMIE                                                               */
+            __IOM uint16_t CMIE : 1;   /*!< [6..6] Compare Match Interrupt Enable                                     */
             uint16_t            : 9;
 #endif
         } CR_b;
     };
-    __IOM uint16_t CNT;                /*!< (@ 0x00000002) Compare Match Timer Counter                                */
-    __IOM uint16_t COR;                /*!< (@ 0x00000004) Compare Match Timer Constant Register                      */
+    __IOM uint16_t CNT;                /*!< (@ 0x00000002) Compare Match Counter                                      */
+    __IOM uint16_t COR;                /*!< (@ 0x00000004) Compare Match Constant Register                            */
 } R_CMT_UNT_CM_Type;                   /*!< Size = 6 (0x6)                                                            */
 
 /**
- * @brief CMT_UNT [UNT] (2 Timer Start Register Units)
+ * @brief R_CMT_UNT [UNT] (2 Timer Start Register Units)
  */
 typedef struct
 {
@@ -56,11 +56,11 @@ typedef struct
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint16_t            : 14;
-            __IOM uint16_t STR1 : 1;   /*!< [1..1] Count Start 0                                                      */
-            __IOM uint16_t STR0 : 1;   /*!< [0..0] Count Start 1                                                      */
+            __IOM uint16_t STR1 : 1;   /*!< [1..1] Count Start 1                                                      */
+            __IOM uint16_t STR0 : 1;   /*!< [0..0] Count Start 0                                                      */
 #else
-            __IOM uint16_t STR0 : 1;   /*!< [0..0] Count Start 1                                                      */
-            __IOM uint16_t STR1 : 1;   /*!< [1..1] Count Start 0                                                      */
+            __IOM uint16_t STR0 : 1;   /*!< [0..0] Count Start 0                                                      */
+            __IOM uint16_t STR1 : 1;   /*!< [1..1] Count Start 1                                                      */
             uint16_t            : 14;
 #endif
         } CMSTR0_b;
@@ -94,4 +94,4 @@ typedef struct                         /*!< (@ 0x87826000) R_CMT Structure      
 
 /** @} */ /* End of group Device_Peripheral_peripherals */
 
-#endif                                 /* R_CMT_REG_H */
+#endif /* R_CMT_REG_H */

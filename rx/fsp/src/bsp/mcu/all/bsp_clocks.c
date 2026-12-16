@@ -45,7 +45,7 @@
 #endif
 
 #define BSP_PRV_MOSEL                           (BSP_CLOCK_CFG_MAIN_OSC_CLOCK_SOURCE << R_SYSTEM_MOMCR_MOSEL_Pos)
-#define BSP_PRV_MOMCR                           (BSP_PRV_MODRV | BSP_PRV_MOSEL)
+#define BSP_PRV_MOMCR                           (BSP_PRV_MODRV | BSP_PRV_MOSEL | CGC_MAINCLOCK_DRIVE_RESERVED_MASK)
 
 /* Locations of bitfields used to configure CLKOUT. */
 #define BSP_PRV_CKOCR_CKODIV_BIT                (4U)
@@ -400,6 +400,10 @@
     (BSP_FEATURE_BSP_HAS_ESC_CLOCK && (BSP_CFG_ESCCLK_SOURCE != BSP_CLOCKS_CLOCK_DISABLED)) ||       \
     (BSP_FEATURE_BSP_HAS_ETHPHY_CLOCK && (BSP_CFG_ETHPHYCLK_SOURCE != BSP_CLOCKS_CLOCK_DISABLED)) || \
     (BSP_FEATURE_BSP_HAS_DSMIF_CLOCK && (BSP_CFG_DSMIFCLK_SOURCE != BSP_CLOCKS_CLOCK_DISABLED)) ||   \
+    (BSP_FEATURE_BSP_HAS_ENC0_CLOCK && (BSP_CFG_ENCCLK0_SOURCE != BSP_CLOCKS_CLOCK_DISABLED)) ||     \
+    (BSP_FEATURE_BSP_HAS_ENC1_CLOCK && (BSP_CFG_ENCCLK1_SOURCE != BSP_CLOCKS_CLOCK_DISABLED)) ||     \
+    (BSP_FEATURE_BSP_HAS_ED30_CLOCK && (BSP_CFG_ED3CLK0_SOURCE != BSP_CLOCKS_CLOCK_DISABLED)) ||     \
+    (BSP_FEATURE_BSP_HAS_ED31_CLOCK && (BSP_CFG_ED3CLK1_SOURCE != BSP_CLOCKS_CLOCK_DISABLED)) ||     \
     (defined(BSP_CFG_BCLKA_SOURCE) && (BSP_CFG_BCLKA_SOURCE != BSP_CLOCKS_CLOCK_DISABLED))
 
  #define BSP_PRV_HAS_ENABLED_PERIPHERAL_CLOCKS     (1U)
@@ -412,6 +416,15 @@
 #if BSP_FEATURE_RTC_IS_AVAILABLE || BSP_FEATURE_RTC_HAS_TCEN || BSP_FEATURE_SYSC_HAS_TAMPICR1
  #define BSP_PRV_RTC_ALM_IRQ                       ((IRQn_Type) ICU_EVENT_FIXED_RTC_ALARM)
  #define BSP_PRV_RTC_PRD_IRQ                       ((IRQn_Type) ICU_EVENT_FIXED_RTC_PERIOD)
+#endif
+
+/*
+ * For ProtectZone projects, this sequence is owned by Secure startup.
+ */
+#if BSP_FEATURE_BSP_HAS_VBATT_INIT && BSP_CFG_BATTERY_BACKUP_UNUSED_INIT && !BSP_PZ_NONSECURE_BUILD
+ #define BSP_PRV_BATTERY_BACKUP_UNUSED_INIT        (1U)
+#else
+ #define BSP_PRV_BATTERY_BACKUP_UNUSED_INIT        (0U)
 #endif
 
 /***********************************************************************************************************************
@@ -485,6 +498,11 @@ static bool r_bsp_check_address_non_secure(uintptr_t address, size_t size);
 
 /* This pointer stores the address of the Non-Secure system core clock variable. */
 static uint32_t * gp_ns_system_core_clock;
+#endif
+
+#if BSP_PRV_BATTERY_BACKUP_UNUSED_INIT
+static void bsp_prv_battery_backup_unused_init(void);
+
 #endif
 
 /*******************************************************************************************************************//**
@@ -1111,6 +1129,12 @@ void bsp_clock_init (void)
     bsp_soft_reset_prepare();
 #endif
 
+#if BSP_PRV_BATTERY_BACKUP_UNUSED_INIT
+
+    /* Battery backup function is not used. */
+    bsp_prv_battery_backup_unused_init();
+#endif
+
 #if BSP_CLOCK_CFG_MAIN_OSC_POPULATED
  #if BSP_CFG_STARTUP_CLOCK_REG_NOT_RESET
 
@@ -1220,23 +1244,20 @@ void bsp_clock_init (void)
 
     /* Start clocks that require other clocks. At this point, all dependent clocks are running and stable if needed. */
 
+    /*
+     * Configure the PLLs and apply voltage scaling before starting PLLs and applying the final clock dividers.
+     * Refer to "Voltage Scaling Control" in the Low Power Consumption section of the relevant hardware manual
+     */
 #if BSP_PRV_STARTUP_OPERATING_MODE != BSP_PRV_OPERATING_MODE_LOW_SPEED
- #if BSP_FEATURE_CGC_HAS_PLL2 && BSP_CFG_PLL2_SOURCE != BSP_CLOCKS_CLOCK_DISABLED
+ #if BSP_FEATURE_CGC_HAS_PLL2 && \
+    (BSP_CFG_PLL2_SOURCE != BSP_CLOCKS_CLOCK_DISABLED)
+
   #if BSP_CFG_STARTUP_CLOCK_REG_NOT_RESET
     if (R_SYSTEM->PLL2CR)
   #endif
     {
         R_SYSTEM->PLL2CCR  = BSP_PRV_PLL2CCR;
         R_SYSTEM->PLL2CCR2 = (uint16_t) BSP_PRV_PLL2CCR2;
-
-        /* Start PLL2. */
-        R_SYSTEM->PLL2CR = 0U;
-
-  #if BSP_PRV_STABILIZE_PLL
-
-        /* Wait for PLL to stabilize. */
-        FSP_HARDWARE_REGISTER_WAIT(R_SYSTEM->OSCSF_b.PLL2SF, 1U);
-  #endif
     }
  #endif                                /* BSP_FEATURE_CGC_HAS_PLL2 && BSP_CFG_PLL2_ENABLE */
 #endif
@@ -1248,15 +1269,43 @@ void bsp_clock_init (void)
     {
         R_SYSTEM->PLLCCR  = BSP_PRV_PLLCCR;
         R_SYSTEM->PLLCCR2 = (uint16_t) BSP_PRV_PLLCCR2;
+    }
+#endif
 
-        /* Start PLL1. */
+    if ((R_SYSTEM->VSCR & R_SYSTEM_VSCR_VSCM_Msk) != BSP_CFG_VOLTAGE_SCALING_MODE)
+    {
+        FSP_HARDWARE_REGISTER_WAIT((R_SYSTEM->VSCR & R_SYSTEM_VSCR_VSCMTSF_Msk), 0U);
+        R_SYSTEM->VSCR = BSP_CFG_VOLTAGE_SCALING_MODE;
+        FSP_HARDWARE_REGISTER_WAIT((R_SYSTEM->VSCR & R_SYSTEM_VSCR_VSCMTSF_Msk), 0U);
+
+        /* Confirm that the requested mode was accepted. */
+        FSP_HARDWARE_REGISTER_WAIT((R_SYSTEM->VSCR & R_SYSTEM_VSCR_VSCM_Msk), BSP_CFG_VOLTAGE_SCALING_MODE);
+    }
+
+#if BSP_PRV_STARTUP_OPERATING_MODE != BSP_PRV_OPERATING_MODE_LOW_SPEED
+ #if BSP_FEATURE_CGC_HAS_PLL2 && \
+    (BSP_CFG_PLL2_SOURCE != BSP_CLOCKS_CLOCK_DISABLED)
+  #if BSP_CFG_STARTUP_CLOCK_REG_NOT_RESET
+    if (R_SYSTEM->PLL2CR)
+  #endif
+    {
+        R_SYSTEM->PLL2CR = 0U;
+
+        /* Wait for PLL2 to stabilize before use. */
+        FSP_HARDWARE_REGISTER_WAIT(R_SYSTEM->OSCSF_b.PLL2SF, 1U);
+    }
+ #endif
+#endif
+
+#if BSP_PRV_PLL_SUPPORTED && BSP_PRV_PLL_USED
+ #if BSP_CFG_STARTUP_CLOCK_REG_NOT_RESET
+    if (R_SYSTEM->PLL2CR)
+ #endif
+    {
         R_SYSTEM->PLLCR = 0U;
 
- #if BSP_PRV_STABILIZE_PLL
-
-        /* Wait for PLL to stabilize. */
+        /* Wait for PLL1 to stabilize before use. */
         FSP_HARDWARE_REGISTER_WAIT(R_SYSTEM->OSCSF_b.PLLSF, 1U);
- #endif
     }
 #endif                                 /* BSP_PRV_PLL_SUPPORTED && BSP_PRV_PLL_USED */
 
@@ -1617,6 +1666,58 @@ static void bsp_clock_set_postchange (uint32_t updated_freq_hz, uint8_t new_rom_
     FSP_PARAMETER_NOT_USED(updated_freq_hz);
 #endif
 }
+
+#if BSP_PRV_BATTERY_BACKUP_UNUSED_INIT
+
+/*******************************************************************************************************************//**
+ * Initialize backup-domain registers when battery backup is not used.
+ *
+ *
+ * Preconditions:
+ * - Implements the explicit register sequence in manual.
+ * - VBATT is externally connected to VCC.
+ * - PRC0 and PRC1 protection is released by bsp_clock_init().
+ * - The current execution context has access to the affected registers.
+ * - Stopping the sub-clock is safe for all current clock consumers.
+ * - SystemCoreClock accurately represents the current CPU clock.
+ *
+ * Additional backup-domain resources must be initialized/configured
+ * according to the application requirements.
+ **********************************************************************************************************************/
+static void bsp_prv_battery_backup_unused_init (void)
+{
+    /* Disable the power switches. */
+    R_SYSTEM->VBATTCR1 = 0x01U;
+
+    /* Verify that the backup-domain reset is released. */
+    FSP_HARDWARE_REGISTER_WAIT(R_SYSTEM->BKPSR_b.PDRMF, 1U);
+
+    /* Disable the voltage detector and initialize VDETSEL. */
+    R_SYSTEM->VBATTCR2 = 0x05U;
+
+    /* Clear the power-down detected flag (PDDF). */
+    R_SYSTEM->BKPSR = 0x00U;
+
+    /* Stop the sub-clock oscillator. */
+    R_SYSTEM->SOSCCR = 0x01U;
+
+    /* Wait until the written value is reflected in SOSTP. */
+    FSP_HARDWARE_REGISTER_WAIT(R_SYSTEM->SOSCCR_b.SOSTP, 1U);
+
+    /* Preserve the sub-clock stop interval requirement documented in the existing BSP before changing its drive and restarting it. */
+    R_BSP_SoftwareDelay(BSP_PRV_SUBCLOCK_STOP_INTERVAL_US, BSP_DELAY_UNITS_MICROSECONDS);
+
+    /* Initialize the sub-clock oscillator mode register. */
+    R_SYSTEM->SOMCR = 0x00U;
+
+    /* Disable input from TAMPIn/RTCICn pins. */
+    R_SYSTEM->TAMPICR1 = 0x00U;
+
+    /* Initialize tamper status. */
+    R_SYSTEM->TAMPSR = 0x00U;
+}
+
+#endif
 
 /*******************************************************************************************************************//**
  * Initializes sub-clock according to the BSP configuration.

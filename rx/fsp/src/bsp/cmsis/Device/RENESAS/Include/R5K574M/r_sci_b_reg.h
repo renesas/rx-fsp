@@ -8,14 +8,22 @@
 #define R_SCI_B_REG_H
 
 /* =========================================================================================================================== */
+/* ================                            Device Specific Peripheral Section                             ================ */
+/* =========================================================================================================================== */
+
+/** @addtogroup Device_Peripheral_peripherals
+ * @{
+ */
+
+/* =========================================================================================================================== */
 /* ================                                         R_SCI_B0                                          ================ */
 /* =========================================================================================================================== */
 
 /**
- * @brief Serial Communications Interface Module (R_SCI_B0)
+ * @brief Serial Communication Interface 0 (R_SCI_B0)
  */
 
-typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure                                          */
+typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure                                         */
 {
     union
     {
@@ -55,11 +63,11 @@ typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure   
 
         union
         {
-            __IOM uint8_t RDR_BY;       /*!< (@ 0x00000000) Receive Data Register (byte access)                        */
+            __IM uint8_t RDR_BY;       /*!< (@ 0x00000000) Receive Data Register (byte access)                        */
 
             struct
             {
-                __IOM uint8_t RDAT : 8; /*!< [7..0] Serial receive data                                                */
+                __IM uint8_t RDAT : 8; /*!< [7..0] Receive Data                                                       */
             } RDR_BY_b;
         };
     };
@@ -77,9 +85,9 @@ typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure   
                 __IOM uint32_t SYNC : 1; /*!< [12..12] Sync Pulse Select                                                */
                 uint32_t            : 2;
                 __IOM uint32_t MPBT : 1; /*!< [9..9] Transmit Multi-Processor                                           */
-                __IOM uint32_t TDAT : 9; /*!< [8..0] Transmission data                                                  */
+                __IOM uint32_t TDAT : 9; /*!< [8..0] Transmit Data                                                      */
 #else
-                __IOM uint32_t TDAT : 9; /*!< [8..0] Transmission data                                                  */
+                __IOM uint32_t TDAT : 9; /*!< [8..0] Transmit Data                                                      */
                 __IOM uint32_t MPBT : 1; /*!< [9..9] Transmit Multi-Processor                                           */
                 uint32_t            : 2;
                 __IOM uint32_t SYNC : 1; /*!< [12..12] Sync Pulse Select                                                */
@@ -149,7 +157,7 @@ typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t              : 2;
-            __IOM uint32_t NFM    : 1; /*!< [29..29] Digital Noise Filter Mode Select                                 */
+            __IOM uint32_t NFM    : 1; /*!< [29..29] Digital Noise Filter Mode                                        */
             __IOM uint32_t NFEN   : 1; /*!< [28..28] Digital Noise Filter Enable                                      */
             uint32_t              : 1;
             __IOM uint32_t NFCS   : 3; /*!< [26..24] Noise Filter Clock Select                                        */
@@ -189,7 +197,7 @@ typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure   
             __IOM uint32_t NFCS   : 3; /*!< [26..24] Noise Filter Clock Select                                        */
             uint32_t              : 1;
             __IOM uint32_t NFEN   : 1; /*!< [28..28] Digital Noise Filter Enable                                      */
-            __IOM uint32_t NFM    : 1; /*!< [29..29] Digital Noise Filter Mode Select                                 */
+            __IOM uint32_t NFM    : 1; /*!< [29..29] Digital Noise Filter Mode                                        */
             uint32_t              : 2;
 #endif
         } SCR1_b;
@@ -247,7 +255,7 @@ typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure   
             uint32_t               : 2;
             __IOM uint32_t DEEN    : 1; /*!< [21..21] Driver Control Function Enable                                   */
             __IOM uint32_t FM      : 1; /*!< [20..20] FIFO Mode Select                                                 */
-            __IOM uint32_t MP      : 1; /*!< [19..19] Multi-Processor mode                                             */
+            __IOM uint32_t MP      : 1; /*!< [19..19] Multi-Processor Mode                                             */
             __IOM uint32_t MOD     : 3; /*!< [18..16] Communication Mode Select                                        */
             __IOM uint32_t RXDESEL : 1; /*!< [15..15] Asynchronous Start Bit Edge Detection Select                     */
             __IOM uint32_t STOP    : 1; /*!< [14..14] Stop Bit Length Select                                           */
@@ -271,7 +279,7 @@ typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure   
             __IOM uint32_t STOP    : 1; /*!< [14..14] Stop Bit Length Select                                           */
             __IOM uint32_t RXDESEL : 1; /*!< [15..15] Asynchronous Start Bit Edge Detection Select                     */
             __IOM uint32_t MOD     : 3; /*!< [18..16] Communication Mode Select                                        */
-            __IOM uint32_t MP      : 1; /*!< [19..19] Multi-Processor mode                                             */
+            __IOM uint32_t MP      : 1; /*!< [19..19] Multi-Processor Mode                                             */
             __IOM uint32_t FM      : 1; /*!< [20..20] FIFO Mode Select                                                 */
             __IOM uint32_t DEEN    : 1; /*!< [21..21] Driver Control Function Enable                                   */
             uint32_t               : 2;
@@ -313,24 +321,23 @@ typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure   
 
     union
     {
-        __IOM uint8_t SISSR;           /*!< (@ 0x0000001C) Internal Signal Status Register                            */
+        __IM uint8_t SISSR;            /*!< (@ 0x0000001C) Internal Signal Status Register                            */
 
         struct
         {
 #if defined(__BIG) && defined(__GNUC__)
-            uint8_t            : 3;
-            __IOM uint8_t ITEF : 1;    /*!< [4..4] Internal TE Signal Monitor Flag                                    */
-            uint8_t            : 3;
-            __IOM uint8_t IREF : 1;    /*!< [0..0] Internal RE Signal Monitor Flag                                    */
+            uint8_t           : 3;
+            __IM uint8_t ITEF : 1;     /*!< [4..4] Internal TE Signal Monitor Flag                                    */
+            uint8_t           : 3;
+            __IM uint8_t IREF : 1;     /*!< [0..0] Internal RE Signal Monitor Flag                                    */
 #else
-            __IOM uint8_t IREF : 1;    /*!< [0..0] Internal RE Signal Monitor Flag                                    */
-            uint8_t            : 3;
-            __IOM uint8_t ITEF : 1;    /*!< [4..4] Internal TE Signal Monitor Flag                                    */
-            uint8_t            : 3;
+            __IM uint8_t IREF : 1;     /*!< [0..0] Internal RE Signal Monitor Flag                                    */
+            uint8_t           : 3;
+            __IM uint8_t ITEF : 1;     /*!< [4..4] Internal TE Signal Monitor Flag                                    */
+            uint8_t           : 3;
 #endif
         } SISSR_b;
     };
-
     __IM uint8_t RESERVED;
 
     union
@@ -376,9 +383,11 @@ typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure   
             __IOM uint32_t IICCSC     : 1; /*!< [9..9] Clock Synchronization                                              */
             __IOM uint32_t IICINTM    : 1; /*!< [8..8] I2C Interrupt Mode Select                                          */
             uint32_t                  : 3;
-            __IOM uint32_t IICDL      : 5; /*!< [4..0] SDA Output Delay Select                                            */
+            __IOM uint32_t IICDL      : 5; /*!< [4..0] SDA Output Delay Select Cycles are of the clock signal
+                                            *   from the on-chip baud rate generator.                                     */
 #else
-            __IOM uint32_t IICDL      : 5; /*!< [4..0] SDA Output Delay Select                                            */
+            __IOM uint32_t IICDL : 5;      /*!< [4..0] SDA Output Delay Select Cycles are of the clock signal
+                                            *   from the on-chip baud rate generator.                                     */
             uint32_t                  : 3;
             __IOM uint32_t IICINTM    : 1; /*!< [8..8] I2C Interrupt Mode Select                                          */
             __IOM uint32_t IICCSC     : 1; /*!< [9..9] Clock Synchronization                                              */
@@ -404,26 +413,40 @@ typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 3;
-            __IOM uint32_t RSTRG : 5;  /*!< [28..24] RTS# Output Threshold Setting                                    */
-            __OM uint32_t  RFRST : 1;  /*!< [23..23] Receive FIFO Reset                                               */
-            uint32_t             : 2;
-            __IOM uint32_t RTRG  : 5;  /*!< [20..16] Receive FIFO Threshold Setting                                   */
-            __OM uint32_t  TFRST : 1;  /*!< [15..15] Transmit FIFO Reset                                              */
-            uint32_t             : 2;
-            __IOM uint32_t TTRG  : 5;  /*!< [12..8] Transmit FIFO Threshold Setting                                   */
-            uint32_t             : 7;
-            __IOM uint32_t DRES  : 1;  /*!< [0..0] Receive Data Ready Interrupt Select                                */
+            __IOM uint32_t RSTRG : 5;  /*!< [28..24] RTS# Output Threshold Setting Valid in asynchronous
+                                        *   mode (including multi-processor mode), clock synchronous
+                                        *   mode                                                                      */
+            __OM uint32_t RFRST : 1;   /*!< [23..23] Receive FIFO Reset                                               */
+            uint32_t            : 2;
+            __IOM uint32_t RTRG : 5;   /*!< [20..16] Receive FIFO Threshold Setting Valid in asynchronous
+                                        *   mode (including multi-processor mode), clock synchronous
+                                        *   mode, simple SPI mode                                                     */
+            __OM uint32_t TFRST : 1;   /*!< [15..15] Transmit FIFO Reset                                              */
+            uint32_t            : 2;
+            __IOM uint32_t TTRG : 5;   /*!< [12..8] Transmit FIFO Threshold Setting Valid in asynchronous
+                                        *   mode (including multi-processor mode), clock synchronous
+                                        *   mode, simple SPI mode                                                     */
+            uint32_t            : 7;
+            __IOM uint32_t DRES : 1;   /*!< [0..0] Receive Data Ready Interrupt Select Valid in asynchronous
+                                        *   mode                                                                      */
 #else
-            __IOM uint32_t DRES  : 1;  /*!< [0..0] Receive Data Ready Interrupt Select                                */
-            uint32_t             : 7;
-            __IOM uint32_t TTRG  : 5;  /*!< [12..8] Transmit FIFO Threshold Setting                                   */
+            __IOM uint32_t DRES : 1;   /*!< [0..0] Receive Data Ready Interrupt Select Valid in asynchronous
+                                        *   mode                                                                      */
+            uint32_t            : 7;
+            __IOM uint32_t TTRG : 5;   /*!< [12..8] Transmit FIFO Threshold Setting Valid in asynchronous
+                                        *   mode (including multi-processor mode), clock synchronous
+                                        *   mode, simple SPI mode                                                     */
             uint32_t             : 2;
             __OM uint32_t  TFRST : 1;  /*!< [15..15] Transmit FIFO Reset                                              */
-            __IOM uint32_t RTRG  : 5;  /*!< [20..16] Receive FIFO Threshold Setting                                   */
+            __IOM uint32_t RTRG  : 5;  /*!< [20..16] Receive FIFO Threshold Setting Valid in asynchronous
+                                        *   mode (including multi-processor mode), clock synchronous
+                                        *   mode, simple SPI mode                                                     */
             uint32_t             : 2;
             __OM uint32_t  RFRST : 1;  /*!< [23..23] Receive FIFO Reset                                               */
-            __IOM uint32_t RSTRG : 5;  /*!< [28..24] RTS# Output Threshold Setting                                    */
-            uint32_t             : 3;
+            __IOM uint32_t RSTRG : 5;  /*!< [28..24] RTS# Output Threshold Setting Valid in asynchronous
+                                        *   mode (including multi-processor mode), clock synchronous
+                                        *   mode                                                                      */
+            uint32_t : 3;
 #endif
         } FCR_b;
     };
@@ -509,7 +532,7 @@ typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure   
         {
 #if defined(__BIG) && defined(__GNUC__)
             uint32_t             : 6;
-            __IOM uint32_t BCCS  : 2;  /*!< [25..24] Bus Collision detection Clock Select                             */
+            __IOM uint32_t BCCS  : 2;  /*!< [25..24] Bus Collision Detection Clock Select                             */
             uint32_t             : 1;
             __IOM uint32_t AEDIE : 1;  /*!< [22..22] Effective Edge Detection Interrupt Enable                        */
             __IOM uint32_t COFIE : 1;  /*!< [21..21] Count Overflow Interrupt Enable                                  */
@@ -539,7 +562,7 @@ typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure   
             __IOM uint32_t COFIE : 1;  /*!< [21..21] Count Overflow Interrupt Enable                                  */
             __IOM uint32_t AEDIE : 1;  /*!< [22..22] Effective Edge Detection Interrupt Enable                        */
             uint32_t             : 1;
-            __IOM uint32_t BCCS  : 2;  /*!< [25..24] Bus Collision detection Clock Select                             */
+            __IOM uint32_t BCCS  : 2;  /*!< [25..24] Bus Collision Detection Clock Select                             */
             uint32_t             : 6;
 #endif
         } XCR0_b;
@@ -742,9 +765,9 @@ typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure   
             __IM uint32_t PIBDF : 1;   /*!< [13..13] Priority Interrupt Bit Detection Flag                            */
             __IM uint32_t CF1MF : 1;   /*!< [12..12] Control Field 1 Match Flag                                       */
             __IM uint32_t CF0MF : 1;   /*!< [11..11] Control Field 0 Match Flag                                       */
-            __IM uint32_t BFDF  : 1;   /*!< [10..10] Break Field Detection Flag                                       */
-            __IM uint32_t BCDF  : 1;   /*!< [9..9] Bus Collision Detection Flag                                       */
-            __IM uint32_t BFOF  : 1;   /*!< [8..8] Break Field Output end Flag                                        */
+            __IM uint32_t BFDF  : 1;   /*!< [10..10] Break Field Low Width Detection Flag                             */
+            __IM uint32_t BCDF  : 1;   /*!< [9..9] Bus Collision Detected Flag                                        */
+            __IM uint32_t BFOF  : 1;   /*!< [8..8] Break Field Low Width Output Complete Flag                         */
             uint32_t            : 6;
             __IM uint32_t RXDSF : 1;   /*!< [1..1] RXD Input Status Flag                                              */
             __IM uint32_t SFSF  : 1;   /*!< [0..0] Start Frame Status Flag                                            */
@@ -752,9 +775,9 @@ typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure   
             __IM uint32_t SFSF  : 1;   /*!< [0..0] Start Frame Status Flag                                            */
             __IM uint32_t RXDSF : 1;   /*!< [1..1] RXD Input Status Flag                                              */
             uint32_t            : 6;
-            __IM uint32_t BFOF  : 1;   /*!< [8..8] Break Field Output end Flag                                        */
-            __IM uint32_t BCDF  : 1;   /*!< [9..9] Bus Collision Detection Flag                                       */
-            __IM uint32_t BFDF  : 1;   /*!< [10..10] Break Field Detection Flag                                       */
+            __IM uint32_t BFOF  : 1;   /*!< [8..8] Break Field Low Width Output Complete Flag                         */
+            __IM uint32_t BCDF  : 1;   /*!< [9..9] Bus Collision Detected Flag                                        */
+            __IM uint32_t BFDF  : 1;   /*!< [10..10] Break Field Low Width Detection Flag                             */
             __IM uint32_t CF0MF : 1;   /*!< [11..11] Control Field 0 Match Flag                                       */
             __IM uint32_t CF1MF : 1;   /*!< [12..12] Control Field 1 Match Flag                                       */
             __IM uint32_t PIBDF : 1;   /*!< [13..13] Priority Interrupt Bit Detection Flag                            */
@@ -785,7 +808,7 @@ typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure   
 
     union
     {
-        __OM uint32_t SSCR;            /*!< (@ 0x00000068) Status Clear Register                                      */
+        __IOM uint32_t SSCR;           /*!< (@ 0x00000068) Status Clear Register                                      */
 
         struct
         {
@@ -916,4 +939,98 @@ typedef struct                         /*!< (@ 0x87458000) R_SCI_B0 Structure   
     };
 } R_SCI_B0_Type;                       /*!< Size = 124 (0x7c)                                                         */
 
-#endif /* R_SPI_B_REG_H */
+/* =========================================================================================================================== */
+/* ================                                        R_SCI_B_GPT                                        ================ */
+/* =========================================================================================================================== */
+
+/**
+ * @brief Serial Communication Interface 2 (R_SCI_B_GPT)
+ */
+
+typedef struct                         /*!< (@ 0x87807000) R_SCI_B_GPT Structure                                      */
+{
+    union
+    {
+        __IOM uint32_t RXDSEL2;        /*!< (@ 0x00000000) RXD Input Path Select Register. Selects the RXD
+                                        *                  pin on RSCI2.                                              */
+
+        struct
+        {
+#if defined(__BIG) && defined(__GNUC__)
+            uint32_t            : 31;
+            __IOM uint32_t ISEL : 1;   /*!< [0..0] Input Path SelectThis bit selects the signal for input
+                                        *   to the RXD pin of RSCI.                                                   */
+#else
+            __IOM uint32_t ISEL : 1;   /*!< [0..0] Input Path SelectThis bit selects the signal for input
+                                        *   to the RXD pin of RSCI.                                                   */
+            uint32_t : 31;
+#endif
+        } RXDSEL2_b;
+    };
+    __IM uint32_t RESERVED[3];
+
+    union
+    {
+        __IOM uint32_t GTIOCSEL_GPTW11; /*!< (@ 0x00000010) GTIOC Input Path Select Register. This bit selects
+                                         *                  the signals for input to the GTIOCnA and
+                                         *                  GTIOCnB pins of GPTW (n = 11).                             */
+
+        struct
+        {
+#if defined(__BIG) && defined(__GNUC__)
+            uint32_t            : 31;
+            __IOM uint32_t ISEL : 1;   /*!< [0..0] Input Path Select. Note: When the ISEL bit is set to
+                                        *   1, the RSCI and GPTW should have the same security attribute.             */
+#else
+            __IOM uint32_t ISEL : 1;   /*!< [0..0] Input Path Select. Note: When the ISEL bit is set to
+                                        *   1, the RSCI and GPTW should have the same security attribute.             */
+            uint32_t : 31;
+#endif
+        } GTIOCSEL_GPTW11_b;
+    };
+    __IM uint32_t RESERVED1[3];
+
+    union
+    {
+        __IOM uint32_t RXDSEL3;        /*!< (@ 0x00000020) RXD Input Path Select Register. Selects the RXD
+                                        *                  pin on RSCI3.                                              */
+
+        struct
+        {
+#if defined(__BIG) && defined(__GNUC__)
+            uint32_t            : 31;
+            __IOM uint32_t ISEL : 1;   /*!< [0..0] Input Path SelectThis bit selects the signal for input
+                                        *   to the RXD pin of RSCI.                                                   */
+#else
+            __IOM uint32_t ISEL : 1;   /*!< [0..0] Input Path SelectThis bit selects the signal for input
+                                        *   to the RXD pin of RSCI.                                                   */
+            uint32_t : 31;
+#endif
+        } RXDSEL3_b;
+    };
+    __IM uint32_t RESERVED2[3];
+
+    union
+    {
+        __IOM uint32_t GTIOCSEL_GPTW13; /*!< (@ 0x00000030) GTIOC Input Path Select Register. This bit selects
+                                         *                  the signals for input to the GTIOCnA and
+                                         *                  GTIOCnB pins of GPTW (n = 13).                             */
+
+        struct
+        {
+#if defined(__BIG) && defined(__GNUC__)
+            uint32_t            : 31;
+            __IOM uint32_t ISEL : 1;   /*!< [0..0] Input Path Select. Note: When the ISEL bit is set to
+                                        *   1, the RSCI and GPTW should have the same security attribute.             */
+#else
+            __IOM uint32_t ISEL : 1;   /*!< [0..0] Input Path Select. Note: When the ISEL bit is set to
+                                        *   1, the RSCI and GPTW should have the same security attribute.             */
+            uint32_t : 31;
+#endif
+        } GTIOCSEL_GPTW13_b;
+    };
+} R_SCI_B_GPT_Type;                    /*!< Size = 52 (0x34)                                                          */
+
+/** @} */ /* End of group Device_Peripheral_peripherals */
+
+#endif /* R_SCI_B_REG_H */

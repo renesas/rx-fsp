@@ -19,7 +19,7 @@
 #include "../hw/inc/r_usb_reg_access.h"
 
 #if (BSP_CFG_RTOS == 1)
- #include "../../../../../microsoft/azure-rtos/usbx/common/core/inc/ux_api.h"
+ #include "../../../../../eclipse-threadx/usbx/common/core/inc/ux_api.h"
  #if defined(USB_CFG_OTG_USE)
   #if defined(USB_CFG_HCDC_USE)
    #include "ux_host_class_cdc_acm.h"
@@ -1206,7 +1206,11 @@ uint16_t usb_pstd_get_interface_num (void)
     uint16_t num_if = 0;
 
     /* Get NumInterfaces.        4:bNumInterfaces */
+ #if defined(USB_CFG_PUVC_USE)
+    num_if = *(g_usb_pstd_driver.p_othertbl + USB_DEV_B_NUM_INTERFACES);
+ #else
     num_if = *(g_usb_pstd_driver.p_configtbl + USB_DEV_B_NUM_INTERFACES);
+ #endif
 
     return num_if;
 }
@@ -1229,14 +1233,25 @@ uint16_t usb_pstd_get_alternate_num (uint16_t int_num)
     uint8_t * ptr;
     uint16_t  length;
 
+ #if defined(USB_CFG_PUVC_USE)
+    ptr = g_usb_pstd_driver.p_othertbl;
+ #else
     ptr = g_usb_pstd_driver.p_configtbl;
-    i   = ptr[0];
+ #endif
+    i = ptr[0];
 
     /* Interface descriptor[0] */
-    ptr   += ptr[0];
+    ptr += ptr[0];
+
+ #if defined(USB_CFG_PUVC_USE)
+    length = (uint16_t) g_usb_pstd_driver.p_othertbl[3];
+    length = (uint16_t) (length << 8);
+    length = (uint16_t) (length + ((uint16_t) g_usb_pstd_driver.p_othertbl[2]));
+ #else
     length = (uint16_t) g_usb_pstd_driver.p_configtbl[3];
     length = (uint16_t) (length << 8);
     length = (uint16_t) (length + ((uint16_t) g_usb_pstd_driver.p_configtbl[2]));
+ #endif
 
     /* Search descriptor table size */
     /* WAIT_LOOP */
@@ -1318,7 +1333,11 @@ void usb_pstd_set_eptbl_index (uint16_t int_num, uint16_t alt_num)
     uint16_t  dir;
 
     /* Configuration descriptor */
-    ptr     = g_usb_pstd_driver.p_configtbl;
+ #if defined(USB_CFG_PUVC_USE)
+    ptr = g_usb_pstd_driver.p_othertbl;
+ #else
+    ptr = g_usb_pstd_driver.p_configtbl;
+ #endif
     i       = *ptr;
     length  = (uint16_t) ptr[3];
     length  = (uint16_t) (length << 8);
@@ -1453,7 +1472,12 @@ uint8_t usb_pstd_get_current_power (void)
     uint8_t currentpower;
 
     /* Standard configuration descriptor */
+ #if defined(USB_CFG_PUVC_USE)
+    tmp = g_usb_pstd_driver.p_othertbl[7];
+ #else
     tmp = g_usb_pstd_driver.p_configtbl[7];
+ #endif
+
     if (USB_CF_SELFP == (tmp & USB_CF_SELFP))
     {
         /* Self Powered */
@@ -2062,7 +2086,9 @@ void usb_peri_registration (usb_instance_ctrl_t * ctrl, usb_cfg_t const * const 
 void usb_peri_devdefault (usb_utr_t * ptr, uint16_t mode, uint16_t data2)
 {
     uint8_t * ptable;
-    uint16_t  len;
+ #if !defined(USB_CFG_PUVC_USE)
+    uint16_t len;
+ #endif
 
     FSP_PARAMETER_NOT_USED(data2);
 
@@ -2118,12 +2144,16 @@ void usb_peri_devdefault (usb_utr_t * ptr, uint16_t mode, uint16_t data2)
         }
     }
 
+ #if !defined(USB_CFG_PUVC_USE)
     len = (uint16_t) ptable[3];
     len = (uint16_t) (len << 8);
     len = (uint16_t) (len + ((uint16_t) ptable[2]));
 
     usb_pstd_clr_pipe_table(ptr->ip);
     usb_peri_pipe_info(ptable, mode, len, ptr);
+ #else
+    usb_pstd_clr_pipe_table(ptr->ip);
+ #endif
 
  #if (defined(USB_CFG_PCDC_USE) | defined(USB_CFG_PHID_USE) | defined(USB_CFG_PPRN_USE))
     ctrl.module_number = ptr->ip;
@@ -2133,6 +2163,9 @@ void usb_peri_devdefault (usb_utr_t * ptr, uint16_t mode, uint16_t data2)
 
  #define NUM_OF_INTERFACE    (8U)
 uint8_t g_usb_paud_iso_pipe[NUM_OF_INTERFACE];
+ #ifdef  USB_CFG_PUVC_USE
+uint8_t g_usb_puvc_iso_pipe[NUM_OF_INTERFACE];
+ #endif
 
 /******************************************************************************
  * Function Name   : usb_peri_pipe_info
