@@ -1,5 +1,6 @@
 var NAVTREEINDEX36 =
 {
+"group___x_s_p_i___c_o_n_t_r_o_l_l_e_r.html#gga652a7e85b131963d73913f9bd55ee21ea9d27c39d47e068599d3c3dbc77243927":[5,1,16,2,15,0],
 "group___x_s_p_i___c_o_n_t_r_o_l_l_e_r.html#gga8959cc4bd9dd330721265b12fc5febdea1b0251cbd4f15f33614861fd79f9ea85":[5,1,16,2,9,0],
 "group___x_s_p_i___c_o_n_t_r_o_l_l_e_r.html#gga8959cc4bd9dd330721265b12fc5febdea6d88f54ac1399d09c533ae5f0433b155":[5,1,16,2,9,1],
 "group___x_s_p_i___c_o_n_t_r_o_l_l_e_r.html#gga9385f01d0ec2a6467004487c6e7406e3a108088997f165b50827a316c50095f2b":[5,1,16,2,17,4],
@@ -90,8 +91,8 @@ var NAVTREEINDEX36 =
 "group___x_s_p_i___t_a_r_g_e_t.html#structxspi__target__extended__cfg__t":[5,1,16,3,3],
 "group___x_s_p_i___t_a_r_g_e_t.html#structxspi__target__instance__ctrl__t":[5,1,16,3,2],
 "group___x_s_p_i___t_a_r_g_e_t.html#structxspi__target__timing__setting__t":[5,1,16,3,0],
-"index.html":[0],
 "index.html":[],
+"index.html":[0],
 "index.html#build-time-configurations":[0,3,4],
 "index.html#documentation-standard":[0,2],
 "index.html#e2-studio-ide":[0,3,5],
