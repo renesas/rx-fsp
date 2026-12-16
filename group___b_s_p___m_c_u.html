@@ -174,10 +174,10 @@ $(document).ready(function(){initNavTree('group___b_s_p___m_c_u.html','');});
 Functions</h2></td></tr>
 <tr class="memitem:gaf3ee66233fc75acfcc21a97d7a767aa1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group___r_e_n_e_s_a_s___e_r_r_o_r___c_o_d_e_s.html#gadfb1288da0fcc7ae1dc88c58601374f8">fsp_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u.html#gaf3ee66233fc75acfcc21a97d7a767aa1">R_FSP_VersionGet</a> (<a class="el" href="group___r_e_n_e_s_a_s___c_o_m_m_o_n.html#unionfsp__pack__version__t">fsp_pack_version_t</a> *const p_version)</td></tr>
 <tr class="separator:gaf3ee66233fc75acfcc21a97d7a767aa1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae7ee340978f5c25f52f0cad1457c6616"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u.html#gae7ee340978f5c25f52f0cad1457c6616">Reset_Handler</a> (void)</td></tr>
+<tr class="separator:gae7ee340978f5c25f52f0cad1457c6616"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga4e0c522c1bb26af24accaf20e6b87d12"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u.html#ga4e0c522c1bb26af24accaf20e6b87d12">Default_Handler</a> (void)</td></tr>
 <tr class="separator:ga4e0c522c1bb26af24accaf20e6b87d12"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga771407845643fc9884f862fe3bdd89f2"><td class="memItemLeft" align="right" valign="top">uint8_t g_main_stack [BSP_CFG_STACK_MAIN_BYTES]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u.html#ga771407845643fc9884f862fe3bdd89f2">BSP_ALIGN_VARIABLE</a> (<a class="el" href="group___b_s_p___m_c_u.html#gadecec24d538312129b60def6152f5992">BSP_STACK_ALIGNMENT</a>)</td></tr>
-<tr class="separator:ga771407845643fc9884f862fe3bdd89f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga2b16cebec9a5e710f3d5aee3e01681f8"><td class="memItemLeft" align="right" valign="top">BSP_WEAK_REFERENCE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u.html#ga2b16cebec9a5e710f3d5aee3e01681f8">R_BSP_WarmStart</a> (<a class="el" href="group___b_s_p___m_c_u.html#ga6fe6dc3c0813eeae8665430a31c005b4">bsp_warm_start_event_t</a> event) __attribute__((noinline))</td></tr>
 <tr class="separator:ga2b16cebec9a5e710f3d5aee3e01681f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga93f514700ccf00d08dbdcff7f1224eb2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___b_s_p___m_c_u.html#ga93f514700ccf00d08dbdcff7f1224eb2">SystemInit</a> (void)</td></tr>
@@ -1939,6 +1939,25 @@ transfer_settings_u</td>
 
 </div>
 </div>
+<a id="gae7ee340978f5c25f52f0cad1457c6616"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae7ee340978f5c25f52f0cad1457c6616">&#9670;&nbsp;</a></span>Reset_Handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Reset_Handler </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>MCU starts executing here out of reset. Main stack pointer is set up already. </p>
+
+</div>
+</div>
 <a id="ga4e0c522c1bb26af24accaf20e6b87d12"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga4e0c522c1bb26af24accaf20e6b87d12">&#9670;&nbsp;</a></span>Default_Handler()</h2>
 
@@ -1955,25 +1974,6 @@ transfer_settings_u</td>
       </table>
 </div><div class="memdoc">
 <p>Default exception handler. </p>
-
-</div>
-</div>
-<a id="ga771407845643fc9884f862fe3bdd89f2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga771407845643fc9884f862fe3bdd89f2">&#9670;&nbsp;</a></span>BSP_ALIGN_VARIABLE()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">uint8_t g_main_stack [BSP_CFG_STACK_MAIN_BYTES] BSP_ALIGN_VARIABLE </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="group___b_s_p___m_c_u.html#gadecec24d538312129b60def6152f5992">BSP_STACK_ALIGNMENT</a>&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>MCU starts executing here out of reset. Main stack pointer is set up already. </p>
 
 </div>
 </div>

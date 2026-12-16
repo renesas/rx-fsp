@@ -383,8 +383,8 @@ var group___b_s_p___m_c_u =
       [ "TRANSFER_IRQ_EACH", "group___b_s_p___m_c_u.html#ggad71bdadb7f486bb5d3ca6ff508dc0b08a0929782b61686db69e12b3cb18175b35", null ]
     ] ],
     [ "R_FSP_VersionGet", "group___b_s_p___m_c_u.html#gaf3ee66233fc75acfcc21a97d7a767aa1", null ],
+    [ "Reset_Handler", "group___b_s_p___m_c_u.html#gae7ee340978f5c25f52f0cad1457c6616", null ],
     [ "Default_Handler", "group___b_s_p___m_c_u.html#ga4e0c522c1bb26af24accaf20e6b87d12", null ],
-    [ "BSP_ALIGN_VARIABLE", "group___b_s_p___m_c_u.html#ga771407845643fc9884f862fe3bdd89f2", null ],
     [ "R_BSP_WarmStart", "group___b_s_p___m_c_u.html#ga2b16cebec9a5e710f3d5aee3e01681f8", null ],
     [ "SystemInit", "group___b_s_p___m_c_u.html#ga93f514700ccf00d08dbdcff7f1224eb2", null ],
     [ "R_BSP_CacheEnable", "group___b_s_p___m_c_u.html#gaa3cddc7ac6f707c42af81dee8ee40d99", null ],

@@ -22,5 +22,6 @@ var group___r_e_n_e_s_a_s___n_e_t_w_o_r_k_i_n_g___m_o_d_u_l_e_s =
     [ "lwIP SNTP", "group___l_w_i_p___s_n_t_p.html", null ],
     [ "lwIP Ethernet Driver (rm_lwip_ether)", "group___r_m___l_w_i_p___e_t_h_e_r.html", "group___r_m___l_w_i_p___e_t_h_e_r" ],
     [ "lwIP Baremetal Porting Layer (rm_lwip_sys_baremetal)", "group___r_m___l_w_i_p___s_y_s___b_a_r_e_m_e_t_a_l.html", null ],
-    [ "lwIP FreeRTOS Porting Layer (rm_lwip_sys_freertos)", "group___r_m___l_w_i_p___s_y_s___f_r_e_e_r_t_o_s.html", null ]
+    [ "lwIP FreeRTOS Porting Layer (rm_lwip_sys_freertos)", "group___r_m___l_w_i_p___s_y_s___f_r_e_e_r_t_o_s.html", null ],
+    [ "NetX Duo Ethernet Driver (rm_netxduo_ether)", "group___r_m___n_e_t_x_d_u_o___e_t_h_e_r.html", null ]
 ];
