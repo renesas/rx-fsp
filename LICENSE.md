@@ -10,9 +10,9 @@
 | rm_motor_position<br>(pre-compiled libraries)         | Renesas Electronics Corporation    | [Renesas Software License Agreement](https://www.renesas.com/us/en/document/oth/disclaimer002)|
 | rm_motor_speed<br>(pre-compiled libraries)            | Renesas Electronics Corporation    | [Renesas Software License Agreement](https://www.renesas.com/us/en/document/oth/disclaimer002)|
 |<tr> <td colspan="3"><strong>Third-Party components included in the packs<strong></td></tr>                                                                                               |
-| [Eclipse ThreadX](https://github.com/eclipse-threadx) | Microsoft Corporation | MIT |
-| [Eclipse ThreadX FileX](https://github.com/eclipse-threadx/filex) | Microsoft Corporation | MIT |
-| [Eclipse ThreadX USBX](https://github.com/eclipse-threadx/usbx) | Microsoft Corporation | MIT |
+| [Eclipse ThreadX](https://github.com/eclipse-threadx) | Eclipse ThreadX contributors | MIT |
+| [Eclipse ThreadX FileX](https://github.com/eclipse-threadx/filex) | Eclipse ThreadX contributors | MIT |
+| [Eclipse ThreadX USBX](https://github.com/eclipse-threadx/usbx) | Eclipse ThreadX contributors | MIT |
 | [emWin](https://www.segger.com/downloads/emwin/) | SEGGER-Renesas | Renesas Sub-license Agreement |
 | [FreeRTOS Kernel](https://github.com/FreeRTOS) | Amazon.com, Inc. or its affiliates | MIT |
 | [Lightweight TCP/IP (lwIP)](https://github.com/lwip-tcpip/lwip) | Swedish Institute of Computer Science | [BSD-3-Clause](#bsd-3-clause-license) |
