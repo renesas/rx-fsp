@@ -23,16 +23,6 @@ FSP uses an open software ecosystem and provides flexibility in using your prefe
 
 For a list of software modules packaged with FSP, see [Supported Software](SUPPORTED_SOFTWARE.md).
 
-#### Important Notice Regarding Azure RTOS
-
-On November 21, 2023, Microsoft announced that they have decided to contribute Azure RTOS to open source under the stewardship of the Eclipse foundation and Azure RTOS will become Eclipse ThreadX. For detailed information, please refer to the announcement at [Microsoft Contributes Azure RTOS to Open Source](https://techcommunity.microsoft.com/t5/internet-of-things-blog/microsoft-contributes-azure-rtos-to-open-source/ba-p/3986318).
-
-Microsoft will discontinue the Azure RTOS and Azure RTOS Middleware under the existing agreement [LICENSED-HARDWARE.txt](https://github.com/eclipse-threadx/threadx/blob/v6.4.0_rel/LICENSED-HARDWARE.txt).
-
-It is important to note that updates for Azure RTOS on these hardware will no longer be provided.
-
-For more information, refer to the Important Notice Regarding Azure RTOS.
-
 ### Transition from Azure RTOS 6.4.0 to Eclipse ThreadX 6.5.2
 
 Starting with RX FSP v1.1.0, the supported RTOS components have transitioned from Azure RTOS 6.4.0 to Eclipse ThreadX 6.5.2.
